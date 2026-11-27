@@ -159,6 +159,22 @@
         @keyframes fizz { 50% { transform: scale(1.35) rotate(40deg); } }
 
         /* ============ ナビ ============ */
+        .music {
+            position: fixed; top: 14px; right: clamp(16px, 4vw, 40px); z-index: 55;
+            width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+            display: grid; place-items: center;
+            background: rgba(10, 5, 30, 0.55); border: 1px solid var(--line);
+            color: var(--dim); transition: color 0.3s, border-color 0.3s;
+        }
+        .music:hover { color: #fff; border-color: var(--line-2); }
+        .music .bars { display: flex; gap: 2px; align-items: flex-end; height: 12px; }
+        .music .bars i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; }
+        .music.on .bars i { animation: bars 0.9s ease-in-out infinite alternate; }
+        .music.on .bars i:nth-child(2) { animation-delay: -0.3s; }
+        .music.on .bars i:nth-child(3) { animation-delay: -0.6s; }
+        .music.on .bars i:nth-child(4) { animation-delay: -0.15s; }
+        @keyframes bars { from { height: 3px; } to { height: 12px; } }
+        .music:not(.on)::after { content: ''; position: absolute; width: 18px; height: 1.5px; background: currentColor; transform: rotate(-45deg); }
         .nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 50;
             display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -410,6 +426,7 @@
     <!-- 開幕の絞り緞帳 -->
     <canvas class="drape" id="drapeIntro" aria-hidden="true"></canvas>
     <p class="drape-skip mono" aria-hidden="true">Click to skip</p>
+    <button type="button" class="music" aria-label="音楽を再生" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <!-- 背景: ハリウッドの夜空と街並み -->
     <div class="world" aria-hidden="true">
         <div class="sky"></div>
@@ -879,6 +896,7 @@
         <p class="the-end">The End</p>
         <dl class="roll">
             <div><dt>Directed, Designed &amp; Programmed by</dt><dd>Issa Shimoda</dd></div>
+            <div><dt>Music</dt><dd>The Golden Avenue</dd></div>
             <div><dt>Backstage</dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
         </dl>
         <button type="button" class="chip encore">↑ ページの先頭へ</button>
@@ -1537,6 +1555,42 @@ void main() {
         }
 
         $('.encore').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+        /* ---------- 音楽: The Golden Avenue ---------- */
+        // ブラウザは操作前の自動再生を止めるので、最初のクリックやキー操作で流し始める
+        const music = new Audio('sounds/the-golden-avenue.mp3');
+        music.loop = true; music.preload = 'auto'; music.volume = 0;
+        const musicBtn = $('.music');
+        let musicWanted = true, fadeRaf = 0;
+        const fadeTo = (target, ms, done) => {
+            cancelAnimationFrame(fadeRaf);
+            const from = music.volume, t0 = performance.now();
+            const step = now => {
+                const k = clamp((now - t0) / ms);
+                music.volume = from + (target - from) * k;
+                if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done();
+            };
+            fadeRaf = requestAnimationFrame(step);
+        };
+        const setBtn = on => {
+            musicBtn.classList.toggle('on', on);
+            musicBtn.setAttribute('aria-pressed', on);
+            musicBtn.setAttribute('aria-label', on ? '音楽を止める' : '音楽を再生');
+        };
+        const playMusic = () => music.play().then(() => { setBtn(true); fadeTo(0.55, 1600); }).catch(() => setBtn(false));
+        const stopMusic = () => { setBtn(false); fadeTo(0, 500, () => music.pause()); };
+        musicBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            musicWanted = music.paused || !musicBtn.classList.contains('on');
+            if (musicWanted) playMusic(); else stopMusic();
+        });
+        const firstTouch = e => {
+            if (e.target && e.target.closest && e.target.closest('.music')) return;
+            ['pointerdown', 'keydown'].forEach(ev => removeEventListener(ev, firstTouch, true));
+            if (musicWanted && music.paused) playMusic();
+        };
+        ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, firstTouch, true));
+        playMusic();
 
         /* ---------- GSAP の振り付け ---------- */
         const startGSAP = () => {
