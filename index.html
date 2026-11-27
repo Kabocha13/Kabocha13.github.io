@@ -2,1972 +2,896 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Issa Shimoda - Portfolio</title>
     <meta name="description" content="Issa Shimoda のポートフォリオ。iOSアプリ開発、ハッカソン、研究・企画の作品集。">
-    <meta name="theme-color" content="#0b0a09">
+    <meta name="theme-color" content="#07041a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Limelight&family=Monoton&family=Yellowtail&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
     <script>
-        // JSが動く環境だけ演出を有効にする。開幕の幕はページを開くたびに上げる
+        // JSが動く環境だけ演出を有効にする。開幕の打ち上げはページを開くたびに行う
         document.documentElement.classList.add('js');
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('intro', 'motion');
+            document.documentElement.classList.add('motion', 'intro', 'pre');
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         }
     </script>
-    <!-- 演出用のアニメーションライブラリ (読み込めないときは静的な表示に戻す) -->
+    <!-- スクロール演出用 (読み込めないときは静的な表示に戻す) -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <style>
-        /* 基本設定: 照明を落とした劇場のトーン */
+        /* ============ 基本: ハリウッドの夜 ============ */
         :root {
-            --ink: #0b0a09;          /* 客席の暗さ (背景) */
-            --ink-2: #13110f;        /* 一段明るい面 */
-            --ivory: #ede6d8;        /* 文字色 */
-            --ivory-dim: rgba(237, 230, 216, 0.58);
-            --ivory-faint: rgba(237, 230, 216, 0.34);
-            --line: rgba(237, 230, 216, 0.13);
-            --line-strong: rgba(237, 230, 216, 0.32);
-            --crimson: #7a1e1e;      /* 緞帳の赤。アクセントはこの1色のみ */
-            --crimson-lit: #b5483e;  /* 照明が当たった赤 */
-            --light: 255, 236, 208;  /* スポットライトの色 (RGB) */
-            --font-display: 'Cormorant Garamond', 'Shippori Mincho', serif;
-            --font-mincho: 'Shippori Mincho', serif;
-            --font-sans: 'Zen Kaku Gothic New', sans-serif;
-            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-            --x: 50vw;
-            --y: 40vh;
-            color-scheme: dark;
+            --night: #07041a;
+            --line: rgba(255, 190, 240, 0.16);
+            --line-2: rgba(255, 190, 240, 0.32);
+            --ivory: #f7f0ff;
+            --dim: rgba(239, 228, 255, 0.74);
+            --faint: rgba(239, 228, 255, 0.52);
+            --pink: #ff4fb4;
+            --magenta: #d93ae0;
+            --violet: #a98bff;
+            --cyan: #62e6ff;
+            --gold: #ffd27a;
+            --f-display: 'Limelight', 'Zen Kaku Gothic New', serif;
+            --f-neon: 'Monoton', 'Limelight', cursive;
+            --f-script: 'Yellowtail', cursive;
+            --f-body: 'Zen Kaku Gothic New', system-ui, sans-serif;
+            --f-mono: 'DM Mono', ui-monospace, monospace;
+            --sky-h: clamp(220px, 38vh, 420px);
+            --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* スクロール連動の演出は位置の計測にスクロールを使うため、なめらかなスクロールはJSで行う */
-        html.motion {
-            scroll-behavior: auto;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        html.gs { scroll-behavior: auto; }
         body {
-            font-family: var(--font-sans);
-            font-weight: 300;
+            background: var(--night);
             color: var(--ivory);
-            background-color: var(--ink);
-            line-height: 1.9;
-            letter-spacing: 0.02em;
-            -webkit-font-smoothing: antialiased;
+            font-family: var(--f-body);
+            line-height: 1.8;
             overflow-x: hidden;
-            /* 日本語は文節の切れ目 (本文中の <wbr>) でだけ改行し、収まらないときだけ途中で折り返す */
-            word-break: keep-all;
-            overflow-wrap: anywhere;
+            -webkit-font-smoothing: antialiased;
         }
+        html.intro body { overflow: hidden; }
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+        button { font: inherit; color: inherit; }
+        ::selection { background: var(--pink); color: #fff; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; }
+        .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        .container {
-            width: min(1180px, 100% - 32px);
-            margin: 0 auto;
-        }
-
-        /* 小さな英字ラベル (クレジット表記) */
-        .label {
-            font-family: var(--font-display);
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            color: var(--ivory-dim);
-        }
-
-        /* フィルムノイズ: 画面のデジタル感を消す */
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            pointer-events: none;
-            opacity: 0.07;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
-
-        /* マウスに追従するスポットライト */
-        .spotlight {
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background: radial-gradient(520px circle at var(--x) var(--y), rgba(var(--light), 0.065), transparent 65%);
-        }
-
-        main,
-        .header,
-        .footer {
-            position: relative;
-            z-index: 2;
-        }
-
-        /* 照明の演出が画面幅からはみ出して横スクロールが出ないようにする */
-        main {
-            overflow-x: clip;
-        }
-
-        /* ---------- 入場: 劇場のドアをクリックして中へ入る ---------- */
-        .lobby {
-            display: none;
-        }
-
-        .intro .lobby {
-            display: block;
-            position: fixed;
-            inset: 0;
-            z-index: 101;
-            overflow: hidden;
-            background: #050403;
-        }
-
-        /* 写真を画面いっぱいに敷く (object-fit: cover と同じ考え方で、比率を保ったまま拡大) */
-        .lobby-scene {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            translate: -50% -50%;
-        }
-
-        .lobby-scene.is-wide {
-            width: max(100vw, 100vh * 2000 / 1116);
-            aspect-ratio: 2000 / 1116;
-        }
-
-        .lobby-scene.is-tall {
-            display: none;
-            width: max(100vw, 100vh * 1116 / 2000);
-            aspect-ratio: 1116 / 2000;
-        }
-
-        @media (max-aspect-ratio: 4 / 5) {
-            .lobby-scene.is-wide {
-                display: none;
-            }
-
-            .lobby-scene.is-tall {
-                display: block;
-            }
-        }
-
-        .lobby-bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* 写真の中の扉の位置。扉の板だけを切り出して重ね、開けられるようにする */
-        .lobby-door {
-            position: absolute;
-            perspective: 1600px;
-        }
-
-        .is-wide .lobby-door {
-            left: 34.6%;
-            top: 17.742%;
-            width: 30.85%;
-            height: 72.043%;
-        }
-
-        .is-tall .lobby-door {
-            left: 13.441%;
-            top: 22.25%;
-            width: 73.477%;
-            height: 60.55%;
-        }
-
-        /* 扉の向こうに見える舞台 */
-        .lobby-inside {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            background: #0b0806;
-        }
-
-        .lobby-inside::before {
-            content: '';
-            position: absolute;
-            inset: 0;
+        /* ============ 背景の世界 (空・星・サーチライト・花火・街並み) ============ */
+        .world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .sky { position: absolute; inset: 0; background: linear-gradient(to bottom, #140a3c 0%, #3d1580 52%, #d4349e 100%); }
+        .nebula {
+            position: absolute; inset: -20%;
             background:
-                radial-gradient(ellipse 90% 70% at 50% 75%, transparent 40%, rgba(0, 0, 0, 0.55)),
-                url('images/theater/stage.jpg') 50% 55% / cover;
-            transform: scale(var(--inside-scale, 1.15));
+                radial-gradient(38% 14% at 72% 32%, rgba(90, 130, 255, 0.26), transparent 70%),
+                radial-gradient(30% 12% at 22% 24%, rgba(140, 90, 255, 0.2), transparent 70%),
+                radial-gradient(46% 16% at 86% 56%, rgba(80, 180, 255, 0.18), transparent 70%),
+                radial-gradient(30% 10% at 40% 62%, rgba(255, 80, 200, 0.14), transparent 70%);
+            filter: blur(24px);
+            mix-blend-mode: screen;
+            animation: drift 46s linear infinite alternate;
         }
+        @keyframes drift { to { transform: translate3d(-6%, 3%, 0) rotate(3deg); } }
+        #stars, #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-        /* 開いた扉から廊下の床にこぼれる光 */
-        .lobby-spill {
+        .beam {
+            --w: min(22vw, 260px);
             position: absolute;
-            pointer-events: none;
-            background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(255, 190, 120, 0.4), rgba(255, 170, 100, 0.1) 55%, transparent 75%);
+            bottom: calc(var(--sky-h) * 0.15);
+            left: var(--x);
+            width: var(--w);
+            margin-left: calc(var(--w) / -2);
+            height: 150vh;
+            transform-origin: 50% 100%;
+            background: linear-gradient(to top, transparent 0%, var(--c) 10%, transparent 78%);
+            clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
+            filter: blur(12px);
             mix-blend-mode: screen;
             opacity: 0;
+            transition: opacity 1.8s ease;
+            animation: sweep var(--t, 11s) ease-in-out infinite alternate;
+            animation-delay: var(--dl, 0s);
+        }
+        html:not(.pre) .beam { opacity: var(--o, 0.5); }
+        @keyframes sweep { from { transform: rotate(var(--a1)); } to { transform: rotate(var(--a2)); } }
+
+        .flash {
+            position: absolute; inset: 0; opacity: 0;
+            background: radial-gradient(circle at var(--fx, 50%) var(--fy, 30%), var(--fc, #ff7bd5) 0%, transparent 58%);
+            mix-blend-mode: screen;
         }
 
-        /* 扉の幅より左右に3割ずつ広げ、扇形に広がるようにする */
-        .is-wide .lobby-spill {
-            left: 25.345%;
-            top: 89.78%;
-            width: 49.36%;
-            height: 10.22%;
-        }
-
-        .is-tall .lobby-spill {
-            left: -8.602%;
-            top: 82.8%;
-            width: 117.563%;
-            height: 17.2%;
-        }
-
-        .door-leaf {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            overflow: hidden;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
-        }
-
-        .door-leaf.is-left {
-            left: 0;
-            transform-origin: 0 50%;
-        }
-
-        .door-leaf.is-right {
-            right: 0;
-            transform-origin: 100% 50%;
-        }
-
-        .is-wide .door-leaf.is-left { width: 49.919%; }
-        .is-wide .door-leaf.is-right { width: 50.081%; }
-        .is-tall .door-leaf.is-left { width: 49.634%; }
-        .is-tall .door-leaf.is-right { width: 50.366%; }
-
-        .door-leaf img {
-            position: absolute;
-            max-width: none;
-        }
-
-        .is-wide .door-leaf img { height: 138.806%; top: -24.627%; }
-        .is-wide .is-left img { width: 649.351%; left: -224.675%; }
-        .is-wide .is-right img { width: 647.249%; left: -323.625%; }
-        .is-tall .door-leaf img { height: 165.153%; top: -36.746%; }
-        .is-tall .is-left img { width: 274.201%; left: -36.855%; }
-        .is-tall .is-right img { width: 270.218%; left: -134.867%; }
-
-        .lobby-enter {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding-bottom: max(6vh, 32px);
-            border: none;
-            background: none;
-            color: var(--ivory);
-            cursor: pointer;
-        }
-
-        .lobby-enter span {
-            padding: 10px 22px;
-            background: rgba(5, 4, 3, 0.55);
-            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
-            animation: beckon 2.4s var(--ease) infinite;
-        }
-
-        @keyframes beckon {
-            0%, 100% { opacity: 0.45; }
-            50% { opacity: 1; }
-        }
-
-        .lobby-enter:focus-visible span {
-            outline: 1px solid var(--ivory);
-            outline-offset: 4px;
-        }
-
-        /* ---------- 緞帳 (開幕とリプライズで使う二枚幕) ---------- */
-        .curtain {
-            display: none;
-        }
-
-        .intro .curtain,
-        .curtain.is-active {
-            display: block;
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .curtain-panel {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 50.5%;
-            /* 上から: 陰影 → 緞帳写真 → 写真が無いときのCSSのひだ */
-            background:
-                linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 28%, transparent 62%, rgba(0, 0, 0, 0.75)),
-                url('images/theater/curtain.jpg') center / cover,
-                repeating-linear-gradient(90deg,
-                    #3a0b0c 0, #5e1416 3.2%, #8a2522 6.8%, #a3322c 8.8%, #7d1f1e 11.6%, #4c1011 15.2%, #3a0b0c 16.8%);
-            box-shadow: 0 0 70px rgba(0, 0, 0, 0.8);
+        .skyline-rise { position: absolute; left: 0; right: 0; bottom: 0; height: var(--sky-h); transition: transform 2s var(--ease); }
+        html.pre .skyline-rise { transform: translate3d(0, 105%, 0); }
+        .skyline {
+            position: absolute; left: 0; bottom: 0;
+            height: 100%;
+            width: max(100vw, calc(var(--sky-h) * 4.444));
             will-change: transform;
         }
+        .skyline svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .l-back { transform: translateX(calc(var(--mx, 0) * -10px)); }
+        .l-mid { transform: translateX(calc(var(--mx, 0) * -18px)); }
+        .l-front { transform: translateX(calc(var(--mx, 0) * -28px)); }
+        .l-back, .l-mid, .l-front { transition: transform 0.8s var(--ease); }
 
-        .curtain-panel.is-left {
-            left: 0;
-            transform-origin: 0 0;
+        /* 街の明かりと看板 */
+        .win { fill: #ffd27a; opacity: 0.75; }
+        .win.t { animation: twinkle 5s steps(1) infinite; animation-delay: var(--d, 0s); }
+        @keyframes twinkle { 0%, 70% { opacity: 0.8; } 71%, 100% { opacity: 0.12; } }
+        .neon-letter { fill: #5a2048; transition: fill 0.2s; }
+        .lit .neon-letter { fill: #ff5fc0; filter: url(#neon); animation: flickIn 1.4s steps(1) both; animation-delay: calc(var(--i) * 0.09s); }
+        .lit .neon-letter.buzz { animation: flickIn 1.4s steps(1) both, buzz 7s steps(1) 3s infinite; animation-delay: calc(var(--i) * 0.09s), 3s; }
+        @keyframes flickIn { 0% { opacity: 0.2; } 20% { opacity: 1; } 28% { opacity: 0.3; } 40% { opacity: 1; } 46% { opacity: 0.4; } 60%, 100% { opacity: 1; } }
+        @keyframes buzz { 0%, 92% { opacity: 1; } 93% { opacity: 0.3; } 95% { opacity: 1; } 96% { opacity: 0.2; } 98%, 100% { opacity: 1; } }
+        .hw { fill: #4a3a66; transition: fill 0.5s ease, filter 0.5s ease; transition-delay: calc(0.6s + var(--i) * 0.14s); }
+        .lit .hw { fill: #fbf6ff; filter: url(#soft); }
+        .bulb-top { fill: #fff; opacity: 0.35; transition: opacity 1s 0.3s; }
+        .lit .bulb-top { opacity: 1; filter: url(#neon); }
+        .chase circle { fill: #ffe6a6; animation: chase 0.9s steps(1) infinite; }
+        .chase circle:nth-child(2n) { animation-delay: -0.45s; }
+        @keyframes chase { 0% { opacity: 1; } 50% { opacity: 0.2; } }
+        .rim { fill: none; stroke: rgba(255, 140, 230, 0.55); stroke-width: 1.2; }
+
+        .grain {
+            position: fixed; inset: -50%; z-index: 70; pointer-events: none; opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            animation: grain 0.6s steps(3) infinite;
         }
+        @keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } }
 
-        .curtain-panel.is-right {
-            right: 0;
-            transform-origin: 100% 0;
+        /* ============ 導火線 (スクロール進捗) ============ */
+        .fuse { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none; }
+        .fuse i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--prog, 0)); background: linear-gradient(90deg, var(--violet), var(--pink), var(--gold)); }
+        .fuse b {
+            position: absolute; top: -6px; left: calc(var(--prog, 0) * 100%);
+            width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+            background: radial-gradient(circle, #fff 0 18%, var(--gold) 40%, transparent 70%);
+            filter: drop-shadow(0 0 6px var(--gold));
+            animation: fizz 0.14s steps(2) infinite;
         }
+        @keyframes fizz { 50% { transform: scale(1.35) rotate(40deg); } }
 
-        /* 幕の裾 */
-        .curtain-panel::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 46px;
-            background: linear-gradient(to bottom, #2a0708, #160304);
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        /* 舞台上部の一文字幕 (飾り幕) */
-        .curtain-valance {
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 2;
-            width: 100%;
-            height: auto;
-            /* 縦長の画面では小さくなりすぎないよう、両端を切って高さを保つ */
-            min-height: 16vh;
-            object-fit: cover;
-            object-position: center top;
-            pointer-events: none;
-            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
-        }
-
-        .curtain-text {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            pointer-events: none;
-        }
-
-        .curtain .label {
-            color: rgba(237, 230, 216, 0.92);
-            text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
-        }
-
-        .curtain-title {
-            font-family: var(--font-display);
-            font-size: clamp(30px, 5vw, 48px);
-            font-weight: 400;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            margin: 14px 0 10px;
-            text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
-        }
-
-        .curtain-skip {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 70px;
-            z-index: 4;
-            text-align: center;
-            font-size: 0.68rem;
-            opacity: 0.6;
-            pointer-events: none;
-        }
-
-        /* 映画のカウントダウン (フィルムリーダー) */
-        .leader {
-            display: none;
-        }
-
-        .intro .leader {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            display: grid;
-            place-items: center;
-            background: radial-gradient(ellipse at center, #2a2621, #0d0c0a 75%);
-        }
-
-        .leader::before,
-        .leader::after {
-            content: '';
-            position: absolute;
-            background: rgba(237, 230, 216, 0.28);
-        }
-
-        .leader::before {
-            left: 0;
-            right: 0;
-            top: 50%;
-            height: 1px;
-        }
-
-        .leader::after {
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 1px;
-        }
-
-        .leader-dial {
-            position: relative;
-            display: grid;
-            place-items: center;
-            width: min(64vmin, 440px);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: conic-gradient(rgba(var(--light), 0.2) var(--sweep, 0deg), transparent 0);
-            box-shadow:
-                0 0 0 2px rgba(237, 230, 216, 0.55),
-                inset 0 0 0 16px rgba(13, 12, 10, 0.9),
-                inset 0 0 0 18px rgba(237, 230, 216, 0.35);
-        }
-
-        .leader-num {
-            position: relative;
-            z-index: 1;
-            font-family: var(--font-display);
-            font-size: min(36vmin, 250px);
-            font-weight: 400;
-            line-height: 1;
-            text-shadow: 0 0 30px rgba(var(--light), 0.25);
-        }
-
-        /* ---------- 本編の開始: 客電がちらつきながら落ちる ---------- */
-        .cut {
-            position: fixed;
-            inset: 0;
-            z-index: 95;
-            background: #050404;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        /* 本編中は客電を落として画面の周囲を暗くする */
-        .house {
-            position: fixed;
-            inset: 0;
-            z-index: 3;
-            pointer-events: none;
-            background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.82));
-            opacity: 0;
-        }
-
-        /* BGM のオン・オフ */
-        .sound-toggle {
-            position: fixed;
-            right: 16px;
-            bottom: 16px;
-            z-index: 60;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 14px;
-            border: 1px solid var(--line-strong);
-            background: rgba(11, 10, 9, 0.72);
-            -webkit-backdrop-filter: blur(6px);
-            backdrop-filter: blur(6px);
-            color: var(--ivory-dim);
-            font-size: 0.62rem;
-            cursor: pointer;
-            transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
-        }
-
-        .sound-toggle:hover {
-            color: var(--ivory);
-            border-color: var(--ivory);
-        }
-
-        /* 再生中だけ動くイコライザー */
-        .eq {
-            display: inline-flex;
-            align-items: flex-end;
-            gap: 2px;
-            height: 10px;
-        }
-
-        .eq i {
-            width: 2px;
-            height: 100%;
-            background: currentColor;
-            transform: scaleY(0.3);
-            transform-origin: bottom;
-        }
-
-        .sound-toggle.is-playing .eq i {
-            animation: eq 0.9s ease-in-out infinite;
-        }
-
-        .sound-toggle.is-playing .eq i:nth-child(2) {
-            animation-delay: -0.3s;
-        }
-
-        .sound-toggle.is-playing .eq i:nth-child(3) {
-            animation-delay: -0.6s;
-        }
-
-        @keyframes eq {
-            0%, 100% { transform: scaleY(0.3); }
-            50% { transform: scaleY(1); }
-        }
-
-        /* 点灯中の演目を追いかけるピンスポット */
-        .pinspot {
-            position: fixed;
-            top: -4vh;
-            left: 50%;
-            width: 480px;
-            height: 100vh;
-            margin-left: -240px;
-            z-index: 1;
-            pointer-events: none;
-            transform-origin: 50% 0;
-            opacity: 0;
-            background: linear-gradient(to bottom, rgba(var(--light), 0.2), rgba(var(--light), 0.08) 75%, transparent);
-            clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
-        }
-
-        /* ---------- ヘッダー ---------- */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 50;
-            padding: 22px 0;
-            transition: background-color 0.6s var(--ease), padding 0.6s var(--ease);
-        }
-
-        .header.is-scrolled {
-            padding: 14px 0;
-            background-color: rgba(11, 10, 9, 0.82);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.05rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-        }
-
-        .logo em {
-            font-style: italic;
-            color: var(--crimson-lit);
-            letter-spacing: 0;
-        }
-
+        /* ============ ナビ ============ */
         .nav {
-            display: flex;
-            gap: clamp(16px, 3vw, 36px);
-            list-style: none;
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 14px clamp(16px, 4vw, 40px);
+            transition: transform 0.9s var(--ease), opacity 0.9s;
         }
-
-        .nav a {
-            position: relative;
-            font-family: var(--font-display);
-            font-size: 0.78rem;
-            letter-spacing: 0.26em;
-            text-transform: uppercase;
-            color: var(--ivory-dim);
-            transition: color 0.4s var(--ease);
+        html.intro .nav { opacity: 0; transform: translateY(-100%); }
+        .logo {
+            font-family: var(--f-neon); font-size: 24px; line-height: 1; text-decoration: none;
+            color: #ffd0ec; text-shadow: 0 0 6px var(--pink), 0 0 18px var(--pink), 0 0 36px rgba(255, 79, 180, 0.6);
         }
-
-        .nav a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -4px;
-            height: 1px;
-            background: var(--crimson-lit);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.5s var(--ease);
+        .nav ul { display: flex; gap: 4px; list-style: none; padding: 5px; border-radius: 999px; background: rgba(10, 5, 30, 0.55); border: 1px solid var(--line); }
+        .nav ul a {
+            display: block; padding: 7px 14px; border-radius: 999px; text-decoration: none;
+            font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
+            transition: color 0.3s, background-color 0.3s;
         }
-
-        .nav a:hover {
-            color: var(--ivory);
+        .nav ul a:hover, .nav ul a.on { color: #fff; background: rgba(255, 79, 180, 0.22); }
+        .tools { display: flex; gap: 8px; }
+        .chip {
+            display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+            padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(10, 5, 30, 0.6);
+            font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
+            transition: border-color 0.3s, background-color 0.3s, transform 0.3s var(--ease);
         }
+        .chip:hover { border-color: var(--pink); background: rgba(255, 79, 180, 0.18); }
+        .chip:active { transform: scale(0.95); }
+        .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 11px; }
+        .eq i { width: 2px; height: 3px; background: currentColor; }
+        .chip.on .eq i { animation: eq 0.8s ease-in-out infinite alternate; }
+        .chip.on .eq i:nth-child(2) { animation-delay: -0.3s; }
+        .chip.on .eq i:nth-child(3) { animation-delay: -0.55s; }
+        @keyframes eq { from { height: 2px; } to { height: 11px; } }
+        @media (max-width: 860px) { .nav ul { display: none; } }
+        @media (max-width: 420px) { .chip .t { display: none; } }
 
-        .nav a:hover::after {
-            transform: scaleX(1);
+        /* ============ 開幕 ============ */
+        .opening {
+            position: fixed; inset: 0; z-index: 80; background: #000;
+            display: grid; place-items: center; text-align: center; padding: 24px;
+            transition: opacity 1.4s ease, visibility 1.4s;
         }
+        .opening.lift, html:not(.intro) .opening { opacity: 0; visibility: hidden; }
+        html:not(.js) .opening, html.js:not(.motion) .opening { display: none; }
+        .opening p { opacity: 0; animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--i) * 0.35s + 0.2s); }
+        .opening .mono { color: var(--faint); letter-spacing: 0.42em; }
+        .opening .big { margin: 14px 0; font-family: var(--f-script); font-size: clamp(42px, 8vw, 84px); line-height: 1.1; color: #ffd0ec; text-shadow: 0 0 10px var(--pink), 0 0 34px var(--pink); }
+        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .skip { position: fixed; right: 18px; bottom: 18px; z-index: 90; }
+        html:not(.intro) .skip { display: none; }
 
-        /* ---------- 開演 (ヒーロー) ---------- */
+        /* ============ 開演 (ヒーロー) ============ */
+        main, .finale { position: relative; z-index: 2; }
         .hero {
-            position: relative;
-            min-height: 100vh;
-            min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 120px 0 100px;
-            text-align: center;
-            overflow: hidden;
-            /* 舞台写真 (images/theater/stage.jpg があれば) をごく暗く敷く */
-            background:
-                radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, var(--ink) 92%),
-                linear-gradient(rgba(11, 10, 9, 0.5), rgba(11, 10, 9, 0.5)),
-                url('images/theater/stage.jpg') center / cover;
+            min-height: 100vh; min-height: 100svh;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: clamp(104px, 15vh, 160px) 16px calc(var(--sky-h) * 0.8);
         }
-
-        /* 舞台の床に落ちる光 */
-        .hero::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            bottom: -18vh;
-            width: 120vw;
-            height: 46vh;
-            transform: translateX(-50%);
-            background: radial-gradient(ellipse at center, rgba(var(--light), 0.09), transparent 62%);
-            pointer-events: none;
+        .kicker { color: var(--gold); text-shadow: 0 0 12px rgba(255, 180, 60, 0.6); }
+        .name {
+            margin: 0.22em 0 0.18em;
+            font-family: var(--f-display); font-weight: 400;
+            font-size: clamp(54px, 11.5vw, 184px); line-height: 0.98; letter-spacing: 0.02em;
+            background: linear-gradient(180deg, #fff 0%, #ffe6f6 42%, #ff9ed6 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 18px rgba(255, 79, 180, 0.55)) drop-shadow(0 6px 30px rgba(123, 77, 255, 0.55));
+            transition: opacity 1.4s ease;
         }
-
-        /* 上から差し込む一本の照明 */
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: -10vh;
-            left: 50%;
-            width: min(1100px, 160vw);
-            height: 125vh;
-            transform: translateX(-50%);
-            background: conic-gradient(from 154deg at 50% -6%, transparent 0deg, rgba(var(--light), 0.09) 16deg, rgba(var(--light), 0.14) 26deg, rgba(var(--light), 0.09) 36deg, transparent 52deg);
-            -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-            mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-            pointer-events: none;
+        .name .w { display: inline-block; }
+        @media (max-width: 640px) { .name .w { display: block; } }
+        html.intro .name:not(.formed), .name.reform { opacity: 0; transition-duration: 0.2s; }
+        .role { font-size: clamp(14px, 1.7vw, 18px); color: var(--dim); letter-spacing: 0.08em; }
+        .role b { color: #fff; font-weight: 500; }
+        .billing { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+        .bill {
+            min-width: 128px; padding: 12px 18px 10px; border-radius: 14px;
+            background: rgba(12, 5, 34, 0.58); border: 1px solid var(--line-2);
         }
+        .bill strong { display: block; font-family: var(--f-neon); font-weight: 400; font-size: 42px; line-height: 1.1; color: #ffe3a3; text-shadow: 0 0 10px rgba(255, 180, 60, 0.85); }
+        .bill span { font-size: 10.5px; color: var(--faint); }
+        .hint { margin-top: 26px; color: var(--faint); font-size: 11px; }
+        .hint i { font-style: normal; color: var(--gold); }
+        .hero .rv { transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--d, 0) * 1s); }
+        html.intro .hero .rv { opacity: 0; transform: translateY(24px); }
 
-        .hero-inner {
-            position: relative;
-            z-index: 1;
+        /* ============ 電飾の帯 ============ */
+        .ticker {
+            position: relative; z-index: 3; overflow: hidden; padding: 16px 0;
+            background: #13051f; border-block: 1px solid rgba(255, 210, 122, 0.4);
+            box-shadow: 0 0 70px rgba(255, 79, 180, 0.3);
+            transform: rotate(-2deg) scale(1.06);
         }
-
-        .ornament {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            margin: 0 auto;
-            width: min(360px, 70vw);
+        .ticker.rev { transform: rotate(1.6deg) scale(1.06); }
+        .ticker::before, .ticker::after {
+            content: ''; position: absolute; left: 0; right: 0; height: 8px;
+            background: radial-gradient(circle, #fff1c9 0 1.6px, rgba(255, 196, 90, 0.55) 2.6px, transparent 4px) 0 50% / 18px 8px repeat-x;
+            animation: bulbs 0.7s steps(2) infinite;
         }
+        .ticker::before { top: 3px; }
+        .ticker::after { bottom: 3px; animation-direction: reverse; }
+        @keyframes bulbs { to { background-position-x: 18px; } }
+        .ticker-inner { display: flex; width: max-content; padding: 4px 0; }
+        .ticker-track { display: flex; animation: tick 34s linear infinite; }
+        .rev .ticker-track { animation-direction: reverse; }
+        .ticker span { padding-right: 0.7em; white-space: nowrap; font-family: var(--f-neon); font-size: clamp(26px, 4.6vw, 54px); line-height: 1.3; color: #ffe3a3; text-shadow: 0 0 10px rgba(255, 170, 60, 0.85); }
+        .ticker span em { font-style: normal; color: #ffd0ec; text-shadow: 0 0 10px var(--pink); }
+        @keyframes tick { to { transform: translateX(-50%); } }
 
-        .ornament::before,
-        .ornament::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--line-strong);
+        /* ============ 幕の扉 (各幕のタイトル) ============ */
+        .act-card {
+            position: relative; height: 100vh; height: 100svh; overflow: hidden;
+            display: grid; place-items: center; text-align: center; padding: 0 16px;
         }
-
-        .ornament span {
-            width: 6px;
-            height: 6px;
-            border: 1px solid var(--crimson-lit);
-            transform: rotate(45deg);
-        }
-
-        .hero-kicker {
-            margin-bottom: 28px;
-        }
-
-        .hero-name {
-            font-family: var(--font-display);
-            font-weight: 300;
-            font-size: clamp(58px, 12.5vw, 168px);
-            line-height: 1;
-            letter-spacing: 0.01em;
-            margin: 30px 0 34px;
-            text-shadow: 0 0 60px rgba(var(--light), 0.12);
-        }
-
-
-        .hero-role {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: clamp(17px, 2.2vw, 22px);
-            color: var(--ivory-dim);
-            margin: 30px 0 52px;
-        }
-
-        .billing {
-            display: flex;
-            justify-content: center;
-            gap: clamp(28px, 7vw, 88px);
-        }
-
-        .billing div {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .billing strong {
-            font-family: var(--font-display);
-            font-weight: 300;
-            font-size: clamp(36px, 5vw, 52px);
-            line-height: 1;
-        }
-
-        .billing .label {
-            font-size: 0.64rem;
-            letter-spacing: 0.24em;
-        }
-
-        .scroll-cue {
-            position: absolute;
-            bottom: 34px;
-            left: 50%;
-            z-index: 1;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.62rem;
-        }
-
-        .scroll-cue i {
-            display: block;
-            width: 1px;
-            height: 46px;
-            background: linear-gradient(var(--ivory-dim), transparent);
-            animation: cue 2.6s var(--ease) infinite;
-            transform-origin: top;
-        }
-
-        @keyframes cue {
-            0% { transform: scaleY(0); opacity: 1; }
-            60% { transform: scaleY(1); opacity: 1; }
-            100% { transform: scaleY(1); opacity: 0; }
-        }
-
-        /* ---------- 各章の見出し (公演プログラム風) ---------- */
-        .section {
-            padding: clamp(96px, 14vw, 170px) 0;
-        }
-
-        .sec-head {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 26px;
-        }
-
-        .sec-head .rule {
-            flex: 1;
-            height: 1px;
-            background: var(--line);
-        }
-
-        .sec-title {
-            font-family: var(--font-display);
-            font-weight: 300;
-            font-style: italic;
-            font-size: clamp(48px, 8vw, 104px);
-            line-height: 1;
-            letter-spacing: -0.01em;
-            margin-bottom: clamp(48px, 7vw, 88px);
-        }
-
-        .sec-title small {
-            display: block;
-            font-family: var(--font-mincho);
-            font-style: normal;
-            font-size: 0.9rem;
-            font-weight: 400;
-            letter-spacing: 0.3em;
-            color: var(--ivory-dim);
-            margin-top: 18px;
-        }
-
-        /* ---------- 出演者紹介 (About) ---------- */
-        .cast {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: clamp(40px, 8vw, 120px);
-            align-items: start;
-        }
-
-        .cast-role {
-            margin-bottom: 14px;
-            color: var(--crimson-lit);
-        }
-
-        .cast-name {
-            font-family: var(--font-display);
-            font-weight: 300;
-            font-size: clamp(46px, 6vw, 72px);
-            line-height: 1.1;
-        }
-
-        .cast-note {
-            margin-top: 34px;
-            font-family: var(--font-mincho);
-            font-size: 1rem;
-            line-height: 2.2;
-            color: var(--ivory-dim);
-            max-width: 26em;
-        }
-
-        /* リーダー罫 (点線でつなぐ表) */
-        .credits-table {
-            list-style: none;
-            border-top: 1px solid var(--line);
-        }
-
-        .credits-table li {
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-            padding: 20px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .credits-table .key {
-            flex-shrink: 0;
-            width: 12em;
-            font-size: 0.72rem;
-        }
-
-        .credits-table .dots {
-            flex: 1;
-            min-width: 24px;
-            border-bottom: 1px dotted var(--ivory-faint);
-            transform: translateY(-5px);
-        }
-
-        .credits-table .val {
-            font-family: var(--font-mincho);
-            font-size: 0.98rem;
-            text-align: right;
-            max-width: 64%;
-        }
-
-        .credits-table .val small {
-            display: block;
-            font-family: var(--font-sans);
-            font-size: 0.78rem;
-            color: var(--ivory-dim);
-        }
-
-        /* ---------- 上演演目: 年ごとの景 ---------- */
-        .scene + .scene {
-            margin-top: clamp(80px, 12vw, 150px);
-        }
-
-        /* 最後の演目 (マリエッジ) の後に、演目5つ分ほどの空の舞台を残してから終演へ */
-        .scene:last-child {
-            padding-bottom: 800px;
-        }
-
-        .scene-head {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 20px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--line-strong);
-        }
-
-        .scene-head .label {
-            color: var(--crimson-lit);
-            padding-bottom: 0.9em;
-        }
-
-        .scene-year {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-weight: 300;
-            font-size: clamp(64px, 11vw, 150px);
-            line-height: 0.9;
-        }
-
-        .scene .repertoire {
-            border-top: none;
-        }
-
-        .act {
-            display: grid;
-            grid-template-columns: 5fr 6fr;
-            gap: clamp(40px, 8vw, 120px);
-            align-items: center;
-            min-height: 78vh;
-            padding: 6vh 0;
-            transition: opacity 1.2s var(--ease), filter 1.2s var(--ease);
-        }
-
-        .act.is-reverse .act-stage {
-            order: 2;
-        }
-
-        /* 照明が当たっていない演目は暗く沈める */
-        .js .act {
-            opacity: 0.22;
-            filter: saturate(0.4);
-        }
-
-        .js .act.is-lit {
-            opacity: 1;
-            filter: none;
-        }
-
-        .act-stage {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            padding: 60px 0 40px;
-        }
-
-        .act-stage .beam {
-            position: absolute;
-            top: -30%;
-            left: 50%;
-            width: 160%;
-            height: 140%;
-            transform: translateX(-50%);
-            background: conic-gradient(from 156deg at 50% 0%, transparent 0deg, rgba(var(--light), 0.10) 14deg, rgba(var(--light), 0.16) 24deg, rgba(var(--light), 0.10) 34deg, transparent 48deg);
-            -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 92%);
-            mask-image: linear-gradient(to bottom, #000 40%, transparent 92%);
-            opacity: 0;
-            transition: opacity 1.6s var(--ease) 0.2s;
-            pointer-events: none;
-        }
-
-        .act-stage .floor {
-            position: absolute;
-            bottom: 6px;
-            left: 50%;
-            width: 120%;
-            height: 90px;
-            transform: translateX(-50%);
-            background: radial-gradient(ellipse at center, rgba(var(--light), 0.16), transparent 66%);
-            opacity: 0;
-            transition: opacity 1.6s var(--ease) 0.2s;
-            pointer-events: none;
-        }
-
-        .act.is-lit .beam,
-        .act.is-lit .floor,
-        html:not(.js) .beam,
-        html:not(.js) .floor {
-            opacity: 1;
-        }
-
-        /* iPhoneの枠はCSSで描き、画面だけ画像を差し込む */
-        .phone {
-            position: relative;
-            z-index: 1;
-            width: min(270px, 62vw);
-            aspect-ratio: 9 / 19.5;
-            padding: 10px;
-            border-radius: 44px;
-            background: linear-gradient(145deg, #2a2724, #0d0c0b 40%, #1d1b19);
-            box-shadow:
-                0 0 0 1px rgba(237, 230, 216, 0.12),
-                inset 0 0 0 1px rgba(0, 0, 0, 0.8),
-                0 50px 90px -20px rgba(0, 0, 0, 0.85);
-        }
-
-        .screen {
-            position: relative;
-            height: 100%;
-            border-radius: 34px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            text-align: center;
-            background:
-                radial-gradient(ellipse at 50% 30%, rgba(122, 30, 30, 0.45), transparent 70%),
-                #0f0d0c;
-        }
-
-        /* 画像が無いときに見える仮の画面 */
-        .screen-title {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 1.8rem;
-            line-height: 1.1;
-            padding: 0 18px;
-        }
-
-        .screen .label {
-            font-size: 0.56rem;
-        }
-
-        .screen img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* 枠より横長の画面は切らずに収める (上下の余白は画面の背景色で埋める) */
-        .screen img.is-contain {
-            object-fit: contain;
-            background: #11161c;
-        }
-
-        .act-no {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            color: var(--crimson-lit);
-            margin-bottom: 22px;
-        }
-
-        .act-no::after {
-            content: '';
-            width: 56px;
-            height: 1px;
-            background: var(--crimson-lit);
-        }
-
+        .act-card-inner { will-change: transform; }
+        .act-no { font-family: var(--f-neon); font-size: clamp(18px, 2.6vw, 30px); letter-spacing: 0.2em; color: #c9f6ff; text-shadow: 0 0 8px var(--cyan), 0 0 24px var(--cyan); }
         .act-title {
-            font-family: var(--font-display);
-            font-weight: 300;
-            font-size: clamp(52px, 7vw, 92px);
-            line-height: 1;
-            letter-spacing: -0.01em;
+            margin: 0.1em 0 0.15em; perspective: 600px;
+            font-family: var(--f-display); font-weight: 400; font-size: clamp(60px, 13vw, 210px); line-height: 0.92;
+            color: #fff; text-shadow: 0 0 30px rgba(255, 79, 180, 0.6), 0 0 80px rgba(169, 139, 255, 0.5);
+        }
+        .act-title.long { font-size: clamp(40px, 10.5vw, 180px); white-space: nowrap; }
+        .act-title .ch { display: inline-block; transform-origin: 50% 100%; }
+        .act-jp { font-size: clamp(13px, 1.5vw, 17px); letter-spacing: 0.5em; color: var(--dim); }
+        .act-jp::before, .act-jp::after { content: '✦'; margin: 0 1em; color: var(--gold); }
+
+        /* ============ 第一幕: スター ============ */
+        .star-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 90px); align-items: center; padding-bottom: 140px; }
+        @media (max-width: 880px) { .star-body { grid-template-columns: 1fr; } }
+        .wof-stage { perspective: 900px; }
+        .wof { position: relative; width: min(100%, 440px); margin-inline: auto; transform-style: preserve-3d; filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6)); }
+        .wof svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+        .wof::after {
+            content: ''; position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 48%, transparent 60%) -200% 0 / 250% 100% no-repeat;
+            mix-blend-mode: overlay; animation: shine 5s ease-in-out infinite;
+        }
+        @keyframes shine { 0%, 40% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .wof-cap { margin-top: 16px; text-align: center; color: var(--faint); font-size: 10.5px; }
+        .sheet { padding: clamp(24px, 4vw, 44px); border-radius: 22px; background: linear-gradient(160deg, rgba(30, 12, 72, 0.86), rgba(10, 5, 30, 0.9)); border: 1px solid var(--line); }
+        .sheet .mono { color: var(--gold); }
+        .sheet-name { margin: 6px 0 2px; font-family: var(--f-display); font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; }
+        .sheet-note { color: var(--dim); font-size: 15px; margin-bottom: 26px; }
+        .credits { list-style: none; display: grid; gap: 4px; }
+        .credits li { display: grid; grid-template-columns: 118px 1fr; gap: 14px; padding: 13px 0; border-top: 1px dashed var(--line-2); align-items: baseline; }
+        .credits .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink); }
+        .credits .v { font-size: 15px; line-height: 1.6; }
+        .credits small { display: block; color: var(--faint); font-size: 12.5px; }
+        @media (max-width: 480px) { .credits li { grid-template-columns: 1fr; gap: 2px; } }
+
+        /* ============ 第二幕: 年ごとの記録 (横スクロール) ============ */
+        .reels { position: relative; }
+        .reels-pin { position: relative; }
+        html.gs .reels-pin { height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+        .reels-track { display: flex; gap: 26px; align-items: stretch; padding: 0 8vw; width: max-content; will-change: transform; }
+        html:not(.gs) .reels-pin { overflow-x: auto; scroll-snap-type: x proximity; padding: 20px 0 40px; }
+        html:not(.gs) .reels-track > * { scroll-snap-align: center; }
+        .year { flex: 0 0 auto; width: max-content; max-width: 90vw; display: flex; flex-direction: column; justify-content: center; padding-right: 20px; }
+        .year .mono { color: var(--yc); }
+        .year b {
+            display: block; font-family: var(--f-display); font-weight: 400;
+            font-size: clamp(120px, 20vw, 290px); line-height: 0.85; color: transparent;
+            -webkit-text-stroke: 2px var(--yc); filter: drop-shadow(0 0 16px var(--yc));
+        }
+        .year p { color: var(--dim); font-size: 14px; max-width: 26em; white-space: normal; margin-top: 14px; }
+        .y23 { --yc: #62e6ff; } .y24 { --yc: #ffd27a; } .y25 { --yc: #ff6cc4; } .y26 { --yc: #b39bff; }
+        .card {
+            position: relative; flex: 0 0 auto; width: min(80vw, 370px);
+            display: flex; flex-direction: column; gap: 12px; padding: 30px 24px 22px; border-radius: 18px;
+            background: linear-gradient(165deg, rgba(34, 14, 80, 0.9), rgba(10, 5, 30, 0.94));
+            border: 1px solid var(--line);
+            box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+            transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s;
+        }
+        .card::before { content: ''; position: absolute; left: 22px; right: 22px; top: -1px; height: 2px; border-radius: 2px; background: var(--yc); box-shadow: 0 0 12px var(--yc), 0 0 30px var(--yc); }
+        .card:hover { transform: translateY(-10px) rotate(-0.8deg); border-color: var(--yc); box-shadow: 0 0 0 1px var(--yc), 0 30px 80px -24px var(--yc); }
+        .card-top { display: flex; justify-content: space-between; align-items: baseline; }
+        .card-no { font-family: var(--f-neon); font-size: 46px; line-height: 1; color: var(--yc); text-shadow: 0 0 12px var(--yc); }
+        .card-date { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--dim); }
+        .card h3 { font-size: 18.5px; font-weight: 700; line-height: 1.55; }
+        .card p { font-size: 14px; color: var(--dim); }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tags span { padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+        .links { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .tk {
+            display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
+            font-size: 13px; font-weight: 500; text-decoration: none;
+            background: rgba(255, 255, 255, 0.05); border: 1px dashed var(--line-2);
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        .tk::after { content: '↗'; font-size: 11px; opacity: 0.7; }
+        .tk:hover { background: var(--yc, var(--pink)); color: #12041f; border: 1px solid var(--yc, var(--pink)); }
+        .card.next { justify-content: center; align-items: flex-start; --yc: var(--gold); background: transparent; border-style: dashed; }
+        .card.next b { font-family: var(--f-display); font-weight: 400; font-size: 40px; line-height: 1.1; }
+        .card.next a { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+        @media (max-width: 899px) {
+            html .reels-pin { height: auto; display: block; overflow: visible; padding: 0; }
+            .reels-track { flex-direction: column; width: auto; padding: 0 16px 80px; gap: 18px; }
+            .year { width: auto; padding: 50px 0 6px; }
+            .card { width: auto; }
         }
 
-        .act-title.is-jp {
-            font-family: var(--font-mincho);
-            font-weight: 500;
-            font-size: clamp(44px, 5.6vw, 74px);
-            letter-spacing: 0.06em;
+        /* ============ 第三幕: 公開中の作品 ============ */
+        .showing { padding-bottom: 160px; }
+        .marquee {
+            position: relative; width: min(920px, 100%); margin: 0 auto 70px; padding: 34px 26px 30px;
+            text-align: center; border-radius: 16px; background: #16061f;
+            box-shadow: 0 0 0 4px #3a1532, 0 0 0 9px #0c0310, 0 0 100px rgba(255, 79, 180, 0.4);
+        }
+        .marquee::before {
+            content: ''; position: absolute; inset: 9px; border-radius: 9px; pointer-events: none;
+            --dot: radial-gradient(circle, #fff1c9 0 2px, rgba(255, 196, 90, 0.5) 3px, transparent 4.5px);
+            background: var(--dot) 0 0 / 20px 10px repeat-x, var(--dot) 0 100% / 20px 10px repeat-x, var(--dot) 0 0 / 10px 20px repeat-y, var(--dot) 100% 0 / 10px 20px repeat-y;
+            animation: mq 0.8s steps(2) infinite;
+        }
+        @keyframes mq { to { background-position: 20px 0, -20px 100%, 0 -20px, 100% 20px; } }
+        .mq-title { font-family: var(--f-neon); font-weight: 400; font-size: clamp(38px, 8.4vw, 100px); line-height: 1.15; color: #fff; text-shadow: 0 0 8px var(--pink), 0 0 26px var(--pink), 0 0 60px var(--magenta); }
+        .letterboard { display: inline-block; margin-top: 14px; padding: 8px 18px; background: #f6efda; color: #1a0a14; border-radius: 4px; font-family: var(--f-display); font-size: clamp(14px, 2vw, 20px); letter-spacing: 0.14em; box-shadow: inset 0 0 0 2px #d9cfb4; }
+        .posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 34px); }
+        @media (max-width: 900px) { .posters { grid-template-columns: 1fr; } }
+        .poster {
+            --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+            position: relative; overflow: hidden;
+            display: grid; grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); gap: 24px;
+            padding: 24px; border-radius: 22px;
+            background: radial-gradient(120% 80% at 0% 0%, var(--pc), transparent 62%), linear-gradient(160deg, #1c0b47, #0a0522);
+            border: 1px solid var(--line);
+            transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+            transition: transform 0.3s ease-out, border-color 0.4s, box-shadow 0.4s;
+        }
+        .poster:hover { border-color: var(--line-2); box-shadow: 0 40px 90px -30px var(--pc); }
+        .poster::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.16), transparent 45%); }
+        .poster:hover::after { opacity: 1; }
+        .phone { position: relative; align-self: start; aspect-ratio: 9 / 19.5; padding: 6px; border-radius: 26px; background: linear-gradient(145deg, #3b3552, #0d0b16); box-shadow: 0 24px 40px -14px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+        .phone .scr { height: 100%; overflow: hidden; border-radius: 21px; background: linear-gradient(160deg, #2a1150, #090418); display: grid; place-items: center; }
+        .phone img { width: 100%; height: 100%; object-fit: cover; }
+        .phone .scr span { font-family: var(--f-display); color: var(--faint); font-size: 14px; }
+        .poster-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+        .p-no { color: var(--gold); font-size: 11px; }
+        .p-en { font-family: var(--f-display); font-size: 15px; letter-spacing: 0.12em; color: var(--faint); }
+        .p-title { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 700; }
+        .p-sub { font-size: 13px; color: var(--pink); font-weight: 500; }
+        .p-desc { font-size: 14px; color: var(--dim); }
+        .p-cred { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 0; border-block: 1px dashed var(--line-2); }
+        .p-cred div { display: flex; gap: 6px; align-items: baseline; font-size: 13px; }
+        .p-cred dt { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+        .cta {
+            align-self: flex-start; margin-top: auto; display: inline-flex; gap: 10px; align-items: center;
+            padding: 11px 20px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px;
+            background: linear-gradient(90deg, var(--pink), #8b5cff); color: #fff;
+            box-shadow: 0 0 24px rgba(255, 79, 180, 0.5);
+            transition: transform 0.3s var(--ease), box-shadow 0.3s;
+        }
+        .cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 40px rgba(255, 79, 180, 0.8); }
+        .cta.off { background: transparent; border: 1px dashed var(--line-2); color: var(--faint); box-shadow: none; cursor: default; }
+        .cta.off:hover { transform: none; }
+        .ribbon { position: absolute; top: 18px; right: -40px; z-index: 2; width: 160px; padding: 5px 0; text-align: center; transform: rotate(38deg); background: var(--gold); color: #1a0a14; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.2em; font-weight: 500; box-shadow: 0 0 24px rgba(255, 210, 122, 0.7); }
+        .poster.closed { --pc: rgba(120, 110, 140, 0.25); }
+        .poster.closed .phone img { filter: grayscale(1) brightness(0.55); }
+        .stamp {
+            position: absolute; left: 50%; top: 46%; z-index: 2; transform: translate(-50%, -50%) rotate(-16deg);
+            padding: 6px 12px; border: 3px double #ff7a7a; border-radius: 6px; background: rgba(30, 0, 10, 0.55);
+            color: #ffa0a0; font-weight: 700; font-size: 15px; letter-spacing: 0.12em; white-space: nowrap; text-align: center; line-height: 1.3;
+        }
+        .stamp small { display: block; font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.3em; font-weight: 400; }
+        @media (max-width: 520px) {
+            .poster { grid-template-columns: 1fr; }
+            .phone { width: 150px; justify-self: center; }
         }
 
-        .act-sub {
-            font-family: var(--font-mincho);
-            font-size: 1rem;
-            letter-spacing: 0.2em;
-            color: var(--ivory-dim);
-            margin: 18px 0 30px;
-        }
-
-        .act-desc {
-            font-size: 0.98rem;
-            max-width: 30em;
-            color: rgba(237, 230, 216, 0.8);
-        }
-
-        .act-credits {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px 40px;
-            margin: 36px 0 42px;
-            padding-top: 24px;
-            border-top: 1px solid var(--line);
-        }
-
-        .act-credits dt {
-            font-size: 0.62rem;
-        }
-
-        .act-credits dd {
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-        }
-
-        /* 半券風のリンクボタン */
-        .ticket {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            gap: 18px;
-            padding: 15px 26px 15px 40px;
-            border: 1px solid var(--line-strong);
-            font-family: var(--font-display);
-            font-size: 0.8rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            transition: background-color 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease);
-        }
-
-        .ticket::before {
-            content: '';
-            position: absolute;
-            left: 22px;
-            top: 7px;
-            bottom: 7px;
-            border-left: 1px dashed var(--line-strong);
-        }
-
-        .ticket .arrow {
-            transition: transform 0.5s var(--ease);
-        }
-
-        .ticket:hover {
-            background-color: var(--ivory);
-            border-color: var(--ivory);
-            color: var(--ink);
-        }
-
-        .ticket:hover::before {
-            border-color: rgba(11, 10, 9, 0.35);
-        }
-
-        .ticket:hover .arrow {
-            transform: translateX(5px);
-        }
-
-        /* 未公開・配信終了の演目: 押せない半券 */
-        .ticket.is-soon {
-            border-style: dashed;
-            color: var(--ivory-dim);
-            cursor: default;
-        }
-
-        .ticket.is-soon:hover {
-            background-color: transparent;
-            border-color: var(--line-strong);
-            color: var(--ivory-dim);
-        }
-
-        /* ---------- 上演目録 (その他の作品) ---------- */
-        .repertoire {
-            list-style: none;
-            border-top: 1px solid var(--line-strong);
-        }
-
-        .rep {
-            position: relative;
-            display: grid;
-            grid-template-columns: 96px minmax(0, 1fr) 190px 210px;
-            gap: 28px;
-            align-items: baseline;
-            padding: 34px 0;
-            border-bottom: 1px solid var(--line);
-            --mx: 50%;
-        }
-
-        /* ホバーした行にだけ光を当てる */
-        .rep::before {
-            content: '';
-            position: absolute;
-            inset: 0 -24px;
-            background: radial-gradient(420px circle at var(--mx) 50%, rgba(var(--light), 0.07), transparent 70%);
-            opacity: 0;
-            transition: opacity 0.6s var(--ease);
-            pointer-events: none;
-        }
-
-        .rep:hover::before {
-            opacity: 1;
-        }
-
-        .rep-no {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 1.25rem;
-            color: var(--ivory-faint);
-            transition: color 0.5s var(--ease);
-        }
-
-        .rep-no small {
-            display: block;
-            margin-top: 4px;
-            font-style: normal;
-            font-size: 0.6rem;
-            letter-spacing: 0.16em;
-            white-space: nowrap;
-        }
-
-        .rep:hover .rep-no {
-            color: var(--crimson-lit);
-        }
-
-        .rep-title {
-            font-family: var(--font-mincho);
-            font-weight: 500;
-            font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-            line-height: 1.6;
-            letter-spacing: 0.04em;
-            transition: transform 0.6s var(--ease);
-        }
-
-        .rep:hover .rep-title {
-            transform: translateX(6px);
-        }
-
-        .rep-desc {
-            margin-top: 8px;
-            font-size: 0.88rem;
-            color: var(--ivory-dim);
-            max-width: 36em;
-        }
-
-        .rep-cat {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: 0.68rem;
-            line-height: 1.6;
-        }
-
-        .rep-cat span + span {
-            color: var(--ivory-faint);
-        }
-
-        .rep-links {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 6px;
-        }
-
-        .rep-links a {
-            position: relative;
-            z-index: 1;
-            font-size: 0.82rem;
-            color: var(--ivory-dim);
-            border-bottom: 1px solid transparent;
-            transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
-        }
-
-        .rep-links a::after {
-            content: ' ↗';
-            font-size: 0.8em;
-        }
-
-        .rep-links a:hover {
-            color: var(--ivory);
-            border-color: var(--crimson-lit);
-        }
-
-        /* ---------- 終演 (フッター): 最後に緞帳が下りて終わる ---------- */
-        .footer {
-            position: relative;
-            min-height: 100vh;
-            min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .finale-inner {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 22px;
-            padding-top: 80px;
-        }
-
+        /* ============ 終演 ============ */
         .finale {
-            font-family: var(--font-mincho);
-            font-weight: 500;
-            font-size: clamp(40px, 6vw, 72px);
-            letter-spacing: 0.5em;
-            margin-right: -0.5em;
-            text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
+            min-height: 100vh; min-height: 100svh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            padding: 120px 16px calc(var(--sky-h) * 0.85);
         }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 22px 0 76px;
-            font-size: 0.62rem;
+        .the-end {
+            font-family: var(--f-script); font-weight: 400; font-size: clamp(84px, 17vw, 230px); line-height: 1;
+            color: #fff; text-shadow: 0 0 6px #fff, 0 0 20px var(--pink), 0 0 50px var(--pink), 0 0 100px var(--magenta);
+            animation: endflick 7s steps(1) infinite;
         }
+        @keyframes endflick { 0%, 88% { opacity: 1; } 89% { opacity: 0.55; } 90% { opacity: 1; } 92% { opacity: 0.4; } 93%, 100% { opacity: 1; } }
+        .roll { display: grid; gap: 16px; margin: 30px 0 34px; }
+        .roll dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+        .roll dd { font-size: 17px; }
+        .roll a { text-decoration-color: var(--pink); text-underline-offset: 4px; }
+        .encore { font-size: 13px; padding: 12px 22px; border-color: var(--gold); }
+        .foot { position: relative; z-index: 2; padding: 0 16px 18px; text-align: center; color: var(--faint); font-size: 10.5px; }
 
-        /* 効果音のクレジットは表記どおりの大文字小文字で出す */
-        .footer-bottom .credit {
-            text-transform: none;
-            letter-spacing: 0.12em;
-        }
-
-        .footer-bottom a:hover {
-            color: var(--ivory);
-        }
-
-        /* ---------- スクロールで現れる演出 ---------- */
-        .js [data-reveal] {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
-            transition-delay: var(--d, 0s);
-        }
-
-        .js [data-reveal].is-in {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* ---------- 文字をスリットから押し上げる (字幕風) ---------- */
-        .motion [data-split] .w {
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: top;
-            padding: 0.1em 0.16em 0.26em;
-            margin: -0.1em -0.16em -0.26em;
-        }
-
-        .motion [data-split] .ch {
-            display: inline-block;
-            transform: translateY(118%);
-            transition: transform 1s var(--ease);
-            transition-delay: calc(var(--d, 0s) + var(--i) * 0.04s);
-        }
-
-        .motion [data-reveal][data-split] {
-            opacity: 1;
-            transform: none;
-        }
-
-        .motion [data-split].is-in .ch,
-        .motion .is-in [data-split] .ch,
-        .motion .is-lit [data-split] .ch {
-            transform: none;
-        }
-
-        /* ---------- 回り舞台: 演目が切り替わるとスマホが回って現れる ---------- */
-        .motion .act-stage {
-            perspective: 1100px;
-        }
-
-        .motion .act-stage .beam {
-            display: none;
-        }
-
-        .motion .act .phone {
-            transform: rotateY(-72deg) translateZ(-80px) scale(0.92);
-            transition: transform 1.5s var(--ease);
-        }
-
-        .motion .act.is-reverse .phone {
-            transform: rotateY(72deg) translateZ(-80px) scale(0.92);
-        }
-
-        .motion .act.is-lit .phone {
-            transform: none;
-        }
-
-        .turntable {
-            position: absolute;
-            left: 50%;
-            bottom: 34px;
-            width: min(400px, 96%);
-            aspect-ratio: 1;
-            transform: translate(-50%, 50%) scaleY(0.2);
-            pointer-events: none;
-        }
-
-        .turntable i {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            border: 1px dashed rgba(237, 230, 216, 0.3);
-            background: radial-gradient(circle, rgba(var(--light), 0.07), transparent 70%);
-            transition: transform 1.5s var(--ease);
-        }
-
-        .turntable i::before {
-            content: '';
-            position: absolute;
-            inset: 16%;
-            border-radius: 50%;
-            border: 1px solid rgba(237, 230, 216, 0.16);
-        }
-
-        /* 回転が見えるように盆の縁に目印を一つ付ける */
-        .turntable i::after {
-            content: '';
-            position: absolute;
-            top: -5px;
-            left: 50%;
-            width: 10px;
-            height: 10px;
-            margin-left: -5px;
-            border-radius: 50%;
-            background: var(--crimson-lit);
-        }
-
-        .act.is-lit .turntable i {
-            transform: rotate(180deg);
-        }
-
-        .act.is-reverse.is-lit .turntable i {
-            transform: rotate(-180deg);
-        }
-
-        /* ---------- 終演: 緞帳が下りてくる ---------- */
-        .footer-drape {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(ellipse 55% 50% at 50% 42%, rgba(0, 0, 0, 0.6), transparent 80%),
-                linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.8)),
-                url('images/theater/curtain.jpg') center / cover,
-                repeating-linear-gradient(90deg,
-                    #3a0b0c 0, #5e1416 1.6%, #8a2522 3.4%, #a3322c 4.4%, #7d1f1e 5.8%, #4c1011 7.6%, #3a0b0c 8.4%);
-            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7);
-        }
-
-        .footer-drape::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 30px;
-            background: linear-gradient(to bottom, #2a0708, #160304);
-        }
-
-        .footer .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ---------- レスポンシブ ---------- */
-        @media (max-width: 960px) {
-            /* スマホでは演目1つが縦に長くなる分、余白も広げる */
-            .scene:last-child {
-                padding-bottom: 1300px;
-            }
-
-            .cast,
-            .act {
-                grid-template-columns: 1fr;
-            }
-
-            .act {
-                min-height: 0;
-                padding: 64px 0;
-                gap: 32px;
-            }
-
-            .act.is-reverse .act-stage {
-                order: 0;
-            }
-
-            .act-stage .beam {
-                top: -8%;
-                height: 116%;
-            }
-
-            .rep {
-                grid-template-columns: 64px minmax(0, 1fr);
-                gap: 10px 18px;
-            }
-
-            .rep-cat,
-            .rep-links {
-                grid-column: 2;
-            }
-
-            .rep-cat {
-                flex-direction: row;
-                flex-wrap: wrap;
-                gap: 0 14px;
-            }
-
-            .rep-links {
-                flex-direction: row;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 6px 20px;
-                margin-top: 4px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .nav {
-                gap: 14px;
-            }
-
-            .nav a {
-                font-size: 0.66rem;
-                letter-spacing: 0.16em;
-            }
-
-            .logo {
-                font-size: 0.86rem;
-                letter-spacing: 0.18em;
-            }
-
-            .billing .label {
-                font-size: 0.56rem;
-                letter-spacing: 0.14em;
-            }
-
-            .credits-table li {
-                flex-wrap: wrap;
-                gap: 4px;
-            }
-
-            .credits-table .key {
-                width: 100%;
-            }
-
-            .credits-table .dots {
-                display: none;
-            }
-
-            .credits-table .val {
-                text-align: left;
-                max-width: none;
-            }
-
-            .rep {
-                padding: 28px 0;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-
-        /* 視差効果を減らす設定では演出をすべて止める */
+        /* 演出を減らす設定 */
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-
-            .js [data-reveal] {
-                opacity: 1;
-                transform: none;
-            }
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+            .grain { display: none; }
         }
     </style>
 </head>
 <body>
+    <!-- 背景: ハリウッドの夜空と街並み -->
+    <div class="world" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="nebula"></div>
+        <canvas id="stars"></canvas>
+        <span class="beam" style="--x: 18%; --c: rgba(255, 60, 170, 0.75); --a1: -6deg; --a2: 4deg; --t: 13s; --o: 0.75"></span>
+        <span class="beam" style="--x: 52%; --c: rgba(140, 170, 255, 0.5); --a1: -24deg; --a2: 18deg; --t: 9s; --dl: -3s; --o: 0.4"></span>
+        <span class="beam" style="--x: 84%; --c: rgba(255, 210, 140, 0.5); --a1: 20deg; --a2: -16deg; --t: 11s; --dl: -6s; --o: 0.4"></span>
+        <div class="flash"></div>
+        <canvas id="fx"></canvas>
+        <div class="skyline-rise">
+            <div class="skyline">
+                <svg viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax meet">
+                    <defs>
+                        <filter id="neon" x="-100%" y="-100%" width="300%" height="300%">
+                            <feGaussianBlur stdDeviation="2.4" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="1.6" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1160"/><stop offset="1" stop-color="#14082f"/></linearGradient>
+                        <linearGradient id="gHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4fd8"/><stop offset="1" stop-color="#141c66"/></linearGradient>
+                        <symbol id="palm" viewBox="0 0 60 130">
+                            <path d="M31 130 C 32 100 34 70 29 36" fill="none" stroke="currentColor" stroke-width="3.2"/>
+                            <path d="M29 36 C 18 30 8 34 0 44 C 10 36 20 36 29 38 Z M29 36 C 40 28 52 32 60 42 C 50 36 40 36 29 38 Z M29 36 C 22 24 12 20 4 22 C 14 24 22 30 29 37 Z M29 36 C 36 22 46 18 56 20 C 46 24 38 30 29 37 Z M29 36 C 28 24 30 14 36 6 C 34 16 32 26 30 37 Z M29 36 C 20 38 12 46 8 58 C 16 48 22 42 29 38 Z M29 36 C 38 40 46 48 50 60 C 42 50 36 42 29 38 Z" fill="currentColor"/>
+                        </symbol>
+                    </defs>
 
-    <!-- 入場: 劇場のドアをクリックすると扉が開いて中へ入る (このクリックで効果音も鳴らせるようになる) -->
-    <div class="lobby">
-        <div class="lobby-scene is-wide">
-            <img class="lobby-bg" src="images/theater/door-wide.webp" alt="">
-            <div class="lobby-door">
-                <div class="lobby-inside"></div>
-                <div class="door-leaf is-left"><img src="images/theater/door-wide.webp" alt=""></div>
-                <div class="door-leaf is-right"><img src="images/theater/door-wide.webp" alt=""></div>
+                    <!-- 奥: 丘・グリフィス天文台・ハリウッドサイン -->
+                    <g class="l-back">
+                        <path fill="url(#gHill)" d="M-700 360 L-700 252 C-500 232 -300 252 -150 242 C0 232 120 250 250 238 C380 224 470 200 560 196 C640 192 700 204 760 214 C860 228 960 232 1060 214 C1150 198 1220 168 1300 160 C1360 154 1420 166 1480 182 C1560 204 1640 222 1760 226 C1900 230 2100 240 2300 236 L2300 360 Z"/>
+                        <path class="rim" d="M-150 242 C0 232 120 250 250 238 C380 224 470 200 560 196 C640 192 700 204 760 214 M1060 214 C1150 198 1220 168 1300 160 C1360 154 1420 166 1480 182 C1560 204 1640 222 1760 226" opacity=".5"/>
+                        <!-- グリフィス天文台 -->
+                        <g fill="#1d0c44">
+                            <rect x="572" y="182" width="96" height="18"/>
+                            <rect x="604" y="172" width="32" height="12"/>
+                            <path d="M604 172 A16 16 0 0 1 636 172 Z"/>
+                            <rect x="574" y="174" width="13" height="9"/>
+                            <path d="M574 174 A6.5 6.5 0 0 1 587 174 Z"/>
+                            <rect x="653" y="174" width="13" height="9"/>
+                            <path d="M653 174 A6.5 6.5 0 0 1 666 174 Z"/>
+                        </g>
+                        <path class="rim" d="M604 172 A16 16 0 0 1 636 172 M574 174 A6.5 6.5 0 0 1 587 174 M653 174 A6.5 6.5 0 0 1 666 174"/>
+                        <g class="win"><rect x="590" y="188" width="3" height="5"/><rect x="600" y="188" width="3" height="5"/><rect x="637" y="188" width="3" height="5"/><rect x="647" y="188" width="3" height="5"/><rect x="618" y="176" width="4" height="5"/></g>
+                        <!-- ハリウッドサイン -->
+                        <g font-family="Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="25" font-weight="900">
+                            <text class="hw" x="1146" y="208" style="--i:0">H</text>
+                            <text class="hw" x="1166" y="205" style="--i:1">O</text>
+                            <text class="hw" x="1186" y="202" style="--i:2">L</text>
+                            <text class="hw" x="1202" y="200" style="--i:3">L</text>
+                            <text class="hw" x="1218" y="198" style="--i:4">Y</text>
+                            <text class="hw" x="1237" y="196" style="--i:5">W</text>
+                            <text class="hw" x="1262" y="195" style="--i:6">O</text>
+                            <text class="hw" x="1282" y="194" style="--i:7">O</text>
+                            <text class="hw" x="1302" y="194" style="--i:8">D</text>
+                        </g>
+                        <path id="hwTower" fill="none" stroke="#1d0c44" stroke-width="1.6"/>
+                        <circle cx="1352" cy="96" r="2.2" fill="#ff5a6a" class="win t" style="--d:-1s"/>
+                    </g>
+
+                    <!-- 中: ビル群・ディズニー・アニメーション・スタジオ -->
+                    <g class="l-mid">
+                        <path id="city" fill="#12072e"/>
+                        <g id="cityWin" class="win"></g>
+                        <!-- 中央の電波塔 -->
+                        <path d="M760 360 L770 210 L774 210 L784 360 Z M772 210 V150" fill="#12072e" stroke="#12072e" stroke-width="2"/>
+                        <circle cx="772" cy="148" r="2.4" fill="#ff5a6a" class="win t" style="--d:-2.5s"/>
+                        <!-- スタジオの建物と魔法使いの帽子 -->
+                        <rect x="852" y="270" width="190" height="90" fill="#150936"/>
+                        <path d="M862 300 h170" stroke="#2a1660" stroke-width="2"/>
+                        <g class="win"><rect x="872" y="282" width="10" height="5"/><rect x="896" y="282" width="10" height="5"/><rect x="990" y="282" width="10" height="5"/><rect x="1014" y="282" width="10" height="5"/><rect x="872" y="312" width="10" height="5"/><rect x="1014" y="312" width="10" height="5"/></g>
+                        <path fill="url(#gHat)" d="M900 268 C912 234 926 196 940 166 C946 152 952 144 966 136 C958 150 958 160 962 176 C972 206 984 238 996 268 Z"/>
+                        <ellipse cx="948" cy="268" rx="62" ry="7.5" fill="#1a2378"/>
+                        <path d="M940 166 C946 152 952 144 966 136" class="rim" stroke="rgba(180,200,255,.6)"/>
+                        <g fill="#ffe08a">
+                            <path d="M954 183 a9 9 0 1 0 8 12 a7 7 0 1 1 -8 -12 Z"/>
+                            <path d="M928 224 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/>
+                            <path d="M966 236 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/>
+                            <path d="M944 250 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4 Z"/>
+                            <path d="M974 204 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z"/>
+                        </g>
+                    </g>
+
+                    <!-- 手前: エル・キャピタン劇場・ヤシの木 -->
+                    <g class="l-front">
+                        <path fill="#0a0320" d="M-700 360 L-700 326 C-600 318 -500 330 -380 322 C-260 314 -140 330 0 322 C120 316 200 330 440 322 C600 316 700 332 840 326 C1000 320 1100 334 1260 324 C1400 316 1520 330 1640 322 C1800 314 2000 330 2300 322 L2300 360 Z"/>
+                        <!-- 劇場の建物 -->
+                        <path fill="#0b0322" d="M190 360 V272 H206 V262 H394 V272 H410 V360 Z"/>
+                        <rect x="198" y="276" width="204" height="4" fill="#24082e"/>
+                        <rect x="214" y="284" width="172" height="24" rx="2" fill="#fff1d4"/>
+                        <text x="300" y="300" text-anchor="middle" font-family="Limelight, serif" font-size="11" fill="#2a0b1c" letter-spacing="1.5">ISSA SHIMODA</text>
+                        <g id="mqBulbs" class="chase"></g>
+                        <g class="win"><rect x="218" y="320" width="14" height="22"/><rect x="368" y="320" width="14" height="22"/></g>
+                        <path d="M250 360 V322 Q300 306 350 322 V360 Z" fill="#2a0b2c"/>
+                        <!-- 塔と縦の電飾 -->
+                        <path id="ecTower" fill="none" stroke="#14052a" stroke-width="1.8"/>
+                        <rect x="290" y="106" width="20" height="148" fill="#100322" stroke="#2c0a3a"/>
+                        <g font-family="Limelight, 'Arial Black', sans-serif" font-size="15" text-anchor="middle">
+                            <text class="neon-letter" x="300" y="124" style="--i:0">E</text>
+                            <text class="neon-letter" x="300" y="139" style="--i:1">L</text>
+                            <text class="neon-letter" x="300" y="158" style="--i:2">C</text>
+                            <text class="neon-letter" x="300" y="173" style="--i:3">A</text>
+                            <text class="neon-letter buzz" x="300" y="188" style="--i:4">P</text>
+                            <text class="neon-letter" x="300" y="203" style="--i:5">I</text>
+                            <text class="neon-letter" x="300" y="218" style="--i:6">T</text>
+                            <text class="neon-letter" x="300" y="233" style="--i:7">A</text>
+                            <text class="neon-letter" x="300" y="248" style="--i:8">N</text>
+                        </g>
+                        <path d="M300 92 V80" stroke="#14052a" stroke-width="2"/>
+                        <circle class="bulb-top" cx="300" cy="76" r="6"/>
+                        <!-- ヤシの木 -->
+                        <g color="#07021a">
+                            <use href="#palm" x="-160" y="214" width="62" height="134"/>
+                            <use href="#palm" x="110" y="232" width="52" height="112"/>
+                            <use href="#palm" x="418" y="222" width="58" height="124"/>
+                            <use href="#palm" x="470" y="250" width="44" height="96"/>
+                            <use href="#palm" x="690" y="236" width="52" height="112"/>
+                            <use href="#palm" x="1062" y="226" width="58" height="124"/>
+                            <use href="#palm" x="1110" y="252" width="42" height="92"/>
+                            <use href="#palm" x="1470" y="226" width="58" height="124"/>
+                            <use href="#palm" x="1560" y="246" width="46" height="100"/>
+                            <use href="#palm" x="1760" y="224" width="60" height="128"/>
+                        </g>
+                    </g>
+                </svg>
             </div>
-            <div class="lobby-spill"></div>
         </div>
-        <div class="lobby-scene is-tall">
-            <img class="lobby-bg" src="images/theater/door-tall.webp" alt="">
-            <div class="lobby-door">
-                <div class="lobby-inside"></div>
-                <div class="door-leaf is-left"><img src="images/theater/door-tall.webp" alt=""></div>
-                <div class="door-leaf is-right"><img src="images/theater/door-tall.webp" alt=""></div>
-            </div>
-            <div class="lobby-spill"></div>
-        </div>
-        <button type="button" class="lobby-enter label"><span>Click to enter</span></button>
     </div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="fuse" aria-hidden="true"><i></i><b></b></div>
 
-    <!-- 開幕: カウントダウン → 二枚の緞帳が左右に開く (クリックでスキップ) -->
-    <div class="curtain" aria-hidden="true">
-        <div class="curtain-panel is-left" aria-hidden="true"></div>
-        <div class="curtain-panel is-right" aria-hidden="true"></div>
-        <img class="curtain-valance" src="images/theater/valance.webp" alt="">
-        <div class="curtain-text" aria-hidden="true">
-            <p class="label">Tonight's Performance</p>
-            <p class="curtain-title">Issa Shimoda</p>
-            <p class="label">A Revue in Fifteen Numbers</p>
+    <!-- 開幕 -->
+    <div class="opening" aria-hidden="true">
+        <div>
+            <p class="mono" style="--i:0">Hollywood, California</p>
+            <p class="big" style="--i:1">Tonight's Show</p>
+            <p class="mono" style="--i:2">9:00 PM &nbsp;·&nbsp; Fireworks over the hills</p>
         </div>
-        <div class="leader">
-            <div class="leader-dial" aria-hidden="true"><span class="leader-num">3</span></div>
-        </div>
-        <p class="label curtain-skip" aria-hidden="true">Click to skip</p>
     </div>
+    <button type="button" class="chip skip">Skip ›</button>
 
-    <!-- 本編の開始で客電がちらつく暗転 -->
-    <div class="cut" aria-hidden="true"></div>
-
-    <div class="spotlight" aria-hidden="true"></div>
-    <div class="pinspot" aria-hidden="true"></div>
-    <div class="house" aria-hidden="true"></div>
-
-    <button type="button" class="sound-toggle label" aria-pressed="true">
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="sound-label">BGM On</span>
-    </button>
-
-    <header class="header">
-        <div class="container">
-            <a href="#hero" class="logo">I<em>.</em> Shimoda</a>
-            <nav>
-                <ul class="nav">
-                    <li><a href="#cast">Cast</a></li>
-                    <li><a href="#y2023">2023</a></li>
-                    <li><a href="#y2024">2024</a></li>
-                    <li><a href="#y2025">2025</a></li>
-                    <li><a href="#y2026">2026</a></li>
-                </ul>
-            </nav>
+    <header class="nav">
+        <a href="#top" class="logo" aria-label="ページの先頭へ">IS</a>
+        <nav aria-label="セクション">
+            <ul>
+                <li><a href="#star">The Star</a></li>
+                <li><a href="#reels">The Reels</a></li>
+                <li><a href="#showing">Now Showing</a></li>
+                <li><a href="#finale">Finale</a></li>
+            </ul>
+        </nav>
+        <div class="tools">
+            <button type="button" class="chip fire-btn" aria-label="花火を打ち上げる">✺ <span class="t">Fire</span></button>
+            <button type="button" class="chip sound-btn" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t sound-label">Sound Off</span></button>
         </div>
     </header>
 
     <main>
         <!-- 開演 -->
-        <section id="hero" class="hero">
-            <div class="hero-inner container">
-                <p class="label hero-kicker" data-reveal>The Shimoda Repertory &nbsp;·&nbsp; Season 2026</p>
-                <div class="ornament" data-reveal style="--d: 0.1s"><span></span></div>
-                <h1 class="hero-name" data-split data-reveal style="--d: 0.2s">Issa Shimoda</h1>
-                <div class="ornament" data-reveal style="--d: 0.45s"><span></span></div>
-                <p class="hero-role" data-reveal style="--d: 0.55s">iOS App Developer &amp; Student of Intelligent Media Engineering</p>
-                <div class="billing" data-reveal style="--d: 0.7s">
-                    <div><strong>3</strong><span class="label">Apps Now Showing</span></div>
-                    <div><strong>15</strong><span class="label">Numbers on Stage</span></div>
-                    <div><strong>4</strong><span class="label">Hackathons</span></div>
-                </div>
+        <section id="top" class="hero" data-int="0.55">
+            <p class="mono kicker rv" style="--d:0">Live from Hollywood &nbsp;·&nbsp; Season 2026</p>
+            <h1 class="name"><span class="w">Issa</span> <span class="w">Shimoda</span></h1>
+            <p class="role rv" style="--d:0.15"><b>iOS App Developer</b> &amp; Student of Intelligent Media Engineering</p>
+            <div class="billing rv" style="--d:0.3">
+                <div class="bill"><strong data-count="3">3</strong><span class="mono">Apps Now Showing</span></div>
+                <div class="bill"><strong data-count="15">15</strong><span class="mono">Works on Stage</span></div>
+                <div class="bill"><strong data-count="4">4</strong><span class="mono">Hackathons</span></div>
             </div>
-            <a href="#cast" class="scroll-cue label" aria-label="下へスクロール">Scroll<i></i></a>
+            <p class="mono hint rv" style="--d:0.45"><i>✺</i> 夜空をクリックすると花火が上がります</p>
         </section>
 
-        <!-- 出演者紹介 -->
-        <section id="cast" class="section">
-            <div class="container">
-                <div class="sec-head" data-reveal>
-                    <span class="label">The Cast</span>
-                    <span class="rule"></span>
-                    <span class="label">Programme p. 01</span>
-                </div>
-                <h2 class="sec-title" data-split data-reveal>Cast<small>出演者紹介</small></h2>
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-inner"><div class="ticker-track">
+                <span>Now Showing ✦ <em>Issa Shimoda</em> ✦ iOS Apps ✦ Hackathons ✦ Research ✦ </span>
+                <span>Now Showing ✦ <em>Issa Shimoda</em> ✦ iOS Apps ✦ Hackathons ✦ Research ✦ </span>
+            </div></div>
+        </div>
 
-                <div class="cast">
-                    <div data-reveal>
-                        <p class="label cast-role">Director · Programmer · Designer</p>
-                        <p class="cast-name">Issa Shimoda</p>
-                        <p class="cast-note">企画から<wbr>設計、<wbr>開発、<wbr>App Store での<wbr>配信まで。<br>ひとりで、<wbr>ときには<wbr>チームで、<wbr>遊べる<wbr>ものを<wbr>舞台に<wbr>上げています。</p>
+        <!-- 第一幕 -->
+        <section id="star" class="act" data-int="0.3">
+            <div class="act-card">
+                <div class="act-card-inner">
+                    <p class="act-no">Act I</p>
+                    <h2 class="act-title" data-split>The Star</h2>
+                    <p class="act-jp">出演者紹介</p>
+                </div>
+            </div>
+            <div class="wrap star-body">
+                <div class="wof-stage" data-rv>
+                    <div class="wof">
+                        <svg viewBox="0 0 400 400" role="img" aria-label="Issa Shimoda の名前が刻まれた星形のプレート">
+                            <defs>
+                                <pattern id="terrazzo" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <rect width="40" height="40" fill="#2c2733"/>
+                                    <circle cx="6" cy="8" r="1.2" fill="#5b5466"/><circle cx="22" cy="4" r="0.8" fill="#77708a"/><circle cx="31" cy="18" r="1.4" fill="#4a4456"/><circle cx="12" cy="27" r="0.9" fill="#857c96"/><circle cx="34" cy="34" r="1" fill="#5b5466"/><circle cx="20" cy="20" r="0.6" fill="#a39abb"/>
+                                </pattern>
+                                <pattern id="pinkTz" width="30" height="30" patternUnits="userSpaceOnUse">
+                                    <rect width="30" height="30" fill="#e47896"/>
+                                    <circle cx="5" cy="6" r="1" fill="#f7a7bd"/><circle cx="18" cy="11" r="0.8" fill="#c95a7a"/><circle cx="25" cy="24" r="1.1" fill="#f9b8c9"/><circle cx="9" cy="22" r="0.7" fill="#b84c6c"/>
+                                </pattern>
+                                <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d9a640"/><stop offset=".7" stop-color="#fff1c0"/><stop offset="1" stop-color="#a87822"/></linearGradient>
+                            </defs>
+                            <rect width="400" height="400" fill="url(#terrazzo)"/>
+                            <rect x="4" y="4" width="392" height="392" fill="none" stroke="url(#brass)" stroke-width="3"/>
+                            <polygon points="200.0,42.0 240.0,157.0 361.7,159.5 264.7,233.0 299.9,349.5 200.0,280.0 100.1,349.5 135.3,233.0 38.3,159.5 160.0,157.0" fill="url(#pinkTz)" stroke="url(#brass)" stroke-width="7" stroke-linejoin="miter"/>
+                            <text x="200" y="198" text-anchor="middle" font-family="Limelight, serif" font-size="27" fill="url(#brass)" letter-spacing="1.5">ISSA SHIMODA</text>
+                            <circle cx="200" cy="244" r="21" fill="none" stroke="url(#brass)" stroke-width="3"/>
+                            <rect x="191" y="229" width="18" height="30" rx="4" fill="none" stroke="url(#brass)" stroke-width="2.4"/>
+                            <line x1="197" y1="254" x2="203" y2="254" stroke="url(#brass)" stroke-width="2"/>
+                        </svg>
                     </div>
-                    <ul class="credits-table" data-reveal style="--d: 0.15s">
-                        <li><span class="label key">Born</span><span class="dots"></span><span class="val">2005</span></li>
-                        <li><span class="label key">High School</span><span class="dots"></span><span class="val">東京工業大学附属科学技術高等学校<small>電気電子分野　2024年 卒業</small></span></li>
-                        <li><span class="label key">University</span><span class="dots"></span><span class="val">千葉工業大学 先進工学部<small>知能メディア工学科　2024年 入学・在学中 3学年</small></span></li>
-                        <li><span class="label key">Certified</span><span class="dots"></span><span class="val">基本情報技術者試験 合格</span></li>
-                        <li><span class="label key">Back Stage</span><span class="dots"></span><span class="val">音楽・テーマパーク巡り・野球観戦</span></li>
+                    <p class="mono wof-cap">Walk of Fame · Category: iPhone Apps</p>
+                </div>
+                <div class="sheet" data-rv>
+                    <p class="mono">Director · Programmer · Designer</p>
+                    <p class="sheet-name">Issa Shimoda</p>
+                    <p class="sheet-note">企画から設計、開発、App Store での配信まで。ひとりで、ときにはチームで、遊べるものを舞台に上げています。</p>
+                    <ul class="credits">
+                        <li><span class="k">Born</span><span class="v">2005</span></li>
+                        <li><span class="k">High School</span><span class="v">東京工業大学附属科学技術高等学校<small>電気電子分野　2024年 卒業</small></span></li>
+                        <li><span class="k">University</span><span class="v">千葉工業大学 先進工学部<small>知能メディア工学科　2024年 入学・在学中 3学年</small></span></li>
+                        <li><span class="k">Certified</span><span class="v">基本情報技術者試験 合格</span></li>
+                        <li><span class="k">Back Stage</span><span class="v">音楽・テーマパーク巡り・野球観戦</span></li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 上演演目: 出来事を年ごとの景に分け、時系列順に並べる -->
-        <section id="revue" class="section revue">
-            <div class="container">
-                <div class="sec-head" data-reveal>
-                    <span class="label">The Revue</span>
-                    <span class="rule"></span>
-                    <span class="label">Programme p. 02</span>
+        <!-- 第二幕 -->
+        <section id="reels" class="act" data-int="0.45">
+            <div class="act-card">
+                <div class="act-card-inner">
+                    <p class="act-no">Act II</p>
+                    <h2 class="act-title" data-split>The Reels</h2>
+                    <p class="act-jp">上演の記録 2023 — 2026</p>
                 </div>
-                <h2 class="sec-title" data-split data-reveal>The Revue<small>上演演目　2023 — 2026</small></h2>
-
-                <div class="scene" id="y2023" data-scene="I">
-                    <header class="scene-head" data-reveal>
-                        <span class="label">Scene I &nbsp;·&nbsp; 第一景</span>
-                        <p class="scene-year" data-split>2023</p>
-                    </header>
-                    <ol class="repertoire">
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">01<small class="label">2023.08</small></span>
-                            <div>
-                                <h3 class="rep-title">SFプロトタイピング</h3>
-                                <p class="rep-desc">名古屋<wbr>テレビ主催の<wbr>SFプロトタイピングハッカソンに<wbr>参加し、<wbr>未来の<wbr>職業<wbr>「伝灯士」に<wbr>ついての<wbr>プロダクトを<wbr>構想した。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Hackathon</span><span>Concept</span></p>
-                            <div class="rep-links"><a href="https://canva.link/chj5qmu94cbbdhy" target="_blank" rel="noopener">発表資料</a></div>
-                        </li>
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">02<small class="label">2023.10</small></span>
-                            <div>
-                                <h3 class="rep-title">高校の<wbr>研究：食品管理システムに<wbr>よる<wbr>食品ロス軽減</h3>
-                                <p class="rep-desc">高校の<wbr>授業内で<wbr>行った<wbr>研究テーマ。<wbr>家庭での<wbr>食品管理と<wbr>食品ロス削減を<wbr>目指しました。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Research</span><span>High School</span></p>
-                            <div class="rep-links">
-                                <a href="https://drive.google.com/file/d/19I_3FptFzlplw-ecyzcC_4gqtdNU89s8/view?usp=sharing" target="_blank" rel="noopener">研究資料</a>
-                                <a href="https://drive.google.com/file/d/1ieoP-O_X2uXchBL9C7pVGP9dNYT1mcdi/view?usp=sharing" target="_blank" rel="noopener">研究要旨</a>
-                            </div>
-                        </li>
-                    </ol>
-                </div>
-
-                <div class="scene" id="y2024" data-scene="II">
-                    <header class="scene-head" data-reveal>
-                        <span class="label">Scene II &nbsp;·&nbsp; 第二景</span>
-                        <p class="scene-year" data-split>2024</p>
-                    </header>
-                    <ol class="repertoire">
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">03<small class="label">2024.01</small></span>
-                            <div>
-                                <h3 class="rep-title">ビジネスコンテストの<wbr>企画書</h3>
-                                <p class="rep-desc">第10回マイナビキャリア甲子園に<wbr>おいて<wbr>提出した<wbr>企画書。<wbr>書類選考通過。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Planning</span><span>Contest</span></p>
-                            <div class="rep-links"><a href="https://canva.link/iio2a8ts8a6qyx0" target="_blank" rel="noopener">企画書</a></div>
-                        </li>
-                    </ol>
-                </div>
-
-                <div class="scene" id="y2025" data-scene="III">
-                    <header class="scene-head" data-reveal>
-                        <span class="label">Scene III &nbsp;·&nbsp; 第三景</span>
-                        <p class="scene-year" data-split>2025</p>
-                    </header>
-                    <ol class="repertoire">
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">04<small class="label">2025.02</small></span>
-                            <div>
-                                <h3 class="rep-title">ハッカソン制作の<wbr>ゲーム</h3>
-                                <p class="rep-desc">ハッカソンにて3人の<wbr>チームで<wbr>制作した<wbr>ゲーム。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Hackathon</span><span>Ensemble · 3</span></p>
-                            <div class="rep-links"><a href="https://canva.link/4zbf1mp1b3434v0" target="_blank" rel="noopener">発表資料</a></div>
-                        </li>
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">05<small class="label">2025.04</small></span>
-                            <div>
-                                <h3 class="rep-title">ゲーム得点管理システム</h3>
-                                <p class="rep-desc">大学の<wbr>友人との<wbr>娯楽用に<wbr>制作。<wbr>空き時間に<wbr>行なっていた<wbr>麻雀や<wbr>レースゲームの<wbr>得点を<wbr>管理する<wbr>ツールです。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Web App</span><span>Solo</span></p>
-                            <div class="rep-links"><a href="https://q-jong.web.app/" target="_blank" rel="noopener">サービスを<wbr>見る</a></div>
-                        </li>
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">06<small class="label">2025.04</small></span>
-                            <div>
-                                <h3 class="rep-title">ウェブアナログ時計</h3>
-                                <p class="rep-desc">大学の<wbr>授業内で、<wbr>PDCAサイクルを<wbr>意識して<wbr>チーム開発を<wbr>行なった。<wbr>その<wbr>際に<wbr>制作した2種類の<wbr>時計。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Team Dev</span><span>Ensemble</span></p>
-                            <div class="rep-links">
-                                <a href="https://canva.link/4ffublk1vgd4rft" target="_blank" rel="noopener">発表資料①</a>
-                                <a href="https://canva.link/p9y4c03fdi68g49" target="_blank" rel="noopener">発表資料②</a>
-                                <a href="https://canva.link/n7ulsbx93383ewc" target="_blank" rel="noopener">ポートフォリオ</a>
-                            </div>
-                        </li>
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">07<small class="label">2025.06</small></span>
-                            <div>
-                                <h3 class="rep-title">プロダクトデザイン演習</h3>
-                                <p class="rep-desc">大学の<wbr>授業内で、<wbr>簡単な<wbr>おもちゃに<wbr>ついての<wbr>プロダクト企画書を<wbr>作成した。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Planning</span><span>Class Work</span></p>
-                            <div class="rep-links"><a href="https://canva.link/qys7oza1leyujrw" target="_blank" rel="noopener">発表資料</a></div>
-                        </li>
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">08<small class="label">2025.09</small></span>
-                            <div>
-                                <h3 class="rep-title">AIを<wbr>活用した<wbr>ゲーム</h3>
-                                <p class="rep-desc">大学の<wbr>授業内で、<wbr>バイブコーディングの<wbr>体験と<wbr>して<wbr>作成した、<wbr>AIの<wbr>要素を<wbr>取り入れた<wbr>ゲームです。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Web App</span><span>Class Work</span></p>
-                            <div class="rep-links"><a href="https://kabocha13.github.io/play.html" target="_blank" rel="noopener">サービスを<wbr>見る</a></div>
-                        </li>
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">09<small class="label">2025.10</small></span>
-                            <div>
-                                <h3 class="rep-title">カレンダー予定管理アプリ</h3>
-                                <p class="rep-desc">大学の<wbr>授業内で、<wbr>PDCAの<wbr>サイクルを<wbr>体験する<wbr>ために<wbr>制作した<wbr>カレンダーアプリ。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Team Dev</span><span>Ensemble</span></p>
-                            <div class="rep-links">
-                                <a href="https://github.com/Kabocha13/Meaplanny" target="_blank" rel="noopener">GitHub</a>
-                                <a href="https://canva.link/742gtt2ewbmx5sq" target="_blank" rel="noopener">発表資料</a>
-                            </div>
-                        </li>
-                    </ol>
-                </div>
-
-                <div class="scene" id="y2026" data-scene="IV">
-                    <header class="scene-head" data-reveal>
-                        <span class="label">Scene IV &nbsp;·&nbsp; 第四景</span>
-                        <p class="scene-year" data-split>2026</p>
-                    </header>
-                    <ol class="repertoire">
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">10<small class="label">2026.03</small></span>
-                            <div>
-                                <h3 class="rep-title">PR TIMES ハッカソン：チーム開発アプリケーション</h3>
-                                <p class="rep-desc">株式会社PR TIMESの<wbr>ハッカソンに4人チームで<wbr>参加し、<wbr>共同開発した<wbr>アプリケーションです。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Hackathon</span><span>Ensemble · 4</span></p>
-                            <div class="rep-links"><a href="https://github.com/liofval/team_nuts" target="_blank" rel="noopener">GitHub</a></div>
-                        </li>
-                    <li class="rep" data-reveal>
-                            <span class="rep-no">11<small class="label">2026.04</small></span>
-                            <div>
-                                <h3 class="rep-title">就活うつ管理・改善モバイルアプリ</h3>
-                                <p class="rep-desc">就職<wbr>活動中の<wbr>メンタル管理・改善を<wbr>目的とした<wbr>モバイルアプリ。2週間の<wbr>ハッカソンにて4人チームで<wbr>リーダーと<wbr>して<wbr>開発。</p>
-                            </div>
-                            <p class="rep-cat label"><span>Hackathon</span><span>Ensemble · 4 · Lead</span></p>
-                            <div class="rep-links"><a href="https://canva.link/c3ljkolr7qu5sj0" target="_blank" rel="noopener">発表資料</a></div>
-                        </li>
-                    </ol>
-                    <article class="act">
-                        <div class="act-stage">
-                            <span class="beam"></span>
-                            <div class="phone">
-                                <div class="screen">
-                                    <img src="images/works/kokkarabo.jpg" alt="こっからぼ のゲーム画面" loading="lazy" onerror="this.remove()">
-                                    <p class="label">No. 12</p>
-                                    <p class="screen-title">Kokkarabo</p>
-                                </div>
-                            </div>
-                            <span class="floor"></span>
+            </div>
+            <div class="reels">
+                <div class="reels-pin">
+                    <div class="reels-track">
+                        <div class="year y23" id="y2023">
+                            <p class="mono">Scene I · 第一景</p>
+                            <b>2023</b>
+                            <p>高校時代。ハッカソンと研究で、つくることの面白さに出会う。</p>
                         </div>
-                        <div class="act-text">
-                            <p class="label act-no">No. 12 &nbsp;·&nbsp; 2026.07</p>
-                            <h3 data-split class="act-title is-jp">こっからぼ</h3>
-                            <p class="act-sub">国家シミュレーションゲームアプリ</p>
-                            <p class="act-desc">個人で<wbr>作成した<wbr>理想の<wbr>国家を<wbr>シミュレーションできる<wbr>ゲーム。</p>
-                            <dl class="act-credits">
-                                <div><dt class="label">Platform</dt><dd>iPhone</dd></div>
-                                <div><dt class="label">Cast</dt><dd>Solo</dd></div>
-                                <div><dt class="label">Genre</dt><dd>Simulation</dd></div>
-                            </dl>
-                            <a href="https://apps.apple.com/us/app/%E3%81%93%E3%81%A3%E3%81%8B%E3%82%89%E3%81%BC/id6788215892" target="_blank" rel="noopener" class="ticket">App Store <span class="arrow">→</span></a>
+                        <article class="card y23">
+                            <div class="card-top"><span class="card-no">01</span><span class="card-date">2023.08</span></div>
+                            <h3>SFプロトタイピング</h3>
+                            <p>名古屋テレビ主催のSFプロトタイピングハッカソンに参加し、未来の職業「伝灯士」についてのプロダクトを構想した。</p>
+                            <div class="tags"><span>Hackathon</span><span>Concept</span></div>
+                            <div class="links"><a class="tk" href="https://canva.link/chj5qmu94cbbdhy" target="_blank" rel="noopener">発表資料</a></div>
+                        </article>
+                        <article class="card y23">
+                            <div class="card-top"><span class="card-no">02</span><span class="card-date">2023.10</span></div>
+                            <h3>高校の研究：食品管理システムによる食品ロス軽減</h3>
+                            <p>高校の授業内で行った研究テーマ。家庭での食品管理と食品ロス削減を目指しました。</p>
+                            <div class="tags"><span>Research</span><span>High School</span></div>
+                            <div class="links">
+                                <a class="tk" href="https://drive.google.com/file/d/19I_3FptFzlplw-ecyzcC_4gqtdNU89s8/view?usp=sharing" target="_blank" rel="noopener">研究資料</a>
+                                <a class="tk" href="https://drive.google.com/file/d/1ieoP-O_X2uXchBL9C7pVGP9dNYT1mcdi/view?usp=sharing" target="_blank" rel="noopener">研究要旨</a>
+                            </div>
+                        </article>
+
+                        <div class="year y24" id="y2024">
+                            <p class="mono">Scene II · 第二景</p>
+                            <b>2024</b>
+                            <p>企画書でビジネスコンテストに挑戦。大学へ進学。</p>
+                        </div>
+                        <article class="card y24">
+                            <div class="card-top"><span class="card-no">03</span><span class="card-date">2024.01</span></div>
+                            <h3>ビジネスコンテストの企画書</h3>
+                            <p>第10回マイナビキャリア甲子園において提出した企画書。書類選考通過。</p>
+                            <div class="tags"><span>Planning</span><span>Contest</span></div>
+                            <div class="links"><a class="tk" href="https://canva.link/iio2a8ts8a6qyx0" target="_blank" rel="noopener">企画書</a></div>
+                        </article>
+
+                        <div class="year y25" id="y2025">
+                            <p class="mono">Scene III · 第三景</p>
+                            <b>2025</b>
+                            <p>チーム開発とWebアプリ。手を動かす数が一気に増えた一年。</p>
+                        </div>
+                        <article class="card y25">
+                            <div class="card-top"><span class="card-no">04</span><span class="card-date">2025.02</span></div>
+                            <h3>ハッカソン制作のゲーム</h3>
+                            <p>ハッカソンにて3人のチームで制作したゲーム。</p>
+                            <div class="tags"><span>Hackathon</span><span>Ensemble · 3</span></div>
+                            <div class="links"><a class="tk" href="https://canva.link/4zbf1mp1b3434v0" target="_blank" rel="noopener">発表資料</a></div>
+                        </article>
+                        <article class="card y25">
+                            <div class="card-top"><span class="card-no">05</span><span class="card-date">2025.04</span></div>
+                            <h3>ゲーム得点管理システム</h3>
+                            <p>大学の友人との娯楽用に制作。空き時間に行なっていた麻雀やレースゲームの得点を管理するツールです。</p>
+                            <div class="tags"><span>Web App</span><span>Solo</span></div>
+                            <div class="links"><a class="tk" href="https://q-jong.web.app/" target="_blank" rel="noopener">サービスを見る</a></div>
+                        </article>
+                        <article class="card y25">
+                            <div class="card-top"><span class="card-no">06</span><span class="card-date">2025.04</span></div>
+                            <h3>ウェブアナログ時計</h3>
+                            <p>大学の授業内で、PDCAサイクルを意識してチーム開発を行なった。その際に制作した2種類の時計。</p>
+                            <div class="tags"><span>Team Dev</span><span>Ensemble</span></div>
+                            <div class="links">
+                                <a class="tk" href="https://canva.link/4ffublk1vgd4rft" target="_blank" rel="noopener">発表資料①</a>
+                                <a class="tk" href="https://canva.link/p9y4c03fdi68g49" target="_blank" rel="noopener">発表資料②</a>
+                                <a class="tk" href="https://canva.link/n7ulsbx93383ewc" target="_blank" rel="noopener">ポートフォリオ</a>
+                            </div>
+                        </article>
+                        <article class="card y25">
+                            <div class="card-top"><span class="card-no">07</span><span class="card-date">2025.06</span></div>
+                            <h3>プロダクトデザイン演習</h3>
+                            <p>大学の授業内で、簡単なおもちゃについてのプロダクト企画書を作成した。</p>
+                            <div class="tags"><span>Planning</span><span>Class Work</span></div>
+                            <div class="links"><a class="tk" href="https://canva.link/qys7oza1leyujrw" target="_blank" rel="noopener">発表資料</a></div>
+                        </article>
+                        <article class="card y25">
+                            <div class="card-top"><span class="card-no">08</span><span class="card-date">2025.09</span></div>
+                            <h3>AIを活用したゲーム</h3>
+                            <p>大学の授業内で、バイブコーディングの体験として作成した、AIの要素を取り入れたゲームです。</p>
+                            <div class="tags"><span>Web App</span><span>Class Work</span></div>
+                            <div class="links"><a class="tk" href="https://kabocha13.github.io/play.html" target="_blank" rel="noopener">サービスを見る</a></div>
+                        </article>
+                        <article class="card y25">
+                            <div class="card-top"><span class="card-no">09</span><span class="card-date">2025.10</span></div>
+                            <h3>カレンダー予定管理アプリ</h3>
+                            <p>大学の授業内で、PDCAのサイクルを体験するために制作したカレンダーアプリ。</p>
+                            <div class="tags"><span>Team Dev</span><span>Ensemble</span></div>
+                            <div class="links">
+                                <a class="tk" href="https://github.com/Kabocha13/Meaplanny" target="_blank" rel="noopener">GitHub</a>
+                                <a class="tk" href="https://canva.link/742gtt2ewbmx5sq" target="_blank" rel="noopener">発表資料</a>
+                            </div>
+                        </article>
+
+                        <div class="year y26" id="y2026">
+                            <p class="mono">Scene IV · 第四景</p>
+                            <b>2026</b>
+                            <p>チームのリーダーに。そして4本のiPhoneアプリを公開。</p>
+                        </div>
+                        <article class="card y26">
+                            <div class="card-top"><span class="card-no">10</span><span class="card-date">2026.03</span></div>
+                            <h3>PR TIMES ハッカソン：チーム開発アプリケーション</h3>
+                            <p>株式会社PR TIMESのハッカソンに4人チームで参加し、共同開発したアプリケーションです。</p>
+                            <div class="tags"><span>Hackathon</span><span>Ensemble · 4</span></div>
+                            <div class="links"><a class="tk" href="https://github.com/liofval/team_nuts" target="_blank" rel="noopener">GitHub</a></div>
+                        </article>
+                        <article class="card y26">
+                            <div class="card-top"><span class="card-no">11</span><span class="card-date">2026.04</span></div>
+                            <h3>就活うつ管理・改善モバイルアプリ</h3>
+                            <p>就職活動中のメンタル管理・改善を目的としたモバイルアプリ。2週間のハッカソンにて4人チームでリーダーとして開発。</p>
+                            <div class="tags"><span>Hackathon</span><span>Ensemble · 4 · Lead</span></div>
+                            <div class="links"><a class="tk" href="https://canva.link/c3ljkolr7qu5sj0" target="_blank" rel="noopener">発表資料</a></div>
+                        </article>
+                        <div class="card next">
+                            <p class="mono">Coming up next</p>
+                            <b>No. 12 — 15</b>
+                            <p>iPhoneアプリ4作品は、第三幕でご覧ください。</p>
+                            <a href="#showing">Now Showing ↓</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker rev" aria-hidden="true">
+            <div class="ticker-inner"><div class="ticker-track">
+                <span>Premiere ✦ <em>マリエッジ</em> ✦ スタパ！ ✦ こっからぼ ✦ On the App Store ✦ </span>
+                <span>Premiere ✦ <em>マリエッジ</em> ✦ スタパ！ ✦ こっからぼ ✦ On the App Store ✦ </span>
+            </div></div>
+        </div>
+
+        <!-- 第三幕 -->
+        <section id="showing" class="act" data-int="0.6">
+            <div class="act-card">
+                <div class="act-card-inner">
+                    <p class="act-no">Act III</p>
+                    <h2 class="act-title long" data-split>Now Showing</h2>
+                    <p class="act-jp">公開中の作品</p>
+                </div>
+            </div>
+            <div class="wrap showing">
+                <div class="marquee" data-rv>
+                    <p class="mq-title" aria-hidden="true">Now Showing</p>
+                    <p class="letterboard">ISSA SHIMODA PRESENTS · 4 FEATURES</p>
+                </div>
+
+                <div class="posters">
+                    <article class="poster" style="--pc: rgba(255, 120, 190, 0.38)" data-rv>
+                        <span class="ribbon">PREMIERE</span>
+                        <div class="phone"><div class="scr"><span>Mariedge</span><img src="images/works/mariedge.jpg" alt="マリエッジ のゲーム画面" loading="lazy" onerror="this.remove()"></div></div>
+                        <div class="poster-text">
+                            <p class="mono p-no">No. 15 · 2026.11</p>
+                            <p class="p-en">Mariedge</p>
+                            <h3 class="p-title">マリエッジ</h3>
+                            <p class="p-sub">ウェディングプランナーゲームアプリ</p>
+                            <p class="p-desc">新郎新婦からの依頼を受け、予算・招待人数・準備期間・要望に合わせて結婚式をつくり上げるウェディングプランナーゲーム。全48話。</p>
+                            <dl class="p-cred"><div><dt>Platform</dt><dd>iPhone</dd></div><div><dt>Cast</dt><dd>Solo</dd></div><div><dt>Released</dt><dd>2026</dd></div></dl>
+                            <a class="cta" href="https://apps.apple.com/jp/app/%E3%83%9E%E3%83%AA%E3%82%A8%E3%83%83%E3%82%B8/id6821362527" target="_blank" rel="noopener">App Store <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
-                    <article class="act is-reverse">
-                        <div class="act-stage">
-                            <span class="beam"></span>
-                            <div class="phone">
-                                <div class="screen">
-                                    <img class="is-contain" src="images/works/selflanding.jpg" alt="SelfLanding のゲーム画面" loading="lazy" onerror="this.remove()">
-                                    <p class="label">No. 13</p>
-                                    <p class="screen-title">SelfLanding</p>
-                                </div>
-                            </div>
-                            <span class="floor"></span>
-                        </div>
-                        <div class="act-text">
-                            <p class="label act-no">No. 13 &nbsp;·&nbsp; 2026.08</p>
-                            <h3 data-split class="act-title">SelfLanding</h3>
-                            <p class="act-sub">操縦シミュレーションゲームアプリ</p>
-                            <p class="act-desc">飛行機の<wbr>操縦を<wbr>シミュレーションできる<wbr>ゲーム。2人プレイにも<wbr>対応。</p>
-                            <dl class="act-credits">
-                                <div><dt class="label">Platform</dt><dd>iPhone</dd></div>
-                                <div><dt class="label">Cast</dt><dd>Solo</dd></div>
-                                <div><dt class="label">Players</dt><dd>1 – 2</dd></div>
-                                <div><dt class="label">Status</dt><dd>配信終了</dd></div>
-                            </dl>
-                            <span class="ticket is-soon">配信終了</span>
+                    <article class="poster" style="--pc: rgba(98, 230, 255, 0.3)" data-rv>
+                        <div class="phone"><div class="scr"><span>StaPa!</span><img src="images/works/stapa.jpg" alt="スタパ！ のゲーム画面" loading="lazy" onerror="this.remove()"></div></div>
+                        <div class="poster-text">
+                            <p class="mono p-no">No. 14 · 2026.10</p>
+                            <p class="p-en">StaPa!</p>
+                            <h3 class="p-title">スタパ！</h3>
+                            <p class="p-sub">球場経営シミュレーションゲームアプリ</p>
+                            <p class="p-desc">小さな市民球場をドーム球場へ育てる球場経営シミュレーション。全13種類のイベントで年間の興行スケジュールを組み、19種類の設備を建てて満員御礼を目指す。</p>
+                            <dl class="p-cred"><div><dt>Platform</dt><dd>iPhone</dd></div><div><dt>Cast</dt><dd>Solo</dd></div><div><dt>Released</dt><dd>2026</dd></div></dl>
+                            <a class="cta" href="https://apps.apple.com/jp/app/%E3%82%B9%E3%82%BF%E3%83%91-%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AF%E5%BB%BA%E8%A8%AD/id6812613812" target="_blank" rel="noopener">App Store <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
-                    <article class="act">
-                        <div class="act-stage">
-                            <span class="beam"></span>
-                            <div class="phone">
-                                <div class="screen">
-                                    <img src="images/works/stapa.jpg" alt="スタパ！ のゲーム画面" loading="lazy" onerror="this.remove()">
-                                    <p class="label">No. 14</p>
-                                    <p class="screen-title">StaPa!</p>
-                                </div>
-                            </div>
-                            <span class="floor"></span>
-                        </div>
-                        <div class="act-text">
-                            <p class="label act-no">No. 14 &nbsp;·&nbsp; 2026.10</p>
-                            <h3 data-split class="act-title is-jp">スタパ！</h3>
-                            <p class="act-sub">球場経営シミュレーションゲームアプリ</p>
-                            <p class="act-desc">小さな<wbr>市民球場を<wbr>ドーム球場へ<wbr>育てる<wbr>球場経営シミュレーション。<wbr>全13種類の<wbr>イベントで<wbr>年間の<wbr>興行スケジュールを<wbr>組み、19種類の<wbr>設備を<wbr>建てて<wbr>満員御礼を<wbr>目指す。</p>
-                            <dl class="act-credits">
-                                <div><dt class="label">Platform</dt><dd>iPhone</dd></div>
-                                <div><dt class="label">Cast</dt><dd>Solo</dd></div>
-                                <div><dt class="label">Released</dt><dd>2026</dd></div>
-                            </dl>
-                            <a href="https://apps.apple.com/jp/app/%E3%82%B9%E3%82%BF%E3%83%91-%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AF%E5%BB%BA%E8%A8%AD/id6812613812" target="_blank" rel="noopener" class="ticket">App Store <span class="arrow">→</span></a>
+                    <article class="poster" style="--pc: rgba(255, 210, 122, 0.3)" data-rv>
+                        <div class="phone"><div class="scr"><span>Kokkarabo</span><img src="images/works/kokkarabo.jpg" alt="こっからぼ のゲーム画面" loading="lazy" onerror="this.remove()"></div></div>
+                        <div class="poster-text">
+                            <p class="mono p-no">No. 12 · 2026.07</p>
+                            <p class="p-en">Kokkarabo</p>
+                            <h3 class="p-title">こっからぼ</h3>
+                            <p class="p-sub">国家シミュレーションゲームアプリ</p>
+                            <p class="p-desc">個人で作成した理想の国家をシミュレーションできるゲーム。</p>
+                            <dl class="p-cred"><div><dt>Platform</dt><dd>iPhone</dd></div><div><dt>Cast</dt><dd>Solo</dd></div><div><dt>Genre</dt><dd>Simulation</dd></div></dl>
+                            <a class="cta" href="https://apps.apple.com/us/app/%E3%81%93%E3%81%A3%E3%81%8B%E3%82%89%E3%81%BC/id6788215892" target="_blank" rel="noopener">App Store <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
-                    <article class="act is-reverse">
-                        <div class="act-stage">
-                            <span class="beam"></span>
-                            <div class="phone">
-                                <div class="screen">
-                                    <img src="images/works/mariedge.jpg" alt="マリエッジ のゲーム画面" loading="lazy" onerror="this.remove()">
-                                    <p class="label">No. 15</p>
-                                    <p class="screen-title">Mariedge</p>
-                                </div>
-                            </div>
-                            <span class="floor"></span>
-                        </div>
-                        <div class="act-text">
-                            <p class="label act-no">No. 15 &nbsp;·&nbsp; 2026.11</p>
-                            <h3 data-split class="act-title is-jp">マリエッジ</h3>
-                            <p class="act-sub">ウェディングプランナーゲームアプリ</p>
-                            <p class="act-desc">新郎新婦からの<wbr>依頼を<wbr>受け、<wbr>予算・招待人数・準備期間・要望に<wbr>合わせて<wbr>結婚式を<wbr>つくり上げる<wbr>ウェディングプランナーゲーム。<wbr>全48話。</p>
-                            <dl class="act-credits">
-                                <div><dt class="label">Platform</dt><dd>iPhone</dd></div>
-                                <div><dt class="label">Cast</dt><dd>Solo</dd></div>
-                                <div><dt class="label">Released</dt><dd>2026</dd></div>
-                            </dl>
-                            <a href="https://apps.apple.com/jp/app/%E3%83%9E%E3%83%AA%E3%82%A8%E3%83%83%E3%82%B8/id6821362527" target="_blank" rel="noopener" class="ticket">App Store <span class="arrow">→</span></a>
+                    <article class="poster closed" data-rv>
+                        <div class="phone"><div class="scr"><span>SelfLanding</span><img src="images/works/selflanding.jpg" alt="SelfLanding のゲーム画面" loading="lazy" onerror="this.remove()"></div><p class="stamp">配信終了<small>Closed</small></p></div>
+                        <div class="poster-text">
+                            <p class="mono p-no">No. 13 · 2026.08</p>
+                            <p class="p-en">SelfLanding</p>
+                            <h3 class="p-title">SelfLanding</h3>
+                            <p class="p-sub">操縦シミュレーションゲームアプリ</p>
+                            <p class="p-desc">飛行機の操縦をシミュレーションできるゲーム。2人プレイにも対応。</p>
+                            <dl class="p-cred"><div><dt>Platform</dt><dd>iPhone</dd></div><div><dt>Players</dt><dd>1 – 2</dd></div><div><dt>Status</dt><dd>配信終了</dd></div></dl>
+                            <span class="cta off">配信終了</span>
                         </div>
                     </article>
                 </div>
@@ -1975,391 +899,681 @@
         </section>
     </main>
 
-    <!-- 終演: 最後の演目が終わると緞帳が下りる -->
-    <footer class="footer">
-        <div class="footer-drape" aria-hidden="true"></div>
-        <div class="container finale-inner">
-            <div class="ornament"><span></span></div>
-            <p class="finale">終演</p>
-            <p class="label">End of Performance</p>
-        </div>
-        <div class="container footer-bottom label">
-            <span>&copy; 2026 Issa Shimoda &nbsp;·&nbsp; <span class="credit">Sound: <a href="https://otologic.jp" target="_blank" rel="noopener">OtoLogic</a> (CC BY 4.0)</span></span>
-            <a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+    <!-- 終演 -->
+    <footer id="finale" class="finale" data-int="0.9">
+        <p class="mono" style="color: var(--gold)">Thank you for watching</p>
+        <p class="the-end">The End</p>
+        <dl class="roll">
+            <div><dt>Directed, Designed &amp; Programmed by</dt><dd>Issa Shimoda</dd></div>
+            <div><dt>Sound</dt><dd><a href="https://otologic.jp" target="_blank" rel="noopener">OtoLogic</a> (CC BY 4.0)</dd></div>
+            <div><dt>Backstage</dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+        </dl>
+        <button type="button" class="chip encore">✺ Encore — もう一度はじめから</button>
     </footer>
+    <p class="foot mono">&copy; 2026 Issa Shimoda</p>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const root = document.documentElement;
-            const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('DOMContentLoaded', () => {
+        const root = document.documentElement;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const $ = (s, c = document) => c.querySelector(s);
+        const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+        const rand = (a, b) => a + Math.random() * (b - a);
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+        const NS = 'http://www.w3.org/2000/svg';
+        const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 
-            // ライブラリが読み込めなかったときは演出を切り、静的なページとして見せる
-            if (!window.gsap || !window.ScrollTrigger) root.classList.remove('intro', 'motion');
-            const motion = root.classList.contains('motion');
-            if (motion) gsap.registerPlugin(ScrollTrigger);
-
-            // 1. 見出しを1文字ずつ <span> に分け、スリットから押し上げられるようにする
-            const splitChars = el => {
-                let i = 0;
-                [...el.childNodes].forEach(node => {
-                    if (node.nodeType !== Node.TEXT_NODE) return;
-                    const frag = document.createDocumentFragment();
-                    node.textContent.split(/(\s+)/).forEach(part => {
-                        if (!part) return;
-                        if (/^\s+$/.test(part)) {
-                            frag.append(' ');
-                            return;
+        /* ---------- 街並みの組み立て ---------- */
+        (() => {
+            let seed = 13;
+            const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+            let d = '', x = -700;
+            const wins = $('#cityWin');
+            while (x < 2300) {
+                const w = 26 + r() * 64;
+                const tall = r() < 0.12;
+                const h = tall ? 110 + r() * 50 : 36 + r() * 66;
+                const top = 360 - h;
+                d += `M${x.toFixed(1)} 360V${top.toFixed(1)}h${w.toFixed(1)}V360Z`;
+                if (tall) d += `M${(x + w / 2 - 1).toFixed(1)} ${top}v-18h2v18Z`;
+                for (let wy = top + 8; wy < 318; wy += 11) {
+                    for (let wx = x + 5; wx < x + w - 6; wx += 9) {
+                        if (r() < 0.16) {
+                            const cls = r() < 0.25 ? 'win t' : 'win';
+                            const rect = svgEl('rect', { x: wx.toFixed(1), y: wy.toFixed(1), width: 3, height: 4.5, class: cls });
+                            if (cls !== 'win') rect.style.setProperty('--d', (-r() * 5).toFixed(2) + 's');
+                            wins.appendChild(rect);
                         }
-                        const word = document.createElement('span');
-                        word.className = 'w';
-                        [...part].forEach(c => {
-                            const ch = document.createElement('span');
-                            ch.className = 'ch';
-                            ch.textContent = c;
-                            ch.style.setProperty('--i', i++);
-                            word.append(ch);
-                        });
-                        frag.append(word);
-                    });
-                    node.replaceWith(frag);
-                });
-            };
-            if (motion) document.querySelectorAll('[data-split]').forEach(splitChars);
-
-            // 2. 要素がスクロールで画面に入ったらフェードイン (ヒーローは幕が開いてから)
-            const revealer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-in');
-                        revealer.unobserve(entry.target);
                     }
-                });
-            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-            const hero = document.querySelector('#hero');
-            document.querySelectorAll('[data-reveal]').forEach(el => {
-                if (!hero.contains(el)) revealer.observe(el);
-            });
-            // 2-2. BGM: 幕が上がったら流し始め、見ている間ずっとループする。右下のボタンで止められる
+                }
+                x += w + r() * 5;
+            }
+            $('#city').setAttribute('d', d);
+
+            // 塔の鉄骨 (エル・キャピタン)
+            const lattice = (bx1, bx2, tx1, tx2, y0, y1, steps) => {
+                const lx = y => bx1 + (tx1 - bx1) * (y0 - y) / (y0 - y1);
+                const rx = y => bx2 + (tx2 - bx2) * (y0 - y) / (y0 - y1);
+                let p = `M${bx1} ${y0}L${tx1} ${y1}M${bx2} ${y0}L${tx2} ${y1}M${tx1} ${y1}H${tx2}`;
+                const step = (y0 - y1) / steps;
+                for (let i = 0; i < steps; i++) {
+                    const a = y0 - i * step, b = a - step;
+                    p += `M${lx(a).toFixed(1)} ${a.toFixed(1)}L${rx(b).toFixed(1)} ${b.toFixed(1)}M${rx(a).toFixed(1)} ${a.toFixed(1)}L${lx(b).toFixed(1)} ${b.toFixed(1)}M${lx(b).toFixed(1)} ${b.toFixed(1)}H${rx(b).toFixed(1)}`;
+                }
+                return p;
+            };
+            $('#ecTower').setAttribute('d', lattice(276, 324, 288, 312, 262, 92, 10));
+            $('#hwTower').setAttribute('d', lattice(1340, 1364, 1349, 1355, 162, 100, 5));
+
+            // 劇場の電球
+            const bulbs = $('#mqBulbs');
+            for (let bx = 214; bx <= 386; bx += 7) { bulbs.appendChild(svgEl('circle', { cx: bx, cy: 282, r: 1.5 })); bulbs.appendChild(svgEl('circle', { cx: bx, cy: 310, r: 1.5 })); }
+        })();
+
+        /* ---------- 星空 ---------- */
+        const starCv = $('#stars');
+        const drawStars = () => {
+            const D = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+            starCv.width = w * D; starCv.height = h * D;
+            const g = starCv.getContext('2d');
+            g.setTransform(D, 0, 0, D, 0, 0);
+            const n = Math.round(w * h / 2000);
+            const cols = ['#ffffff', '#ffd9f3', '#d2e0ff', '#ffe9c4'];
+            for (let i = 0; i < n; i++) {
+                const x = Math.random() * w, y = Math.pow(Math.random(), 1.3) * h * 0.85;
+                const rr = Math.random() < 0.92 ? rand(0.3, 1) : rand(1, 1.8);
+                g.globalAlpha = rand(0.25, 1);
+                g.fillStyle = pick(cols);
+                g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill();
+            }
+            // 写真のようなきらめく光の粒
+            for (let i = 0; i < n / 14; i++) {
+                const x = Math.random() * w, y = Math.random() * h * 0.8;
+                g.globalAlpha = rand(0.15, 0.45);
+                g.strokeStyle = pick(['#ff9ad8', '#ffffff', '#c7a8ff']);
+                g.lineWidth = 1;
+                g.beginPath(); g.arc(x, y, rand(1.8, 3.4), 0, Math.PI * 2); g.stroke();
+            }
+        };
+
+        /* ---------- 音 (BGM と合成した花火の音) ---------- */
+        const Sound = (() => {
+            let ac = null, noise = null, master = null, on = false;
             const bgm = new Audio('sounds/bgm.mp3');
-            bgm.loop = true;
-            bgm.volume = 0;
-            const BGM_VOLUME = 0.35;
-            const soundToggle = document.querySelector('.sound-toggle');
-            let bgmOn = true;
-            try { bgmOn = localStorage.getItem('bgm') !== 'off'; } catch (e) {}
-            let bgmReady = false;   // 幕が上がり、流してよい状態になったか
-            let bgmFinale = false;  // 終演の緞帳が下りきったか
+            bgm.loop = true; bgm.volume = 0.3; bgm.preload = 'none';
+            const init = () => {
+                if (ac) return;
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                ac = new AC();
+                noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+                const data = noise.getChannelData(0);
+                for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+                master = ac.createGain(); master.gain.value = 0.5;
+                const comp = ac.createDynamicsCompressor();
+                master.connect(comp).connect(ac.destination);
+            };
+            const env = (t, peak, attack, release) => {
+                const g = ac.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(peak, t + attack);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + attack + release);
+                return g;
+            };
+            const boom = (scale = 1) => {
+                if (!on || !ac) return;
+                const t = ac.currentTime + rand(0.08, 0.3);
+                const src = ac.createBufferSource(); src.buffer = noise;
+                const lp = ac.createBiquadFilter(); lp.type = 'lowpass';
+                lp.frequency.setValueAtTime(1600, t); lp.frequency.exponentialRampToValueAtTime(55, t + 1.3);
+                src.connect(lp).connect(env(t, 0.9 * Math.min(1.4, scale) * rand(0.6, 1), 0.01, 1.6)).connect(master);
+                src.start(t, rand(0, 0.4)); src.stop(t + 1.8);
+            };
+            const crackle = (count = 16) => {
+                if (!on || !ac) return;
+                for (let i = 0; i < count; i++) {
+                    const t = ac.currentTime + 0.4 + rand(0, 1.3);
+                    const src = ac.createBufferSource(); src.buffer = noise;
+                    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = rand(2500, 5000);
+                    src.connect(hp).connect(env(t, rand(0.08, 0.22), 0.002, 0.04)).connect(master);
+                    src.start(t, rand(0, 1.5)); src.stop(t + 0.06);
+                }
+            };
+            const whistle = () => {
+                if (!on || !ac) return;
+                const t = ac.currentTime;
+                const src = ac.createBufferSource(); src.buffer = noise;
+                const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 6;
+                bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2400, t + 1);
+                src.connect(bp).connect(env(t, 0.06, 0.2, 0.9)).connect(master);
+                src.start(t, rand(0, 0.8)); src.stop(t + 1.2);
+            };
+            const set = v => {
+                on = v;
+                if (v) { init(); ac && ac.resume(); bgm.play().catch(() => {}); }
+                else bgm.pause();
+            };
+            return { boom, crackle, whistle, set, get on() { return on; } };
+        })();
 
-            const showBgmState = () => {
-                soundToggle.setAttribute('aria-pressed', bgmOn);
-                soundToggle.querySelector('.sound-label').textContent = bgmOn ? 'BGM On' : 'BGM Off';
+        /* ---------- 花火エンジン ---------- */
+        const FX = (() => {
+            const cv = $('#fx'), ctx = cv.getContext('2d'), flashEl = $('.flash');
+            let W = 0, H = 0, S = 5, flash = 0, last = performance.now(), raf = 0;
+            const P = [], R = [], G = [];
+            const PAL = [
+                ['#ff4fb4', '#ffd1ef'], ['#62e6ff', '#e4fbff'], ['#ffd27a', '#fff3cf'], ['#b39bff', '#f0eaff'],
+                ['#ff6a5c', '#ffd7cb'], ['#7dffb2', '#e3ffef'], ['#ffffff', '#ffd0ec'], ['#ff4fb4', '#62e6ff']
+            ];
+            const TYPES = ['peony', 'peony', 'chrys', 'willow', 'ring', 'crossette', 'palm', 'strobe', 'double', 'heart'];
+
+            const resize = () => {
+                const D = Math.min(devicePixelRatio || 1, 2);
+                W = innerWidth; H = innerHeight;
+                cv.width = W * D; cv.height = H * D;
+                ctx.setTransform(D, 0, 0, D, 0, 0);
+                ctx.lineCap = 'round';
+                S = Math.max(3.4, Math.min(W, H) / 150);
             };
-            const fadeBgm = to => {
-                const done = () => { if (to === 0) bgm.pause(); };
-                if (motion) {
-                    gsap.to(bgm, { volume: to, duration: to ? 2.5 : 0.8, overwrite: true, onComplete: done });
-                } else {
-                    bgm.volume = to;
-                    done();
+
+            const add = p => { if (P.length > 3400) return null; p.trail = []; P.push(p); return p; };
+            const spark = (x, y, vx, vy, o) => add(Object.assign({
+                x, y, vx, vy, life: 1, decay: rand(0.012, 0.018), color: '#fff', size: 1.8, grav: 0.05, drag: 0.982, tl: 4
+            }, o));
+
+            const flashAt = (x, y, color, amt) => {
+                flash = Math.min(1, Math.max(flash, amt));
+                flashEl.style.setProperty('--fx', (x / W * 100).toFixed(1) + '%');
+                flashEl.style.setProperty('--fy', (y / H * 100).toFixed(1) + '%');
+                flashEl.style.setProperty('--fc', color);
+            };
+
+            const sphere = (x, y, n, s, colorFn, o = {}) => {
+                for (let i = 0; i < n; i++) {
+                    const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2;
+                    const sp = s * Math.sqrt(1 - u * u) * rand(0.94, 1.04);
+                    spark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, Object.assign({ color: colorFn(i) }, o));
                 }
             };
-            const updateBgm = () => {
-                if (bgmOn && bgmReady && !bgmFinale && !document.hidden) {
-                    bgm.play().then(() => fadeBgm(BGM_VOLUME)).catch(() => {
-                        // 自動再生が止められたときはオフの表示にしておき、ボタンで流せるようにする
-                        bgmOn = false;
-                        showBgmState();
+
+            const burst = (x, y, type = pick(TYPES), pal = pick(PAL), scale = 1) => {
+                const s = S * scale * rand(0.85, 1.12);
+                const [c1, c2] = pal;
+                const mix = () => (Math.random() < 0.22 ? c2 : c1);
+                switch (type) {
+                    case 'chrys':
+                        sphere(x, y, 150, s, mix, { tl: 9, decay: rand(0.009, 0.012), size: 1.5, glitter: true });
+                        break;
+                    case 'willow':
+                        sphere(x, y, 90, s * 1.15, () => (Math.random() < 0.8 ? '#ffcf70' : '#fff1c4'), { tl: 16, drag: 0.955, grav: 0.022, decay: rand(0.0045, 0.0065), size: 1.5, glitter: true });
+                        Sound.crackle(10);
+                        break;
+                    case 'ring': {
+                        const n = 72, t = rand(0, Math.PI), sq = rand(0.3, 0.6);
+                        for (let i = 0; i < n; i++) {
+                            const a = i / n * Math.PI * 2;
+                            const vx = Math.cos(a) * s, vy = Math.sin(a) * s * sq;
+                            spark(x, y, vx * Math.cos(t) - vy * Math.sin(t), vx * Math.sin(t) + vy * Math.cos(t), { color: c1, tl: 5, decay: 0.013, size: 2 });
+                        }
+                        sphere(x, y, 30, s * 0.35, () => c2, { decay: 0.02 });
+                        break;
+                    }
+                    case 'crossette':
+                        sphere(x, y, 26, s * 0.75, () => c1, { size: 2.6, tl: 6, decay: 0.016, split: true });
+                        break;
+                    case 'palm':
+                        for (let i = 0; i < 9; i++) {
+                            const a = i / 9 * Math.PI * 2 + rand(-0.12, 0.12);
+                            spark(x, y, Math.cos(a) * s * 1.05, Math.sin(a) * s * 1.05, { color: c1, size: 3.2, tl: 14, drag: 0.975, decay: 0.009, glitter: true });
+                        }
+                        break;
+                    case 'strobe':
+                        sphere(x, y, 110, s * 0.85, () => '#ffffff', { flicker: true, decay: rand(0.007, 0.01), size: 1.5, tl: 2 });
+                        Sound.crackle(20);
+                        break;
+                    case 'double':
+                        sphere(x, y, 110, s, () => c1, { tl: 5 });
+                        sphere(x, y, 60, s * 0.5, () => c2, { tl: 4, decay: 0.02 });
+                        break;
+                    case 'heart': {
+                        const n = 90, k = s * 0.92 / 16;
+                        for (let i = 0; i < n; i++) {
+                            const t = i / n * Math.PI * 2;
+                            const hx = 16 * Math.pow(Math.sin(t), 3);
+                            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                            spark(x, y, hx * k, hy * k, { color: '#ff5fb8', tl: 4, decay: 0.012, drag: 0.97, grav: 0.03, size: 2 });
+                        }
+                        break;
+                    }
+                    case 'none':
+                        break;
+                    default:
+                        sphere(x, y, Math.round(rand(100, 140)), s, mix, { tl: 4, crackle: Math.random() < 0.5 });
+                }
+                for (let i = 0; i < 14; i++) spark(x, y, rand(-1.2, 1.2), rand(-1.2, 1.2), { color: '#fff', decay: 0.07, size: 3, tl: 1, grav: 0 });
+                flashAt(x, y, c1, 0.5 * scale);
+                Sound.boom(scale);
+            };
+
+            const launch = (x, ty, type, pal, onBurst, g = 0.12) => {
+                if (x == null) x = rand(W * 0.1, W * 0.9);
+                if (ty == null) ty = rand(H * 0.1, H * 0.42);
+                const y0 = H + 8;
+                const vy = -Math.sqrt(2 * g * Math.max(60, y0 - ty));
+                const frames = -vy / g;
+                const x0 = x + rand(-50, 50);
+                R.push({ x: x0, y: y0, vx: (x - x0) / frames, vy, g, type, pal, onBurst });
+                Sound.whistle();
+            };
+
+            const salvo = (n = 3, spread = 0.8, delay = 160) => {
+                for (let i = 0; i < n; i++) {
+                    setTimeout(() => launch(W * (0.5 + (Math.random() - 0.5) * spread)), i * delay + rand(0, 90));
+                }
+            };
+
+            const finale = () => {
+                const seq = ['chrys', 'ring', 'willow', 'peony', 'heart', 'crossette', 'palm', 'double', 'strobe', 'willow', 'chrys', 'ring', 'heart', 'peony', 'willow', 'strobe', 'chrys', 'double'];
+                seq.forEach((t, i) => setTimeout(() => launch(rand(W * 0.08, W * 0.92), rand(H * 0.08, H * 0.4), t), i * 230 + rand(0, 120)));
+                setTimeout(() => [0.25, 0.5, 0.75].forEach((f, i) => setTimeout(() => launch(W * f, H * 0.2, 'willow', PAL[2]), i * 60)), seq.length * 230 + 400);
+            };
+
+            // 文字の形に集まる花火
+            const sample = (text, font, w, h, step, letterSpacing) => {
+                const c = document.createElement('canvas');
+                c.width = Math.ceil(w); c.height = Math.ceil(h);
+                const g = c.getContext('2d');
+                g.font = font;
+                if (letterSpacing && 'letterSpacing' in g) g.letterSpacing = letterSpacing;
+                g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+                g.fillText(text, c.width / 2, c.height / 2);
+                const data = g.getImageData(0, 0, c.width, c.height).data;
+                const pts = [];
+                for (let y = 0; y < c.height; y += step) for (let x = 0; x < c.width; x += step) if (data[(y * c.width + x) * 4 + 3] > 130) pts.push([x, y]);
+                return pts;
+            };
+            const textBurst = (items, cx, cy, hold = 1500) => {
+                let pts = [];
+                items.forEach(it => {
+                    const step = Math.max(3, Math.round(it.size / 26));
+                    sample(it.text, it.font, it.w, it.h, step, it.ls).forEach(([px, py]) => pts.push([it.x + px, it.y + py]));
+                });
+                const cap = W < 700 ? 900 : 1600;
+                while (pts.length > cap) pts.splice(Math.floor(Math.random() * pts.length), 1);
+                const release = performance.now() + hold;
+                pts.forEach(([tx, ty]) => {
+                    const a = rand(0, Math.PI * 2), sp = rand(1, S * 2.4);
+                    const ratio = clamp((tx - (cx - W / 2)) / W);
+                    add({
+                        x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, tx, ty,
+                        release: release + rand(0, 700), life: 1, decay: 0, grav: 0, drag: 1,
+                        color: Math.random() < 0.15 ? '#ffffff' : (ratio < 0.5 ? (Math.random() < 0.5 ? '#ffd27a' : '#ffc0e4') : (Math.random() < 0.5 ? '#ff7cc8' : '#ffd0ec')),
+                        size: rand(1.6, 2.4), tl: 3, tw: true, ph: rand(0, 6)
                     });
-                } else {
-                    fadeBgm(0);
-                }
+                });
+                flashAt(cx, cy, '#ff9ad8', 0.9);
+                Sound.boom(1.4); Sound.crackle(24);
             };
-            showBgmState();
-            bgm.addEventListener('playing', () => soundToggle.classList.add('is-playing'));
-            bgm.addEventListener('pause', () => soundToggle.classList.remove('is-playing'));
-            soundToggle.addEventListener('click', () => {
-                bgmOn = !bgmOn;
-                bgmReady = true;
-                try { localStorage.setItem('bgm', bgmOn ? 'on' : 'off'); } catch (e) {}
-                showBgmState();
-                updateBgm();
+
+            // 漂う光の粒
+            const seedGlitter = () => {
+                G.length = 0;
+                const n = W < 700 ? 36 : 70;
+                for (let i = 0; i < n; i++) G.push({ x: rand(0, W), y: rand(0, H), vy: rand(0.1, 0.45), vx: rand(-0.12, 0.12), r: rand(0.6, 1.8), ph: rand(0, 6), c: pick(['#ffb3e2', '#ffffff', '#d4b8ff', '#ffe3a3']) });
+            };
+
+            const frame = now => {
+                const f = Math.min(3, (now - last) / 16.667);
+                last = now;
+                ctx.clearRect(0, 0, W, H);
+                ctx.globalCompositeOperation = 'lighter';
+
+                for (const g of G) {
+                    g.y += g.vy * f; g.x += g.vx * f;
+                    if (g.y > H) { g.y = -4; g.x = rand(0, W); }
+                    ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(now * 0.003 + g.ph));
+                    ctx.fillStyle = g.c;
+                    ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill();
+                }
+
+                for (let i = R.length - 1; i >= 0; i--) {
+                    const r = R[i];
+                    r.vy += r.g * f; r.x += r.vx * f; r.y += r.vy * f;
+                    spark(r.x + rand(-1, 1), r.y + 3, rand(-0.4, 0.4), rand(0.4, 1.6), { color: '#ffcf8a', decay: rand(0.035, 0.06), size: rand(1, 1.7), grav: 0.02, tl: 2 });
+                    ctx.globalAlpha = 1; ctx.fillStyle = '#fff8e6';
+                    ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2); ctx.fill();
+                    if (r.vy >= -0.6) {
+                        R.splice(i, 1);
+                        if (r.onBurst) r.onBurst(r.x, r.y); else burst(r.x, r.y, r.type, r.pal);
+                    }
+                }
+
+                for (let i = P.length - 1; i >= 0; i--) {
+                    const p = P[i];
+                    if (p.tx !== undefined) {
+                        p.vx += (p.tx - p.x) * 0.06 * f; p.vy += (p.ty - p.y) * 0.06 * f;
+                        const damp = Math.pow(0.8, f); p.vx *= damp; p.vy *= damp;
+                        if (now > p.release) {
+                            p.tx = undefined; p.vx = rand(-0.5, 0.5); p.vy = rand(-0.6, 0.3);
+                            p.grav = 0.03; p.drag = 0.97; p.decay = rand(0.006, 0.014);
+                        }
+                    } else {
+                        const dr = Math.pow(p.drag, f);
+                        p.vx *= dr; p.vy = p.vy * dr + p.grav * f;
+                        p.life -= p.decay * f;
+                    }
+                    p.x += p.vx * f; p.y += p.vy * f;
+                    const t = p.trail;
+                    t.push(p.x, p.y);
+                    if (t.length > p.tl * 2) t.splice(0, 2);
+                    if (p.glitter && Math.random() < 0.22 * f) spark(p.x, p.y, rand(-0.3, 0.3), rand(0, 0.5), { color: '#ffd88a', decay: rand(0.03, 0.05), size: 1.1, grav: 0.03, tl: 1 });
+                    if (p.split && p.life < 0.5) {
+                        const base = Math.atan2(p.vy, p.vx) + Math.PI / 4;
+                        for (let k = 0; k < 4; k++) {
+                            const a = base + k * Math.PI / 2;
+                            spark(p.x, p.y, Math.cos(a) * S * 0.55, Math.sin(a) * S * 0.55, { color: p.color, decay: 0.022, size: 1.7, tl: 5 });
+                        }
+                        p.life = 0;
+                    }
+                    if (p.life <= 0) {
+                        if (p.crackle && Math.random() < 0.5) for (let k = 0; k < 2; k++) spark(p.x, p.y, rand(-1.2, 1.2), rand(-1.2, 1.2), { color: '#fff6dc', decay: 0.09, size: 1.2, tl: 1, flicker: true });
+                        P[i] = P[P.length - 1]; P.pop();
+                        continue;
+                    }
+                    let a = p.life;
+                    if (p.flicker && Math.random() < 0.5) a *= 0.12;
+                    if (p.tw) a *= 0.6 + 0.4 * Math.sin(now * 0.02 + p.ph);
+                    ctx.globalAlpha = Math.min(1, a);
+                    if (t.length >= 4) {
+                        ctx.strokeStyle = p.color;
+                        ctx.lineWidth = p.size * (0.4 + 0.6 * p.life);
+                        ctx.beginPath(); ctx.moveTo(t[0], t[1]); ctx.lineTo(p.x, p.y); ctx.stroke();
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+                    }
+                }
+
+                if (flash > 0.004) { flash *= Math.pow(0.9, f); flashEl.style.opacity = flash.toFixed(3); }
+                else if (flash) { flash = 0; flashEl.style.opacity = 0; }
+                raf = requestAnimationFrame(frame);
+            };
+
+            resize(); seedGlitter();
+            raf = requestAnimationFrame(frame);
+            document.addEventListener('visibilitychange', () => {
+                cancelAnimationFrame(raf);
+                if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
             });
-            // 別のタブに移ったら止め、戻ったら再開する
-            document.addEventListener('visibilitychange', updateBgm);
+            return { resize: () => { resize(); seedGlitter(); }, launch, burst, salvo, finale, textBurst, PAL, get W() { return W; }, get H() { return H; } };
+        })();
 
-            let showStarted = false;
-            const startShow = () => {
-                if (showStarted) return;
-                showStarted = true;
-                hero.querySelectorAll('[data-reveal]').forEach(el => revealer.observe(el));
-                // 開演ブザーが鳴り終わる頃から流し始める
-                setTimeout(() => {
-                    bgmReady = true;
-                    updateBgm();
-                }, 1800);
-            };
-
-            // 3. 緞帳: カウントダウン → 二枚の幕が中央から割れ、斜めにたくし上がる
-            const curtain = document.querySelector('.curtain');
-            const panels = curtain.querySelectorAll('.curtain-panel');
-            const curtainText = curtain.querySelector('.curtain-text');
-            const skip = curtain.querySelector('.curtain-skip');
-            const CLOSED = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
-            const DRAWN = ['polygon(0% 0%, 100% 0%, 100% 22%, 0% 100%)', 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 22%)'];
-
-            const resetCurtain = () => {
-                root.classList.remove('intro');
-                curtain.classList.remove('is-active');
-                gsap.set([...panels, curtainText, ...curtainText.children, skip], { clearProps: 'all' });
-                ScrollTrigger.refresh();
-            };
-
-            // 幕はゆっくり上げる (ブザーが鳴っている約4秒の間に開ききる)
-            const openCurtain = () => gsap.timeline()
-                .to([curtainText, skip], { autoAlpha: 0, y: -12, duration: 0.9, ease: 'power2.inOut' })
-                .fromTo(panels, { scaleX: 1, clipPath: CLOSED },
-                    { scaleX: 0.05, clipPath: i => DRAWN[i], duration: 3.8, ease: 'power2.inOut', stagger: 0.08 }, '<0.3')
-                .to('.curtain-valance', { yPercent: -110, duration: 1.6, ease: 'power2.inOut' }, '-=1.4')
-                // 端に残った幕は袖へ引き込むように消し、最後にパッと消えないようにする
-                .to(panels, { xPercent: i => (i ? 100 : -100), autoAlpha: 0, duration: 1.2, ease: 'power2.in' }, '-=1')
-                .call(startShow, null, 2.2);
-
-            if (root.classList.contains('intro')) {
-                const leader = curtain.querySelector('.leader');
-                const dial = leader.querySelector('.leader-dial');
-                const num = leader.querySelector('.leader-num');
-                // 効果音: OtoLogic (CC BY 4.0)
-                const projector = new Audio('sounds/projector.mp3');
-                const buzzer = new Audio('sounds/buzzer.mp3');
-                const door = new Audio('sounds/door.mp3');
-                const fadeOut = (audio, duration = 0.5) => {
-                    if (audio.paused) return;
-                    gsap.to(audio, { volume: 0, duration, onComplete: () => audio.pause() });
-                };
-                // 自動再生が許可されていないブラウザでは無音のまま進む
-                const play = audio => audio.play().catch(() => {});
-
-                // フィルムの揺れ
-                const weave = gsap.to(dial, { x: 'random(-2, 2)', y: 'random(-2, 2)', duration: 0.06, repeat: -1, repeatRefresh: true });
-
-                // 映写機の音はカウントダウンの始まりに合わせて鳴らす
-                const intro = gsap.timeline({ paused: true, onStart: () => play(projector), onComplete: resetCurtain });
-                ['3', '2', '1'].forEach(n => {
-                    intro.call(() => { num.textContent = n; })
-                        // 本物のフィルムリーダーと同じく1秒に1つ数える
-                        .fromTo(dial, { '--sweep': '0deg' }, { '--sweep': '360deg', duration: 1, ease: 'none' });
-                });
-                intro.to(leader, { keyframes: [{ autoAlpha: 0.2, duration: 0.05 }, { autoAlpha: 0.8, duration: 0.05 }, { autoAlpha: 0, duration: 0.1 }] })
-                    // 映写機の音はブザーに重なるまでゆっくり消す
-                    .call(() => { weave.kill(); fadeOut(projector, 1.6); })
-                    .from(curtainText.children, { autoAlpha: 0, y: 14, stagger: 0.15, duration: 0.9, ease: 'power2.out' })
-                    .addLabel('open', '+=0.5')
-                    .add(openCurtain(), 'open')
-                    // 幕が上がる直前から開演ブザー
-                    .call(() => play(buzzer), null, 'open-=0.2');
-
-                // 入場: クリックで扉が奥へ開き、光の中へ吸い込まれてからカウントダウンを始める
-                const lobby = document.querySelector('.lobby');
-                const enter = lobby.querySelector('.lobby-enter');
-                let entered = false;
-                const enterTheater = () => {
-                    if (entered) return;
-                    entered = true;
-                    play(door);
-                    // ほかの効果音は後で鳴らすので、クリックの中で一度無音で再生して再生の許可を得ておく
-                    [projector, buzzer, bgm].forEach(audio => {
-                        audio.muted = true;
-                        audio.play().then(() => {
-                            audio.pause();
-                            audio.currentTime = 0;
-                            audio.muted = false;
-                        }).catch(() => {});
-                    });
-
-                    gsap.timeline({ onComplete: () => lobby.remove() })
-                        .to(enter, { autoAlpha: 0, duration: 0.3 })
-                        // 扉は客席側 (奥) へ押し開ける
-                        .to('.door-leaf.is-left', { rotationY: -80, duration: 1.4, ease: 'power2.inOut' }, 0.1)
-                        .to('.door-leaf.is-right', { rotationY: 80, duration: 1.4, ease: 'power2.inOut' }, 0.1)
-                        // 扉が開くにつれて舞台が近づき、床に光がこぼれる
-                        .to('.lobby-inside', { '--inside-scale': 1, duration: 1.8, ease: 'power2.out' }, 0.1)
-                        .to('.lobby-spill', { opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.2)
-                        .to('.lobby-scene', { scale: 3.2, transformOrigin: '50% 55%', duration: 1.1, ease: 'power3.in' }, 0.5)
-                        .to(lobby, { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, 1.2)
-                        // ドアの音の余韻が消える前に、暗転と重ねてカウントダウンを始める
-                        .call(() => intro.play(), null, 1.2);
-                };
-                enter.addEventListener('click', enterTheater);
-                enter.focus();
-
-                // 中に入った後のクリック・キー操作で幕開きまで飛ばす (入場前のキー操作は入場として扱う)
-                const jump = () => {
-                    if (!entered) return enterTheater();
-                    if (!intro.isActive() || intro.time() >= intro.labels.open) return;
-                    weave.kill();
-                    fadeOut(projector);
-                    intro.seek('open');
-                };
-                curtain.addEventListener('click', jump);
-                window.addEventListener('keydown', e => {
-                    if (e.target === enter) return;
-                    jump();
-                });
-            } else {
-                startShow();
+        /* ---------- 自動の打ち上げ ---------- */
+        let intensity = 0.5, ambientOn = false;
+        const ambient = () => {
+            if (ambientOn && !document.hidden && !reduce) {
+                FX.launch();
+                if (Math.random() < intensity * 0.6) setTimeout(() => FX.launch(), rand(120, 400));
             }
+            setTimeout(ambient, rand(1100, 2800) / (0.5 + intensity));
+        };
+        ambient();
 
-            // 4. 終演: 最後までスクロールすると緞帳が下りきり、ヘッダーも消えて終わる
-            if (motion) {
-                gsap.timeline({
-                    scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 }
-                })
-                    .fromTo('.footer-drape', { yPercent: -100 }, { yPercent: 0, ease: 'none', duration: 1 })
-                    .fromTo('.footer .container', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.8)
-                    .to('.header', { autoAlpha: 0, duration: 0.2 }, 0.8);
+        /* ---------- スクロールに連動する空と街 ---------- */
+        const sky = $('.sky'), skyline = $('.skyline');
+        const STOPS = [
+            [0, ['#140a3c', '#3d1580', '#d4349e']],
+            [0.5, ['#04031a', '#170b48', '#5e1d9a']],
+            [1, ['#190a42', '#4b1688', '#ff4fae']]
+        ];
+        const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+        const lerpC = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+        let skyW = 0, skyH = 0, ticking = false;
+        const measure = () => { skyW = skyline.offsetWidth; skyH = skyline.offsetHeight; };
+        const update = () => {
+            ticking = false;
+            const max = root.scrollHeight - innerHeight;
+            const p = max > 0 ? clamp(scrollY / max) : 0;
+            root.style.setProperty('--prog', p.toFixed(4));
+            const seg = p < 0.5 ? 0 : 1, t = (p - STOPS[seg][0]) / 0.5;
+            const c = STOPS[seg][1].map((col, i) => lerpC(col, STOPS[seg + 1][1][i], t));
+            sky.style.background = `linear-gradient(to bottom, ${c[0]} 0%, ${c[1]} 52%, ${c[2]} 100%)`;
+            const sink = clamp((p - 0.02) / 0.07) * (1 - clamp((p - 0.9) / 0.07));
+            const pan = skyW > innerWidth ? -(skyW - innerWidth) * p : 0;
+            skyline.style.transform = `translate3d(${pan.toFixed(1)}px, ${(sink * skyH * 0.45).toFixed(1)}px, 0)`;
+        };
+        const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        addEventListener('scroll', onScroll, { passive: true });
 
-                // 緞帳が下りきったら BGM も消え、戻ると再び流れる
-                ScrollTrigger.create({
-                    trigger: '.footer',
-                    start: 'bottom 101%',
-                    onEnter: () => { bgmFinale = true; updateBgm(); },
-                    onLeaveBack: () => { bgmFinale = false; updateBgm(); }
-                });
-            }
-
-            // 5. スポットライト: マウスに追従。タッチ端末ではスクロールに合わせてゆっくり揺らす
-            if (!reduceMotion) {
-                if (matchMedia('(hover: hover)').matches) {
-                    let frame = null;
-                    window.addEventListener('pointermove', e => {
-                        if (frame) return;
-                        frame = requestAnimationFrame(() => {
-                            root.style.setProperty('--x', e.clientX + 'px');
-                            root.style.setProperty('--y', e.clientY + 'px');
-                            frame = null;
-                        });
-                    });
-                } else {
-                    window.addEventListener('scroll', () => {
-                        const t = window.scrollY / 500;
-                        root.style.setProperty('--x', (50 + Math.sin(t) * 28) + 'vw');
-                        root.style.setProperty('--y', (38 + Math.cos(t * 0.7) * 10) + 'vh');
-                    }, { passive: true });
-                }
-            }
-
-            // 6. 演目: 画面中央の演目にだけ照明を当て、ピンスポットがそれを追いかける
-            const acts = document.querySelectorAll('.act');
-            let aim = () => {};
-            if (motion) {
-                acts.forEach(act => act.querySelector('.act-stage').insertAdjacentHTML('beforeend', '<span class="turntable" aria-hidden="true"><i></i></span>'));
-
-                const pin = document.querySelector('.pinspot');
-                const turnTo = gsap.quickTo(pin, 'rotation', { duration: 1.1, ease: 'power3.out' });
-                const reachTo = gsap.quickTo(pin, 'scaleY', { duration: 1.1, ease: 'power3.out' });
-                let target = null;
-                aim = () => {
-                    // 照明の当たった演目が無いうちは最初の演目に向けておく
-                    target = document.querySelector('.act.is-lit .phone') || target || acts[0].querySelector('.phone');
-                    const r = target.getBoundingClientRect();
-                    const dx = r.left + r.width / 2 - innerWidth / 2;
-                    const dy = r.top + r.height * 0.6 + innerHeight * 0.04;
-                    turnTo(-Math.atan2(dx, dy) * 180 / Math.PI);
-                    reachTo(Math.hypot(dx, dy) * 1.2 / innerHeight);
-                };
-                ScrollTrigger.create({
-                    trigger: acts[0],
-                    endTrigger: acts[acts.length - 1],
-                    start: 'top 75%',
-                    end: 'bottom 25%',
-                    onUpdate: aim,
-                    onToggle: self => {
-                        aim();
-                        gsap.to(pin, { autoAlpha: self.isActive ? 1 : 0, duration: 0.8 });
-                    }
-                });
-            }
-            const lighting = new IntersectionObserver(entries => {
-                entries.forEach(entry => entry.target.classList.toggle('is-lit', entry.isIntersecting));
-                aim();
-            }, { rootMargin: '-35% 0px -35% 0px' });
-            acts.forEach(act => lighting.observe(act));
-
-            // 7. 本編を見ている間は周囲を暗くし、古い劇場の電気のように、ときどきランダムに客電がちらつく
-            if (motion) {
-                const cut = document.querySelector('.cut');
-                const house = document.querySelector('.house');
-                const random = gsap.utils.random;
-
-                // ちらつきの回数と暗さを毎回変える
-                const flicker = () => {
-                    if (!showStarted || document.hidden) return;
-                    const tl = gsap.timeline();
-                    const times = Math.round(random(2, 4));
-                    for (let i = 0; i < times; i++) {
-                        tl.to(cut, { autoAlpha: random(0.45, 0.9), duration: random(0.04, 0.09) })
-                            .to(cut, { autoAlpha: random(0, 0.25), duration: random(0.06, 0.16) });
-                    }
-                    tl.to(cut, { autoAlpha: 0, duration: 0.5, ease: 'power2.out' });
-                };
-
-                // 本編にいる間、12〜40秒おきのどこかで一度ちらつく
-                let timer = null;
-                const schedule = () => {
-                    clearTimeout(timer);
-                    timer = setTimeout(() => {
-                        flicker();
-                        schedule();
-                    }, random(12000, 40000));
-                };
-
-                ScrollTrigger.create({
-                    trigger: '#revue',
-                    start: 'top 55%',
-                    end: 'bottom 45%',
-                    onToggle: self => {
-                        gsap.to(house, { autoAlpha: self.isActive ? 1 : 0, duration: 1.4 });
-                        self.isActive ? schedule() : clearTimeout(timer);
-                    }
-                });
-
-                // 景 (年) に入るときも、3回に1回くらいの確率でちらつく
-                document.querySelectorAll('.scene').forEach(scene => {
-                    ScrollTrigger.create({
-                        trigger: scene,
-                        start: 'top 55%',
-                        onEnter: () => { if (Math.random() < 0.33) flicker(); }
-                    });
-                });
-            }
-
-            // 8. 上演演目: ホバー中の行の光をマウスの横位置に合わせる
-            document.querySelectorAll('.rep').forEach(row => {
-                row.addEventListener('pointermove', e => {
-                    const rect = row.getBoundingClientRect();
-                    row.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-                });
-            });
-
-            // 9. ページ内リンクはなめらかにスクロールする
-            if (motion) {
-                document.querySelectorAll('a[href^="#"]').forEach(link => {
-                    link.addEventListener('click', e => {
-                        const target = document.querySelector(link.getAttribute('href'));
-                        if (!target) return;
-                        e.preventDefault();
-                        target.scrollIntoView({ behavior: 'smooth' });
-                    });
-                });
-            }
-
-            // 10. スクロールしたらヘッダーに背景を敷く
-            const header = document.querySelector('.header');
-            const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
-            onScroll();
-            window.addEventListener('scroll', onScroll, { passive: true });
+        let lastW = innerWidth, lastH = innerHeight, rt;
+        addEventListener('resize', () => {
+            clearTimeout(rt);
+            rt = setTimeout(() => {
+                const big = innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140;
+                lastW = innerWidth; lastH = innerHeight;
+                FX.resize(); measure(); update();
+                if (big) drawStars();
+            }, 150);
         });
+        drawStars(); measure(); update();
+
+        // マウスに合わせて街並みの奥行きを動かす
+        if (matchMedia('(pointer: fine)').matches && !reduce) {
+            addEventListener('pointermove', e => root.style.setProperty('--mx', ((e.clientX / innerWidth) - 0.5).toFixed(3)), { passive: true });
+        }
+
+        /* ---------- セクションごとの演出の強さ・ナビ ---------- */
+        const navLinks = $$('.nav ul a');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                intensity = parseFloat(en.target.dataset.int || 0.5);
+                navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+            });
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        $$('[data-int]').forEach(s => io.observe(s));
+
+        let finaleFired = false;
+        new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting && !finaleFired && !root.classList.contains('intro')) { finaleFired = true; FX.finale(); }
+            if (!e.isIntersecting && e.boundingClientRect.top > 0) finaleFired = false;
+        }), { threshold: 0.45 }).observe($('#finale'));
+
+        /* ---------- 操作 ---------- */
+        const soundBtn = $('.sound-btn');
+        soundBtn.addEventListener('click', () => {
+            Sound.set(!Sound.on);
+            soundBtn.classList.toggle('on', Sound.on);
+            soundBtn.setAttribute('aria-pressed', Sound.on);
+            $('.sound-label', soundBtn).textContent = Sound.on ? 'Sound On' : 'Sound Off';
+        });
+        $('.fire-btn').addEventListener('click', () => FX.salvo(5, 0.9, 140));
+        document.addEventListener('pointerdown', e => {
+            if (root.classList.contains('intro')) return;
+            if (e.button !== 0 || e.target.closest('a, button, .card, .poster, .sheet, .marquee, .wof, .bill, input, label')) return;
+            FX.launch(e.clientX, Math.min(e.clientY, innerHeight - skyH * 0.5), pick(['peony', 'chrys', 'ring', 'heart', 'willow', 'double', 'crossette']));
+        });
+        document.addEventListener('keydown', e => {
+            if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) FX.salvo(3);
+        });
+
+        // ポスターを傾ける
+        if (matchMedia('(pointer: fine)').matches && !reduce) {
+            $$('.poster').forEach(el => {
+                el.addEventListener('pointermove', e => {
+                    const r = el.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+                    el.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2) + 'deg');
+                    el.style.setProperty('--rx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+                    el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+                    el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+                });
+                el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+            });
+        }
+
+        /* ---------- 名前を花火で描く ---------- */
+        const h1 = $('.name');
+        const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1800))]);
+        const nameItems = () => $$('.w', h1).map(span => {
+            const r = span.getBoundingClientRect(), cs = getComputedStyle(span);
+            return { text: span.textContent, font: `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, size: parseFloat(cs.fontSize), ls: cs.letterSpacing, x: r.left - 30, y: r.top - 20, w: r.width + 60, h: r.height + 40 };
+        });
+        const drawName = (onDone) => {
+            const r = h1.getBoundingClientRect();
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            FX.launch(cx, cy, 'none', FX.PAL[6], (x, y) => {
+                FX.textBurst(nameItems(), x, y, 1500);
+                FX.burst(x, y, 'peony', FX.PAL[2], 1.3);
+                onDone && onDone();
+            }, 0.24);
+        };
+
+        const countUp = () => {
+            $$('[data-count]').forEach(el => {
+                const to = +el.dataset.count, t0 = performance.now();
+                const step = now => { const k = clamp((now - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+                requestAnimationFrame(step);
+            });
+        };
+
+        /* ---------- 開幕 ---------- */
+        const svg = $('.skyline svg');
+        const timers = [];
+        let introDone = false;
+        const finishIntro = () => {
+            if (introDone) return;
+            introDone = true;
+            timers.forEach(clearTimeout);
+            $('.opening').classList.add('lift');
+            root.classList.remove('intro', 'pre');
+            svg.classList.add('lit');
+            h1.classList.add('formed');
+            ambientOn = true;
+            countUp();
+            setTimeout(() => { measure(); update(); window.ScrollTrigger && ScrollTrigger.refresh(); }, 50);
+        };
+        if (root.classList.contains('intro')) {
+            scrollTo(0, 0);
+            const T = (fn, ms) => timers.push(setTimeout(fn, ms));
+            T(() => $('.opening').classList.add('lift'), 1500);
+            T(() => fontsReady.then(() => {
+                if (introDone) return;
+                drawName(() => {
+                    T(() => root.classList.remove('pre'), 150);
+                    T(() => svg.classList.add('lit'), 900);
+                    T(() => h1.classList.add('formed'), 1100);
+                    T(finishIntro, 1800);
+                });
+            }), 1600);
+            T(finishIntro, 9000);
+            $('.skip').addEventListener('click', finishIntro);
+            $('.opening').addEventListener('click', finishIntro);
+            addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finishIntro(); }, { once: true });
+            addEventListener('wheel', finishIntro, { once: true, passive: true });
+            addEventListener('touchmove', finishIntro, { once: true, passive: true });
+        } else {
+            introDone = true;
+            svg.classList.add('lit');
+            ambientOn = !reduce;
+        }
+
+        // アンコール: 先頭に戻って、名前をもう一度打ち上げる
+        $('.encore').addEventListener('click', () => {
+            scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            const wait = setInterval(() => {
+                if (scrollY > 4) return;
+                clearInterval(wait);
+                if (reduce) return;
+                h1.classList.add('reform');
+                drawName(() => setTimeout(() => h1.classList.remove('reform'), 1250));
+            }, 100);
+            setTimeout(() => clearInterval(wait), 6000);
+        });
+
+        /* ---------- GSAP の振り付け ---------- */
+        const startGSAP = () => {
+            if (!window.gsap || !window.ScrollTrigger || reduce) return;
+            gsap.registerPlugin(ScrollTrigger);
+            root.classList.add('gs');
+
+            $$('[data-split]').forEach(el => {
+                const txt = el.textContent;
+                el.setAttribute('aria-label', txt);
+                el.innerHTML = [...txt].map(c => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${c}</span>`).join('');
+            });
+
+            // 幕の扉: 文字が立ち上がり、スクロールで文字の中へ飛び込む
+            // ピン留めの計算を文書の順に行う (幕の扉 → 横スクロール → 次の扉)
+            const prio = el => 100 - $$('.act-card, .reels-pin').indexOf(el);
+            $$('.act-card').forEach(card => {
+                const inner = $('.act-card-inner', card);
+                gsap.from($$('.ch', card), {
+                    yPercent: 120, rotateX: -95, opacity: 0, stagger: 0.045, duration: 1.1, ease: 'expo.out',
+                    scrollTrigger: { trigger: card, start: 'top 72%', toggleActions: 'play none none reverse' }
+                });
+                gsap.from($$('.act-no, .act-jp', card), { opacity: 0, y: 30, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 72%', toggleActions: 'play none none reverse' } });
+                gsap.timeline({ scrollTrigger: { trigger: card, start: 'top top', end: '+=100%', scrub: 0.6, pin: true, anticipatePin: 1, refreshPriority: prio(card) } })
+                    .to(inner, { scale: 5.5, opacity: 0, ease: 'power2.in' });
+                ScrollTrigger.create({ trigger: card, start: 'top 55%', onEnter: () => FX.salvo(4), onEnterBack: () => FX.salvo(2) });
+            });
+
+            // 浮かび上がる要素
+            gsap.set('[data-rv]', { y: 60, opacity: 0 });
+            ScrollTrigger.batch('[data-rv]', {
+                start: 'top 88%',
+                onEnter: b => gsap.to(b, { y: 0, opacity: 1, stagger: 0.12, duration: 1.1, ease: 'expo.out', overwrite: true })
+            });
+
+            // 星のプレートを地面から起こす
+            gsap.fromTo('.wof', { rotateX: 64, scale: 0.82 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.wof-stage', start: 'top 95%', end: 'center 55%', scrub: 0.6 } });
+
+            // ポスターが映るたびに打ち上げる
+            $$('.poster').forEach(p => ScrollTrigger.create({
+                trigger: p, start: 'top 70%', once: true,
+                onEnter: () => { const r = p.getBoundingClientRect(); FX.launch(r.left + r.width / 2, rand(innerHeight * 0.1, innerHeight * 0.3), pick(['chrys', 'ring', 'heart', 'double'])); }
+            }));
+
+            // 電飾の帯: スクロールの勢いで傾く
+            const tickers = $$('.ticker-inner');
+            ScrollTrigger.create({
+                onUpdate: self => {
+                    const v = clamp(self.getVelocity() / -260, -14, 14);
+                    gsap.to(tickers, { skewX: v, duration: 0.3, overwrite: true, onComplete: () => gsap.to(tickers, { skewX: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' }) });
+                }
+            });
+
+            // 第二幕: 年をまたいで横へ流れる
+            const mm = gsap.matchMedia();
+            mm.add('(min-width: 900px)', () => {
+                const pin = $('.reels-pin'), track = $('.reels-track');
+                const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+                const tween = gsap.to(track, {
+                    x: () => -dist(), ease: 'none',
+                    scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: prio(pin) }
+                });
+                $$('.card', track).forEach(card => {
+                    gsap.from(card, { rotateY: -40, y: 80, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 100%', end: 'left 70%', scrub: true } });
+                    ScrollTrigger.create({ trigger: card, containerAnimation: tween, start: 'left 60%', onEnter: () => { const r = card.getBoundingClientRect(); FX.launch(r.left + r.width / 2, rand(innerHeight * 0.08, innerHeight * 0.28)); } });
+                });
+                $$('.year b', track).forEach(b => gsap.from(b, { xPercent: 30, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: b, containerAnimation: tween, start: 'left 100%', end: 'left 40%', scrub: true } }));
+                $$('.year', track).forEach(y => ScrollTrigger.create({ trigger: y, containerAnimation: tween, start: 'left 55%', onEnter: () => FX.salvo(3, 0.7) }));
+            });
+            mm.add('(max-width: 899px)', () => {
+                gsap.set('.reels .card, .reels .year', { y: 50, opacity: 0 });
+                ScrollTrigger.batch('.reels .card, .reels .year', {
+                    start: 'top 90%',
+                    onEnter: b => { gsap.to(b, { y: 0, opacity: 1, stagger: 0.1, duration: 1, ease: 'expo.out', overwrite: true }); FX.launch(); }
+                });
+            });
+
+            ScrollTrigger.sort();
+            ScrollTrigger.refresh();
+            addEventListener('load', () => ScrollTrigger.refresh());
+        };
+        if (window.gsap) startGSAP(); else addEventListener('load', startGSAP);
+    });
     </script>
 </body>
 </html>
