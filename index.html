@@ -67,7 +67,7 @@
 
         /* ============ 背景の世界 (空・星・サーチライト・花火・街並み) ============ */
         .world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-        .sky { position: absolute; inset: 0; background: linear-gradient(to bottom, #140a3c 0%, #3d1580 52%, #d4349e 100%); }
+        .sky { position: absolute; inset: 0; background: linear-gradient(to bottom, #05021a 0%, #2c0f66 52%, #d4349e 100%); }
         .nebula {
             position: absolute; inset: -20%;
             background:
@@ -198,8 +198,8 @@
             text-shadow: 0 0 18px rgba(255, 140, 210, 0.22);
         }
         .name .w { display: inline-block; }
-        html.motion .name { animation: nameIn 1.8s var(--ease) 0.7s both; }
-        @keyframes nameIn { from { opacity: 0; transform: translateY(14px); letter-spacing: 0.16em; } }
+        .name { transition: opacity 1.8s ease 0.8s, transform 1.8s var(--ease) 0.8s, letter-spacing 2.2s var(--ease) 0.8s; }
+        html.pre .name { opacity: 0; transform: translateY(14px); letter-spacing: 0.18em; }
 
         /* ============ 電飾の帯 ============ */
         .ticker {
@@ -391,6 +391,61 @@
         .encore, .finale-btn { font-size: 13px; padding: 12px 22px; border-color: var(--gold); margin: 4px; }
         .foot { position: relative; z-index: 2; padding: 0 16px 18px; text-align: center; color: var(--faint); font-size: 10.5px; }
 
+        /* ============ 開幕の幕: 色の光を浴びたあと、ひだを寄せながら上がる ============ */
+        @property --sc { syntax: '<length>'; inherits: true; initial-value: 0px; }
+        .curtain {
+            position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 40px); height: calc(100lvh + 40px); z-index: 80;
+            cursor: pointer; isolation: isolate; overflow: hidden;
+            background-color: #b0174f;
+            background-image:
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, rgba(0, 0, 0, 0.16) 16px, rgba(255, 255, 255, 0.14) 31px, rgba(0, 0, 0, 0.2) 46px, rgba(0, 0, 0, 0.55) 62px),
+                radial-gradient(90% 60% at 50% 108%, rgba(255, 255, 255, 0.4), transparent 62%),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0.25));
+            -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(50% 100% at 50% 0, #000 98%, transparent 100%);
+            -webkit-mask-size: 100% calc(100% - var(--sc)), calc(100% / 9) var(--sc);
+            -webkit-mask-position: top, 0 100%;
+            -webkit-mask-repeat: no-repeat, repeat-x;
+            mask-image: linear-gradient(#000, #000), radial-gradient(50% 100% at 50% 0, #000 98%, transparent 100%);
+            mask-size: 100% calc(100% - var(--sc)), calc(100% / 9) var(--sc);
+            mask-position: top, 0 100%;
+            mask-repeat: no-repeat, repeat-x;
+            animation: wash 3s linear forwards, gather 2.6s ease-in-out 2.6s forwards, lift 2.4s cubic-bezier(0.65, 0, 0.25, 1) 3.1s forwards;
+        }
+        html:not(.motion) .curtain { display: none; }
+        .curtain > * { position: absolute; inset: 0; pointer-events: none; }
+        .cur-gobo { mix-blend-mode: screen; opacity: 0; animation: gobo 3.2s ease-in-out 0.6s forwards; }
+        .cur-gobo::before, .cur-gobo::after {
+            content: ''; position: absolute; left: 50%; top: 64%;
+            width: 240vmax; height: 20vh; margin-left: -120vmax; margin-top: -10vh;
+            background: radial-gradient(6px 1.5px at 50% 50%, rgba(255, 238, 200, 0.95), transparent) 0 0 / 34px 22px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+            transform: rotate(-33deg); animation: streak 4s linear infinite;
+        }
+        .cur-gobo::after { transform: rotate(33deg); animation-direction: reverse; }
+        .cur-rainbow {
+            background: linear-gradient(90deg, #ff4f8b, #ffb347, #fff176, #69f0ae, #40c4ff, #b388ff, #ff4fb4, #ffb347);
+            mix-blend-mode: color; opacity: 0;
+            animation: rainbow 2.2s ease 3.3s forwards;
+        }
+        .cur-swag {
+            top: auto; height: calc(var(--sc) * 2.4);
+            background:
+                radial-gradient(50% 100% at 50% 0, transparent 50%, rgba(0, 0, 0, 0.45) 95%) 0 100% / calc(100% / 9) var(--sc) repeat-x;
+        }
+        .cur-skip { inset: auto 0 64px; text-align: center; color: rgba(255, 255, 255, 0.55); font-size: 11px; animation: fade-out 0.6s ease 2.8s forwards; }
+        .curtain.gone { animation: lift 0.9s cubic-bezier(0.65, 0, 0.25, 1) forwards; --sc: 80px; background-color: #e0901e; }
+        @keyframes wash {
+            0% { background-color: #b0174f; } 16% { background-color: #1d7a3a; } 32% { background-color: #3a1fb0; }
+            50% { background-color: #d8632a; } 66% { background-color: #6a2cc8; } 82% { background-color: #c2336e; } 100% { background-color: #e0901e; }
+        }
+        @keyframes gather { to { --sc: 90px; } }
+        @keyframes lift { to { transform: translateY(-112%); } }
+        @keyframes gobo { 0% { opacity: 0; } 25%, 70% { opacity: 0.9; } 100% { opacity: 0; } }
+        @keyframes streak { to { background-position: 340px 0; } }
+        @keyframes rainbow { to { opacity: 0.6; } }
+        @keyframes fade-out { to { opacity: 0; } }
+
         /* 演出を減らす設定 */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
@@ -399,6 +454,13 @@
     </style>
 </head>
 <body>
+    <!-- 開幕の幕 -->
+    <div class="curtain" aria-hidden="true">
+        <div class="cur-gobo"></div>
+        <div class="cur-rainbow"></div>
+        <div class="cur-swag"></div>
+        <p class="cur-skip mono">Click to skip</p>
+    </div>
     <!-- 背景: ハリウッドの夜空と街並み -->
     <div class="world" aria-hidden="true">
         <div class="sky"></div>
@@ -870,7 +932,7 @@
             <div><dt>Backstage</dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
         </dl>
         <button type="button" class="chip encore">↑ ページの先頭へ</button>
-        <button type="button" class="chip finale-btn">✺ フィナーレを打ち上げる</button>
+        <button type="button" class="chip finale-btn">✺ Finale</button>
     </footer>
     <p class="foot mono">&copy; 2026 Issa Shimoda</p>
 
@@ -951,7 +1013,7 @@
             starCv.width = w * D; starCv.height = h * D;
             const g = starCv.getContext('2d');
             g.setTransform(D, 0, 0, D, 0, 0);
-            const n = Math.round(w * h / 2000);
+            const n = Math.round(w * h / 1300);
             const cols = ['#ffffff', '#ffd9f3', '#d2e0ff', '#ffe9c4'];
             for (let i = 0; i < n; i++) {
                 const x = Math.random() * w, y = Math.pow(Math.random(), 1.3) * h * 0.85;
@@ -974,7 +1036,7 @@
         const FX = (() => {
             const cv = $('#fx'), ctx = cv.getContext('2d'), flashEl = $('.flash');
             let W = 0, H = 0, S = 5, flash = 0, last = performance.now(), raf = 0;
-            const P = [], R = [], G = [];
+            const P = [], R = [], G = [], T = [];
             const PAL = [
                 ['#ff4fb4', '#ffd1ef'], ['#62e6ff', '#e4fbff'], ['#ffd27a', '#fff3cf'], ['#b39bff', '#f0eaff'],
                 ['#ff6a5c', '#ffd7cb'], ['#7dffb2', '#e3ffef'], ['#ffffff', '#ffd0ec'], ['#ff4fb4', '#62e6ff']
@@ -1124,8 +1186,20 @@
                 flashAt(cx, cy, '#ff9ad8', 0.9);
             };
 
+            // 瞬く星 (十字の光芒つき)
+            const seedTwinkle = () => {
+                T.length = 0;
+                const n = Math.round(W * H / (W < 700 ? 5200 : 7000));
+                for (let i = 0; i < n; i++) T.push({
+                    x: rand(0, W), y: Math.pow(Math.random(), 1.6) * H * 0.62,
+                    r: rand(0.7, 1.6), sp: rand(0.0012, 0.0035), ph: rand(0, 6.3),
+                    c: pick(['#ffffff', '#ffffff', '#ffe9f7', '#dce6ff', '#fff1d2'])
+                });
+            };
+
             // 漂う光の粒
             const seedGlitter = () => {
+                seedTwinkle();
                 G.length = 0;
                 const n = W < 700 ? 36 : 70;
                 for (let i = 0; i < n; i++) G.push({ x: rand(0, W), y: rand(0, H), vy: rand(0.1, 0.45), vx: rand(-0.12, 0.12), r: rand(0.6, 1.8), ph: rand(0, 6), c: pick(['#ffb3e2', '#ffffff', '#d4b8ff', '#ffe3a3']) });
@@ -1136,6 +1210,19 @@
                 last = now;
                 ctx.clearRect(0, 0, W, H);
                 ctx.globalCompositeOperation = 'lighter';
+
+                for (const t of T) {
+                    const k = Math.pow(0.5 + 0.5 * Math.sin(now * t.sp + t.ph), 3);
+                    ctx.globalAlpha = 0.15 + 0.85 * k;
+                    ctx.fillStyle = t.c;
+                    ctx.beginPath(); ctx.arc(t.x, t.y, t.r * (0.7 + 0.5 * k), 0, Math.PI * 2); ctx.fill();
+                    if (k > 0.45) {
+                        const L = t.r * 7 * k;
+                        ctx.globalAlpha = (k - 0.45) * 1.2;
+                        ctx.strokeStyle = t.c; ctx.lineWidth = 0.7;
+                        ctx.beginPath(); ctx.moveTo(t.x - L, t.y); ctx.lineTo(t.x + L, t.y); ctx.moveTo(t.x, t.y - L); ctx.lineTo(t.x, t.y + L); ctx.stroke();
+                    }
+                }
 
                 for (const g of G) {
                     g.y += g.vy * f; g.x += g.vx * f;
@@ -1222,9 +1309,9 @@
         /* ---------- スクロールに連動する空と街 ---------- */
         const sky = $('.sky'), skyline = $('.skyline');
         const STOPS = [
-            [0, ['#140a3c', '#3d1580', '#d4349e']],
-            [0.5, ['#04031a', '#170b48', '#5e1d9a']],
-            [1, ['#190a42', '#4b1688', '#ff4fae']]
+            [0, ['#05021a', '#2c0f66', '#d4349e']],
+            [0.5, ['#020110', '#120938', '#5e1d9a']],
+            [1, ['#06021c', '#38106e', '#ff4fae']]
         ];
         const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
         const lerpC = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
@@ -1296,13 +1383,24 @@
         }
 
         /* ---------- 開幕: 街並みがせり上がり、ネオンが灯る ---------- */
-        const svg = $('.skyline svg');
+        const svg = $('.skyline svg'), curtain = $('.curtain');
         if (root.classList.contains('pre')) {
-            setTimeout(() => {
-                root.classList.remove('pre');
-                setTimeout(() => svg.classList.add('lit'), 900);
-            }, 150);
+            const timers = [];
+            let opened = false;
+            const open = fast => {
+                if (opened) return;
+                opened = true;
+                timers.forEach(clearTimeout);
+                if (fast) curtain.classList.add('gone');
+                setTimeout(() => root.classList.remove('pre'), fast ? 200 : 0);
+                setTimeout(() => svg.classList.add('lit'), fast ? 1000 : 900);
+                setTimeout(() => curtain.remove(), fast ? 1000 : 2600);
+            };
+            timers.push(setTimeout(() => open(false), 3500));
+            curtain.addEventListener('click', () => open(true));
+            ['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, () => open(true), { once: true, passive: true }));
         } else {
+            curtain.remove();
             svg.classList.add('lit');
         }
 
