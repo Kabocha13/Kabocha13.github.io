@@ -391,60 +391,13 @@
         .encore, .finale-btn { font-size: 13px; padding: 12px 22px; border-color: var(--gold); margin: 4px; }
         .foot { position: relative; z-index: 2; padding: 0 16px 18px; text-align: center; color: var(--faint); font-size: 10.5px; }
 
-        /* ============ 開幕の幕: 色の光を浴びたあと、ひだを寄せながら上がる ============ */
-        @property --sc { syntax: '<length>'; inherits: true; initial-value: 0px; }
-        .curtain {
-            position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 40px); height: calc(100lvh + 40px); z-index: 80;
-            cursor: pointer; isolation: isolate; overflow: hidden;
-            background-color: #b0174f;
-            background-image:
-                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, rgba(0, 0, 0, 0.16) 16px, rgba(255, 255, 255, 0.14) 31px, rgba(0, 0, 0, 0.2) 46px, rgba(0, 0, 0, 0.55) 62px),
-                radial-gradient(90% 60% at 50% 108%, rgba(255, 255, 255, 0.4), transparent 62%),
-                linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0.25));
-            -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(50% 100% at 50% 0, #000 98%, transparent 100%);
-            -webkit-mask-size: 100% calc(100% - var(--sc)), calc(100% / 9) var(--sc);
-            -webkit-mask-position: top, 0 100%;
-            -webkit-mask-repeat: no-repeat, repeat-x;
-            mask-image: linear-gradient(#000, #000), radial-gradient(50% 100% at 50% 0, #000 98%, transparent 100%);
-            mask-size: 100% calc(100% - var(--sc)), calc(100% / 9) var(--sc);
-            mask-position: top, 0 100%;
-            mask-repeat: no-repeat, repeat-x;
-            animation: wash 3s linear forwards, gather 2.6s ease-in-out 2.6s forwards, lift 2.4s cubic-bezier(0.65, 0, 0.25, 1) 3.1s forwards;
-        }
-        html:not(.motion) .curtain { display: none; }
-        .curtain > * { position: absolute; inset: 0; pointer-events: none; }
-        .cur-gobo { mix-blend-mode: screen; opacity: 0; animation: gobo 3.2s ease-in-out 0.6s forwards; }
-        .cur-gobo::before, .cur-gobo::after {
-            content: ''; position: absolute; left: 50%; top: 64%;
-            width: 240vmax; height: 20vh; margin-left: -120vmax; margin-top: -10vh;
-            background: radial-gradient(6px 1.5px at 50% 50%, rgba(255, 238, 200, 0.95), transparent) 0 0 / 34px 22px;
-            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
-            transform: rotate(-33deg); animation: streak 4s linear infinite;
-        }
-        .cur-gobo::after { transform: rotate(33deg); animation-direction: reverse; }
-        .cur-rainbow {
-            background: linear-gradient(90deg, #ff4f8b, #ffb347, #fff176, #69f0ae, #40c4ff, #b388ff, #ff4fb4, #ffb347);
-            mix-blend-mode: color; opacity: 0;
-            animation: rainbow 2.2s ease 3.3s forwards;
-        }
-        .cur-swag {
-            top: auto; height: calc(var(--sc) * 2.4);
-            background:
-                radial-gradient(50% 100% at 50% 0, transparent 50%, rgba(0, 0, 0, 0.45) 95%) 0 100% / calc(100% / 9) var(--sc) repeat-x;
-        }
-        .cur-skip { inset: auto 0 64px; text-align: center; color: rgba(255, 255, 255, 0.55); font-size: 11px; animation: fade-out 0.6s ease 2.8s forwards; }
-        .curtain.gone { animation: lift 0.9s cubic-bezier(0.65, 0, 0.25, 1) forwards; --sc: 80px; background-color: #e0901e; }
-        @keyframes wash {
-            0% { background-color: #b0174f; } 16% { background-color: #1d7a3a; } 32% { background-color: #3a1fb0; }
-            50% { background-color: #d8632a; } 66% { background-color: #6a2cc8; } 82% { background-color: #c2336e; } 100% { background-color: #e0901e; }
-        }
-        @keyframes gather { to { --sc: 90px; } }
-        @keyframes lift { to { transform: translateY(-112%); } }
-        @keyframes gobo { 0% { opacity: 0; } 25%, 70% { opacity: 0.9; } 100% { opacity: 0; } }
-        @keyframes streak { to { background-position: 340px 0; } }
-        @keyframes rainbow { to { opacity: 0.6; } }
-        @keyframes fade-out { to { opacity: 0; } }
+        /* ============ 絞り緞帳 (WebGL で布のひだと照明を描く) ============ */
+        .drape { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80; cursor: pointer; background: #000; }
+        .drape.ready { background: transparent; }
+        html:not(.motion) .drape, html:not(.motion) .drape-skip { display: none; }
+        .drape-skip { position: fixed; left: 0; right: 0; bottom: 28px; z-index: 81; text-align: center; color: rgba(255, 255, 255, 0.5); font-size: 11px; pointer-events: none; transition: opacity 0.6s; }
+        .drape-skip.hide { opacity: 0; }
+        #drapeFinale { position: absolute; inset: 0; width: 100%; height: 100%; }
 
         /* 演出を減らす設定 */
         @media (prefers-reduced-motion: reduce) {
@@ -454,13 +407,9 @@
     </style>
 </head>
 <body>
-    <!-- 開幕の幕 -->
-    <div class="curtain" aria-hidden="true">
-        <div class="cur-gobo"></div>
-        <div class="cur-rainbow"></div>
-        <div class="cur-swag"></div>
-        <p class="cur-skip mono">Click to skip</p>
-    </div>
+    <!-- 開幕の絞り緞帳 -->
+    <canvas class="drape" id="drapeIntro" aria-hidden="true"></canvas>
+    <p class="drape-skip mono" aria-hidden="true">Click to skip</p>
     <!-- 背景: ハリウッドの夜空と街並み -->
     <div class="world" aria-hidden="true">
         <div class="sky"></div>
@@ -470,6 +419,7 @@
         <span class="beam" style="--x: 52%; --c: rgba(140, 170, 255, 0.5); --a1: -24deg; --a2: 18deg; --t: 9s; --dl: -3s; --o: 0.22"></span>
         <span class="beam" style="--x: 84%; --c: rgba(255, 210, 140, 0.5); --a1: 20deg; --a2: -16deg; --t: 11s; --dl: -6s; --o: 0.22"></span>
         <div class="flash"></div>
+        <canvas id="drapeFinale"></canvas>
         <canvas id="fx"></canvas>
         <div class="skyline-rise">
             <div class="skyline">
@@ -1382,26 +1332,208 @@
             });
         }
 
-        /* ---------- 開幕: 街並みがせり上がり、ネオンが灯る ---------- */
-        const svg = $('.skyline svg'), curtain = $('.curtain');
-        if (root.classList.contains('pre')) {
-            const timers = [];
-            let opened = false;
-            const open = fast => {
-                if (opened) return;
-                opened = true;
-                timers.forEach(clearTimeout);
-                if (fast) curtain.classList.add('gone');
-                setTimeout(() => root.classList.remove('pre'), fast ? 200 : 0);
-                setTimeout(() => svg.classList.add('lit'), fast ? 1000 : 900);
-                setTimeout(() => curtain.remove(), fast ? 1000 : 2600);
+        /* ---------- 絞り緞帳 (WebGL) ---------- */
+        const DRAPE_FS = `
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime, uSwags, uLift, uGather, uAlpha, uBands, uGobo, uRainbow, uSpotW, uValance;
+uniform vec3 uWash, uSpot;
+float hash(float n) { return fract(sin(n) * 43758.5453); }
+vec3 hsv(float h, float s, float v) { vec3 k = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); return v * mix(vec3(1.0), k, s); }
+float pleat(float x) { float p = x / 54.0; return sin(p * 6.2832 + 0.7 * sin(p * 1.37)) * 0.72 + 0.28 * sin(p * 13.7 + 1.3); }
+// 布の高さ: 縦のひだ + 寄せ上げで生まれる U 字の房
+vec4 field(vec2 q) {
+    float sx = q.x / uRes.x * uSwags;
+    float u = fract(sx);
+    float arch = pow(sin(3.14159 * u), 0.85);
+    float base = mix(uRes.y * 1.02, -uRes.y * 0.3, uLift);
+    float sag = uGather * uRes.y * 0.1;
+    float bottom = base + sag * arch;
+    float gz = max(uGather * uRes.y * (0.14 + 0.52 * uLift), 1.0);
+    float d = bottom - q.y;
+    float inG = uGather > 0.001 ? 1.0 - clamp(d / gz, 0.0, 1.0) : 0.0;
+    inG = inG * inG * (3.0 - 2.0 * inG);
+    float cx = (floor(sx) + 0.5) / uSwags * uRes.x;
+    float xw = cx + (q.x - cx) * (1.0 + 1.7 * inG);
+    float pv = pleat(xw);
+    float rows = cos(6.2832 * d / (gz / 3.2));
+    float h = pv * (1.0 - 0.3 * inG) + inG * (rows * 0.9 + arch * 2.4);
+    return vec4(h, d, inG, pv);
+}
+float ray(vec2 q, vec2 o, vec2 t, float seed) {
+    vec2 dir = normalize(t - o);
+    vec2 r = q - o;
+    float along = dot(r, dir);
+    float perp = abs(r.x * dir.y - r.y * dir.x);
+    float m = exp(-perp * perp / 30.0) * step(0.0, along);
+    return m * (0.45 + 0.55 * step(0.18, hash(floor(along / 40.0) + seed * 13.1)));
+}
+void main() {
+    vec2 q = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+    float W = uRes.x, H = uRes.y;
+    vec4 f = field(q);
+    float hx = field(q + vec2(1.0, 0.0)).x, hy = field(q + vec2(0.0, 1.0)).x;
+    vec3 n = normalize(vec3(-(hx - f.x) * 7.0, -(hy - f.x) * 7.0, 1.0));
+    float diff = pow(max(dot(n, normalize(vec3(0.0, 0.5, 1.0))), 0.0), 2.2);
+    float d = f.y, inG = f.z;
+    float u = fract(q.x / W * uSwags);
+    float arch = pow(sin(3.14159 * u), 0.85);
+    float rows = cos(6.2832 * d / (max(uGather * H * (0.14 + 0.52 * uLift), 1.0) / 3.2));
+    float ao = mix(1.0, (0.5 + 0.5 * (0.5 + 0.5 * rows)) * (0.55 + 0.45 * arch), inG);
+    float vert = pow(smoothstep(-0.15 * H, 1.05 * H, q.y), 1.4);
+    // 照明: 足元からの色、中央のスポット、虹色の帯、房ごとの虹色
+    vec3 L = uWash * (0.06 + 1.15 * vert);
+    float sp = (q.x - 0.5 * W) / (uSpotW * W);
+    L += uSpot * exp(-sp * sp) * (0.15 + vert);
+    L += uBands * hsv(fract(q.x / W * 1.25 - uTime * 0.05), 0.85, 1.0) * (0.1 + 0.9 * vert) * (0.6 + 0.4 * sin(q.x / W * 12.0 + uTime));
+    float si = floor(q.x / W * uSwags);
+    L += uRainbow * hsv(fract(si / uSwags * 0.9 + 0.97), 0.8, 1.0) * (0.25 + vert);
+    vec3 alb = vec3(0.86, 0.84, 0.9);
+    vec3 col = alb * L * (0.16 + 1.05 * diff) * ao + L * pow(diff, 22.0) * 0.4;
+    // X 字のムービングライト: 光線がひだの山に当たったところだけ短い線で光る
+    float gb = 0.0;
+    for (int k = 0; k < 4; k++) {
+        float fk = float(k);
+        vec2 o = vec2(-0.06 * W, 1.06 * H);
+        vec2 tg = vec2(W * (0.62 + 0.07 * fk + 0.04 * sin(uTime * 0.7)), H * (0.0 + 0.05 * fk));
+        gb += ray(q, o, tg, fk);
+        gb += ray(q, vec2(1.08 * W, 1.08 * H), vec2(W - tg.x + 0.1 * W * sin(uTime * 0.6), tg.y), fk + 7.0);
+    }
+    float crest = smoothstep(0.5, 0.95, f.w) * (1.0 - inG);
+    col += uGobo * min(gb, 1.5) * crest * vec3(1.0, 0.92, 0.72) * 1.7 * (0.35 + vert);
+    col *= 0.62 + 0.38 * smoothstep(0.0, 0.14 * W, min(q.x, W - q.x));
+    float a = smoothstep(-1.2, 1.2, d);
+    float shadow = (1.0 - a) * 0.55 * exp(min(d, 0.0) / 26.0) * step(0.001, uLift);
+    vec4 outc = vec4(col * a, a + shadow);
+    // 上部の飾り幕
+    float vu = fract(q.x / W * uSwags * 1.6);
+    float vb = H * 0.055 + H * 0.026 * pow(sin(3.14159 * vu), 0.8);
+    if (uValance > 0.0 && q.y < vb) {
+        float vd = vb - q.y;
+        float vs = (0.3 + 0.7 * pow(sin(3.14159 * vu), 0.6)) * (0.62 + 0.38 * cos(6.2832 * vd / (H * 0.02)));
+        vec3 vc = alb * (uWash * 0.22 + uRainbow * 0.08 + vec3(0.035)) * vs;
+        float va = smoothstep(0.0, 1.5, vd) * uValance;
+        outc = vec4(mix(outc.rgb, vc, va), max(outc.a, va));
+    }
+    gl_FragColor = outc * uAlpha;
+}`;
+        const makeDrape = canvas => {
+            const gl = canvas && canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+            if (!gl) return null;
+            const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+            const prog = gl.createProgram();
+            try {
+                gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+                gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, DRAPE_FS));
+                gl.linkProgram(prog);
+                if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+            } catch (e) { console.warn(e); return null; }
+            gl.useProgram(prog);
+            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            const loc = gl.getAttribLocation(prog, 'p');
+            gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+            const U = {};
+            ['uRes', 'uTime', 'uSwags', 'uLift', 'uGather', 'uAlpha', 'uBands', 'uGobo', 'uRainbow', 'uSpotW', 'uValance', 'uWash', 'uSpot'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+            const size = () => {
+                const D = Math.min(devicePixelRatio || 1, 1.5);
+                const w = Math.round(canvas.clientWidth * D), h = Math.round(canvas.clientHeight * D);
+                if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+                gl.viewport(0, 0, w, h);
+                return [w, h, D];
             };
-            timers.push(setTimeout(() => open(false), 3500));
-            curtain.addEventListener('click', () => open(true));
-            ['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, () => open(true), { once: true, passive: true }));
+            return {
+                draw(o) {
+                    const [w, h, D] = size();
+                    gl.uniform2f(U.uRes, w, h);
+                    gl.uniform1f(U.uTime, o.time);
+                    gl.uniform1f(U.uSwags, Math.max(3, Math.round(w / D / 175)));
+                    ['Lift', 'Gather', 'Alpha', 'Bands', 'Gobo', 'Rainbow', 'SpotW', 'Valance'].forEach(k => gl.uniform1f(U['u' + k], o[k.toLowerCase()]));
+                    gl.uniform3fv(U.uWash, o.wash); gl.uniform3fv(U.uSpot, o.spot);
+                    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+                    gl.drawArrays(gl.TRIANGLES, 0, 3);
+                },
+                clear() { size(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+            };
+        };
+        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const mixA = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+        // 照明の段取り (動画の流れ: ピンク → 緑のスポット → 緑 → 青紫 → 琥珀と X 字の光 → 虹色の帯 → 紫 → ピンク → 橙 → 寄せ上げ → 房ごとの虹色)
+        const CUES = [
+            { t: 0.0, wash: [0.02, 0.0, 0.01], spot: [0, 0, 0], spotw: 0.2, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 0.8, wash: [0.95, 0.12, 0.38], spot: [0, 0, 0], spotw: 0.2, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 1.6, wash: [0.85, 0.1, 0.32], spot: [0, 0, 0], spotw: 0.2, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 2.0, wash: [0.04, 0.02, 0.05], spot: [0.3, 1.1, 0.35], spotw: 0.11, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 2.6, wash: [0.22, 0.85, 0.32], spot: [0.15, 0.5, 0.15], spotw: 0.35, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 3.1, wash: [0.28, 0.16, 1.0], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 3.7, wash: [1.0, 0.56, 0.26], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0.9, rainbow: 0 },
+            { t: 4.4, wash: [0.3, 0.25, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0.95, gobo: 1, rainbow: 0 },
+            { t: 5.1, wash: [0.38, 0.14, 0.95], spot: [0, 0, 0], spotw: 0.3, bands: 0.15, gobo: 1, rainbow: 0 },
+            { t: 5.7, wash: [0.98, 0.24, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0.6, rainbow: 0 },
+            { t: 6.3, wash: [1.0, 0.45, 0.12], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 6.9, wash: [1.0, 0.74, 0.22], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 0 },
+            { t: 7.7, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 1 },
+            { t: 99, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 1 }
+        ];
+        const cueAt = t => {
+            let i = 0;
+            while (i < CUES.length - 2 && CUES[i + 1].t <= t) i++;
+            const a = CUES[i], b = CUES[i + 1], k = ease(clamp((t - a.t) / (b.t - a.t)));
+            return { wash: mixA(a.wash, b.wash, k), spot: mixA(a.spot, b.spot, k), spotw: a.spotw + (b.spotw - a.spotw) * k, bands: a.bands + (b.bands - a.bands) * k, gobo: a.gobo + (b.gobo - a.gobo) * k, rainbow: a.rainbow + (b.rainbow - a.rainbow) * k };
+        };
+
+        /* ---------- 開幕: 緞帳が上がり、街並みがせり上がる ---------- */
+        const svg = $('.skyline svg');
+        const introCv = $('#drapeIntro'), skipEl = $('.drape-skip');
+        const showCity = () => { root.classList.remove('pre'); setTimeout(() => svg.classList.add('lit'), 900); };
+        const introDrape = root.classList.contains('pre') ? makeDrape(introCv) : null;
+        if (introDrape) {
+            let tt = 0, last = performance.now(), fast = false, cityShown = false;
+            const skip = () => { if (tt < 6.5) tt = 6.5; fast = true; skipEl.classList.add('hide'); };
+            const tick = now => {
+                tt += Math.min(0.05, (now - last) / 1000) * (fast ? 2.6 : 1);
+                last = now;
+                const c = cueAt(tt);
+                const gather = ease(clamp((tt - 6.2) / 1.5));
+                const lift = ease(clamp((tt - 7.1) / 2.8));
+                const alpha = 1 - clamp((tt - 9.6) / 0.7);
+                introDrape.draw(Object.assign(c, { time: tt, gather, lift, alpha, valance: 1 }));
+                introCv.classList.add('ready');
+                if (tt > 6.4) skipEl.classList.add('hide');
+                if (!cityShown && tt > 7.6) { cityShown = true; showCity(); }
+                if (alpha <= 0) { introCv.remove(); skipEl.remove(); return; }
+                requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+            introCv.addEventListener('click', skip);
+            ['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
         } else {
-            curtain.remove();
-            svg.classList.add('lit');
+            introCv.remove(); skipEl.remove();
+            if (root.classList.contains('pre')) setTimeout(showCity, 100); else svg.classList.add('lit');
+        }
+
+        /* ---------- 終演: 同じ緞帳が房になって下りてくる ---------- */
+        const finaleCv = $('#drapeFinale');
+        const finaleDrape = !reduce ? makeDrape(finaleCv) : null;
+        if (finaleDrape) {
+            const foot = $('#finale');
+            let fp = 0, drawn = false;
+            const track = () => { const r = foot.getBoundingClientRect(); fp = clamp(1 - r.top / innerHeight); };
+            addEventListener('scroll', track, { passive: true }); addEventListener('resize', track); track();
+            const loop = now => {
+                if (fp > 0.002) {
+                    const t = now / 1000, k = ease(fp);
+                    const hue = 0.5 + 0.5 * Math.sin(t * 0.35);
+                    finaleDrape.draw({
+                        time: t, gather: 1, lift: 1 - 0.43 * k, alpha: 1, valance: k,
+                        wash: mixA([2.2, 0.6, 1.3], [2.2, 1.35, 0.55], hue), spot: [0, 0, 0], spotw: 0.3,
+                        bands: 0, gobo: 0, rainbow: 1.6
+                    });
+                    drawn = true;
+                } else if (drawn) { finaleDrape.clear(); drawn = false; }
+                requestAnimationFrame(loop);
+            };
+            requestAnimationFrame(loop);
         }
 
         $('.encore').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
