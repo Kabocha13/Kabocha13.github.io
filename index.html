@@ -68,6 +68,9 @@
         /* ============ 背景の世界 (空・星・サーチライト・花火・街並み) ============ */
         .world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
         .sky { position: absolute; inset: 0; background: linear-gradient(to bottom, #05021a 0%, #2c0f66 52%, #d4349e 100%); }
+        .sky i { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+        .sky-mid { background: linear-gradient(to bottom, #020110 0%, #120938 52%, #5e1d9a 100%); }
+        .sky-end { background: linear-gradient(to bottom, #06021c 0%, #38106e 52%, #ff4fae 100%); }
         .nebula {
             position: absolute; inset: -20%;
             background:
@@ -75,8 +78,7 @@
                 radial-gradient(30% 12% at 22% 24%, rgba(140, 90, 255, 0.2), transparent 70%),
                 radial-gradient(46% 16% at 86% 56%, rgba(80, 180, 255, 0.18), transparent 70%),
                 radial-gradient(30% 10% at 40% 62%, rgba(255, 80, 200, 0.14), transparent 70%);
-            filter: blur(24px);
-            mix-blend-mode: screen;
+            will-change: transform;
             animation: drift 46s linear infinite alternate;
         }
         @keyframes drift { to { transform: translate3d(-6%, 3%, 0) rotate(3deg); } }
@@ -149,11 +151,11 @@
         /* ============ 導火線 (スクロール進捗) ============ */
         .fuse { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none; }
         .fuse i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--prog, 0)); background: linear-gradient(90deg, var(--violet), var(--pink), var(--gold)); }
-        .fuse b {
-            position: absolute; top: -6px; left: calc(var(--prog, 0) * 100%);
-            width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+        .fuse b { position: absolute; top: -6px; left: -7px; width: 14px; height: 14px; transform: translateX(calc(var(--prog, 0) * 100vw)); }
+        .fuse b::before {
+            content: ''; position: absolute; inset: 0; border-radius: 50%;
             background: radial-gradient(circle, #fff 0 18%, var(--gold) 40%, transparent 70%);
-            filter: drop-shadow(0 0 6px var(--gold));
+            box-shadow: 0 0 8px rgba(255, 210, 122, 0.6);
             animation: fizz 0.14s steps(2) infinite;
         }
         @keyframes fizz { 50% { transform: scale(1.35) rotate(40deg); } }
@@ -428,6 +430,14 @@
         .gate-note { margin-top: 18px; color: rgba(255, 255, 255, 0.45); font-size: 12px; letter-spacing: 0.1em; }
         #drapeFinale { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+        /* スマホ: 画面全体の合成や、SVG を描き直す点滅を止めて軽くする */
+        @media (hover: none), (max-width: 900px) {
+            .beam, .flash { mix-blend-mode: normal; }
+            .grain { display: none; }
+            .win.t, .chase circle { animation: none; }
+            .nebula { animation: none; }
+        }
+
         /* 演出を減らす設定 */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
@@ -451,7 +461,7 @@
     <button type="button" class="music" aria-label="音楽を再生" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <!-- 背景: ハリウッドの夜空と街並み -->
     <div class="world" aria-hidden="true">
-        <div class="sky"></div>
+        <div class="sky"><i class="sky-mid"></i><i class="sky-end"></i></div>
         <div class="nebula"></div>
         <canvas id="stars"></canvas>
         <span class="beam" style="--x: 18%; --c: rgba(255, 60, 170, 0.75); --a1: -6deg; --a2: 4deg; --t: 13s; --o: 0.45"></span>
@@ -936,6 +946,7 @@
         const pick = a => a[Math.floor(Math.random() * a.length)];
         const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
         const NS = 'http://www.w3.org/2000/svg';
+        const LITE = matchMedia('(hover: none), (max-width: 900px)').matches;
         const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 
         /* ---------- 街並みの組み立て ---------- */
@@ -1034,7 +1045,7 @@
             const TYPES = ['peony', 'peony', 'chrys', 'willow', 'ring', 'crossette', 'palm', 'strobe', 'double', 'heart'];
 
             const resize = () => {
-                const D = Math.min(devicePixelRatio || 1, 2);
+                const D = Math.min(devicePixelRatio || 1, LITE ? 1.25 : 2);
                 W = innerWidth; H = innerHeight;
                 cv.width = W * D; cv.height = H * D;
                 ctx.setTransform(D, 0, 0, D, 0, 0);
@@ -1196,6 +1207,7 @@
             };
 
             const frame = now => {
+                if (!P.length && !R.length && !flash && now - last < 33) { raf = requestAnimationFrame(frame); return; }
                 const f = Math.min(3, (now - last) / 16.667);
                 last = now;
                 ctx.clearRect(0, 0, W, H);
@@ -1297,24 +1309,16 @@
         /* ---------- 自動の打ち上げ ---------- */
 
         /* ---------- スクロールに連動する空と街 ---------- */
-        const sky = $('.sky'), skyline = $('.skyline');
-        const STOPS = [
-            [0, ['#05021a', '#2c0f66', '#d4349e']],
-            [0.5, ['#020110', '#120938', '#5e1d9a']],
-            [1, ['#06021c', '#38106e', '#ff4fae']]
-        ];
-        const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-        const lerpC = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+        const sky = $('.sky'), skyline = $('.skyline'), fuse = $('.fuse'), skyMid = $('.sky-mid'), skyEnd = $('.sky-end');
         let skyW = 0, skyH = 0, ticking = false;
         const measure = () => { skyW = skyline.offsetWidth; skyH = skyline.offsetHeight; };
         const update = () => {
             ticking = false;
             const max = root.scrollHeight - innerHeight;
             const p = max > 0 ? clamp(scrollY / max) : 0;
-            root.style.setProperty('--prog', p.toFixed(4));
-            const seg = p < 0.5 ? 0 : 1, t = (p - STOPS[seg][0]) / 0.5;
-            const c = STOPS[seg][1].map((col, i) => lerpC(col, STOPS[seg + 1][1][i], t));
-            sky.style.background = `linear-gradient(to bottom, ${c[0]} 0%, ${c[1]} 52%, ${c[2]} 100%)`;
+            fuse.style.setProperty('--prog', p.toFixed(4));
+            skyMid.style.opacity = Math.min(1, p / 0.5).toFixed(3);
+            skyEnd.style.opacity = Math.max(0, (p - 0.5) / 0.5).toFixed(3);
             const sink = clamp((p - 0.02) / 0.07) * (1 - clamp((p - 0.9) / 0.07));
             const pan = skyW > innerWidth ? -(skyW - innerWidth) * p : 0;
             skyline.style.transform = `translate3d(${pan.toFixed(1)}px, ${(sink * skyH * 0.16).toFixed(1)}px, 0)`;
@@ -1336,7 +1340,7 @@
 
         // マウスに合わせて街並みの奥行きを動かす
         if (matchMedia('(pointer: fine)').matches && !reduce) {
-            addEventListener('pointermove', e => root.style.setProperty('--mx', ((e.clientX / innerWidth) - 0.5).toFixed(3)), { passive: true });
+            addEventListener('pointermove', e => skyline.style.setProperty('--mx', ((e.clientX / innerWidth) - 0.5).toFixed(3)), { passive: true });
         }
 
         /* ---------- セクションごとの演出の強さ・ナビ ---------- */
@@ -1490,7 +1494,7 @@ void main() {
             const U = {};
             ['uRes', 'uTime', 'uSwags', 'uLift', 'uGather', 'uAlpha', 'uBands', 'uRainbow', 'uSpotW', 'uValance', 'uWash', 'uSpot'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
             const size = () => {
-                const D = Math.min(devicePixelRatio || 1, 1.5);
+                const D = Math.min(devicePixelRatio || 1, LITE ? 1 : 1.5);
                 const w = Math.round(canvas.clientWidth * D), h = Math.round(canvas.clientHeight * D);
                 if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
                 gl.viewport(0, 0, w, h);
