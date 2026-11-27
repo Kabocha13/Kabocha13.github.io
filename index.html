@@ -130,10 +130,8 @@
         .win.t { animation: twinkle 5s steps(1) infinite; animation-delay: var(--d, 0s); }
         @keyframes twinkle { 0%, 70% { opacity: 0.8; } 71%, 100% { opacity: 0.12; } }
         .neon-letter { fill: #5a2048; transition: fill 0.2s; }
-        .lit .neon-letter { fill: #ff5fc0; filter: url(#neon); animation: flickIn 1.4s steps(1) both; animation-delay: calc(var(--i) * 0.09s); }
-        .lit .neon-letter.buzz { animation: flickIn 1.4s steps(1) both, buzz 7s steps(1) 3s infinite; animation-delay: calc(var(--i) * 0.09s), 3s; }
+        .lit .neon-letter { fill: #ff8ccf; filter: url(#neon); animation: flickIn 1.4s steps(1) both; animation-delay: calc(var(--i) * 0.09s); }
         @keyframes flickIn { 0% { opacity: 0.2; } 20% { opacity: 1; } 28% { opacity: 0.3; } 40% { opacity: 1; } 46% { opacity: 0.4; } 60%, 100% { opacity: 1; } }
-        @keyframes buzz { 0%, 92% { opacity: 1; } 93% { opacity: 0.3; } 95% { opacity: 1; } 96% { opacity: 0.2; } 98%, 100% { opacity: 1; } }
         .hw { fill: #4a3a66; transition: fill 0.5s ease, filter 0.5s ease; transition-delay: calc(0.6s + var(--i) * 0.14s); }
         .lit .hw { fill: #fbf6ff; filter: url(#soft); }
         .bulb-top { fill: #fff; opacity: 0.35; transition: opacity 1s 0.3s; }
@@ -172,7 +170,7 @@
         html.intro .nav { opacity: 0; transform: translateY(-100%); }
         .logo {
             font-family: var(--f-neon); font-size: 24px; line-height: 1; text-decoration: none;
-            color: #ffd0ec; text-shadow: 0 0 6px var(--pink), 0 0 18px var(--pink), 0 0 36px rgba(255, 79, 180, 0.6);
+            color: #ffd9f0; text-shadow: 0 0 4px rgba(255, 79, 180, 0.55), 0 0 14px rgba(255, 79, 180, 0.25);
         }
         .nav ul { display: flex; gap: 4px; list-style: none; padding: 5px; border-radius: 999px; background: rgba(10, 5, 30, 0.55); border: 1px solid var(--line); }
         .nav ul a {
@@ -209,8 +207,13 @@
         html:not(.js) .opening, html.js:not(.motion) .opening { display: none; }
         .opening p { opacity: 0; animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--i) * 0.35s + 0.2s); }
         .opening .mono { color: var(--faint); letter-spacing: 0.42em; }
-        .opening .big { margin: 14px 0; font-family: var(--f-script); font-size: clamp(42px, 8vw, 84px); line-height: 1.1; color: #ffd0ec; text-shadow: 0 0 10px var(--pink), 0 0 34px var(--pink); }
+        .opening .big { margin: 14px 0; font-family: var(--f-script); font-size: clamp(42px, 8vw, 84px); line-height: 1.1; color: #ffd9f0; text-shadow: 0 0 6px rgba(255, 79, 180, 0.5), 0 0 22px rgba(255, 79, 180, 0.22); }
         @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .opening { cursor: pointer; }
+        .begin { margin-top: 44px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+        .begin span { display: inline-block; margin-right: 8px; animation: pulse 1.8s ease-in-out infinite; }
+        .begin small { display: block; margin-top: 8px; font-size: 11px; letter-spacing: 0.3em; color: var(--faint); }
+        @keyframes pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
         .skip { position: fixed; right: 18px; bottom: 18px; z-index: 90; }
         html:not(.intro) .skip { display: none; }
 
@@ -221,14 +224,14 @@
             display: flex; flex-direction: column; align-items: center; text-align: center;
             padding: clamp(104px, 15vh, 160px) 16px calc(var(--sky-h) * 0.8);
         }
-        .kicker { color: var(--gold); text-shadow: 0 0 12px rgba(255, 180, 60, 0.6); }
+        .kicker { color: var(--gold); text-shadow: 0 0 8px rgba(255, 180, 60, 0.3); }
         .name {
             margin: 0.22em 0 0.18em;
             font-family: var(--f-display); font-weight: 400;
             font-size: clamp(54px, 11.5vw, 184px); line-height: 0.98; letter-spacing: 0.02em;
             background: linear-gradient(180deg, #fff 0%, #ffe6f6 42%, #ff9ed6 100%);
             -webkit-background-clip: text; background-clip: text; color: transparent;
-            filter: drop-shadow(0 0 18px rgba(255, 79, 180, 0.55)) drop-shadow(0 6px 30px rgba(123, 77, 255, 0.55));
+            filter: drop-shadow(0 0 10px rgba(255, 79, 180, 0.28)) drop-shadow(0 6px 26px rgba(123, 77, 255, 0.28));
             transition: opacity 1.4s ease;
         }
         .name .w { display: inline-block; }
@@ -241,7 +244,7 @@
             min-width: 128px; padding: 12px 18px 10px; border-radius: 14px;
             background: rgba(12, 5, 34, 0.58); border: 1px solid var(--line-2);
         }
-        .bill strong { display: block; font-family: var(--f-neon); font-weight: 400; font-size: 42px; line-height: 1.1; color: #ffe3a3; text-shadow: 0 0 10px rgba(255, 180, 60, 0.85); }
+        .bill strong { display: block; font-family: var(--f-neon); font-weight: 400; font-size: 42px; line-height: 1.1; color: #ffe7b5; text-shadow: 0 0 6px rgba(255, 180, 60, 0.4); }
         .bill span { font-size: 10.5px; color: var(--faint); }
         .hint { margin-top: 26px; color: var(--faint); font-size: 11px; }
         .hint i { font-style: normal; color: var(--gold); }
@@ -252,7 +255,7 @@
         .ticker {
             position: relative; z-index: 3; overflow: hidden; padding: 16px 0;
             background: #13051f; border-block: 1px solid rgba(255, 210, 122, 0.4);
-            box-shadow: 0 0 70px rgba(255, 79, 180, 0.3);
+            box-shadow: 0 0 50px rgba(255, 79, 180, 0.12);
             transform: rotate(-2deg) scale(1.06);
         }
         .ticker.rev { transform: rotate(1.6deg) scale(1.06); }
@@ -267,8 +270,8 @@
         .ticker-inner { display: flex; width: max-content; padding: 4px 0; }
         .ticker-track { display: flex; animation: tick 34s linear infinite; }
         .rev .ticker-track { animation-direction: reverse; }
-        .ticker span { padding-right: 0.7em; white-space: nowrap; font-family: var(--f-neon); font-size: clamp(26px, 4.6vw, 54px); line-height: 1.3; color: #ffe3a3; text-shadow: 0 0 10px rgba(255, 170, 60, 0.85); }
-        .ticker span em { font-style: normal; color: #ffd0ec; text-shadow: 0 0 10px var(--pink); }
+        .ticker span { padding-right: 0.7em; white-space: nowrap; font-family: var(--f-neon); font-size: clamp(26px, 4.6vw, 54px); line-height: 1.3; color: #ffe3a3; text-shadow: 0 0 6px rgba(255, 170, 60, 0.4); }
+        .ticker span em { font-style: normal; color: #ffd9f0; text-shadow: 0 0 6px rgba(255, 79, 180, 0.5); }
         @keyframes tick { to { transform: translateX(-50%); } }
 
         /* ============ 幕の扉 (各幕のタイトル) ============ */
@@ -277,11 +280,11 @@
             display: grid; place-items: center; text-align: center; padding: 0 16px;
         }
         .act-card-inner { will-change: transform; }
-        .act-no { font-family: var(--f-neon); font-size: clamp(18px, 2.6vw, 30px); letter-spacing: 0.2em; color: #c9f6ff; text-shadow: 0 0 8px var(--cyan), 0 0 24px var(--cyan); }
+        .act-no { font-family: var(--f-neon); font-size: clamp(18px, 2.6vw, 30px); letter-spacing: 0.2em; color: #d4f8ff; text-shadow: 0 0 5px rgba(98, 230, 255, 0.5), 0 0 16px rgba(98, 230, 255, 0.2); }
         .act-title {
             margin: 0.1em 0 0.15em; perspective: 600px;
             font-family: var(--f-display); font-weight: 400; font-size: clamp(60px, 13vw, 210px); line-height: 0.92;
-            color: #fff; text-shadow: 0 0 30px rgba(255, 79, 180, 0.6), 0 0 80px rgba(169, 139, 255, 0.5);
+            color: #fff; text-shadow: 0 0 24px rgba(255, 79, 180, 0.28), 0 0 70px rgba(169, 139, 255, 0.22);
         }
         .act-title.long { font-size: clamp(40px, 10.5vw, 180px); white-space: nowrap; }
         .act-title .ch { display: inline-block; transform-origin: 50% 100%; }
@@ -324,7 +327,7 @@
         .year b {
             display: block; font-family: var(--f-display); font-weight: 400;
             font-size: clamp(120px, 20vw, 290px); line-height: 0.85; color: transparent;
-            -webkit-text-stroke: 2px var(--yc); filter: drop-shadow(0 0 16px var(--yc));
+            -webkit-text-stroke: 1.5px var(--yc); filter: drop-shadow(0 0 5px var(--yc)); opacity: 0.85;
         }
         .year p { color: var(--dim); font-size: 14px; max-width: 26em; white-space: normal; margin-top: 14px; }
         .y23 { --yc: #62e6ff; } .y24 { --yc: #ffd27a; } .y25 { --yc: #ff6cc4; } .y26 { --yc: #b39bff; }
@@ -336,10 +339,10 @@
             box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
             transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s;
         }
-        .card::before { content: ''; position: absolute; left: 22px; right: 22px; top: -1px; height: 2px; border-radius: 2px; background: var(--yc); box-shadow: 0 0 12px var(--yc), 0 0 30px var(--yc); }
-        .card:hover { transform: translateY(-10px) rotate(-0.8deg); border-color: var(--yc); box-shadow: 0 0 0 1px var(--yc), 0 30px 80px -24px var(--yc); }
+        .card::before { content: ''; position: absolute; left: 22px; right: 22px; top: -1px; height: 2px; border-radius: 2px; background: var(--yc); box-shadow: 0 0 8px var(--yc); }
+        .card:hover { transform: translateY(-10px) rotate(-0.8deg); border-color: var(--yc); box-shadow: 0 0 0 1px var(--yc), 0 30px 70px -36px var(--yc); }
         .card-top { display: flex; justify-content: space-between; align-items: baseline; }
-        .card-no { font-family: var(--f-neon); font-size: 46px; line-height: 1; color: var(--yc); text-shadow: 0 0 12px var(--yc); }
+        .card-no { font-family: var(--f-neon); font-size: 46px; line-height: 1; color: var(--yc); text-shadow: 0 0 5px var(--yc); }
         .card-date { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--dim); }
         .card h3 { font-size: 18.5px; font-weight: 700; line-height: 1.55; }
         .card p { font-size: 14px; color: var(--dim); }
@@ -369,7 +372,7 @@
         .marquee {
             position: relative; width: min(920px, 100%); margin: 0 auto 70px; padding: 34px 26px 30px;
             text-align: center; border-radius: 16px; background: #16061f;
-            box-shadow: 0 0 0 4px #3a1532, 0 0 0 9px #0c0310, 0 0 100px rgba(255, 79, 180, 0.4);
+            box-shadow: 0 0 0 4px #3a1532, 0 0 0 9px #0c0310, 0 0 60px rgba(255, 79, 180, 0.16);
         }
         .marquee::before {
             content: ''; position: absolute; inset: 9px; border-radius: 9px; pointer-events: none;
@@ -378,7 +381,7 @@
             animation: mq 0.8s steps(2) infinite;
         }
         @keyframes mq { to { background-position: 20px 0, -20px 100%, 0 -20px, 100% 20px; } }
-        .mq-title { font-family: var(--f-neon); font-weight: 400; font-size: clamp(38px, 8.4vw, 100px); line-height: 1.15; color: #fff; text-shadow: 0 0 8px var(--pink), 0 0 26px var(--pink), 0 0 60px var(--magenta); }
+        .mq-title { font-family: var(--f-neon); font-weight: 400; font-size: clamp(38px, 8.4vw, 100px); line-height: 1.15; color: #fff; text-shadow: 0 0 4px rgba(255, 79, 180, 0.7), 0 0 16px rgba(255, 79, 180, 0.3); }
         .letterboard { display: inline-block; margin-top: 14px; padding: 8px 18px; background: #f6efda; color: #1a0a14; border-radius: 4px; font-family: var(--f-display); font-size: clamp(14px, 2vw, 20px); letter-spacing: 0.14em; box-shadow: inset 0 0 0 2px #d9cfb4; }
         .posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 34px); }
         @media (max-width: 900px) { .posters { grid-template-columns: 1fr; } }
@@ -412,21 +415,11 @@
             align-self: flex-start; margin-top: auto; display: inline-flex; gap: 10px; align-items: center;
             padding: 11px 20px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px;
             background: linear-gradient(90deg, var(--pink), #8b5cff); color: #fff;
-            box-shadow: 0 0 24px rgba(255, 79, 180, 0.5);
+            box-shadow: 0 0 16px rgba(255, 79, 180, 0.22);
             transition: transform 0.3s var(--ease), box-shadow 0.3s;
         }
-        .cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 40px rgba(255, 79, 180, 0.8); }
-        .cta.off { background: transparent; border: 1px dashed var(--line-2); color: var(--faint); box-shadow: none; cursor: default; }
-        .cta.off:hover { transform: none; }
-        .ribbon { position: absolute; top: 18px; right: -40px; z-index: 2; width: 160px; padding: 5px 0; text-align: center; transform: rotate(38deg); background: var(--gold); color: #1a0a14; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.2em; font-weight: 500; box-shadow: 0 0 24px rgba(255, 210, 122, 0.7); }
-        .poster.closed { --pc: rgba(120, 110, 140, 0.25); }
-        .poster.closed .phone img { filter: grayscale(1) brightness(0.55); }
-        .stamp {
-            position: absolute; left: 50%; top: 46%; z-index: 2; transform: translate(-50%, -50%) rotate(-16deg);
-            padding: 6px 12px; border: 3px double #ff7a7a; border-radius: 6px; background: rgba(30, 0, 10, 0.55);
-            color: #ffa0a0; font-weight: 700; font-size: 15px; letter-spacing: 0.12em; white-space: nowrap; text-align: center; line-height: 1.3;
-        }
-        .stamp small { display: block; font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.3em; font-weight: 400; }
+        .cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 24px rgba(255, 79, 180, 0.4); }
+        .ribbon { position: absolute; top: 18px; right: -40px; z-index: 2; width: 160px; padding: 5px 0; text-align: center; transform: rotate(38deg); background: var(--gold); color: #1a0a14; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.2em; font-weight: 500; box-shadow: 0 0 12px rgba(255, 210, 122, 0.3); }
         @media (max-width: 520px) {
             .poster { grid-template-columns: 1fr; }
             .phone { width: 150px; justify-self: center; }
@@ -440,15 +433,13 @@
         }
         .the-end {
             font-family: var(--f-script); font-weight: 400; font-size: clamp(84px, 17vw, 230px); line-height: 1;
-            color: #fff; text-shadow: 0 0 6px #fff, 0 0 20px var(--pink), 0 0 50px var(--pink), 0 0 100px var(--magenta);
-            animation: endflick 7s steps(1) infinite;
+            color: #fff3fa; text-shadow: 0 0 4px rgba(255, 255, 255, 0.6), 0 0 16px rgba(255, 79, 180, 0.5), 0 0 40px rgba(255, 79, 180, 0.22);
         }
-        @keyframes endflick { 0%, 88% { opacity: 1; } 89% { opacity: 0.55; } 90% { opacity: 1; } 92% { opacity: 0.4; } 93%, 100% { opacity: 1; } }
         .roll { display: grid; gap: 16px; margin: 30px 0 34px; }
         .roll dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
         .roll dd { font-size: 17px; }
         .roll a { text-decoration-color: var(--pink); text-underline-offset: 4px; }
-        .encore { font-size: 13px; padding: 12px 22px; border-color: var(--gold); }
+        .encore, .finale-btn { font-size: 13px; padding: 12px 22px; border-color: var(--gold); margin: 4px; }
         .foot { position: relative; z-index: 2; padding: 0 16px 18px; text-align: center; color: var(--faint); font-size: 10.5px; }
 
         /* 演出を減らす設定 */
@@ -464,9 +455,9 @@
         <div class="sky"></div>
         <div class="nebula"></div>
         <canvas id="stars"></canvas>
-        <span class="beam" style="--x: 18%; --c: rgba(255, 60, 170, 0.75); --a1: -6deg; --a2: 4deg; --t: 13s; --o: 0.75"></span>
-        <span class="beam" style="--x: 52%; --c: rgba(140, 170, 255, 0.5); --a1: -24deg; --a2: 18deg; --t: 9s; --dl: -3s; --o: 0.4"></span>
-        <span class="beam" style="--x: 84%; --c: rgba(255, 210, 140, 0.5); --a1: 20deg; --a2: -16deg; --t: 11s; --dl: -6s; --o: 0.4"></span>
+        <span class="beam" style="--x: 18%; --c: rgba(255, 60, 170, 0.75); --a1: -6deg; --a2: 4deg; --t: 13s; --o: 0.45"></span>
+        <span class="beam" style="--x: 52%; --c: rgba(140, 170, 255, 0.5); --a1: -24deg; --a2: 18deg; --t: 9s; --dl: -3s; --o: 0.22"></span>
+        <span class="beam" style="--x: 84%; --c: rgba(255, 210, 140, 0.5); --a1: 20deg; --a2: -16deg; --t: 11s; --dl: -6s; --o: 0.22"></span>
         <div class="flash"></div>
         <canvas id="fx"></canvas>
         <div class="skyline-rise">
@@ -474,8 +465,8 @@
                 <svg viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax meet">
                     <defs>
                         <filter id="neon" x="-100%" y="-100%" width="300%" height="300%">
-                            <feGaussianBlur stdDeviation="2.4" result="b"/>
-                            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            <feGaussianBlur stdDeviation="1.5" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
                         </filter>
                         <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
                             <feGaussianBlur stdDeviation="1.6" result="b"/>
@@ -563,7 +554,7 @@
                             <text class="neon-letter" x="300" y="139" style="--i:1">L</text>
                             <text class="neon-letter" x="300" y="158" style="--i:2">C</text>
                             <text class="neon-letter" x="300" y="173" style="--i:3">A</text>
-                            <text class="neon-letter buzz" x="300" y="188" style="--i:4">P</text>
+                            <text class="neon-letter" x="300" y="188" style="--i:4">P</text>
                             <text class="neon-letter" x="300" y="203" style="--i:5">I</text>
                             <text class="neon-letter" x="300" y="218" style="--i:6">T</text>
                             <text class="neon-letter" x="300" y="233" style="--i:7">A</text>
@@ -598,6 +589,7 @@
             <p class="mono" style="--i:0">Hollywood, California</p>
             <p class="big" style="--i:1">Tonight's Show</p>
             <p class="mono" style="--i:2">9:00 PM &nbsp;·&nbsp; Fireworks over the hills</p>
+            <p class="begin" style="--i:3"><span>✺</span> Click to begin<small>クリックで開演</small></p>
         </div>
     </div>
     <button type="button" class="chip skip">Skip ›</button>
@@ -629,7 +621,7 @@
                 <div class="bill"><strong data-count="15">15</strong><span class="mono">Works on Stage</span></div>
                 <div class="bill"><strong data-count="4">4</strong><span class="mono">Hackathons</span></div>
             </div>
-            <p class="mono hint rv" style="--d:0.45"><i>✺</i> 夜空をクリックすると花火が上がります</p>
+            <p class="mono hint rv" style="--d:0.45"><i>✺</i> 夜空をクリックすると、その場所に花火が上がります</p>
         </section>
 
         <div class="ticker" aria-hidden="true">
@@ -795,7 +787,7 @@
                         <div class="year y26" id="y2026">
                             <p class="mono">Scene IV · 第四景</p>
                             <b>2026</b>
-                            <p>チームのリーダーに。そして4本のiPhoneアプリを公開。</p>
+                            <p>チームのリーダーに。そしてiPhoneアプリを次々と公開。</p>
                         </div>
                         <article class="card y26">
                             <div class="card-top"><span class="card-no">10</span><span class="card-date">2026.03</span></div>
@@ -811,10 +803,16 @@
                             <div class="tags"><span>Hackathon</span><span>Ensemble · 4 · Lead</span></div>
                             <div class="links"><a class="tk" href="https://canva.link/c3ljkolr7qu5sj0" target="_blank" rel="noopener">発表資料</a></div>
                         </article>
+                        <article class="card y26">
+                            <div class="card-top"><span class="card-no">13</span><span class="card-date">2026.08</span></div>
+                            <h3>SelfLanding：操縦シミュレーションゲームアプリ</h3>
+                            <p>飛行機の操縦をシミュレーションできるゲーム。2人プレイにも対応。現在は配信を終了しています。</p>
+                            <div class="tags"><span>iOS App</span><span>Players 1 – 2</span><span>配信終了</span></div>
+                        </article>
                         <div class="card next">
                             <p class="mono">Coming up next</p>
-                            <b>No. 12 — 15</b>
-                            <p>iPhoneアプリ4作品は、第三幕でご覧ください。</p>
+                            <b>No. 12 · 14 · 15</b>
+                            <p>公開中のiPhoneアプリ3作品は、第三幕でご覧ください。</p>
                             <a href="#showing">Now Showing ↓</a>
                         </div>
                     </div>
@@ -841,7 +839,7 @@
             <div class="wrap showing">
                 <div class="marquee" data-rv>
                     <p class="mq-title" aria-hidden="true">Now Showing</p>
-                    <p class="letterboard">ISSA SHIMODA PRESENTS · 4 FEATURES</p>
+                    <p class="letterboard">ISSA SHIMODA PRESENTS · 3 FEATURES</p>
                 </div>
 
                 <div class="posters">
@@ -882,18 +880,6 @@
                             <a class="cta" href="https://apps.apple.com/us/app/%E3%81%93%E3%81%A3%E3%81%8B%E3%82%89%E3%81%BC/id6788215892" target="_blank" rel="noopener">App Store <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
-                    <article class="poster closed" data-rv>
-                        <div class="phone"><div class="scr"><span>SelfLanding</span><img src="images/works/selflanding.jpg" alt="SelfLanding のゲーム画面" loading="lazy" onerror="this.remove()"></div><p class="stamp">配信終了<small>Closed</small></p></div>
-                        <div class="poster-text">
-                            <p class="mono p-no">No. 13 · 2026.08</p>
-                            <p class="p-en">SelfLanding</p>
-                            <h3 class="p-title">SelfLanding</h3>
-                            <p class="p-sub">操縦シミュレーションゲームアプリ</p>
-                            <p class="p-desc">飛行機の操縦をシミュレーションできるゲーム。2人プレイにも対応。</p>
-                            <dl class="p-cred"><div><dt>Platform</dt><dd>iPhone</dd></div><div><dt>Players</dt><dd>1 – 2</dd></div><div><dt>Status</dt><dd>配信終了</dd></div></dl>
-                            <span class="cta off">配信終了</span>
-                        </div>
-                    </article>
                 </div>
             </div>
         </section>
@@ -908,7 +894,8 @@
             <div><dt>Sound</dt><dd><a href="https://otologic.jp" target="_blank" rel="noopener">OtoLogic</a> (CC BY 4.0)</dd></div>
             <div><dt>Backstage</dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
         </dl>
-        <button type="button" class="chip encore">✺ Encore — もう一度はじめから</button>
+        <button type="button" class="chip encore">✺ Encore — 名前の花火をもう一度</button>
+        <button type="button" class="chip finale-btn">✺ フィナーレを打ち上げる</button>
     </footer>
     <p class="foot mono">&copy; 2026 Issa Shimoda</p>
 
@@ -1152,7 +1139,7 @@
                         sphere(x, y, Math.round(rand(100, 140)), s, mix, { tl: 4, crackle: Math.random() < 0.5 });
                 }
                 for (let i = 0; i < 14; i++) spark(x, y, rand(-1.2, 1.2), rand(-1.2, 1.2), { color: '#fff', decay: 0.07, size: 3, tl: 1, grav: 0 });
-                flashAt(x, y, c1, 0.5 * scale);
+                flashAt(x, y, c1, 0.3 * scale);
                 Sound.boom(scale);
             };
 
@@ -1310,15 +1297,6 @@
         })();
 
         /* ---------- 自動の打ち上げ ---------- */
-        let intensity = 0.5, ambientOn = false;
-        const ambient = () => {
-            if (ambientOn && !document.hidden && !reduce) {
-                FX.launch();
-                if (Math.random() < intensity * 0.6) setTimeout(() => FX.launch(), rand(120, 400));
-            }
-            setTimeout(ambient, rand(1100, 2800) / (0.5 + intensity));
-        };
-        ambient();
 
         /* ---------- スクロールに連動する空と街 ---------- */
         const sky = $('.sky'), skyline = $('.skyline');
@@ -1368,17 +1346,11 @@
         const io = new IntersectionObserver(entries => {
             entries.forEach(en => {
                 if (!en.isIntersecting) return;
-                intensity = parseFloat(en.target.dataset.int || 0.5);
                 navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
             });
         }, { rootMargin: '-45% 0px -45% 0px' });
         $$('[data-int]').forEach(s => io.observe(s));
 
-        let finaleFired = false;
-        new IntersectionObserver(es => es.forEach(e => {
-            if (e.isIntersecting && !finaleFired && !root.classList.contains('intro')) { finaleFired = true; FX.finale(); }
-            if (!e.isIntersecting && e.boundingClientRect.top > 0) finaleFired = false;
-        }), { threshold: 0.45 }).observe($('#finale'));
 
         /* ---------- 操作 ---------- */
         const soundBtn = $('.sound-btn');
@@ -1389,10 +1361,11 @@
             $('.sound-label', soundBtn).textContent = Sound.on ? 'Sound On' : 'Sound Off';
         });
         $('.fire-btn').addEventListener('click', () => FX.salvo(5, 0.9, 140));
+        $('.finale-btn').addEventListener('click', () => FX.finale());
         document.addEventListener('pointerdown', e => {
             if (root.classList.contains('intro')) return;
             if (e.button !== 0 || e.target.closest('a, button, .card, .poster, .sheet, .marquee, .wof, .bill, input, label')) return;
-            FX.launch(e.clientX, Math.min(e.clientY, innerHeight - skyH * 0.5), pick(['peony', 'chrys', 'ring', 'heart', 'willow', 'double', 'crossette']));
+            FX.launch(e.clientX, Math.min(e.clientY, innerHeight - skyH * 0.5), pick(['peony', 'chrys', 'ring', 'heart', 'willow', 'double', 'crossette']), undefined, null, 0.2);
         });
         document.addEventListener('keydown', e => {
             if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) FX.salvo(3);
@@ -1450,33 +1423,39 @@
             root.classList.remove('intro', 'pre');
             svg.classList.add('lit');
             h1.classList.add('formed');
-            ambientOn = true;
             countUp();
             setTimeout(() => { measure(); update(); window.ScrollTrigger && ScrollTrigger.refresh(); }, 50);
         };
         if (root.classList.contains('intro')) {
             scrollTo(0, 0);
             const T = (fn, ms) => timers.push(setTimeout(fn, ms));
-            T(() => $('.opening').classList.add('lift'), 1500);
-            T(() => fontsReady.then(() => {
-                if (introDone) return;
-                drawName(() => {
-                    T(() => root.classList.remove('pre'), 150);
-                    T(() => svg.classList.add('lit'), 900);
-                    T(() => h1.classList.add('formed'), 1100);
-                    T(finishIntro, 1800);
-                });
-            }), 1600);
-            T(finishIntro, 9000);
+            let begun = false;
+            const begin = () => {
+                if (begun || introDone) return;
+                begun = true;
+                $('.opening').classList.add('lift');
+                T(() => fontsReady.then(() => {
+                    if (introDone) return;
+                    drawName(() => {
+                        T(() => root.classList.remove('pre'), 150);
+                        T(() => svg.classList.add('lit'), 900);
+                        T(() => h1.classList.add('formed'), 1100);
+                        T(finishIntro, 1800);
+                    });
+                }), 250);
+                T(finishIntro, 6000);
+            };
             $('.skip').addEventListener('click', finishIntro);
-            $('.opening').addEventListener('click', finishIntro);
-            addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finishIntro(); }, { once: true });
+            $('.opening').addEventListener('click', begin);
+            addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); }
+                else if (e.key === 'Escape') finishIntro();
+            });
             addEventListener('wheel', finishIntro, { once: true, passive: true });
             addEventListener('touchmove', finishIntro, { once: true, passive: true });
         } else {
             introDone = true;
             svg.classList.add('lit');
-            ambientOn = !reduce;
         }
 
         // アンコール: 先頭に戻って、名前をもう一度打ち上げる
@@ -1516,7 +1495,6 @@
                 gsap.from($$('.act-no, .act-jp', card), { opacity: 0, y: 30, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 72%', toggleActions: 'play none none reverse' } });
                 gsap.timeline({ scrollTrigger: { trigger: card, start: 'top top', end: '+=100%', scrub: 0.6, pin: true, anticipatePin: 1, refreshPriority: prio(card) } })
                     .to(inner, { scale: 5.5, opacity: 0, ease: 'power2.in' });
-                ScrollTrigger.create({ trigger: card, start: 'top 55%', onEnter: () => FX.salvo(4), onEnterBack: () => FX.salvo(2) });
             });
 
             // 浮かび上がる要素
@@ -1529,11 +1507,6 @@
             // 星のプレートを地面から起こす
             gsap.fromTo('.wof', { rotateX: 64, scale: 0.82 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.wof-stage', start: 'top 95%', end: 'center 55%', scrub: 0.6 } });
 
-            // ポスターが映るたびに打ち上げる
-            $$('.poster').forEach(p => ScrollTrigger.create({
-                trigger: p, start: 'top 70%', once: true,
-                onEnter: () => { const r = p.getBoundingClientRect(); FX.launch(r.left + r.width / 2, rand(innerHeight * 0.1, innerHeight * 0.3), pick(['chrys', 'ring', 'heart', 'double'])); }
-            }));
 
             // 電飾の帯: スクロールの勢いで傾く
             const tickers = $$('.ticker-inner');
@@ -1555,16 +1528,14 @@
                 });
                 $$('.card', track).forEach(card => {
                     gsap.from(card, { rotateY: -40, y: 80, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 100%', end: 'left 70%', scrub: true } });
-                    ScrollTrigger.create({ trigger: card, containerAnimation: tween, start: 'left 60%', onEnter: () => { const r = card.getBoundingClientRect(); FX.launch(r.left + r.width / 2, rand(innerHeight * 0.08, innerHeight * 0.28)); } });
                 });
                 $$('.year b', track).forEach(b => gsap.from(b, { xPercent: 30, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: b, containerAnimation: tween, start: 'left 100%', end: 'left 40%', scrub: true } }));
-                $$('.year', track).forEach(y => ScrollTrigger.create({ trigger: y, containerAnimation: tween, start: 'left 55%', onEnter: () => FX.salvo(3, 0.7) }));
             });
             mm.add('(max-width: 899px)', () => {
                 gsap.set('.reels .card, .reels .year', { y: 50, opacity: 0 });
                 ScrollTrigger.batch('.reels .card, .reels .year', {
                     start: 'top 90%',
-                    onEnter: b => { gsap.to(b, { y: 0, opacity: 1, stagger: 0.1, duration: 1, ease: 'expo.out', overwrite: true }); FX.launch(); }
+                    onEnter: b => gsap.to(b, { y: 0, opacity: 1, stagger: 0.1, duration: 1, ease: 'expo.out', overwrite: true })
                 });
             });
 
