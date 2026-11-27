@@ -12,11 +12,10 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Limelight&family=Monoton&family=Yellowtail&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
     <script>
-        // JSが動く環境だけ演出を有効にする。開幕の打ち上げはページを開くたびに行う
+        // JSが動く環境だけ演出を有効にする。開くと街並みがせり上がる
         document.documentElement.classList.add('js');
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('motion', 'intro', 'pre');
-            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            document.documentElement.classList.add('motion', 'pre');
         }
     </script>
     <!-- スクロール演出用 (読み込めないときは静的な表示に戻す) -->
@@ -57,7 +56,6 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
-        html.intro body { overflow: hidden; }
         a { color: inherit; }
         img { display: block; max-width: 100%; }
         button { font: inherit; color: inherit; }
@@ -85,18 +83,18 @@
         #stars, #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
 
         .beam {
-            --w: min(22vw, 260px);
             position: absolute;
             bottom: calc(var(--sky-h) * 0.15);
             left: var(--x);
-            width: var(--w);
-            margin-left: calc(var(--w) / -2);
+            width: 90vh;
+            margin-left: -45vh;
             height: 150vh;
             transform-origin: 50% 100%;
-            background: linear-gradient(to top, transparent 0%, var(--c) 10%, transparent 78%);
-            clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
-            filter: blur(12px);
+            background: conic-gradient(from -9deg at 50% 100%, transparent 0deg, var(--c) 6deg, var(--c) 12deg, transparent 18deg, transparent 360deg);
+            -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 8%, transparent 80%);
+            mask-image: linear-gradient(to top, transparent 0%, #000 8%, transparent 80%);
             mix-blend-mode: screen;
+            pointer-events: none;
             opacity: 0;
             transition: opacity 1.8s ease;
             animation: sweep var(--t, 11s) ease-in-out infinite alternate;
@@ -163,14 +161,9 @@
         /* ============ ナビ ============ */
         .nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
             padding: 14px clamp(16px, 4vw, 40px);
             transition: transform 0.9s var(--ease), opacity 0.9s;
-        }
-        html.intro .nav { opacity: 0; transform: translateY(-100%); }
-        .logo {
-            font-family: var(--f-neon); font-size: 24px; line-height: 1; text-decoration: none;
-            color: #ffd9f0; text-shadow: 0 0 4px rgba(255, 79, 180, 0.55), 0 0 14px rgba(255, 79, 180, 0.25);
         }
         .nav ul { display: flex; gap: 4px; list-style: none; padding: 5px; border-radius: 999px; background: rgba(10, 5, 30, 0.55); border: 1px solid var(--line); }
         .nav ul a {
@@ -179,7 +172,6 @@
             transition: color 0.3s, background-color 0.3s;
         }
         .nav ul a:hover, .nav ul a.on { color: #fff; background: rgba(255, 79, 180, 0.22); }
-        .tools { display: flex; gap: 8px; }
         .chip {
             display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
             padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(10, 5, 30, 0.6);
@@ -189,27 +181,7 @@
         .chip:hover { border-color: var(--pink); background: rgba(255, 79, 180, 0.18); }
         .chip:active { transform: scale(0.95); }
         @media (max-width: 860px) { .nav ul { display: none; } }
-        @media (max-width: 420px) { .chip .t { display: none; } }
 
-        /* ============ 開幕 ============ */
-        .opening {
-            position: fixed; inset: 0; z-index: 80; background: #000;
-            display: grid; place-items: center; text-align: center; padding: 24px;
-            transition: opacity 1.4s ease, visibility 1.4s;
-        }
-        .opening.lift, html:not(.intro) .opening { opacity: 0; visibility: hidden; }
-        html:not(.js) .opening, html.js:not(.motion) .opening { display: none; }
-        .opening p { opacity: 0; animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--i) * 0.35s + 0.2s); }
-        .opening .mono { color: var(--faint); letter-spacing: 0.42em; }
-        .opening .big { margin: 14px 0; font-family: var(--f-script); font-size: clamp(42px, 8vw, 84px); line-height: 1.1; color: #ffd9f0; text-shadow: 0 0 6px rgba(255, 79, 180, 0.5), 0 0 22px rgba(255, 79, 180, 0.22); }
-        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-        .opening { cursor: pointer; }
-        .begin { margin-top: 44px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
-        .begin span { display: inline-block; margin-right: 8px; animation: pulse 1.8s ease-in-out infinite; }
-        .begin small { display: block; margin-top: 8px; font-size: 11px; letter-spacing: 0.3em; color: var(--faint); }
-        @keyframes pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
-        .skip { position: fixed; right: 18px; bottom: 18px; z-index: 90; }
-        html:not(.intro) .skip { display: none; }
 
         /* ============ 開演 (ヒーロー) ============ */
         main, .finale { position: relative; z-index: 2; }
@@ -221,15 +193,13 @@
         .name {
             margin: 0.22em 0 0.18em;
             font-family: var(--f-display); font-weight: 400;
-            font-size: clamp(54px, 11.5vw, 184px); line-height: 0.98; letter-spacing: 0.02em;
-            background: linear-gradient(180deg, #fff 0%, #ffe6f6 42%, #ff9ed6 100%);
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-            filter: drop-shadow(0 0 10px rgba(255, 79, 180, 0.28)) drop-shadow(0 6px 26px rgba(123, 77, 255, 0.28));
-            transition: opacity 1.4s ease;
+            font-size: clamp(34px, 6vw, 92px); line-height: 1.05; letter-spacing: 0.08em;
+            color: rgba(250, 240, 255, 0.92);
+            text-shadow: 0 0 18px rgba(255, 140, 210, 0.22);
         }
         .name .w { display: inline-block; }
-        @media (max-width: 640px) { .name .w { display: block; } }
-        html.intro .name:not(.formed), .name.reform { opacity: 0; transition-duration: 0.2s; }
+        html.motion .name { animation: nameIn 1.8s var(--ease) 0.7s both; }
+        @keyframes nameIn { from { opacity: 0; transform: translateY(14px); letter-spacing: 0.16em; } }
 
         /* ============ 電飾の帯 ============ */
         .ticker {
@@ -615,19 +585,8 @@
     <div class="grain" aria-hidden="true"></div>
     <div class="fuse" aria-hidden="true"><i></i><b></b></div>
 
-    <!-- 開幕 -->
-    <div class="opening" aria-hidden="true">
-        <div>
-            <p class="mono" style="--i:0">Hollywood, California</p>
-            <p class="big" style="--i:1">Tonight's Show</p>
-            <p class="mono" style="--i:2">9:00 PM &nbsp;·&nbsp; Fireworks over the hills</p>
-            <p class="begin" style="--i:3"><span>✺</span> Click to begin<small>クリックで開演</small></p>
-        </div>
-    </div>
-    <button type="button" class="chip skip">Skip ›</button>
 
     <header class="nav">
-        <a href="#top" class="logo" aria-label="ページの先頭へ">IS</a>
         <nav aria-label="セクション">
             <ul>
                 <li><a href="#star">The Star</a></li>
@@ -636,9 +595,6 @@
                 <li><a href="#finale">Finale</a></li>
             </ul>
         </nav>
-        <div class="tools">
-            <button type="button" class="chip fire-btn" aria-label="花火を打ち上げる">✺ <span class="t">Fire</span></button>
-        </div>
     </header>
 
     <main>
@@ -913,7 +869,7 @@
             <div><dt>Directed, Designed &amp; Programmed by</dt><dd>Issa Shimoda</dd></div>
             <div><dt>Backstage</dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
         </dl>
-        <button type="button" class="chip encore">✺ Encore — 名前の花火をもう一度</button>
+        <button type="button" class="chip encore">↑ ページの先頭へ</button>
         <button type="button" class="chip finale-btn">✺ フィナーレを打ち上げる</button>
     </footer>
     <p class="foot mono">&copy; 2026 Issa Shimoda</p>
@@ -1284,7 +1240,7 @@
             sky.style.background = `linear-gradient(to bottom, ${c[0]} 0%, ${c[1]} 52%, ${c[2]} 100%)`;
             const sink = clamp((p - 0.02) / 0.07) * (1 - clamp((p - 0.9) / 0.07));
             const pan = skyW > innerWidth ? -(skyW - innerWidth) * p : 0;
-            skyline.style.transform = `translate3d(${pan.toFixed(1)}px, ${(sink * skyH * 0.45).toFixed(1)}px, 0)`;
+            skyline.style.transform = `translate3d(${pan.toFixed(1)}px, ${(sink * skyH * 0.16).toFixed(1)}px, 0)`;
         };
         const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
         addEventListener('scroll', onScroll, { passive: true });
@@ -1318,15 +1274,10 @@
 
 
         /* ---------- 操作 ---------- */
-        $('.fire-btn').addEventListener('click', () => FX.salvo(5, 0.9, 140));
         $('.finale-btn').addEventListener('click', () => FX.finale());
         document.addEventListener('pointerdown', e => {
-            if (root.classList.contains('intro')) return;
             if (e.button !== 0 || e.target.closest('a, button, .card, .poster, .sheet, .marquee, .wof, input, label')) return;
             FX.launch(e.clientX, Math.min(e.clientY, innerHeight - skyH * 0.5), pick(['peony', 'chrys', 'ring', 'heart', 'willow', 'double', 'crossette']), undefined, null, 0.2);
-        });
-        document.addEventListener('keydown', e => {
-            if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) FX.salvo(3);
         });
 
         // ポスターを傾ける
@@ -1344,81 +1295,18 @@
             });
         }
 
-        /* ---------- 名前を花火で描く ---------- */
-        const h1 = $('.name');
-        const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1800))]);
-        const nameItems = () => $$('.w', h1).map(span => {
-            const r = span.getBoundingClientRect(), cs = getComputedStyle(span);
-            return { text: span.textContent, font: `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, size: parseFloat(cs.fontSize), ls: cs.letterSpacing, x: r.left - 30, y: r.top - 20, w: r.width + 60, h: r.height + 40 };
-        });
-        const drawName = (onDone) => {
-            const r = h1.getBoundingClientRect();
-            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-            FX.launch(cx, cy, 'none', FX.PAL[6], (x, y) => {
-                FX.textBurst(nameItems(), x, y, 1500);
-                FX.burst(x, y, 'peony', FX.PAL[2], 1.3);
-                onDone && onDone();
-            }, 0.24);
-        };
-
-        /* ---------- 開幕 ---------- */
+        /* ---------- 開幕: 街並みがせり上がり、ネオンが灯る ---------- */
         const svg = $('.skyline svg');
-        const timers = [];
-        let introDone = false;
-        const finishIntro = () => {
-            if (introDone) return;
-            introDone = true;
-            timers.forEach(clearTimeout);
-            $('.opening').classList.add('lift');
-            root.classList.remove('intro', 'pre');
-            svg.classList.add('lit');
-            h1.classList.add('formed');
-            setTimeout(() => { measure(); update(); window.ScrollTrigger && ScrollTrigger.refresh(); }, 50);
-        };
-        if (root.classList.contains('intro')) {
-            scrollTo(0, 0);
-            const T = (fn, ms) => timers.push(setTimeout(fn, ms));
-            let begun = false;
-            const begin = () => {
-                if (begun || introDone) return;
-                begun = true;
-                $('.opening').classList.add('lift');
-                T(() => fontsReady.then(() => {
-                    if (introDone) return;
-                    drawName(() => {
-                        T(() => root.classList.remove('pre'), 150);
-                        T(() => svg.classList.add('lit'), 900);
-                        T(() => h1.classList.add('formed'), 1100);
-                        T(finishIntro, 1800);
-                    });
-                }), 250);
-                T(finishIntro, 6000);
-            };
-            $('.skip').addEventListener('click', finishIntro);
-            $('.opening').addEventListener('click', begin);
-            addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); }
-                else if (e.key === 'Escape') finishIntro();
-            });
-            addEventListener('wheel', finishIntro, { once: true, passive: true });
-            addEventListener('touchmove', finishIntro, { once: true, passive: true });
+        if (root.classList.contains('pre')) {
+            setTimeout(() => {
+                root.classList.remove('pre');
+                setTimeout(() => svg.classList.add('lit'), 900);
+            }, 150);
         } else {
-            introDone = true;
             svg.classList.add('lit');
         }
 
-        // アンコール: 先頭に戻って、名前をもう一度打ち上げる
-        $('.encore').addEventListener('click', () => {
-            scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-            const wait = setInterval(() => {
-                if (scrollY > 4) return;
-                clearInterval(wait);
-                if (reduce) return;
-                h1.classList.add('reform');
-                drawName(() => setTimeout(() => h1.classList.remove('reform'), 1250));
-            }, 100);
-            setTimeout(() => clearInterval(wait), 6000);
-        });
+        $('.encore').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
         /* ---------- GSAP の振り付け ---------- */
         const startGSAP = () => {
