@@ -116,7 +116,7 @@
         .skyline {
             position: absolute; left: 0; bottom: 0;
             height: 100%;
-            width: max(100vw, calc(var(--sky-h) * 4.444));
+            width: max(100vw, calc(var(--sky-h) * 4.444 - 260px));
             will-change: transform;
         }
         .skyline svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -188,12 +188,6 @@
         }
         .chip:hover { border-color: var(--pink); background: rgba(255, 79, 180, 0.18); }
         .chip:active { transform: scale(0.95); }
-        .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 11px; }
-        .eq i { width: 2px; height: 3px; background: currentColor; }
-        .chip.on .eq i { animation: eq 0.8s ease-in-out infinite alternate; }
-        .chip.on .eq i:nth-child(2) { animation-delay: -0.3s; }
-        .chip.on .eq i:nth-child(3) { animation-delay: -0.55s; }
-        @keyframes eq { from { height: 2px; } to { height: 11px; } }
         @media (max-width: 860px) { .nav ul { display: none; } }
         @media (max-width: 420px) { .chip .t { display: none; } }
 
@@ -221,10 +215,9 @@
         main, .finale { position: relative; z-index: 2; }
         .hero {
             min-height: 100vh; min-height: 100svh;
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-            padding: clamp(104px, 15vh, 160px) 16px calc(var(--sky-h) * 0.8);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            padding: 90px 16px calc(var(--sky-h) * 0.75);
         }
-        .kicker { color: var(--gold); text-shadow: 0 0 8px rgba(255, 180, 60, 0.3); }
         .name {
             margin: 0.22em 0 0.18em;
             font-family: var(--f-display); font-weight: 400;
@@ -237,19 +230,6 @@
         .name .w { display: inline-block; }
         @media (max-width: 640px) { .name .w { display: block; } }
         html.intro .name:not(.formed), .name.reform { opacity: 0; transition-duration: 0.2s; }
-        .role { font-size: clamp(14px, 1.7vw, 18px); color: var(--dim); letter-spacing: 0.08em; }
-        .role b { color: #fff; font-weight: 500; }
-        .billing { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-        .bill {
-            min-width: 128px; padding: 12px 18px 10px; border-radius: 14px;
-            background: rgba(12, 5, 34, 0.58); border: 1px solid var(--line-2);
-        }
-        .bill strong { display: block; font-family: var(--f-neon); font-weight: 400; font-size: 42px; line-height: 1.1; color: #ffe7b5; text-shadow: 0 0 6px rgba(255, 180, 60, 0.4); }
-        .bill span { font-size: 10.5px; color: var(--faint); }
-        .hint { margin-top: 26px; color: var(--faint); font-size: 11px; }
-        .hint i { font-style: normal; color: var(--gold); }
-        .hero .rv { transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--d, 0) * 1s); }
-        html.intro .hero .rv { opacity: 0; transform: translateY(24px); }
 
         /* ============ 電飾の帯 ============ */
         .ticker {
@@ -303,7 +283,6 @@
             mix-blend-mode: overlay; animation: shine 5s ease-in-out infinite;
         }
         @keyframes shine { 0%, 40% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-        .wof-cap { margin-top: 16px; text-align: center; color: var(--faint); font-size: 10.5px; }
         .sheet { padding: clamp(24px, 4vw, 44px); border-radius: 22px; background: linear-gradient(160deg, rgba(30, 12, 72, 0.86), rgba(10, 5, 30, 0.9)); border: 1px solid var(--line); }
         .sheet .mono { color: var(--gold); }
         .sheet-name { margin: 6px 0 2px; font-family: var(--f-display); font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; }
@@ -473,6 +452,12 @@
                             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
                         </filter>
                         <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1160"/><stop offset="1" stop-color="#14082f"/></linearGradient>
+                        <linearGradient id="gSpire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a78e8"/><stop offset="1" stop-color="#1e2a86"/></linearGradient>
+                        <linearGradient id="gCastle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3a7e"/><stop offset="1" stop-color="#2a1550"/></linearGradient>
+                        <radialGradient id="gSphere" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#b9b4dc"/><stop offset=".55" stop-color="#5d5592"/><stop offset="1" stop-color="#231c48"/></radialGradient>
+                        <pattern id="geo" width="10" height="17.32" patternUnits="userSpaceOnUse"><path d="M0 0H10M0 8.66H10M0 17.32H10M0 0L5 8.66L10 0M0 17.32L5 8.66L10 17.32" fill="none" stroke="rgba(20,10,50,.55)" stroke-width=".6"/></pattern>
+                        <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a78"/><stop offset="1" stop-color="#0a0420"/></linearGradient>
+                        <linearGradient id="gHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7d9ee"/><stop offset="1" stop-color="#8d90b4"/></linearGradient>
                         <linearGradient id="gHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4fd8"/><stop offset="1" stop-color="#141c66"/></linearGradient>
                         <symbol id="palm" viewBox="0 0 60 130">
                             <path d="M31 130 C 32 100 34 70 29 36" fill="none" stroke="currentColor" stroke-width="3.2"/>
@@ -533,6 +518,26 @@
                             <path d="M944 250 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4 Z"/>
                             <path d="M974 204 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z"/>
                         </g>
+
+                        <!-- 眠れる森の美女の城 (カリフォルニアのディズニー) -->
+                        <g>
+                            <path fill="url(#gCastle)" d="M468 302 V262 H562 V302 Z M498 262 V220 H532 V262 Z M507 222 V192 H523 V222 Z M474 262 V240 H490 V262 Z M540 262 V240 H556 V262 Z"/>
+                            <path fill="url(#gSpire)" d="M505 193 L515 148 L525 193 Z M472 241 L482 212 L492 241 Z M538 241 L548 212 L558 241 Z M495 221 L502 198 L509 221 Z M521 221 L528 198 L535 221 Z"/>
+                            <path class="rim" d="M515 148 L525 193 M482 212 L492 241 M548 212 L558 241"/>
+                            <path d="M515 148 V138 l6 2 -6 2" fill="#ffd27a" stroke="#ffd27a" stroke-width=".8"/>
+                            <g fill="#ffd27a"><circle cx="482" cy="211" r="1.2"/><circle cx="548" cy="211" r="1.2"/><circle cx="502" cy="197" r="1"/><circle cx="528" cy="197" r="1"/></g>
+                            <path d="M507 302 V286 Q515 276 523 286 V302 Z" fill="#140a30"/>
+                            <g class="win"><rect x="513" y="203" width="4" height="7" rx="2"/><rect x="511" y="236" width="8" height="10" rx="4"/><rect x="480" y="248" width="3" height="5"/><rect x="546" y="248" width="3" height="5"/><rect x="502" y="246" width="3" height="5"/><rect x="525" y="246" width="3" height="5"/></g>
+                        </g>
+                        <!-- スペースシップ・アース (エプコット) -->
+                        <g>
+                            <path d="M688 274 L682 302 M712 274 L718 302 M700 280 V302" stroke="#1a0f3a" stroke-width="4"/>
+                            <rect x="672" y="300" width="56" height="4" fill="#1a0f3a"/>
+                            <circle cx="700" cy="248" r="30" fill="url(#gSphere)"/>
+                            <circle cx="700" cy="248" r="30" fill="url(#geo)"/>
+                            <circle cx="700" cy="248" r="30" class="rim"/>
+                            <g fill="#fff"><circle class="win t" cx="690" cy="236" r=".9" style="--d:-1.2s"/><circle class="win t" cx="712" cy="252" r=".9" style="--d:-3s"/><circle class="win t" cx="698" cy="266" r=".9" style="--d:-4.1s"/></g>
+                        </g>
                     </g>
 
                     <!-- 手前: エル・キャピタン劇場・ヤシの木 -->
@@ -562,18 +567,45 @@
                         </g>
                         <path d="M300 92 V80" stroke="#14052a" stroke-width="2"/>
                         <circle class="bulb-top" cx="300" cy="76" r="6"/>
+
+                        <!-- サンフランシスコのケーブルカーと坂道 -->
+                        <path fill="#0a0320" d="M548 360 V334 C590 330 620 318 660 308 C690 300 720 297 760 299 C790 301 812 312 832 326 V360 Z"/>
+                        <path d="M560 333 C600 326 625 316 662 307 C692 300 722 298 758 300" fill="none" stroke="#3a2356" stroke-width="1.2"/>
+                        <g transform="translate(640 309) rotate(-14)">
+                            <path d="M-40 -25 Q0 -33 40 -25 V-23 H-40 Z" fill="#3a1222"/>
+                            <rect x="-36" y="-23" width="72" height="20" rx="2" fill="#7a1e2c"/>
+                            <rect x="-36" y="-11" width="72" height="2.5" fill="#e8d6b0" opacity=".75"/>
+                            <g class="win"><rect x="-31" y="-20" width="7" height="7"/><rect x="-21" y="-20" width="7" height="7"/><rect x="-11" y="-20" width="7" height="7"/><rect x="-1" y="-20" width="7" height="7"/><rect x="9" y="-20" width="7" height="7"/><rect x="19" y="-20" width="7" height="7"/></g>
+                            <rect x="-42" y="-5" width="84" height="3" fill="#2a0c18"/>
+                            <circle cx="-22" cy="-1" r="3.4" fill="#0a0320"/><circle cx="22" cy="-1" r="3.4" fill="#0a0320"/>
+                            <circle cx="-38" cy="-16" r="1.6" fill="#fff2c4" class="bulb-top"/>
+                        </g>
+                        <!-- オベーション・オブ・ザ・シーズ -->
+                        <rect x="1366" y="320" width="940" height="40" fill="url(#gSea)"/>
+                        <g id="shimmer" class="win"></g>
+                        <g>
+                            <path d="M1388 304 H1590 L1580 332 H1404 Q1392 320 1388 304 Z" fill="url(#gHull)"/>
+                            <path d="M1398 324 H1586 L1580 332 H1404 Z" fill="#1c2a6e"/>
+                            <rect x="1404" y="290" width="172" height="14" fill="#c4c7e0"/>
+                            <rect x="1414" y="277" width="154" height="13" fill="#b2b5d2"/>
+                            <rect x="1426" y="266" width="132" height="11" fill="#9fa2c2"/>
+                            <rect x="1452" y="257" width="84" height="9" fill="#8c8fb2"/>
+                            <path d="M1528 257 L1532 240 H1550 L1546 257 Z" fill="#1c2a6e"/>
+                            <path d="M1478 257 V246 M1500 257 V249" stroke="#8c8fb2" stroke-width="1.2"/>
+                            <path d="M1560 266 L1580 232" stroke="#8e93b8" stroke-width="2.6"/>
+                            <ellipse cx="1582" cy="228" rx="6.5" ry="5" fill="#a8ecff" filter="url(#soft)" class="bulb-top"/>
+                            <g id="shipWin" class="win"></g>
+                        </g>
                         <!-- ヤシの木 -->
                         <g color="#07021a">
                             <use href="#palm" x="-160" y="214" width="62" height="134"/>
                             <use href="#palm" x="110" y="232" width="52" height="112"/>
                             <use href="#palm" x="418" y="222" width="58" height="124"/>
-                            <use href="#palm" x="470" y="250" width="44" height="96"/>
-                            <use href="#palm" x="690" y="236" width="52" height="112"/>
+                            <use href="#palm" x="842" y="250" width="44" height="96"/>
                             <use href="#palm" x="1062" y="226" width="58" height="124"/>
                             <use href="#palm" x="1110" y="252" width="42" height="92"/>
-                            <use href="#palm" x="1470" y="226" width="58" height="124"/>
-                            <use href="#palm" x="1560" y="246" width="46" height="100"/>
-                            <use href="#palm" x="1760" y="224" width="60" height="128"/>
+                            <use href="#palm" x="1352" y="232" width="50" height="108"/>
+                            <use href="#palm" x="-60" y="244" width="46" height="100"/>
                         </g>
                     </g>
                 </svg>
@@ -606,22 +638,13 @@
         </nav>
         <div class="tools">
             <button type="button" class="chip fire-btn" aria-label="花火を打ち上げる">✺ <span class="t">Fire</span></button>
-            <button type="button" class="chip sound-btn" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t sound-label">Sound Off</span></button>
         </div>
     </header>
 
     <main>
         <!-- 開演 -->
         <section id="top" class="hero" data-int="0.55">
-            <p class="mono kicker rv" style="--d:0">Live from Hollywood &nbsp;·&nbsp; Season 2026</p>
             <h1 class="name"><span class="w">Issa</span> <span class="w">Shimoda</span></h1>
-            <p class="role rv" style="--d:0.15"><b>iOS App Developer</b> &amp; Student of Intelligent Media Engineering</p>
-            <div class="billing rv" style="--d:0.3">
-                <div class="bill"><strong data-count="3">3</strong><span class="mono">Apps Now Showing</span></div>
-                <div class="bill"><strong data-count="15">15</strong><span class="mono">Works on Stage</span></div>
-                <div class="bill"><strong data-count="4">4</strong><span class="mono">Hackathons</span></div>
-            </div>
-            <p class="mono hint rv" style="--d:0.45"><i>✺</i> 夜空をクリックすると、その場所に花火が上がります</p>
         </section>
 
         <div class="ticker" aria-hidden="true">
@@ -637,7 +660,6 @@
                 <div class="act-card-inner">
                     <p class="act-no">Act I</p>
                     <h2 class="act-title" data-split>The Star</h2>
-                    <p class="act-jp">出演者紹介</p>
                 </div>
             </div>
             <div class="wrap star-body">
@@ -664,10 +686,8 @@
                             <line x1="197" y1="254" x2="203" y2="254" stroke="url(#brass)" stroke-width="2"/>
                         </svg>
                     </div>
-                    <p class="mono wof-cap">Walk of Fame · Category: iPhone Apps</p>
                 </div>
                 <div class="sheet" data-rv>
-                    <p class="mono">Director · Programmer · Designer</p>
                     <p class="sheet-name">Issa Shimoda</p>
                     <p class="sheet-note">企画から設計、開発、App Store での配信まで。ひとりで、ときにはチームで、遊べるものを舞台に上げています。</p>
                     <ul class="credits">
@@ -891,7 +911,6 @@
         <p class="the-end">The End</p>
         <dl class="roll">
             <div><dt>Directed, Designed &amp; Programmed by</dt><dd>Issa Shimoda</dd></div>
-            <div><dt>Sound</dt><dd><a href="https://otologic.jp" target="_blank" rel="noopener">OtoLogic</a> (CC BY 4.0)</dd></div>
             <div><dt>Backstage</dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
         </dl>
         <button type="button" class="chip encore">✺ Encore — 名前の花火をもう一度</button>
@@ -953,6 +972,17 @@
             $('#ecTower').setAttribute('d', lattice(276, 324, 288, 312, 262, 92, 10));
             $('#hwTower').setAttribute('d', lattice(1340, 1364, 1349, 1355, 162, 100, 5));
 
+            // 客船の窓と水面のきらめき
+            const shipWin = $('#shipWin'), shimmer = $('#shimmer');
+            [[1408, 1572, 297], [1418, 1564, 283], [1430, 1554, 271], [1408, 1574, 309], [1412, 1572, 316]].forEach(([a, b, y]) => {
+                for (let wx = a; wx < b; wx += 4.2) if (r() < 0.75) shipWin.appendChild(svgEl('rect', { x: wx.toFixed(1), y, width: 2, height: 2 }));
+            });
+            for (let i = 0; i < 26; i++) {
+                const rect = svgEl('rect', { x: (1396 + r() * 190).toFixed(1), y: (336 + r() * 20).toFixed(1), width: (4 + r() * 12).toFixed(1), height: 1, class: 'win t', opacity: 0.5 });
+                rect.style.setProperty('--d', (-r() * 5).toFixed(2) + 's');
+                shimmer.appendChild(rect);
+            }
+
             // 劇場の電球
             const bulbs = $('#mqBulbs');
             for (let bx = 214; bx <= 386; bx += 7) { bulbs.appendChild(svgEl('circle', { cx: bx, cy: 282, r: 1.5 })); bulbs.appendChild(svgEl('circle', { cx: bx, cy: 310, r: 1.5 })); }
@@ -983,66 +1013,6 @@
                 g.beginPath(); g.arc(x, y, rand(1.8, 3.4), 0, Math.PI * 2); g.stroke();
             }
         };
-
-        /* ---------- 音 (BGM と合成した花火の音) ---------- */
-        const Sound = (() => {
-            let ac = null, noise = null, master = null, on = false;
-            const bgm = new Audio('sounds/bgm.mp3');
-            bgm.loop = true; bgm.volume = 0.3; bgm.preload = 'none';
-            const init = () => {
-                if (ac) return;
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) return;
-                ac = new AC();
-                noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
-                const data = noise.getChannelData(0);
-                for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-                master = ac.createGain(); master.gain.value = 0.5;
-                const comp = ac.createDynamicsCompressor();
-                master.connect(comp).connect(ac.destination);
-            };
-            const env = (t, peak, attack, release) => {
-                const g = ac.createGain();
-                g.gain.setValueAtTime(0.0001, t);
-                g.gain.exponentialRampToValueAtTime(peak, t + attack);
-                g.gain.exponentialRampToValueAtTime(0.0001, t + attack + release);
-                return g;
-            };
-            const boom = (scale = 1) => {
-                if (!on || !ac) return;
-                const t = ac.currentTime + rand(0.08, 0.3);
-                const src = ac.createBufferSource(); src.buffer = noise;
-                const lp = ac.createBiquadFilter(); lp.type = 'lowpass';
-                lp.frequency.setValueAtTime(1600, t); lp.frequency.exponentialRampToValueAtTime(55, t + 1.3);
-                src.connect(lp).connect(env(t, 0.9 * Math.min(1.4, scale) * rand(0.6, 1), 0.01, 1.6)).connect(master);
-                src.start(t, rand(0, 0.4)); src.stop(t + 1.8);
-            };
-            const crackle = (count = 16) => {
-                if (!on || !ac) return;
-                for (let i = 0; i < count; i++) {
-                    const t = ac.currentTime + 0.4 + rand(0, 1.3);
-                    const src = ac.createBufferSource(); src.buffer = noise;
-                    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = rand(2500, 5000);
-                    src.connect(hp).connect(env(t, rand(0.08, 0.22), 0.002, 0.04)).connect(master);
-                    src.start(t, rand(0, 1.5)); src.stop(t + 0.06);
-                }
-            };
-            const whistle = () => {
-                if (!on || !ac) return;
-                const t = ac.currentTime;
-                const src = ac.createBufferSource(); src.buffer = noise;
-                const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 6;
-                bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2400, t + 1);
-                src.connect(bp).connect(env(t, 0.06, 0.2, 0.9)).connect(master);
-                src.start(t, rand(0, 0.8)); src.stop(t + 1.2);
-            };
-            const set = v => {
-                on = v;
-                if (v) { init(); ac && ac.resume(); bgm.play().catch(() => {}); }
-                else bgm.pause();
-            };
-            return { boom, crackle, whistle, set, get on() { return on; } };
-        })();
 
         /* ---------- 花火エンジン ---------- */
         const FX = (() => {
@@ -1094,7 +1064,6 @@
                         break;
                     case 'willow':
                         sphere(x, y, 90, s * 1.15, () => (Math.random() < 0.8 ? '#ffcf70' : '#fff1c4'), { tl: 16, drag: 0.955, grav: 0.022, decay: rand(0.0045, 0.0065), size: 1.5, glitter: true });
-                        Sound.crackle(10);
                         break;
                     case 'ring': {
                         const n = 72, t = rand(0, Math.PI), sq = rand(0.3, 0.6);
@@ -1117,7 +1086,6 @@
                         break;
                     case 'strobe':
                         sphere(x, y, 110, s * 0.85, () => '#ffffff', { flicker: true, decay: rand(0.007, 0.01), size: 1.5, tl: 2 });
-                        Sound.crackle(20);
                         break;
                     case 'double':
                         sphere(x, y, 110, s, () => c1, { tl: 5 });
@@ -1140,7 +1108,6 @@
                 }
                 for (let i = 0; i < 14; i++) spark(x, y, rand(-1.2, 1.2), rand(-1.2, 1.2), { color: '#fff', decay: 0.07, size: 3, tl: 1, grav: 0 });
                 flashAt(x, y, c1, 0.3 * scale);
-                Sound.boom(scale);
             };
 
             const launch = (x, ty, type, pal, onBurst, g = 0.12) => {
@@ -1151,7 +1118,6 @@
                 const frames = -vy / g;
                 const x0 = x + rand(-50, 50);
                 R.push({ x: x0, y: y0, vx: (x - x0) / frames, vy, g, type, pal, onBurst });
-                Sound.whistle();
             };
 
             const salvo = (n = 3, spread = 0.8, delay = 160) => {
@@ -1200,7 +1166,6 @@
                     });
                 });
                 flashAt(cx, cy, '#ff9ad8', 0.9);
-                Sound.boom(1.4); Sound.crackle(24);
             };
 
             // 漂う光の粒
@@ -1353,18 +1318,11 @@
 
 
         /* ---------- 操作 ---------- */
-        const soundBtn = $('.sound-btn');
-        soundBtn.addEventListener('click', () => {
-            Sound.set(!Sound.on);
-            soundBtn.classList.toggle('on', Sound.on);
-            soundBtn.setAttribute('aria-pressed', Sound.on);
-            $('.sound-label', soundBtn).textContent = Sound.on ? 'Sound On' : 'Sound Off';
-        });
         $('.fire-btn').addEventListener('click', () => FX.salvo(5, 0.9, 140));
         $('.finale-btn').addEventListener('click', () => FX.finale());
         document.addEventListener('pointerdown', e => {
             if (root.classList.contains('intro')) return;
-            if (e.button !== 0 || e.target.closest('a, button, .card, .poster, .sheet, .marquee, .wof, .bill, input, label')) return;
+            if (e.button !== 0 || e.target.closest('a, button, .card, .poster, .sheet, .marquee, .wof, input, label')) return;
             FX.launch(e.clientX, Math.min(e.clientY, innerHeight - skyH * 0.5), pick(['peony', 'chrys', 'ring', 'heart', 'willow', 'double', 'crossette']), undefined, null, 0.2);
         });
         document.addEventListener('keydown', e => {
@@ -1403,14 +1361,6 @@
             }, 0.24);
         };
 
-        const countUp = () => {
-            $$('[data-count]').forEach(el => {
-                const to = +el.dataset.count, t0 = performance.now();
-                const step = now => { const k = clamp((now - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-                requestAnimationFrame(step);
-            });
-        };
-
         /* ---------- 開幕 ---------- */
         const svg = $('.skyline svg');
         const timers = [];
@@ -1423,7 +1373,6 @@
             root.classList.remove('intro', 'pre');
             svg.classList.add('lit');
             h1.classList.add('formed');
-            countUp();
             setTimeout(() => { measure(); update(); window.ScrollTrigger && ScrollTrigger.refresh(); }, 50);
         };
         if (root.classList.contains('intro')) {
