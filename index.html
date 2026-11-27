@@ -1376,82 +1376,96 @@
         const DRAPE_FS = `
 precision highp float;
 uniform vec2 uRes;
-uniform float uTime, uSwags, uLift, uGather, uAlpha, uBands, uGobo, uRainbow, uSpotW, uValance;
+uniform float uTime, uSwags, uLift, uGather, uAlpha, uBands, uRainbow, uSpotW, uValance;
 uniform vec3 uWash, uSpot;
-float hash(float n) { return fract(sin(n) * 43758.5453); }
 vec3 hsv(float h, float s, float v) { vec3 k = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); return v * mix(vec3(1.0), k, s); }
 float pleat(float x) { float p = x / 54.0; return sin(p * 6.2832 + 0.7 * sin(p * 1.37)) * 0.72 + 0.28 * sin(p * 13.7 + 1.3); }
-// 布の高さ: 縦のひだ + 寄せ上げで生まれる U 字の房
-vec4 field(vec2 q) {
-    float sx = q.x / uRes.x * uSwags;
-    float u = fract(sx);
-    float arch = pow(sin(3.14159 * u), 0.85);
-    float base = mix(uRes.y * 1.02, -uRes.y * 0.3, uLift);
-    float sag = uGather * uRes.y * 0.1;
-    float bottom = base + sag * arch;
-    float gz = max(uGather * uRes.y * (0.14 + 0.52 * uLift), 1.0);
-    float d = bottom - q.y;
-    float inG = uGather > 0.001 ? 1.0 - clamp(d / gz, 0.0, 1.0) : 0.0;
-    inG = inG * inG * (3.0 - 2.0 * inG);
-    float cx = (floor(sx) + 0.5) / uSwags * uRes.x;
-    float xw = cx + (q.x - cx) * (1.0 + 1.7 * inG);
-    float pv = pleat(xw);
-    float rows = cos(6.2832 * d / (gz / 3.2));
-    float h = pv * (1.0 - 0.3 * inG) + inG * (rows * 0.9 + arch * 2.4);
-    return vec4(h, d, inG, pv);
+float archF(float u) { return pow(sin(3.14159 * u), 0.9); }
+// stage colors: amber center, red/pink, green at the edges; soft-edged pools of light
+vec3 stagePalette(float xn, float t) {
+    float h = abs(xn - 0.5) * 2.0 + 0.04 * sin(t * 0.4);
+    vec3 c = mix(vec3(1.0, 0.56, 0.12), vec3(1.0, 0.24, 0.28), smoothstep(0.08, 0.38, h));
+    c = mix(c, vec3(1.0, 0.22, 0.75), smoothstep(0.32, 0.6, h));
+    c = mix(c, vec3(0.38, 1.0, 0.32), smoothstep(0.58, 0.88, h));
+    return c * (0.8 + 0.2 * sin(xn * 9.0 + t * 0.5));
 }
-float ray(vec2 q, vec2 o, vec2 t, float seed) {
-    vec2 dir = normalize(t - o);
-    vec2 r = q - o;
-    float along = dot(r, dir);
-    float perp = abs(r.x * dir.y - r.y * dir.x);
-    float m = exp(-perp * perp / 30.0) * step(0.0, along);
-    return m * (0.45 + 0.55 * step(0.18, hash(floor(along / 40.0) + seed * 13.1)));
-}
+const int K = 4;
 void main() {
-    vec2 q = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
     float W = uRes.x, H = uRes.y;
-    vec4 f = field(q);
-    float hx = field(q + vec2(1.0, 0.0)).x, hy = field(q + vec2(0.0, 1.0)).x;
-    vec3 n = normalize(vec3(-(hx - f.x) * 7.0, -(hy - f.x) * 7.0, 1.0));
-    float diff = pow(max(dot(n, normalize(vec3(0.0, 0.5, 1.0))), 0.0), 2.2);
-    float d = f.y, inG = f.z;
-    float u = fract(q.x / W * uSwags);
-    float arch = pow(sin(3.14159 * u), 0.85);
-    float rows = cos(6.2832 * d / (max(uGather * H * (0.14 + 0.52 * uLift), 1.0) / 3.2));
-    float ao = mix(1.0, (0.5 + 0.5 * (0.5 + 0.5 * rows)) * (0.55 + 0.45 * arch), inG);
-    float vert = pow(smoothstep(-0.15 * H, 1.05 * H, q.y), 1.4);
-    // 照明: 足元からの色、中央のスポット、虹色の帯、房ごとの虹色
-    vec3 L = uWash * (0.06 + 1.15 * vert);
-    float sp = (q.x - 0.5 * W) / (uSpotW * W);
-    L += uSpot * exp(-sp * sp) * (0.15 + vert);
-    L += uBands * hsv(fract(q.x / W * 1.25 - uTime * 0.05), 0.85, 1.0) * (0.1 + 0.9 * vert) * (0.6 + 0.4 * sin(q.x / W * 12.0 + uTime));
-    float si = floor(q.x / W * uSwags);
-    L += uRainbow * hsv(fract(si / uSwags * 0.9 + 0.97), 0.8, 1.0) * (0.25 + vert);
-    vec3 alb = vec3(0.86, 0.84, 0.9);
-    vec3 col = alb * L * (0.16 + 1.05 * diff) * ao + L * pow(diff, 22.0) * 0.4;
-    // X 字のムービングライト: 光線がひだの山に当たったところだけ短い線で光る
-    float gb = 0.0;
-    for (int k = 0; k < 4; k++) {
-        float fk = float(k);
-        vec2 o = vec2(-0.06 * W, 1.06 * H);
-        vec2 tg = vec2(W * (0.62 + 0.07 * fk + 0.04 * sin(uTime * 0.7)), H * (0.0 + 0.05 * fk));
-        gb += ray(q, o, tg, fk);
-        gb += ray(q, vec2(1.08 * W, 1.08 * H), vec2(W - tg.x + 0.1 * W * sin(uTime * 0.6), tg.y), fk + 7.0);
+    vec2 q = vec2(gl_FragCoord.x, H - gl_FragCoord.y);
+    float xn = q.x / W;
+    float sx = xn * uSwags;
+    float u = fract(sx);
+    float ar = archF(u);
+    float g = uGather;
+    float base0 = mix(H * 1.02, -H * 0.45, uLift);
+    float stepH = H * 0.046;
+    float rowsF = clamp(g * 1.5 + uLift * 2.6, 0.0, float(K)) * step(0.001, g);
+    // swag rows: lower rows are in front and overlap the rows above
+    int layer = -1;
+    float U = 0.0, L = 0.0;
+    float bottomEdge = base0;
+    float u0 = base0;
+    for (int j = 0; j < K; j++) {
+        float a = clamp(rowsF - float(j), 0.0, 1.0);
+        float bj = base0 - float(j) * stepH * g;
+        float Uj = bj + H * 0.026 * a * ar * g;
+        float Lj = bj + H * 0.088 * a * ar * g;
+        if (j == 0) { bottomEdge = max(Lj, base0); u0 = Uj; }
+        if (layer < 0 && a > 0.0 && q.y > Uj && q.y < Lj) { layer = j; U = Uj; L = Lj; }
     }
-    float crest = smoothstep(0.5, 0.95, f.w) * (1.0 - inG);
-    col += uGobo * min(gb, 1.5) * crest * vec3(1.0, 0.92, 0.72) * 1.7 * (0.35 + vert);
-    col *= 0.62 + 0.38 * smoothstep(0.0, 0.14 * W, min(q.x, W - q.x));
-    float a = smoothstep(-1.2, 1.2, d);
-    float shadow = (1.0 - a) * 0.55 * exp(min(d, 0.0) / 26.0) * step(0.001, uLift);
+    // shadow cast upward by rows in front (light comes from below)
+    float shade = 1.0;
+    for (int j = 0; j < K; j++) {
+        if (layer >= 0 && j >= layer) break;
+        float a = clamp(rowsF - float(j), 0.0, 1.0);
+        if (a <= 0.0) break;
+        float bj = base0 - float(j) * stepH * g;
+        float Uj = bj + H * 0.026 * a * ar * g;
+        if (q.y < Uj) shade *= 1.0 - 0.55 * exp(-(Uj - q.y) / (H * 0.016)) * a;
+    }
+    float vert = pow(smoothstep(-0.15 * H, 1.05 * H, q.y), 1.4);
+    vec3 alb = vec3(0.86, 0.84, 0.9);
+    vec3 col;
+    if (layer >= 0) {
+        // inside a swag: lower belly catches the footlights, top and tie points fall into shade
+        float v = (q.y - U) / max(L - U, 1.0);
+        float body = (0.3 + 0.7 * smoothstep(0.0, 0.72, v)) * (1.0 - 0.6 * smoothstep(0.86, 1.0, v));
+        float folds = 0.72 + 0.28 * cos(v * 6.2832 * 2.6 + 1.2 * sin(u * 6.2832) + float(layer));
+        float tie = 0.4 + 0.6 * pow(ar, 0.4);
+        float sheen = exp(-pow((v - 0.68) / 0.1, 2.0)) * 0.45 * ar;
+        float fine = 0.9 + 0.1 * pleat(q.x * 1.6 + float(layer) * 17.0);
+        float lum = body * folds * tie * fine + sheen;
+        vert = max(vert, 0.35) * 1.2;
+        col = alb * lum;
+    } else {
+        // flat curtain above: vertical pleats that converge into the tie points
+        float near = g > 0.001 ? 1.0 - clamp((u0 - q.y) / (H * 0.2), 0.0, 1.0) : 0.0;
+        float h0 = pleat(q.x), hx = pleat(q.x + 1.0);
+        vec3 n = normalize(vec3(-(hx - h0) * 7.0, 0.0, 1.0));
+        float diff = pow(max(dot(n, normalize(vec3(0.0, 0.5, 1.0))), 0.0), 2.2);
+        float bunch = mix(1.0, 0.55 + 0.45 * pow(ar, 0.5), near * g);
+        col = (alb * (0.16 + 1.05 * diff) + vec3(pow(diff, 22.0) * 0.4)) * bunch;
+    }
+    // lighting: soft pools only
+    vec3 Lc = uWash * (0.06 + 1.15 * vert);
+    float sp = (q.x - 0.5 * W) / (uSpotW * W);
+    Lc += uSpot * exp(-sp * sp) * (0.15 + vert);
+    Lc += uBands * hsv(fract(xn * 1.1 - uTime * 0.05), 0.8, 1.0) * (0.1 + 0.9 * vert) * (0.6 + 0.4 * sin(xn * 10.0 + uTime));
+    Lc += uRainbow * stagePalette(xn, uTime) * (0.2 + vert);
+    col *= Lc * shade;
+    col *= 0.6 + 0.4 * smoothstep(0.0, 0.14 * W, min(q.x, W - q.x));
+    float a = smoothstep(-1.2, 1.2, bottomEdge - q.y);
+    float dEdge = bottomEdge - q.y;
+    float shadow = (1.0 - a) * 0.5 * exp(min(dEdge, 0.0) / 26.0) * step(0.001, uLift);
     vec4 outc = vec4(col * a, a + shadow);
-    // 上部の飾り幕
-    float vu = fract(q.x / W * uSwags * 1.6);
+    // top valance
+    float vu = fract(xn * uSwags * 1.6);
     float vb = H * 0.055 + H * 0.026 * pow(sin(3.14159 * vu), 0.8);
     if (uValance > 0.0 && q.y < vb) {
         float vd = vb - q.y;
         float vs = (0.3 + 0.7 * pow(sin(3.14159 * vu), 0.6)) * (0.62 + 0.38 * cos(6.2832 * vd / (H * 0.02)));
-        vec3 vc = alb * (uWash * 0.22 + uRainbow * 0.08 + vec3(0.035)) * vs;
+        vec3 vc = alb * (uWash * 0.22 + uRainbow * stagePalette(xn, uTime) * 0.12 + vec3(0.035)) * vs;
         float va = smoothstep(0.0, 1.5, vd) * uValance;
         outc = vec4(mix(outc.rgb, vc, va), max(outc.a, va));
     }
@@ -1474,7 +1488,7 @@ void main() {
             const loc = gl.getAttribLocation(prog, 'p');
             gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
             const U = {};
-            ['uRes', 'uTime', 'uSwags', 'uLift', 'uGather', 'uAlpha', 'uBands', 'uGobo', 'uRainbow', 'uSpotW', 'uValance', 'uWash', 'uSpot'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+            ['uRes', 'uTime', 'uSwags', 'uLift', 'uGather', 'uAlpha', 'uBands', 'uRainbow', 'uSpotW', 'uValance', 'uWash', 'uSpot'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
             const size = () => {
                 const D = Math.min(devicePixelRatio || 1, 1.5);
                 const w = Math.round(canvas.clientWidth * D), h = Math.round(canvas.clientHeight * D);
@@ -1488,7 +1502,7 @@ void main() {
                     gl.uniform2f(U.uRes, w, h);
                     gl.uniform1f(U.uTime, o.time);
                     gl.uniform1f(U.uSwags, Math.max(3, Math.round(w / D / 175)));
-                    ['Lift', 'Gather', 'Alpha', 'Bands', 'Gobo', 'Rainbow', 'SpotW', 'Valance'].forEach(k => gl.uniform1f(U['u' + k], o[k.toLowerCase()]));
+                    ['Lift', 'Gather', 'Alpha', 'Bands', 'Rainbow', 'SpotW', 'Valance'].forEach(k => gl.uniform1f(U['u' + k], o[k.toLowerCase()]));
                     gl.uniform3fv(U.uWash, o.wash); gl.uniform3fv(U.uSpot, o.spot);
                     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
                     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -1498,28 +1512,28 @@ void main() {
         };
         const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         const mixA = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-        // 照明の段取り (動画の流れ: ピンク → 緑のスポット → 緑 → 青紫 → 琥珀と X 字の光 → 虹色の帯 → 紫 → ピンク → 橙 → 寄せ上げ → 房ごとの虹色)
+        // 照明の段取り (動画の流れ: ピンク → 緑のスポット → 緑 → 青紫 → 琥珀 → 虹色の帯 → 紫 → ピンク → 橙 → 寄せ上げ → 舞台の色)
         const CUES = [
-            { t: 0.0, wash: [0.02, 0.0, 0.01], spot: [0, 0, 0], spotw: 0.2, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 0.8, wash: [0.95, 0.12, 0.38], spot: [0, 0, 0], spotw: 0.2, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 1.6, wash: [0.85, 0.1, 0.32], spot: [0, 0, 0], spotw: 0.2, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 2.0, wash: [0.04, 0.02, 0.05], spot: [0.3, 1.1, 0.35], spotw: 0.11, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 2.6, wash: [0.22, 0.85, 0.32], spot: [0.15, 0.5, 0.15], spotw: 0.35, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 3.1, wash: [0.28, 0.16, 1.0], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 3.7, wash: [1.0, 0.56, 0.26], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0.9, rainbow: 0 },
-            { t: 4.4, wash: [0.3, 0.25, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0.95, gobo: 1, rainbow: 0 },
-            { t: 5.1, wash: [0.38, 0.14, 0.95], spot: [0, 0, 0], spotw: 0.3, bands: 0.15, gobo: 1, rainbow: 0 },
-            { t: 5.7, wash: [0.98, 0.24, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0.6, rainbow: 0 },
-            { t: 6.3, wash: [1.0, 0.45, 0.12], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 6.9, wash: [1.0, 0.74, 0.22], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 0 },
-            { t: 7.7, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 1 },
-            { t: 99, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, gobo: 0, rainbow: 1 }
+            { t: 0.0, wash: [0.02, 0.0, 0.01], spot: [0, 0, 0], spotw: 0.2, bands: 0, rainbow: 0 },
+            { t: 0.8, wash: [0.95, 0.12, 0.38], spot: [0, 0, 0], spotw: 0.2, bands: 0, rainbow: 0 },
+            { t: 1.6, wash: [0.85, 0.1, 0.32], spot: [0, 0, 0], spotw: 0.2, bands: 0, rainbow: 0 },
+            { t: 2.0, wash: [0.04, 0.02, 0.05], spot: [0.3, 1.1, 0.35], spotw: 0.11, bands: 0, rainbow: 0 },
+            { t: 2.6, wash: [0.22, 0.85, 0.32], spot: [0.15, 0.5, 0.15], spotw: 0.35, bands: 0, rainbow: 0 },
+            { t: 3.1, wash: [0.28, 0.16, 1.0], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 3.7, wash: [1.0, 0.56, 0.26], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 4.4, wash: [0.3, 0.25, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0.95, rainbow: 0 },
+            { t: 5.1, wash: [0.38, 0.14, 0.95], spot: [0, 0, 0], spotw: 0.3, bands: 0.15, rainbow: 0 },
+            { t: 5.7, wash: [0.98, 0.24, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 6.3, wash: [1.0, 0.45, 0.12], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 6.9, wash: [1.0, 0.74, 0.22], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 7.7, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 1 },
+            { t: 99, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 1 }
         ];
         const cueAt = t => {
             let i = 0;
             while (i < CUES.length - 2 && CUES[i + 1].t <= t) i++;
             const a = CUES[i], b = CUES[i + 1], k = ease(clamp((t - a.t) / (b.t - a.t)));
-            return { wash: mixA(a.wash, b.wash, k), spot: mixA(a.spot, b.spot, k), spotw: a.spotw + (b.spotw - a.spotw) * k, bands: a.bands + (b.bands - a.bands) * k, gobo: a.gobo + (b.gobo - a.gobo) * k, rainbow: a.rainbow + (b.rainbow - a.rainbow) * k };
+            return { wash: mixA(a.wash, b.wash, k), spot: mixA(a.spot, b.spot, k), spotw: a.spotw + (b.spotw - a.spotw) * k, bands: a.bands + (b.bands - a.bands) * k, rainbow: a.rainbow + (b.rainbow - a.rainbow) * k };
         };
 
         /* ---------- 音楽: Before the Velvet Rises ---------- */
@@ -1631,7 +1645,7 @@ void main() {
                     finaleDrape.draw({
                         time: t, gather: 1, lift: 1 - 0.43 * k, alpha: 1, valance: k,
                         wash: mixA([2.2, 0.6, 1.3], [2.2, 1.35, 0.55], hue), spot: [0, 0, 0], spotw: 0.3,
-                        bands: 0, gobo: 0, rainbow: 1.6
+                        bands: 0, rainbow: 1.6
                     });
                     drawn = true;
                 } else if (drawn) { finaleDrape.clear(); drawn = false; }
@@ -1711,6 +1725,17 @@ void main() {
                 });
             });
 
+            // 念のため: スクロールが止まったとき、画面内なのに隠れたままの要素を表示する
+            const sweep = () => {
+                const sel = innerWidth < 900 ? '[data-rv], .reels .card, .reels .year' : '[data-rv]';
+                $$(sel).forEach(el => {
+                    if (+getComputedStyle(el).opacity > 0.05) return;
+                    const r = el.getBoundingClientRect();
+                    if (r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0) gsap.to(el, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', overwrite: true });
+                });
+            };
+            ScrollTrigger.addEventListener('scrollEnd', sweep);
+            addEventListener('touchend', () => setTimeout(sweep, 400), { passive: true });
             ScrollTrigger.sort();
             ScrollTrigger.refresh();
             addEventListener('load', () => ScrollTrigger.refresh());
