@@ -771,6 +771,13 @@ body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none
 .mv-md:hover { background: rgba(233, 196, 106, .12); }
 .mv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #070b05; border: 1px solid rgba(169, 207, 91, .35); box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 0 6px rgba(169, 207, 91, .08); }
 .mv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.mv-tabs { display: flex; gap: 8px; margin: 0 2px 10px; overflow-x: auto; scrollbar-width: none; }
+.mv-tabs::-webkit-scrollbar { display: none; }
+.mv-tab { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 14px; border-radius: 12px; border: 1px solid rgba(169, 207, 91, .3); background: rgba(10, 16, 8, .55); color: inherit; font: inherit; font-weight: 900; font-size: .9rem; cursor: pointer; }
+.mv-tab small { font-size: .7rem; font-weight: 700; opacity: .72; }
+.mv-tab:hover:not(:disabled) { border-color: rgba(169, 207, 91, .7); }
+.mv-tab.on { background: linear-gradient(135deg, rgba(141, 180, 70, .9), rgba(95, 138, 46, .9)); border-color: #cfe39a; color: #fff; }
+.mv-tab:disabled { opacity: .45; cursor: default; }
 body.on-title #app { padding-top: 22px; }
 .mv-open { display: flex; justify-content: center; margin: 4px 0 18px; }
 body.on-title .title-screen { min-height: 0; }
@@ -790,7 +797,8 @@ body.on-title .title-screen { min-height: 0; }
     </div>
   </header>
   <section id="movieDock" class="movie-dock" hidden aria-label="解説ムービー">
-    <div class="mv-head"><span class="mv-badge">🎬 解説ムービー</span><b>DB × DM の「芯」を約9分で</b><a class="mv-md" href="https://github.com/Kabocha13/Kabocha13.github.io/blob/main/db-dm-summary.md" target="_blank" rel="noopener">📄 まとめ（md）</a></div>
+    <div class="mv-head"><span class="mv-badge">🎬 解説ムービー</span><b id="mvHead">DB × DM の「芯」を約9分で</b><a class="mv-md" href="https://github.com/Kabocha13/Kabocha13.github.io/blob/main/db-dm-summary.md" target="_blank" rel="noopener">📄 まとめ（md）</a></div>
+    <div class="mv-tabs" id="mvTabs" role="tablist" aria-label="ムービーの種類"></div>
     <div class="mv-frame"><iframe id="movieFrame" src="testsite-movie.html" title="解説ムービー：データベースとデータマイニングの要点" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
   </section>
   <main id="app" aria-live="polite"></main>
@@ -5798,19 +5806,41 @@ function bindSubj(rerender) {
   }; });
 }
 /* ---------- 解説ムービー（タイトル画面の上部に表示） ---------- */
+const MOVIES = [
+  { id: "digest", src: "testsite-movie.html", tab: "ダイジェスト", len: "約9分", head: "DB × DM の「芯」を約9分で", title: "解説ムービー：データベースとデータマイニングの要点" },
+  { id: "db", src: "testsite-movie-db.html", tab: "DB完全版", len: "約21分", head: "データベース工学 第8〜12回＋小テスト③④を網羅", title: "完全版ムービー：データベース工学", subj: "db" },
+  { id: "dm", src: "testsite-movie-dm.html", tab: "DM完全版", len: "準備中", head: "データマイニング 第8〜12回＋小テスト③④を網羅", title: "完全版ムービー：データマイニング", subj: "dm", soon: true },
+];
 const MovieDock = {
-  el: null, frame: null, shown: false,
+  el: null, frame: null, shown: false, cur: null,
   init() {
     this.el = document.getElementById("movieDock"); this.frame = document.getElementById("movieFrame");
     if (!this.el) return;
+    const tabs = document.getElementById("mvTabs");
+    if (tabs) {
+      tabs.innerHTML = MOVIES.map((m) => `<button type="button" class="mv-tab" role="tab" data-mv="${m.id}" ${m.soon ? "disabled" : ""}>${esc(m.tab)}<small>${esc(m.len)}</small></button>`).join("");
+      tabs.querySelectorAll("[data-mv]").forEach((b) => { b.onclick = () => { Sound.play("click"); this.pick(b.dataset.mv); }; });
+    }
+    const saved = MOVIES.find((m) => m.id === S.set.mv && !m.soon);
+    this.pick(saved ? saved.id : "digest", true);
     new MutationObserver(() => this.sync()).observe($("#app"), { childList: true });
     window.addEventListener("message", (ev) => {
       if (!this.frame || ev.source !== this.frame.contentWindow) return;
       const d = ev.data || {};
       if (d.type !== "matcha-movie") return;
-      if (d.action === "quiz") { Sound.init(); Sound.music(true); startBattle("mix"); }
+      if (d.action === "quiz") { const m = MOVIES.find((x) => x.id === this.cur); if (m && m.subj && m.subj !== SUB.id) setSubject(m.subj); Sound.init(); Sound.music(true); startBattle("mix"); }
       if (d.action === "play" && S.set.bgm) Sound.music(false); // ムービーの音とBGMが重ならないように
     });
+  },
+  pick(id, first) {
+    const m = MOVIES.find((x) => x.id === id); if (!m || m.soon || (id === this.cur && !first)) return;
+    if (!first && this.frame && this.frame.contentWindow) this.frame.contentWindow.postMessage({ type: "matcha-movie-cmd", cmd: "pause" }, "*");
+    this.cur = id;
+    if (this.frame && !this.frame.src.endsWith(m.src)) this.frame.src = m.src;
+    if (this.frame) this.frame.title = m.title;
+    const h = document.getElementById("mvHead"); if (h) h.textContent = m.head;
+    document.querySelectorAll("#mvTabs [data-mv]").forEach((b) => { const on = b.dataset.mv === id; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    if (!first) { S.set.mv = id; save(); }
   },
   sync() {
     if (!this.el) return;
@@ -5851,7 +5881,7 @@ function hub() {
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
-    <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーで要点を見る（約9分）</button></div>
+    <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーを見る（ダイジェスト／完全版）</button></div>
     <div class="settings glass"><span>1席の問題数</span><div class="seg" id="lenSeg">${[10, 12, 20, 0].map((n) => `<button type="button" data-n="${n}" class="${S.set.len === n ? "on" : ""}">${n || "全部"}</button>`).join("")}</div><span class="sql-note">時間制限なし。苦手・未出題の問題ほど優先して出題されます</span><button class="linkish" type="button" id="resetBtn">記録をリセット</button></div>
     <p class="foot">進捗はこのブラウザの localStorage に保存されます。効果音・BGMはWeb Audioで生成しています。授業資料（第8〜12回）と小テスト③④をもとにした自習用の問題です。</p>
   </section>`;

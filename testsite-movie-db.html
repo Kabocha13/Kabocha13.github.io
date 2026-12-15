@@ -1,0 +1,2465 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f07">
+<title>抹茶RUSH!! 完全版｜データベース工学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Syuku&family=M+PLUS+1+Code:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; height: 100%; background: #050804; }
+body { display: grid; place-items: center; overflow: hidden; font-family: "Zen Maru Gothic", "Hiragino Sans", system-ui, sans-serif; color: #f6f1df; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; touch-action: manipulation; }
+.mv { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; background: #0a0f07; overflow: hidden; user-select: none; -webkit-user-select: none; container-type: inline-size; }
+.mv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mv:fullscreen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; background: #000; }
+.mv:fullscreen canvas { object-fit: contain; }
+
+.cap { position: absolute; left: 50%; bottom: 6.5%; transform: translateX(-50%); width: max-content; max-width: 88%; padding: .28em .75em .32em; border-radius: .45em;
+  background: rgba(6, 10, 4, .72); font-weight: 700; font-size: clamp(11px, 2.45cqw, 30px); line-height: 1.5; text-align: center; letter-spacing: .02em;
+  box-shadow: 0 0 0 1px rgba(243, 236, 210, .08); transition: bottom .25s, opacity .2s; pointer-events: none; }
+.cap:empty, .mv.nocap .cap { opacity: 0; }
+.mv.ui .cap { bottom: 17%; }
+
+.ctrl { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 clamp(8px, 2cqw, 22px) clamp(6px, 1.4cqw, 14px); background: linear-gradient(transparent, rgba(0, 0, 0, .78)); opacity: 0; transition: opacity .25s; }
+.mv.ui .ctrl { opacity: 1; }
+.seek { position: relative; height: clamp(18px, 3cqw, 28px); cursor: pointer; touch-action: none; }
+.rail { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; background: rgba(255, 255, 255, .22); overflow: hidden; transition: height .15s, margin .15s; }
+.seek:hover .rail, .seek.drag .rail { height: 7px; margin-top: -3.5px; }
+.fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #8db446, #e9c46a); }
+.tick { position: absolute; top: 50%; width: 3px; height: 9px; margin: -4.5px 0 0 -1.5px; background: rgba(6, 10, 4, .9); border-radius: 1px; }
+.knob { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #f3ecd2; box-shadow: 0 0 0 3px rgba(169, 207, 91, .5); }
+.tip { position: absolute; bottom: 100%; transform: translateX(-50%); padding: 3px 8px; border-radius: 6px; background: rgba(0, 0, 0, .85); font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; }
+.seek:hover .tip, .seek.drag .tip { opacity: 1; }
+.row { display: flex; align-items: center; gap: clamp(4px, 1.2cqw, 14px); font-size: clamp(11px, 1.6cqw, 15px); }
+.row .b { min-width: clamp(28px, 4.4cqw, 42px); height: clamp(28px, 4.4cqw, 42px); display: grid; place-items: center; border-radius: 10px; font-weight: 900; }
+.row .b:hover { background: rgba(255, 255, 255, .12); }
+.row .b.off { opacity: .45; }
+.row .b svg { width: 60%; height: 60%; fill: currentColor; }
+.row .time { font-variant-numeric: tabular-nums; opacity: .9; white-space: nowrap; }
+.row .chap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; }
+.row .spd { font-size: .9em; padding: 0 6px; }
+.menu { position: absolute; right: clamp(8px, 2cqw, 22px); bottom: clamp(52px, 9cqw, 86px); width: min(320px, 70%); max-height: 70%; overflow: auto; padding: 6px; border-radius: 12px; background: rgba(10, 16, 8, .94); border: 1px solid rgba(243, 236, 210, .14); display: none; }
+.menu.on { display: block; }
+.menu button { display: flex; width: 100%; gap: 10px; padding: 8px 10px; border-radius: 8px; text-align: left; font-size: clamp(12px, 1.7cqw, 15px); }
+.menu button:hover, .menu button.cur { background: rgba(169, 207, 91, .16); }
+.menu button span:first-child { font-variant-numeric: tabular-nums; opacity: .6; min-width: 3.2em; }
+
+.poster { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 50%, rgba(6, 10, 4, .15), rgba(6, 10, 4, .6)); transition: opacity .35s; }
+.poster.hide { opacity: 0; pointer-events: none; }
+.poster .pp { display: grid; justify-items: center; gap: clamp(6px, 1.4cqw, 14px); }
+.poster .disc { width: clamp(64px, 13cqw, 132px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #8db446, #5f8a2e); box-shadow: 0 0 0 6px rgba(169, 207, 91, .18), 0 10px 40px rgba(0, 0, 0, .5); transition: transform .2s; }
+.poster .disc:hover { transform: scale(1.06); }
+.poster .disc svg { width: 42%; height: 42%; margin-left: 8%; fill: #fbf7ea; }
+.poster .lbl { font-weight: 900; font-size: clamp(12px, 2cqw, 20px); text-shadow: 0 2px 8px #000; padding: .45em 1.1em; border-radius: 14px; background: rgba(6, 10, 4, .78); box-shadow: 0 0 0 1px rgba(169, 207, 91, .25); }
+.poster .lbl small { display: block; text-align: center; font-weight: 700; opacity: .75; font-size: .78em; }
+.toast { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgba(0, 0, 0, .7); font-size: clamp(11px, 1.6cqw, 15px); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.toast.on { opacity: 1; }
+.endcard { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); display: none; gap: 10px; }
+.mv.ended .endcard { display: flex; }
+.endcard button { padding: .6em 1.1em; border-radius: 12px; font-weight: 900; font-size: clamp(12px, 1.9cqw, 18px); background: rgba(255, 255, 255, .12); border: 1px solid rgba(243, 236, 210, .25); }
+.endcard button.go { background: linear-gradient(135deg, #8db446, #5f8a2e); border-color: transparent; }
+.credit { position: absolute; right: clamp(6px, 1.2cqw, 14px); top: clamp(4px, 1cqw, 10px); font-size: clamp(8px, 1.05cqw, 11px); opacity: 0; transition: opacity .25s; color: #f3ecd2; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.mv.ui .credit { opacity: .55; pointer-events: auto; }
+.credit a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="mv ui" id="mv" tabindex="0" aria-label="解説ムービー">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="cap" id="cap" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
+  <div class="credit">ナレーション：Open JTalk ＋ HTS Voice “Mei”（© Nagoya Institute of Technology, <a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</div>
+  <div class="endcard"><button type="button" id="again">↺ もう一度</button><button type="button" class="go" id="goQuiz">🍵 問題で確かめる</button></div>
+  <div class="poster" id="poster"><div class="pp"><button class="disc" id="bigPlay" type="button" aria-label="再生"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><div class="lbl" id="posterLbl"></div></div></div>
+  <div class="menu" id="menu" role="menu"></div>
+  <div class="ctrl" id="ctrl">
+    <div class="seek" id="seek" role="slider" aria-label="再生位置" tabindex="0"><div class="rail"><div class="fill" id="fill"></div></div><div class="knob" id="knob"></div><div class="tip" id="tip"></div></div>
+    <div class="row">
+      <button class="b" id="play" type="button" aria-label="再生/一時停止"></button>
+      <button class="b" id="back" type="button" aria-label="10秒戻る"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+      <span class="time" id="time">0:00 / 0:00</span>
+      <span class="chap" id="chapLbl"></span>
+      <button class="b" id="voice" type="button" title="ナレーション（読み上げ）" aria-label="ナレーション">🗣</button>
+      <button class="b" id="snd" type="button" title="BGM・効果音" aria-label="BGM・効果音">🎵</button>
+      <button class="b" id="cc" type="button" title="字幕" aria-label="字幕">字</button>
+      <button class="b spd" id="spd" type="button" title="再生速度">1×</button>
+      <button class="b" id="chaps" type="button" title="チャプター" aria-label="チャプター"><svg viewBox="0 0 24 24"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h14v2H7z"/></svg></button>
+      <button class="b" id="fs" type="button" title="全画面" aria-label="全画面"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+const NARR = {"完全版。データベース工学。":1.909,"第8回から第12回、そして小テストの3と4。試験に出るところを、ぜんぶ扱う。":5.967,"各回の芯をつかみ、深掘りして、最後に小テストで総仕上げ。":4.294,"これを見て覚えれば、試験は怖くない。さあ、始めよう。":3.979,"ステージ1。第8回、正規化。":2.604,"土台の関数従属性から、BCNFと従属性保存まで。":4.027,"まずは土台。関数従属性と候補キーから。":2.984,"主役はこの表。学生と研究室、そして内線番号。":4.087,"学番が決まれば、氏名も研究室も1つに決まる。":3.353,"エックスが決まれば、ワイが1つに決まる。これが関数従属性。エックス矢印ワイ。":5.673,"研究室が決まれば、内線も決まる。研究室から内線への従属だ。":4.678,"でも、氏名から研究室は決まらない。青木さんが2人いるからだ。":4.273,"行を1つに特定できる最小の組が、候補キー。この表では学番。":4.661,"でもこの表、実は危うい。大野研の内線が、2回書かれている。":4.64,"大野研の内線が4330に変わった。1行だけ直すと、矛盾！ 変更異常。":5.872,"井上さんが卒業して行を消すと、安西研の内線まで消える。削除異常。":5.02,"学生のいない新しい研究室は、登録すらできない。挿入異常。":4.586,"原因は、1つの表に、学生と研究室、2種類の情報が混ざっていること。":5.409,"解決策が正規化。混ざった情報を、意味ごとの表に分ける。":4.159,"第1正規形。1つのセルに値は1つ。電話番号が2つなら、行を分ける。":5.51,"第2正規形。キーの一部だけで決まる列を追い出す。部分従属をなくす。":4.74,"成績表のキーは学番と授業コード。でも授業名は、授業コードだけで決まる。だから別の表へ。":6.479,"第3正規形。学番から研究室、研究室から内線、という推移従属をなくす。":5.902,"研究室から内線、の関数従属性を軸に、学生表と研究室表に分ける。":5.488,"分けた表を結合すると、元の表にぴったり戻る。これが無損失分解。":4.82,"変な列で分けると、結合したとき、ありもしない行が湧いてくる。":4.258,"さらに、関数従属性の左辺がすべてスーパーキー、まで進めたのが、ビーシーエヌエフ。":5.787,"良い設計の4原則。充足、非冗長、統合、分離。":4.61,"極端に、全部を1つの表にまとめると？ 1000行の表が3つなら、分ければ3000行。まとめると直積で、10億行。":8.322,"正規化とは、射影による無損失分解で、混ざった情報を意味の単位に分けること。1種類のものを2つに分けても、利益は無い。":8.288,"データベース全体の正規形は、含まれる関係の中で、一番低いレベルだ。":4.908,"関数従属性アルファからベータがあれば、Rは、両辺のR1と、右辺以外のR2に無損失分解できる。結合すれば、元に戻る。":9.165,"答案ではこう書く。FDに基づき、R1はFDの両辺、R2は右辺以外。共通のアルファが、外部キーになる。":7.945,"例。受注明細表で、商品コードから商品名。商品表を切り出す。分解前は推移従属があるので第2正規形。基本情報の過去問だ。":9.923,"第1正規形は、1セル1値。禁止は、多値属性、電話1と電話2のような並置属性、そして入れ子の構造化属性。":8.819,"多値属性が2つあれば、1つずつ展開。3つと2つなら6行。入れ子で子がいない行は、主キーにヌルを入れられないので、空文字列で代用する。":9.705,"第2正規形は部分従属をなくす。部分従属とは、左辺が候補キーの一部で、右辺が非キー属性の関数従属性。":7.858,"主キーが科目番号と学籍番号なら、学籍番号から氏名は部分従属。氏名は別の表へ。候補キーがすべて単一属性なら、1NFで自動的に2NFだ。":11.022,"第3正規形は推移従属をなくす。アルファからベータ、ベータからガンマで、ベータからアルファは決まらないもの。左辺が非キー属性のFDは、必ず推移従属になる。":10.59,"部分従属は推移従属の特殊形。だから3NFなら必ず2NF。ただし、ベータからアルファも成り立つ時や、ガンマがキー属性の時は、推移従属にならない。":10.973,"BCNFは、自明でない関数従属性の左辺が、すべてスーパーキー。3NFより、わずかに強い。":7.089,"その差がキー破壊。主キーがAとBで、CからAが決まる。右辺のAはキー属性なので3NFはオーケー。でも左辺のCはスーパーキーではないので、BCNFではない。":11.116,"例。お客さまと支店から担当の社員が決まり、社員から支店が決まる。これも3NFだがBCNFではない。":7.242,"FD2で、社員と支店、お客さまと社員に分けるとBCNF。ところが、FD1がどの表にも収まらず、消えてしまう。更新のたびに結合してチェックが必要になる。":11.362,"従属性保存とは、どの関数従属性も、両辺がまるごと、分解後のどれかの関係に収まっていること。":7.044,"3NF化でも注意。AからBからCからD、をBからCで先に切ると、CからDが消える。数珠つなぎは、末端から分解する。":9.086,"正規化の手順。候補キーを全部見つけ、自明でないFDを全部見つける。左辺が候補キー以外で右辺が非キーのFDを抜き出し、末端から従属性を保存して分解。終われば3NFだ。":12.385,"3NFでBCNFにならない時は、従属性保存かBCNFかを選ぶ。現場では、3NFまでが普通。":7.338,"クラス階層の表し方は2つ。共通の列と特有の列を結合で作る方法は、差が大きい時向き。1つの表に全部入れる方法は、差が小さい時向きだが、ヌルが増える。":11.728,"ここで確認クイズ。":1.185,"主キーはAとBの組。AからC、AとBからDが決まる。正規形は？ ア、1NFだが2NFではない。イ、2NFだが3NFではない。ウ、3NFだがBCNFではない。エ、BCNF。":14.492,"さあ、どれだろう。":1.152,"正解は、ア。Cが、主キーの一部のAだけで決まる部分従属があるから。複合キーだから、ではない点に注意。":7.65,"ステージ2。第9回、ビュー。":2.14,"分けた表は、使うたびに結合するのが面倒。そこでビュー。":4.005,"セレクト文に名前を付けて、仮想の表として扱う。中身は持たず、定義だけを保存する。":5.971,"ビューへの質問は、定義と合成されて、元の表への質問に変わる。":4.364,"見せたい列だけにすれば、給与のような機密も隠せる。":3.411,"ビューは、セレクト文で定義した仮想的な表。保存されるのは定義だけで、行は参照した時に作られる。普通の表は、基底テーブルと呼ぶ。":9.379,"作り方は3通り。列を絞る射影ビューで給与を隠す。行を絞る選択ビューで書籍売場だけ。結合ビューで部署と社員をつなぐ。結合ビューは非正規形でいい。":10.301,"目的は2つ。必要な部分、見せてよい部分だけを見せること。そして、正規化で分けた表を、利用者が求める形にすること。":8.84,"見た目は普通の表。エスキューライトのドットテーブルズにも出る。ドットスキーマで、クリエイトテーブルかクリエイトビューかを見て区別する。":7.649,"ビューへの質問は、ビュー定義と合成され、基底テーブルへの質問に書き換えて実行される。多段のビューは性能問題になりやすい。":7.956,"ビューは基本、読み取り専用。1行消すと多数消える。追加した行が見えない。結合ビューでは、どちらの表を消すか決まらない。":8.399,"削除の順番。V2がV1を参照していたら、V2を先に消す。表を参照するビューがあると、ドロップテーブルもエラーになる。":8.019,"3層スキーマ。外側の外部スキーマはビューで、アプリが使う。真ん中の概念スキーマはテーブル。内側の内部スキーマは、インデックスやファイルの物理配置。":9.908,"データ独立性こそ、DBMSを使う真の目的。物理データ独立は、インデックスの追加などからアプリを守る。論理データ独立は、概念レベルの変更から守る。変更前の構造をビューで見せればいい。":13.521,"例。レンタルショップに支店が増え、アイテム表に部分従属が生まれた。分解した上で、旧名と同じビューで合計個数を見せれば、旧アプリはそのまま動く。":10.094,"逆に、性能のため、あえて結合した設計にするのが非正規化。ほかの手段を尽くした後の最後の手段で、一旦正規化してから行う。FDのチェックはプログラムで行う。":11.279,"アイディーと名前だけのビューに、アイディーが103以上、という条件で全列を選ぶと？ ア、103以上の社員のアイディーと名前だけ。イ、103以上の社員の給与も含む全列。ウ、ビューにウェアは使えずエラー。エ、全社員のアイディーと名前。":15.729,"正解は、ア。ビューにもウェアは使える。でも、ビューに無い給与の列は出てこない。ビューはデータを複製しないし、複数の表からも作れる。":9.12,"ステージ3。第10回、データベース設計事例。":3.264,"設計は3段階。概念設計でエンティティと関連を見つけ、ER図を描く。論理設計でテーブル、主キー、外部キー。そして正規化。":9.578,"設計は積み重ね。前の工程の結果に基づいて進め、変更が必要なら、その工程まで戻ってやり直す。巨大な表を作ってから正規化するのは無意味だ。":10.458,"価格や日付は、それだけではエンティティにならない。同じものでも、対象の範囲しだいで属性にもエンティティにもなる。Jリーグなら国は選手の属性。ワールドカップなら国はチームそのもの。":11.585,"やり過ぎも禁物。1つのエンティティを列ごとに分けたり、アイディーとメールのような候補キー同士を分けたりしない。左辺が候補キーなら、分解しない。":9.114,"教員が科目を担当し、学生が科目を履修する。":3.366,"教員と学生を直接つなぐ卒論指導は、独立した意味がある。ループになっても問題ない。":5.89,"でも、習っている、は担当と履修から導ける。冗長なのでダメだ。":4.823,"1対多の関連は名前なしでよく、外部キーになる。多対多は名前を付け、中間テーブルになる。":6.305,"音楽教室のレッスン管理。エンティティは、拠点、レッスン、指導者、生徒、保護者。人の3種類は属性が同じで兼任もあるので、サブタイプ化して、人という1つの表にする。":12.65,"拠点の表は、レッスン室が多値なので非正規形。平坦化すると、主キーは拠点IDとレッスン室の組。":6.886,"拠点IDから拠点名は部分従属。拠点とレッスン室に分ける。レッスン室は名前なので人工キーを付ける。候補キーは、レッスン室IDと、拠点IDとレッスン室名の組。これでBCNF。":12.922,"完成したスキーマ。レッスンは拠点IDを持たず、レッスン室IDだけを持つ。拠点はレッスン室からわかるので、両方持つと推移従属で冗長になる。":9.609,"レッスンの候補キーは3つ。曜日と開始時刻に、レッスン室、生徒、指導者のどれかを加えた組。もし指導者が1コースしか担当しない要件なら、指導者IDからコースIDが生まれ、3NFではなくなる。":13.98,"名前は、同名、改名、似た名前があるので主キーに向かない。学籍番号などの既存のIDか、人工キーを使う。":8.044,"注意。人工キーで主キーを1列にしても、部分従属は消えない。部分従属は、候補キーの一部の話だからだ。3NFになるまで分解し、3NFになったらそれ以上は分けない。":12.047,"ヌルは値ではない。イコールヌルは不明扱いで、1行も選ばれない。3値論理だ。イズヌルを使う。":6.633,"保護者の名前を付けた一覧。普通の結合だと、保護者がいない人が消える。左外部結合なら、保護者名がヌルのまま残る。":8.216,"学生と科目に履修、教員と科目に担当がある。学生と教員の関連、習っている、はどうする？ ア、必要。ループは常に必要。イ、冗長なので不要。ウ、多対多なので必ず残す。エ、1対多なので名前なしで残す。":17.161,"正解は、イ。履修と担当から導ける関連は冗長。卒論指導のように、独立した意味がある関連なら残す。":7.966,"ステージ4。第11回、設計の注意、ウェブ、そして高次正規形。":5.218,"関連の多重度の認識間違いは致命的。正規化では直らない。兄弟やいとこは親子から導けるので、関連にしない。":7.676,"正規化するのは、更新時異常を防ぐため。更新しないデータなら別の選択肢もある。電話番号は、先頭のゼロやハイフンがあるので文字列型にする。":9.858,"ウェブの3層構造。ブラウザからウェブサーバへ。動的な処理はAPサーバへ中継し、APサーバがSQLでDBサーバに問い合わせる。":8.414,"高可用性のため、各層を多重化する。全台が動くアクトアクトは、ウェブやAPサーバ向き。DBサーバは、1台だけが動くアクトスタンバイ。待機系へ常に複製する、ホットスタンバイだ。":12.591,"SQLはデータ副言語。親言語のプログラムに埋め込んで使う。HTTPSは、TLSで認証と暗号化。URLは、スキーム、ホスト、ポート、パス、クエリ、フラグメントに分かれる。":13.695,"社員の資格と扶養家族。どちらも多値なので平坦化すると、IDと資格と扶養家族名の、全組み合わせの行ができる。":7.822,"これが多値従属性。アルファが決まると、ベータのグループと、ガンマのグループが、独立に決まる。":6.262,"IDから資格の多値従属性で分けると、IDと資格、IDと扶養家族名の2つ。結合すれば、元の4行に戻る。":8.452,"関数従属性なら多値従属性も成り立つが、逆は成り立たない。多値従属性は、2つへの無損失分解の必要十分条件。関数従属性は十分条件に過ぎない。":11.148,"第4正規形は、自明でない多値従属性の左辺が、すべてスーパーキー。BCNFの定義のFDを、MVDに変えただけ。必要になるのは、ほぼ、複数の多値属性を平坦化した時だけだ。":13.255,"結合従属性は、指定した属性の集まりへの射影が、無損失分解になること。第5正規形は、自明でない結合従属性の、各要素がスーパーキーであること。":10.957,"例。オーケストラ、指揮者、曲。2つには無損失に分けられないのに、3つに分けて全部結合すると元に戻る。これが相互従属性。":9.731,"包含関係。FDはMVDの特殊形、MVDはJDの特殊形。だから5NFなら4NF、4NFならBCNF。そして、候補キーがすべて単一属性なら、3NFで自動的に5NFだ。":14.196,"課題4。製品表に無いP8の注文は、内部結合で消える。ヌルの行も出ない。答えはウ。":6.507,"課題5。2つの表は、非自明FDの左辺がすべてスーパーキーで、他のMVDもJDも無い。2NFから5NFまで全部満たす。":9.083,"5NFの条件は、JDの各要素がスーパーキー、で覚えよう。第12回の解答例では左辺と表現しているが、第11回の定義で覚えるのが安全だ。":9.943,"ステージ5。第12回、トランザクション。":2.743,"みんなで同時に使うとき、何が起きるか。":2.57,"残り3席。エーさんとビーさんが同時に、残席3を読む。":3.952,"エーが2席、ビーが3席を予約。制御しないと、残席はマイナス2。":4.87,"そこでトランザクション。ひとまとまりの処理を、全部やるか、全くやらないか。":4.9,"守るべき4つの性質が、アシッド。原子性、一貫性、独立性、耐久性。":6.401,"エーが排他ロックをかけると、ビーは待つ。読むだけの共有ロック同士なら、同時にオーケー。":5.682,"互いに相手のロックを待ち続けるのが、デッドロック。ディービーエムエスが、片方をロールバックして解決する。":6.592,"トランザクションは、意味のある1まとまりの操作。コミットで確定、ロールバックで取り消し。ロックや書き込みに失敗した時もロールバックする。":8.828,"アシッド。原子性は、全部やるか全くやらないか。一貫性は、前後で矛盾がない。独立性は、他の処理と干渉しない。耐久性は、終わった結果は障害でも消えない。":11.96,"ロックの両立表。読み出し用の共有ロックは、複数が同時にかけられる。更新用の排他ロックは、何とも両立しない。両立するのは、共有と共有だけだ。":10.974,"デッドロックは、DBMSが検知して、一方を失敗させ自動でロールバックする。ロックが外れて、残りが進む。どちらを失敗させるかは、DBMSと設定しだい。":11.323,"障害回復の主役は、ログファイル。更新前と更新後の値を記録したファイルだ。":5.295,"ロールフォワードは、バックアップとログを使い、コミット済みの処理を反映して、障害の直前まで先に進める。":6.883,"ロールバックは、ログで取り消して、処理を始める前の状態に巻き戻す。":4.579,"コミットの時には、必ずログがディスクに書き出される。だからコミット済みは復元でき、コミット前は復元不要。チェックポイントは、DBの更新をディスクに書き込むことで、即時ではない。":11.934,"分散データベースは、複数のDBMSを1つに見せる。分散を意識せず使えることを、透過性という。CAP定理。一貫性、可用性、分断耐性は、同時に2つまでしか満たせない。":13.492,"2相コミット。調停者が全DBMSにコミットの準備を求めるのが第1相。1つでもダメなら全部ロールバック、全部オーケーならコミットを指示するのが第2相。":10.13,"過去問の答えを一気に確認しよう。":2.119,"パイソンから使う。コネクトでファイルに接続、無ければ新規作成。エグゼキュートの文末にセミコロンは付けない。ロールバックで未コミットを取り消し、コミットで確定。コミットの後にロールバックしても戻らない。":13.243,"フェッチワンはタプル1件、無ければナン。フェッチオールはタプルのリスト。型はナンがヌル、イントがインテジャー、ストリングがテキストに対応する。":8.587,"危険なのがSQLインジェクション。f文字列で入力をそのまま埋め込むと、シングルクォート、オア、エーイコールエー、を入れられて、条件が常に真になる。全件漏洩だ。":11.042,"対策は、プレースホルダの、はてなマークでパラメータ化すること。1要素のタプルは、カンマを付ける。表名や列名はパラメータ化できない。":8.856,"コミットの後に障害が発生した。バックアップとログを使って、障害の直前の状態に戻す処理は？ ア、ロールバック。イ、ロールフォワード。ウ、チェックポイント。エ、2相コミット。":12.592,"正解は、イ、ロールフォワード。コミット済みの処理を、ログで先へ進めて反映する。巻き戻すのはロールバックだ。":7.567,"ファイナル。小テストの3と4で、総仕上げ。":3.155,"主キーになりうるのは、全部の行で値が重複しない列。同じ値が2回出る列は使えない。":6.027,"カウントアスタリスクは、条件に合う行の数。オアは、どちらか一方を満たせばいい。アンドは両方。":6.477,"表からFDを読むときは、左辺が同じ行で、右辺が必ず同じかを確かめる。学番から学科コード、学科コードから学科名なら、学番から学科名も成り立つ。氏名から学番は、同姓同名があるので成り立たない。":14.429,"正規形の判定問題を、一気に確認しよう。":3.03,"小テストの再現クイズ。":1.489,"主キーはA。AからB、AからC、CからD。この関係は最高で何正規形？ ア、1NF。イ、2NF。ウ、3NF。エ、BCNF。":12.354,"正解は、イ、2NF。主キーが1列なので部分従属は無い。でもAからC、CからDの推移従属があるので、3NFにはなれない。":9.667,"選択は必要な行だけ。射影は必要な列だけ。結合は複数の表を組み合わせて新しい表に。挿入は行の追加。":8.257,"3層スキーマの図は、外側のアプリから順に、A外部スキーマ、B概念スキーマ、C内部スキーマ。":6.849,"3NFまで正規化する目的は、冗長性を排除して、更新時異常を回避すること。分けた表の結合をビューにしておけば、毎回複雑な結合を書かずに済む。":10.496,"最後に、データベースの芯を3行でまとめよう。":2.905,"一、関数従属性を見抜き、正規化で表を分ける。":3.721,"二、ビューで、分けた表を使いやすく、安全に見せる。":3.683,"三、トランザクションとロックで、同時に使っても壊さない。":3.733,"試験前のチェックリスト。言えるか、確かめよう。":3.066,"ビュー、設計、トランザクション。":2.236,"これで、第8回から第12回まで、全部つながった。":3.705,"あとは問題を解いて、自分の言葉で説明できるようにしよう。":3.675,"一服、どうぞ。":1.149};
+const MOVIE_PAD = 0.45;
+const NARR_SRC = "testsite-movie-db.mp3";
+const MOVIE_LABEL = "DB完全版";
+/* ---- engine.js ---- */
+"use strict";
+/* ============================================================
+   抹茶RUSH!! 解説ムービー — 決定論的タイムライン・エンジン
+   フレーム = f(時刻)。シーク自在・解像度非依存。
+   ============================================================ */
+const W = 1280, H = 720, TAU = Math.PI * 2;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const E = {
+  lin: (t) => t,
+  outQ: (t) => 1 - (1 - t) * (1 - t),
+  inC: (t) => t * t * t,
+  outC: (t) => 1 - Math.pow(1 - t, 3),
+  ioC: (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  outE: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+  ioE: (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2),
+  outB: (t) => { if (t <= 0) return 0; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  outEl: (t) => (t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (TAU / 3)) + 1),
+};
+/** 時刻 t が a から d 秒かけて 0→1 */
+const P = (t, a, d = .6, e = E.outC) => e(clamp((t - a) / d));
+/** a で入り b で抜ける（in/out） */
+const IO = (t, a, b, d = .5) => Math.min(P(t, a, d), 1 - P(t, b - d, d, E.inC));
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const C = {
+  ink: "#f6f1df", cream: "#f3ecd2", muted: "#b9c4a0", dim: "#7f8b6a",
+  matcha: "#a9cf5b", matchaL: "#cfe39a", matchaD: "#5f8a2e", moss: "#34501a",
+  gold: "#e9c46a", sakura: "#e7a6b8", red: "#e0675c", seiji: "#9fd3c0",
+  ai: "#24365e", aiD: "#0b1226", fuji: "#b4a5d6", sky: "#8fb8d6", white: "#ffffff", black: "#050804",
+};
+const F = {
+  pop: '"Dela Gothic One", "Zen Maru Gothic", "Hiragino Sans", sans-serif',
+  body: '"Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif',
+  brush: '"Yuji Syuku", "Hiragino Mincho ProN", serif',
+  code: '"M PLUS 1 Code", ui-monospace, monospace',
+};
+
+/* ---------- 描画ヘルパー（X = 2D context） ---------- */
+let X = null;
+function font(size, fam = F.body, weight = 700) { X.font = `${weight} ${size}px ${fam}`; }
+function text(s, x, y, o = {}) {
+  if (!s) return 0;
+  X.save();
+  font(o.size || 32, o.font || F.body, o.weight || (o.font === F.pop || o.font === F.brush ? 400 : 700));
+  X.textAlign = o.align || "center";
+  X.textBaseline = o.base || "middle";
+  if (o.alpha != null) X.globalAlpha *= o.alpha;
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = o.blur ?? 24; }
+  if (o.stroke) { X.lineJoin = "round"; X.lineWidth = o.sw || 6; X.strokeStyle = o.stroke; X.strokeText(s, x, y); }
+  X.fillStyle = o.color || C.ink;
+  X.fillText(s, x, y);
+  const w = X.measureText(s).width;
+  X.restore();
+  return w;
+}
+function tw(s, size, fam = F.body, weight = 700) { X.save(); font(size, fam, weight); const w = X.measureText(s).width; X.restore(); return w; }
+const NOSTART = "、。，．）」』】〉》・ー！？!?)]%";
+function wrap(s, maxW) {
+  const out = [];
+  for (const para of String(s).split("\n")) {
+    const toks = para.match(/[A-Za-z0-9.,'’^_+\-*/=()<>{}[\]|:;̂]+|\s+|./gu) || [""];
+    let line = "";
+    for (const tk of toks) {
+      const test = line + tk;
+      if (line && X.measureText(test).width > maxW) {
+        if (NOSTART.includes(tk[0]) && line.length > 1) { out.push(line.slice(0, -1)); line = line.slice(-1) + tk; }
+        else { out.push(line.trimEnd()); line = tk.trimStart(); }
+      } else line = test;
+    }
+    out.push(line);
+  }
+  return out;
+}
+function para(s, x, y, o = {}) {
+  X.save(); font(o.size || 28, o.font || F.body, o.weight || 700);
+  const lines = wrap(s, o.maxW || 900); X.restore();
+  const lh = o.lh || (o.size || 28) * 1.5;
+  const y0 = o.vc ? y - ((lines.length - 1) * lh) / 2 : y;
+  lines.forEach((l, i) => text(l, x, y0 + i * lh, o));
+  return lines.length * lh;
+}
+/** 文字ごとに飛び込むキネティック文字 */
+function kin(s, x, y, t, o = {}) {
+  const size = o.size || 60, fam = o.font || F.pop;
+  X.save(); font(size, fam, o.weight || (fam === F.pop || fam === F.brush ? 400 : 900));
+  const chars = [...s], ws = chars.map((ch) => X.measureText(ch).width); X.restore();
+  const total = ws.reduce((a, b) => a + b, 0) + (o.track || 0) * (chars.length - 1);
+  let cx = o.align === "left" ? x : o.align === "right" ? x - total : x - total / 2;
+  const st = o.st ?? .04, dur = o.dur ?? .55, mode = o.mode || "up";
+  const outT = o.out != null ? t - o.out : -1;
+  chars.forEach((ch, i) => {
+    const w = ws[i];
+    const p = clamp((t - i * st) / dur);
+    if (p <= 0 || ch === " ") { cx += w + (o.track || 0); return; }
+    const e = (o.ease || E.outB)(p);
+    const q = outT > 0 ? E.inC(clamp((outT - i * st * .5) / .35)) : 0;
+    X.save(); X.translate(cx + w / 2, y);
+    if (mode === "up") X.translate(0, (1 - e) * size * .7);
+    else if (mode === "drop") { X.translate(0, -(1 - e) * size * 2); X.rotate((1 - e) * (rnd(i) - .5) * 1.2); }
+    else if (mode === "zoom") { const k = lerp(3, 1, e); X.scale(k, k); }
+    else if (mode === "spin") { X.rotate((1 - e) * Math.PI * (rnd(i) > .5 ? 1 : -1)); X.scale(Math.max(.01, e), Math.max(.01, e)); }
+    else if (mode === "slide") X.translate((1 - e) * 80, 0);
+    if (q > 0) { X.translate(0, -q * size); X.rotate(q * (rnd(i + 9) - .5)); }
+    X.globalAlpha *= clamp(p * 2) * (1 - q) * (o.alpha ?? 1);
+    text(ch, 0, 0, { ...o, size, font: fam, align: "center", alpha: 1 });
+    X.restore();
+    cx += w + (o.track || 0);
+  });
+  return total;
+}
+function rrect(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  X.beginPath();
+  X.moveTo(x + r, y); X.arcTo(x + w, y, x + w, y + h, r); X.arcTo(x + w, y + h, x, y + h, r);
+  X.arcTo(x, y + h, x, y, r); X.arcTo(x, y, x + w, y, r); X.closePath();
+}
+function panel(x, y, w, h, o = {}) {
+  X.save();
+  if (o.alpha != null) X.globalAlpha *= o.alpha;
+  rrect(x, y, w, h, o.r ?? 18);
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = o.gb || 30; }
+  X.fillStyle = o.fill || "rgba(14, 22, 10, .86)"; X.fill();
+  X.shadowBlur = 0;
+  if (o.stroke !== false) { X.lineWidth = o.lw || 2; X.strokeStyle = o.stroke || "rgba(243, 236, 210, .16)"; X.stroke(); }
+  X.restore();
+}
+function pill(s, x, y, o = {}) {
+  const size = o.size || 22, padX = o.px ?? size * .7, h = o.h || size * 1.75;
+  const w = tw(s, size, o.font || F.body, 900) + padX * 2;
+  const x0 = o.align === "left" ? x : x - w / 2;
+  panel(x0, y - h / 2, w, h, { r: h / 2, fill: o.fill || C.matchaD, stroke: o.stroke ?? false, alpha: o.alpha, glow: o.glow });
+  text(s, x0 + w / 2, y + 1, { size, color: o.color || C.ink, weight: 900, alpha: o.alpha, font: o.font });
+  return w;
+}
+function line(x1, y1, x2, y2, o = {}) {
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.strokeStyle = o.color || C.cream; X.lineWidth = o.lw || 2; X.lineCap = "round";
+  if (o.dash) X.setLineDash(o.dash);
+  X.beginPath(); X.moveTo(x1, y1); X.lineTo(x1 + (x2 - x1) * (o.p ?? 1), y1 + (y2 - y1) * (o.p ?? 1)); X.stroke(); X.restore();
+}
+function circle(x, y, r, o = {}) {
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.beginPath(); X.arc(x, y, Math.max(0, r), o.a0 ?? 0, o.a1 ?? TAU);
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = o.gb || 24; }
+  if (o.fill) { X.fillStyle = o.fill; X.fill(); }
+  X.shadowBlur = 0;
+  if (o.stroke) { X.lineWidth = o.lw || 2; X.strokeStyle = o.stroke; if (o.dash) X.setLineDash(o.dash); X.stroke(); }
+  X.restore();
+}
+/** 曲がる矢印（p で描画進行） */
+function arrow(x1, y1, x2, y2, p, o = {}) {
+  if (p <= 0) return;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  const b = o.bend || 0, cx = mx - (dy / L) * b, cy = my + (dx / L) * b;
+  const q = (t) => [(1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * cx + t * t * x2, (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * cy + t * t * y2];
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.strokeStyle = X.fillStyle = o.color || C.gold; X.lineWidth = o.lw || 4; X.lineCap = "round"; X.lineJoin = "round";
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = 16; }
+  if (o.dash) X.setLineDash(o.dash);
+  X.beginPath(); const N = 48;
+  for (let k = 0; k <= N; k++) { const tt = (k / N) * p; const [px, py] = q(tt); k ? X.lineTo(px, py) : X.moveTo(px, py); }
+  X.stroke(); X.setLineDash([]);
+  if (o.head !== false && p > .08) {
+    const [ex, ey] = q(p), [bx, by] = q(Math.max(0, p - .04)), a = Math.atan2(ey - by, ex - bx), hs = o.hs || 16;
+    X.beginPath(); X.moveTo(ex + Math.cos(a) * 2, ey + Math.sin(a) * 2);
+    X.lineTo(ex - hs * Math.cos(a - .42), ey - hs * Math.sin(a - .42)); X.lineTo(ex - hs * Math.cos(a + .42), ey - hs * Math.sin(a + .42)); X.closePath(); X.fill();
+  }
+  X.restore();
+}
+/** 表。cell(i,j) → {bg,color,strike,alpha,glow}。rowP(i) → 0..1 */
+function table(x, y, cols, rows, o = {}) {
+  const rh = o.rh || 44, hh = o.hh || 46, size = o.size || 21;
+  const tot = cols.reduce((a, c) => a + c.w, 0);
+  const totH = hh + rh * rows.length;
+  const xs = []; cols.reduce((a, c, j) => ((xs[j] = a), a + c.w), x);
+  const g = { w: tot, h: totH, x, y, cx: (j) => xs[j] + cols[j].w / 2, cy: (i) => y + hh + i * rh + rh / 2, hy: y + hh / 2, xs, rh, hh };
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  panel(x, y, tot, totH, { r: 12, fill: o.bg || "rgba(10, 16, 8, .9)", stroke: o.border || "rgba(243, 236, 210, .2)", glow: o.glow });
+  X.save(); rrect(x, y, tot, totH, 12); X.clip();
+  cols.forEach((c, j) => {
+    X.fillStyle = c.hbg || (c.key ? "rgba(233, 196, 106, .22)" : "rgba(169, 207, 91, .16)");
+    X.fillRect(xs[j], y, c.w, hh);
+    text(c.h, xs[j] + c.w / 2, y + hh / 2 + 1, { size: size * .92, color: c.key ? C.gold : C.matchaL, weight: 900 });
+    if (c.key) line(xs[j] + 14, y + hh - 8, xs[j] + c.w - 14, y + hh - 8, { color: C.gold, lw: 2 });
+  });
+  rows.forEach((r, i) => {
+    const rp = o.rowP ? o.rowP(i) : 1;
+    if (rp <= 0) return;
+    X.save(); X.globalAlpha *= clamp(rp);
+    X.translate((1 - E.outC(clamp(rp))) * 30, 0);
+    r.forEach((v, j) => {
+      const st = (o.cell && o.cell(i, j)) || {};
+      const cx = xs[j], cy = y + hh + i * rh;
+      if (st.bg) { X.fillStyle = st.bg; X.fillRect(cx, cy, cols[j].w, rh); }
+      X.save(); if (st.alpha != null) X.globalAlpha *= st.alpha;
+      text(String(v), cx + cols[j].w / 2, cy + rh / 2 + 1, { size: st.size || size, color: st.color || C.ink, weight: st.weight || 700, glow: st.glow, font: st.font });
+      X.restore();
+      if (st.strike) line(cx + 10, cy + rh / 2, cx + cols[j].w - 10, cy + rh / 2, { color: C.red, lw: 3, p: st.strike });
+    });
+    X.restore();
+  });
+  X.strokeStyle = "rgba(243, 236, 210, .1)"; X.lineWidth = 1;
+  for (let j = 1; j < cols.length; j++) { X.beginPath(); X.moveTo(xs[j], y); X.lineTo(xs[j], y + totH); X.stroke(); }
+  for (let i = 0; i <= rows.length; i++) { X.beginPath(); X.moveTo(x, y + hh + i * rh); X.lineTo(x + tot, y + hh + i * rh); X.stroke(); }
+  X.restore(); X.restore();
+  return g;
+}
+/** カメラ：中心 (cx,cy) を画面中心に、ズーム z、回転 r */
+function cam(cx, cy, z = 1, r = 0) { X.translate(W / 2, H / 2); X.rotate(r); X.scale(z, z); X.translate(-cx, -cy); }
+/** 画面のシェイク（決定論的） */
+function shake(t, t0, amp = 10, dur = .5) {
+  const k = clamp((t - t0) / dur); if (k <= 0 || k >= 1) return;
+  const a = amp * (1 - k) * (1 - k);
+  X.translate(Math.sin(t * 91) * a, Math.cos(t * 77) * a * .7);
+}
+function flash(t, t0, color = "255,255,255", dur = .45, max = .8) {
+  const k = clamp((t - t0) / dur); if (k <= 0 || k >= 1) return;
+  X.save(); X.globalAlpha = max * (1 - k) * (1 - k); X.fillStyle = `rgb(${color})`; X.fillRect(0, 0, W, H); X.restore();
+}
+/** 放射状の集中線 */
+function speedLines(t, cx, cy, alpha = .35, n = 46, color = "243,236,210") {
+  X.save(); X.globalAlpha *= alpha;
+  for (let i = 0; i < n; i++) {
+    const a = rnd(i) * TAU + t * .05, r0 = 220 + rnd(i + 50) * 160 + ((t * 600 + rnd(i + 7) * 800) % 500);
+    const r1 = r0 + 120 + rnd(i + 3) * 220;
+    X.strokeStyle = `rgba(${color},${.25 + rnd(i + 11) * .5})`; X.lineWidth = 1 + rnd(i + 5) * 3;
+    X.beginPath(); X.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); X.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); X.stroke();
+  }
+  X.restore();
+}
+/** 筆の円相 */
+function enso(x, y, r, p, o = {}) {
+  if (p <= 0) return;
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.lineCap = "round";
+  const a0 = o.a0 ?? -2.2, sweep = TAU * .92 * p, N = 90;
+  for (let k = 0; k < N; k++) {
+    const t0 = k / N, t1 = (k + 1) / N; if (t0 > 1) break;
+    const w = (o.lw || 26) * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t1 * 1.05))) * (0.85 + .3 * rnd(k));
+    X.strokeStyle = o.color || C.matcha; X.lineWidth = w;
+    X.beginPath(); X.arc(x, y, r + Math.sin(k * .7) * 2, a0 + sweep * t0, a0 + sweep * t1); X.stroke();
+  }
+  X.restore();
+}
+/** 背景（テーマ別） */
+function bg(t, theme = "db", o = {}) {
+  const th = THEMES[theme] || THEMES.db;
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th.top); g.addColorStop(1, th.bot);
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // ゆらぐ光
+  for (let i = 0; i < 3; i++) {
+    const bx = W * (.2 + .3 * i) + Math.sin(t * .13 + i * 2) * 140, by = H * (.35 + .2 * Math.sin(t * .09 + i)) ;
+    const rg = X.createRadialGradient(bx, by, 0, bx, by, 520);
+    rg.addColorStop(0, th.glow[i % th.glow.length]); rg.addColorStop(1, "rgba(0,0,0,0)");
+    X.fillStyle = rg; X.fillRect(0, 0, W, H);
+  }
+  if (th.grid) {
+    X.save(); X.globalAlpha = .07; X.strokeStyle = th.grid; X.lineWidth = 1;
+    const off = (t * 14) % 64;
+    for (let x = -64 + off; x < W + 64; x += 64) { X.beginPath(); X.moveTo(x, 0); X.lineTo(x, H); X.stroke(); }
+    for (let y = -64 + off * .5; y < H + 64; y += 64) { X.beginPath(); X.moveTo(0, y); X.lineTo(W, y); X.stroke(); }
+    X.restore();
+  }
+  // 粒子（抹茶の粉 / 星）
+  const n = o.n ?? 70;
+  for (let i = 0; i < n; i++) {
+    const sp = 8 + rnd(i + 3) * 26, x = (rnd(i) * W + t * sp * (rnd(i + 1) > .5 ? 1 : -.6)) % (W + 40) - 20;
+    const y = (rnd(i + 2) * H - t * sp * .4 + H * 4) % (H + 40) - 20;
+    const r = .8 + rnd(i + 4) * 2.4, a = (.25 + .5 * rnd(i + 5)) * (.6 + .4 * Math.sin(t * (1 + rnd(i + 6) * 2) + i));
+    X.globalAlpha = a; X.fillStyle = th.dust[i % th.dust.length];
+    X.beginPath(); X.arc(x < -20 ? x + W + 40 : x, y, r, 0, TAU); X.fill();
+  }
+  X.globalAlpha = 1;
+  const vg = X.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.62)");
+  X.fillStyle = vg; X.fillRect(0, 0, W, H);
+}
+const THEMES = {
+  db: { top: "#18240f", bot: "#070b05", glow: ["rgba(141,180,70,.22)", "rgba(233,196,106,.10)", "rgba(95,138,46,.18)"], dust: ["#cfe39a", "#a9cf5b", "#f3ecd2"], grid: "#cfe39a" },
+  dm: { top: "#141d3a", bot: "#05070f", glow: ["rgba(143,184,214,.18)", "rgba(180,165,214,.14)", "rgba(233,196,106,.08)"], dust: ["#cfe2f3", "#b4a5d6", "#e9c46a"], grid: "#8fb8d6" },
+  ink: { top: "#0b0f08", bot: "#000000", glow: ["rgba(169,207,91,.12)", "rgba(233,196,106,.08)"], dust: ["#f3ecd2", "#a9cf5b"] },
+  gold: { top: "#2a220d", bot: "#0b0904", glow: ["rgba(233,196,106,.25)", "rgba(169,207,91,.12)"], dust: ["#f3e3b4", "#e9c46a"], grid: "#e9c46a" },
+  red: { top: "#2a0f0c", bot: "#0a0403", glow: ["rgba(224,103,92,.25)", "rgba(233,196,106,.08)"], dust: ["#f3b4ac", "#e0675c"], grid: "#e0675c" },
+};
+/** 章タイトルの小見出し（左上） */
+function chapterTag(s, t, theme = "db") {
+  const a = P(t, .2, .5);
+  X.save(); X.globalAlpha *= a; X.translate((1 - a) * -30, 0);
+  const col = theme === "dm" ? C.sky : C.matcha;
+  X.fillStyle = col; X.fillRect(40, 38, 6, 30);
+  text(s, 58, 54, { size: 22, align: "left", color: C.cream, weight: 900 });
+  X.restore();
+}
+/** 点群・グラフ用の座標系 */
+function axes(x, y, w, h, o = {}) {
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  const p = o.p ?? 1;
+  line(x, y + h, x + w * p, y + h, { color: C.cream, lw: 2 });
+  line(x, y + h, x, y + h - h * p, { color: C.cream, lw: 2 });
+  if (o.xl) text(o.xl, x + w, y + h + 28, { size: 18, align: "right", color: C.muted });
+  if (o.yl) text(o.yl, x - 10, y - 14, { size: 18, align: "left", color: C.muted });
+  X.restore();
+}
+
+/* ---------- 遷移 ---------- */
+function blobPath(cx, cy, r, seed = 1) {
+  X.beginPath();
+  const N = 48;
+  for (let k = 0; k <= N; k++) {
+    const a = (k / N) * TAU, rr = r * (1 + .08 * Math.sin(a * 5 + seed) + .05 * Math.sin(a * 11 + seed * 3));
+    const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+    k ? X.lineTo(px, py) : X.moveTo(px, py);
+  }
+  X.closePath();
+}
+const TRANS = {
+  ink(p, prev, next, seed) {
+    prev();
+    const e = E.ioC(p), cx = W * (.3 + .4 * rnd(seed)), cy = H * (.35 + .3 * rnd(seed + 1));
+    X.save(); blobPath(cx, cy, e * 1500, seed); X.clip(); next(); X.restore();
+    X.save(); blobPath(cx, cy, e * 1500, seed); X.lineWidth = 30 * (1 - e) + 2; X.strokeStyle = `rgba(169,207,91,${.8 * (1 - e)})`; X.stroke(); X.restore();
+  },
+  shoji(p, prev, next) {
+    const close = E.ioC(clamp(p * 2)), open = E.ioC(clamp(p * 2 - 1));
+    if (p < .5) prev(); else next();
+    const k = p < .5 ? close : 1 - open;
+    for (const side of [0, 1]) {
+      const w = W / 2 * k, x = side ? W - w : 0;
+      X.save(); X.fillStyle = "#e9e1c6"; X.fillRect(x, 0, w, H);
+      X.strokeStyle = "#6b5a3a"; X.lineWidth = 6; X.strokeRect(x, 0, w, H);
+      X.lineWidth = 2; X.globalAlpha = .6;
+      for (let gx = 0; gx < W / 2; gx += 92) { const xx = side ? x + gx : x + w - gx; if (xx > x && xx < x + w) { X.beginPath(); X.moveTo(xx, 0); X.lineTo(xx, H); X.stroke(); } }
+      for (let gy = 0; gy < H; gy += 120) { X.beginPath(); X.moveTo(x, gy); X.lineTo(x + w, gy); X.stroke(); }
+      X.restore();
+    }
+  },
+  zoom(p, prev, next) {
+    const e = E.ioE(p);
+    X.save(); X.globalAlpha = 1; X.translate(W / 2, H / 2); X.scale(1 + e * 1.8, 1 + e * 1.8); X.translate(-W / 2, -H / 2); prev(); X.restore();
+    X.save(); X.globalAlpha = clamp(e * 1.3); X.translate(W / 2, H / 2); const s = lerp(.6, 1, e); X.scale(s, s); X.rotate((1 - e) * -.08); X.translate(-W / 2, -H / 2); next(); X.restore();
+  },
+  slice(p, prev, next) {
+    prev();
+    const N = 7;
+    for (let i = 0; i < N; i++) {
+      const k = E.ioC(clamp(p * 1.6 - i * .08));
+      X.save(); X.beginPath();
+      const x0 = (i / N) * (W + 300) - 150, w = (W + 300) / N + 2;
+      X.moveTo(x0 + 150, -10); X.lineTo(x0 + 150 + w, -10); X.lineTo(x0 + w - 150, H + 10); X.lineTo(x0 - 150, H + 10); X.closePath(); X.clip();
+      X.translate(0, (1 - k) * (i % 2 ? H : -H)); next(); X.restore();
+    }
+  },
+  whip(p, prev, next) {
+    const e = E.ioE(p);
+    X.save(); X.translate(-e * W, 0); prev(); X.restore();
+    X.save(); X.translate((1 - e) * W, 0); next(); X.restore();
+    const k = Math.sin(p * Math.PI);
+    X.save(); X.globalAlpha = .35 * k;
+    for (let i = 0; i < 30; i++) { X.fillStyle = i % 2 ? "rgba(243,236,210,.5)" : "rgba(169,207,91,.5)"; X.fillRect(0, rnd(i) * H, W, 1 + rnd(i + 3) * 4); }
+    X.restore();
+  },
+  flash(p, prev, next) {
+    if (p < .5) prev(); else next();
+    X.save(); X.globalAlpha = 1 - Math.abs(p - .5) * 2; X.fillStyle = "#fff"; X.fillRect(0, 0, W, H); X.restore();
+  },
+  drop(p, prev, next) { // 抹茶のしずくが落ちて波紋で切り替わる
+    prev();
+    const fall = E.inC(clamp(p / .35)), ripple = E.outC(clamp((p - .35) / .65));
+    if (p < .35) circle(W / 2, lerp(-40, H / 2, fall), 18, { fill: C.matcha, glow: C.matcha });
+    else {
+      X.save(); X.beginPath(); X.arc(W / 2, H / 2, ripple * 900, 0, TAU); X.clip(); next(); X.restore();
+      for (let k = 0; k < 3; k++) circle(W / 2, H / 2, ripple * 900 - k * 40, { stroke: `rgba(207,227,154,${.7 * (1 - ripple)})`, lw: 6 - k * 2 });
+    }
+  },
+};
+
+/* ---------- タイムライン ---------- */
+const SCENES = [];
+function scene(def) { SCENES.push(def); }
+let TOTAL = 0, CUES = [], CHAPTERS = [];
+const TR = .9; // 遷移時間
+function buildTimeline() {
+  let t = 0; CUES = []; CHAPTERS = [];
+  SCENES.forEach((s, i) => {
+    s.i = i; s.start = t;
+    s.cueT = []; let ct = s.lead || 0;
+    s.cues.forEach((c, k) => {
+      const [cap, d, say] = c;
+      s.cueT[k] = ct;
+      if (cap) CUES.push({ start: t + ct, end: t + ct + d, text: cap.replace(/\*\*|`/g, ""), say: say || cap, scene: i });
+      ct += d;
+    });
+    s.cueT[s.cues.length] = ct;
+    s.dur = ct + (s.tail || 0);
+    if (s.ch) CHAPTERS.push({ t, title: s.ch });
+    t += s.dur;
+  });
+  TOTAL = t;
+}
+function sceneAt(T) {
+  let lo = 0, hi = SCENES.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (SCENES[m].start <= T) lo = m; else hi = m - 1; }
+  return lo;
+}
+function drawScene(s, lt) {
+  X.save(); X.globalAlpha = 1;
+  const st = { t: lt, d: s.dur, at: (k) => s.cueT[Math.max(0, Math.min(k, s.cueT.length - 1))] };
+  try { s.draw(st); } catch (e) { console.error(e); }
+  X.restore();
+}
+function render(T) {
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.clearRect(0, 0, X.canvas.width, X.canvas.height);
+  const k = X.canvas.width / W; X.setTransform(k, 0, 0, k, 0, 0);
+  const i = sceneAt(T), s = SCENES[i], lt = T - s.start;
+  if (i > 0 && s.tr && lt < TR) {
+    const pv = SCENES[i - 1];
+    TRANS[s.tr](lt / TR, () => drawScene(pv, pv.dur + lt), () => drawScene(s, lt), i * 7 + 1);
+  } else drawScene(s, lt);
+}
+
+/* ---- icons.js ---- */
+/* ---------- アイコン・小道具 ---------- */
+/* cue の長さ：事前生成した音声の長さ（NARR）があればそれに合わせる */
+const NARR_PAD = typeof MOVIE_PAD === "number" ? MOVIE_PAD : .55;
+const cue = (cap, say, add = 0) => {
+  const key = say || cap, n = cap && typeof NARR !== "undefined" ? NARR[key] : undefined;
+  return [cap, (n != null ? Math.max(1.8, n + NARR_PAD) : Math.max(2.2, [...key].length / 6.8 + .65)) + add, say];
+};
+/** はんこ風スタンプ */
+function stamp(s, x, y, p, o = {}) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p)), k = lerp(2.4, 1, e), col = o.color || C.red, size = o.size || 40;
+  X.save(); X.translate(x, y); X.rotate(o.rot ?? -.12); X.scale(k, k); X.globalAlpha *= clamp(p * 3) * (o.alpha ?? 1);
+  const w = tw(s, size, F.pop, 400) + size * .9, h = size * 1.7;
+  rrect(-w / 2, -h / 2, w, h, 10); X.lineWidth = 5; X.strokeStyle = col; X.stroke();
+  rrect(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 6); X.lineWidth = 1.5; X.stroke();
+  X.fillStyle = o.fill || "rgba(10,6,4,.55)"; X.fill();
+  text(s, 0, 2, { size, font: F.pop, color: col });
+  X.restore();
+}
+/** データベースの円柱 */
+function dbIcon(x, y, s, p = 1, col = C.matcha) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p)), w = 120 * s, h = 34 * s, gap = 46 * s;
+  X.save(); X.translate(x, y); X.scale(e, e); X.globalAlpha *= clamp(p * 2);
+  for (let i = 2; i >= 0; i--) {
+    const yy = (i - 1) * gap;
+    X.beginPath(); X.ellipse(0, yy + gap / 2, w / 2, h / 2, 0, 0, Math.PI); X.lineTo(-w / 2, yy - 0); X.ellipse(0, yy, w / 2, h / 2, 0, Math.PI, 0, true); X.closePath();
+    X.fillStyle = i === 0 ? "rgba(169,207,91,.28)" : "rgba(169,207,91,.16)"; X.fill(); X.lineWidth = 3 * s; X.strokeStyle = col; X.stroke();
+    X.beginPath(); X.ellipse(0, yy, w / 2, h / 2, 0, 0, TAU); X.fillStyle = "rgba(14,22,10,.9)"; X.fill(); X.stroke();
+  }
+  X.restore();
+}
+/** 宝石 */
+function gem(x, y, s, p = 1, col = C.sky, rot = 0) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p));
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(e * s, e * s); X.globalAlpha *= clamp(p * 2);
+  const pts = [[-50, -18], [-26, -44], [26, -44], [50, -18], [0, 52]];
+  X.beginPath(); pts.forEach(([a, b], i) => (i ? X.lineTo(a, b) : X.moveTo(a, b))); X.closePath();
+  const g = X.createLinearGradient(-50, -44, 50, 52); g.addColorStop(0, "#e7f3ff"); g.addColorStop(.5, col); g.addColorStop(1, "#3c5a8c");
+  X.fillStyle = g; X.shadowColor = col; X.shadowBlur = 30; X.fill(); X.shadowBlur = 0;
+  X.strokeStyle = "rgba(255,255,255,.7)"; X.lineWidth = 2;
+  [[-50, -18, 50, -18], [-26, -44, -14, -18], [26, -44, 14, -18], [-14, -18, 0, 52], [14, -18, 0, 52], [-50, -18, 0, 52], [50, -18, 0, 52]].forEach(([a, b, c, d]) => { X.beginPath(); X.moveTo(a, b); X.lineTo(c, d); X.stroke(); });
+  X.restore();
+}
+function sparkle(x, y, r, t, seed = 0, col = C.cream) {
+  for (let i = 0; i < 6; i++) {
+    const a = rnd(seed + i) * TAU + t * .6, d = r * (.6 + .5 * rnd(seed + i + 9)), k = .5 + .5 * Math.sin(t * 4 + i * 2);
+    const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d, s = 6 * k + 2;
+    X.save(); X.globalAlpha *= k; X.fillStyle = col; X.beginPath();
+    X.moveTo(px, py - s); X.lineTo(px + s * .25, py - s * .25); X.lineTo(px + s, py); X.lineTo(px + s * .25, py + s * .25); X.lineTo(px, py + s); X.lineTo(px - s * .25, py + s * .25); X.lineTo(px - s, py); X.lineTo(px - s * .25, py - s * .25); X.closePath(); X.fill(); X.restore();
+  }
+}
+/** 鍵 */
+function keyIcon(x, y, s = 1, col = C.gold, rot = 0) {
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.strokeStyle = col; X.fillStyle = col; X.lineWidth = 5; X.lineCap = "round";
+  X.beginPath(); X.arc(-14, 0, 11, 0, TAU); X.stroke();
+  X.beginPath(); X.moveTo(-3, 0); X.lineTo(26, 0); X.moveTo(16, 0); X.lineTo(16, 9); X.moveTo(24, 0); X.lineTo(24, 7); X.stroke();
+  X.restore();
+}
+/** 錠前（closed 0..1） */
+function lockIcon(x, y, s = 1, closed = 1, col = C.gold, label = "") {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  X.strokeStyle = col; X.lineWidth = 6; X.lineCap = "round";
+  X.beginPath(); const lift = (1 - closed) * 14; X.arc(0, -16 - lift, 15, Math.PI, 0); X.lineTo(15, -10 - lift); X.moveTo(-15, -16 - lift); X.lineTo(-15, -10 - lift * (1 - closed)); X.stroke();
+  rrect(-24, -10, 48, 38, 8); X.fillStyle = col; X.fill();
+  if (label) text(label, 0, 9, { size: 20, font: F.pop, color: "#1c160a" });
+  X.restore();
+}
+/** 人（トランザクション/客） */
+function person(x, y, s = 1, col = C.cream, o = {}) {
+  X.save(); X.translate(x, y); X.scale(s, s); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.fillStyle = col; X.beginPath(); X.arc(0, -26, 15, 0, TAU); X.fill();
+  X.beginPath(); X.moveTo(-24, 22); X.quadraticCurveTo(-24, -6, 0, -6); X.quadraticCurveTo(24, -6, 24, 22); X.closePath(); X.fill();
+  if (o.label) text(o.label, 0, 44, { size: 18, color: col, weight: 900 });
+  X.restore();
+}
+/** 抹茶の茶碗 */
+function bowl(x, y, s = 1, foam = 1) {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  X.beginPath(); X.moveTo(-70, -10); X.quadraticCurveTo(-66, 52, 0, 56); X.quadraticCurveTo(66, 52, 70, -10); X.closePath();
+  const g = X.createRadialGradient(-20, 0, 10, 0, 20, 90); g.addColorStop(0, "#6b4b34"); g.addColorStop(1, "#22150c"); X.fillStyle = g; X.fill();
+  X.beginPath(); X.ellipse(0, -10, 70, 16, 0, 0, TAU); X.fillStyle = "#2b1a10"; X.fill();
+  X.beginPath(); X.ellipse(0, -9, 62, 12, 0, 0, TAU); const m = X.createRadialGradient(0, -10, 2, 0, -9, 62); m.addColorStop(0, `hsl(78,60%,${48 + foam * 22}%)`); m.addColorStop(1, "hsl(86,55%,30%)"); X.fillStyle = m; X.fill();
+  for (let i = 0; i < 9 * foam; i++) { X.globalAlpha = .8; X.fillStyle = "#fbffe6"; X.beginPath(); X.arc(-44 + rnd(i) * 88, -14 + rnd(i + 4) * 9, 1.5 + rnd(i + 2) * 2.5, 0, TAU); X.fill(); }
+  X.globalAlpha = 1; X.fillStyle = "#1a0f08"; X.fillRect(-20, 54, 40, 7);
+  X.restore();
+}
+/** 茶筅 */
+function chasen(x, y, s = 1, rot = 0) {
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s);
+  X.fillStyle = "#d8c49a"; rrect(-9, -110, 18, 60, 6); X.fill();
+  X.strokeStyle = "#e9d6a3"; X.lineWidth = 2;
+  for (let i = -6; i <= 6; i++) { X.beginPath(); X.moveTo(i * 1.2, -52); X.quadraticCurveTo(i * 3.2, -20, i * 2.6, 0); X.stroke(); }
+  X.restore();
+}
+/** 吹き出しラベル */
+function tag(s, x, y, o = {}) { return pill(s, x, y, { size: o.size || 20, fill: o.fill || "rgba(0,0,0,.6)", color: o.color || C.cream, alpha: o.alpha, align: o.align, stroke: o.stroke || "rgba(243,236,210,.25)" }); }
+/** 数値を数え上げる */
+const countUp = (a, b, p, dec = 0) => (lerp(a, b, clamp(p))).toFixed(dec);
+/** コード表示（タイプライター） */
+function codeBlock(lines, x, y, p, o = {}) {
+  const size = o.size || 22, lh = size * 1.55;
+  const total = lines.reduce((a, l) => a + l.length, 0);
+  let left = Math.floor(total * clamp(p));
+  const w = o.w || 640, h = lines.length * lh + 30;
+  panel(x, y, w, h, { r: 12, fill: "rgba(4,8,3,.92)", stroke: "rgba(169,207,91,.35)", alpha: o.alpha });
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  lines.forEach((l, i) => {
+    const shown = l.slice(0, Math.max(0, left)); left -= l.length;
+    const kw = /^(CREATE|VIEW|AS|SELECT|FROM|WHERE|t\.test|alternative)/;
+    text(shown, x + 22, y + 15 + lh / 2 + i * lh, { size, align: "left", font: F.code, weight: 700, color: kw.test(l.trim()) ? C.matchaL : C.cream });
+    if (left < 0 && shown.length < l.length && Math.sin(performance.now() / 120) > 0) { /* caret handled below */ }
+  });
+  X.restore();
+  return h;
+}
+/** 正規分布の曲線 */
+const npdf = (z) => Math.exp(-z * z / 2) / Math.sqrt(TAU);
+
+/* ---- common.js ---- */
+/* 両科目で共有する描画ヘルパー */
+function crown(x, y, k = 1) {
+  if (k <= 0) return;
+  X.save(); X.translate(x, y); X.scale(k, k);
+  X.beginPath(); X.moveTo(-34, 18); X.lineTo(-38, -14); X.lineTo(-18, 2); X.lineTo(0, -24); X.lineTo(18, 2); X.lineTo(38, -14); X.lineTo(34, 18); X.closePath();
+  X.fillStyle = C.gold; X.shadowColor = C.gold; X.shadowBlur = 20; X.fill(); X.shadowBlur = 0;
+  [[-38, -14], [0, -24], [38, -14]].forEach(([a, b]) => circle(a, b, 5, { fill: C.cream }));
+  X.restore();
+}
+const plotter = (x0, y0, w, h, xa, xb, ya, yb) => ({ X: (v) => x0 + ((v - xa) / (xb - xa)) * w, Y: (v) => y0 + h - ((v - ya) / (yb - ya)) * h, x0, y0, w, h });
+function curve(fn, pl, a, b, p, o = {}) {
+  if (p <= 0) return;
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.strokeStyle = o.color || C.gold; X.lineWidth = o.lw || 4; X.lineJoin = "round"; X.lineCap = "round";
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = 14; }
+  X.beginPath(); const N = 120;
+  for (let k = 0; k <= N * p; k++) { const v = a + ((b - a) * k) / N, y = fn(v); const px = pl.X(v), py = pl.Y(y); k ? X.lineTo(px, py) : X.moveTo(px, py); }
+  X.stroke(); X.restore();
+}
+const mulberry = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function headline(s, t, t0, o = {}) {
+  const y = o.y ?? 112;
+  kin(s, o.x ?? W / 2, y, t - t0, { size: o.size || 46, font: o.font || F.pop, color: o.color || C.cream, st: .03, dur: .45, mode: o.mode || "up", out: o.out != null ? o.out - t0 : undefined, glow: o.glow });
+}
+function formula(s, x, y, p, o = {}) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p));
+  X.save(); X.translate(x, y); X.scale(lerp(.7, 1, e), lerp(.7, 1, e)); X.globalAlpha *= clamp(p * 2) * (o.alpha ?? 1);
+  const size = o.size || 38, w = tw(s, size, F.code, 700) + 60;
+  panel(-w / 2, -size * .95, w, size * 1.9, { r: 14, fill: o.fill || "rgba(5,9,22,.88)", stroke: o.stroke || "rgba(143,184,214,.45)", glow: o.glow });
+  text(s, 0, 2, { size, font: F.code, weight: 700, color: o.color || C.cream });
+  X.restore();
+}
+function recap(s, theme, title, items) {
+  const t = s.t, a = s.at;
+  bg(t, theme);
+  const col = theme === "dm" ? C.sky : C.matcha;
+  kin(title, W / 2, 120, t - .1, { size: 54, font: F.brush, color: C.cream, st: .07, mode: "drop" });
+  const tw0 = tw(title, 54, F.brush, 400);
+  enso(W / 2 - tw0 / 2 - 58, 122, 30, P(t, .2, 1), { color: col, lw: 9, alpha: .8 });
+  enso(W / 2 + tw0 / 2 + 58, 122, 30, P(t, .4, 1), { color: col, lw: 9, alpha: .8, a0: 1 });
+  items.forEach(([h, d], i) => {
+    const q = P(t, a(i + 1), .7, E.outB); if (q <= 0) return;
+    const x = 230 + i * 410, y = 420;
+    X.save(); X.translate(x, y - (1 - q) * 80); X.globalAlpha *= clamp(q * 2);
+    panel(-180, -200, 360, 400, { r: 8, fill: "#ece4c9", stroke: "#6b5a3a", lw: 3 });
+    X.fillStyle = "#3a2c1a"; X.fillRect(-196, -212, 392, 16); X.fillRect(-196, 196, 392, 16);
+    text(["一", "二", "三"][i], 0, -140, { size: 64, font: F.brush, color: theme === "dm" ? "#24365e" : "#34501a" });
+    text(h, 0, -50, { size: 38, font: F.pop, color: "#22180c" });
+    X.save(); font(22, F.body, 900); const lines = d.split(" ／ "); X.restore();
+    lines.forEach((l, k) => para(l, 0, 20 + k * 80, { size: 22, color: "#3b2f1c", maxW: 300, lh: 32, weight: 900 }));
+    X.restore();
+  });
+}
+
+/* ---- kit.js ---- */
+/* ============================================================
+   完全版キット：宣言的スライド
+   ビート（＝字幕1つ）ごとに要素が現れ、あふれたら自動でスクロール
+   ============================================================ */
+let PART1 = "全体像", PART2 = "全体像", PART1_SUB = "", PART2_SUB = "";
+const K = { theme: "db", tri: 0 };
+K.TRS = ["whip", "slice", "zoom", "ink", "shoji", "drop", "slice", "whip", "zoom", "flash"];
+K.nextTr = () => K.TRS[K.tri++ % K.TRS.length];
+K.acc = () => (K.theme === "dm" ? C.sky : C.matcha);
+K.accL = () => (K.theme === "dm" ? "#cfe2f3" : C.matchaL);
+K.COLS = { F: [80, 1120], L: [80, 548], R: [652, 548], W: [150, 980], N: [260, 760] };
+K.Y1 = 588;
+
+/* ---------- リッチテキスト：**強調**（金） / `コード`（緑） ---------- */
+K.FONT = [[F.body, 700], [F.body, 900], [F.code, 700]];
+K.tok = (s) => {
+  const segs = []; let st = 0, buf = "";
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "*" && s[i + 1] === "*") { if (buf) segs.push({ t: buf, st }); buf = ""; st = st === 1 ? 0 : 1; i++; continue; }
+    if (s[i] === "`") { if (buf) segs.push({ t: buf, st }); buf = ""; st = st === 2 ? 0 : 2; continue; }
+    buf += s[i];
+  }
+  if (buf) segs.push({ t: buf, st });
+  const out = [];
+  segs.forEach((g) => (g.t.match(/\n|[A-Za-z0-9.,'’^_+\-*/=<>{}[\]|:;#$%&!?"~√̂]+|[ \t]+|./gu) || []).forEach((tk) => out.push({ t: tk, st: g.st })));
+  return out;
+};
+K.lay = (s, maxW, size) => {
+  const lines = [[]]; let w = 0;
+  for (const tk of K.tok(s)) {
+    if (tk.t === "\n") { lines.push([]); w = 0; continue; }
+    const [fam, wt] = K.FONT[tk.st]; font(size * (tk.st === 2 ? .92 : 1), fam, wt);
+    const tw0 = X.measureText(tk.t).width, sp = /^\s+$/.test(tk.t);
+    let cur = lines[lines.length - 1];
+    if (cur.length && w + tw0 > maxW && !sp) {
+      if (NOSTART.includes(tk.t[0]) && cur.length > 1) { const pv = cur.pop(); lines.push([pv]); w = pv.w; }
+      else { lines.push([]); w = 0; }
+      cur = lines[lines.length - 1];
+    }
+    if (sp && !cur.length) continue;
+    cur.push({ t: tk.t, st: tk.st, w: tw0 }); w += tw0;
+  }
+  return lines;
+};
+K.rich = (s, x, y, maxW, o = {}) => {
+  const size = o.size || 26, lh = size * (o.lh || 1.5), lines = K.lay(s, maxW, size);
+  lines.forEach((ln, i) => {
+    const tot = ln.reduce((a, b) => a + b.w, 0);
+    let cx = o.align === "center" ? x + (maxW - tot) / 2 : o.align === "right" ? x + maxW - tot : x;
+    ln.forEach((tk) => {
+      const [fam, wt] = K.FONT[tk.st];
+      text(tk.t, cx, y + i * lh + lh / 2, { size: size * (tk.st === 2 ? .92 : 1), font: fam, weight: wt, align: "left", color: tk.st === 1 ? (o.em || C.gold) : tk.st === 2 ? K.accL() : (o.color || C.ink), glow: tk.st === 1 ? "rgba(233,196,106,.35)" : undefined, blur: 10 });
+      cx += tk.w;
+    });
+  });
+  return lines.length * lh;
+};
+K.richH = (s, maxW, o = {}) => { const size = o.size || 26; return K.lay(s, maxW, size).length * size * (o.lh || 1.5); };
+
+/* ---------- 要素（アイテム） ---------- */
+K.it = (kind, o, h, draw) => ({ kind, o: o || {}, h, draw });
+/** 箇条書き */
+K.b = (s, o = {}) => K.it("b", o, (w) => K.richH(s, w - 34, o) + 2, (x, y, w) => {
+  const sz = o.size || 26;
+  X.save(); X.translate(x + 11, y + sz * .76); X.rotate(Math.PI / 4); X.fillStyle = o.mc || K.acc(); X.fillRect(-5, -5, 10, 10); X.restore();
+  K.rich(s, x + 34, y, w - 34, o);
+});
+/** チェック付き（まとめ用） */
+K.chk = (s, o = {}) => K.it("chk", o, (w) => Math.max(44, K.richH(s, w - 58, o)) + 2, (x, y, w, p, e) => {
+  const sz = o.size || 26, cy = y + sz * .76, k = clamp(e / .45);
+  circle(x + 18, cy, 16, { stroke: K.acc(), lw: 3, fill: "rgba(169,207,91,.12)" });
+  X.save(); X.strokeStyle = C.gold; X.lineWidth = 4; X.lineCap = "round"; X.lineJoin = "round"; X.beginPath();
+  const pts = [[x + 10, cy], [x + 16, cy + 7], [x + 28, cy - 9]];
+  X.moveTo(pts[0][0], pts[0][1]);
+  if (k > 0) { const a = Math.min(1, k * 2); X.lineTo(lerp(pts[0][0], pts[1][0], a), lerp(pts[0][1], pts[1][1], a)); }
+  if (k > .5) { const b = (k - .5) * 2; X.lineTo(lerp(pts[1][0], pts[2][0], b), lerp(pts[1][1], pts[2][1], b)); }
+  X.stroke(); X.restore();
+  K.rich(s, x + 50, y, w - 58, o);
+});
+/** 番号付き */
+K.n = (num, s, o = {}) => K.it("n", o, (w) => Math.max(46, K.richH(s, w - 60, o)) + 2, (x, y, w) => {
+  const sz = o.size || 26;
+  circle(x + 20, y + sz * .76, 19, { fill: o.color || K.acc() });
+  text(String(num), x + 20, y + sz * .76 + 1, { size: 22, font: F.pop, color: "#0b1206" });
+  K.rich(s, x + 54, y, w - 60, o);
+});
+/** カード（見出し＋本文） */
+K.card = (title, body, o = {}) => {
+  const ts = o.ts || 26, bs = o.size || 23;
+  const hh = (w) => 26 + (title ? ts * 1.45 : 0) + (body ? K.richH(body, w - 48, { size: bs }) : 0) + 14;
+  return K.it("card", o, (w) => o.h || hh(w), (x, y, w, p, e, s, h) => {
+    const col = o.color || K.acc();
+    panel(x, y, w, h, { r: 16, fill: o.fill || "rgba(10,16,8,.88)", stroke: col, lw: 2.5, glow: o.glow ? col : undefined, gb: 26 });
+    X.save(); X.fillStyle = col; X.fillRect(x, y + 16, 5, h - 32); X.restore();
+    let yy = y + 15;
+    if (title) { K.rich(title, x + 24, yy, w - 44, { size: ts, color: col, em: C.gold, lh: 1.3 }); yy += ts * 1.45; }
+    if (body) K.rich(body, x + 24, yy + 2, w - 48, { size: bs, align: o.align });
+  });
+};
+/** 定義（用語＋説明） */
+K.def = (term, s, o = {}) => {
+  const tws = o.tw || 230, sz = o.size || 24;
+  return K.it("def", o, (w) => Math.max(sz * 1.6, K.richH(s, w - tws - 30, { size: sz })) + 18, (x, y, w, p, e, s2, h) => {
+    panel(x, y, w, h, { r: 12, fill: "rgba(10,16,8,.7)", stroke: "rgba(243,236,210,.14)" });
+    panel(x, y, tws, h, { r: 12, fill: o.color ? o.color + "33" : "rgba(169,207,91,.16)", stroke: false });
+    text(term, x + tws / 2, y + h / 2 + 1, { size: o.ts || 24, font: F.pop, color: o.color || K.accL() });
+    K.rich(s, x + tws + 18, y + 9, w - tws - 30, { size: sz });
+  });
+};
+/** 数式カード */
+K.fx = (s, o = {}) => {
+  const sz = o.size || 34;
+  return K.it("fx", o, (w) => K.richH(s, (o.w || w) - 60, { size: sz, lh: 1.35 }) + 34, (x, y, w, p, e, s2, h) => {
+    const cw = Math.min(w, o.w || w), x0 = x + (w - cw) / 2, g = .5 + .5 * Math.sin((s2.t - e) * 0 + e * 3);
+    panel(x0, y, cw, h, { r: 16, fill: "rgba(20,16,6,.9)", stroke: o.color || C.gold, lw: 2.5, glow: `rgba(233,196,106,${.25 + .2 * g * clamp(1 - e / 3)})`, gb: 30 });
+    K.rich(s, x0 + 30, y + 17, cw - 60, { size: sz, align: "center", lh: 1.35, color: o.tc || C.cream, em: o.em });
+  });
+};
+/** ひっかけ注意 */
+K.warn = (s, o = {}) => {
+  const sz = o.size || 23;
+  return K.it("warn", o, (w) => K.richH(s, w - 190, { size: sz }) + 24, (x, y, w, p, e, s2, h) => {
+    panel(x, y, w, h, { r: 14, fill: "rgba(42,12,10,.88)", stroke: C.red, lw: 2.5 });
+    X.save(); X.translate(x + 30, y + h / 2); X.beginPath(); X.moveTo(0, -15); X.lineTo(15, 12); X.lineTo(-15, 12); X.closePath(); X.fillStyle = C.red; X.fill(); X.restore();
+    text("!", x + 30, y + h / 2 + 4, { size: 18, font: F.pop, color: "#2a0c0a" });
+    text(o.label || "ひっかけ", x + 98, y + h / 2 + 1, { size: 22, font: F.pop, color: C.red });
+    K.rich(s, x + 160, y + 12, w - 180, { size: sz });
+  });
+};
+/** 大きな言葉 */
+K.big = (s, o = {}) => K.it("big", o, () => (o.size || 64) * 1.45, (x, y, w, p, e) => {
+  kin(s, x + w / 2, y + (o.size || 64) * .72, e, { size: o.size || 64, font: o.font || F.pop, color: o.color || C.gold, st: .04, mode: o.mode || "zoom", ease: E.outE, glow: o.glow || "rgba(233,196,106,.45)", blur: 24 });
+});
+/** 中央寄せの一文 */
+K.c = (s, o = {}) => K.it("c", o, (w) => K.richH(s, w, o) + 4, (x, y, w) => K.rich(s, x, y, w, { ...o, align: "center" }));
+/** ピル（タグの列） */
+K.pills = (list, o = {}) => {
+  const sz = o.size || 22, rowH = sz * 1.75 + 12;
+  const rows = (w) => { const out = [[]]; let cw = 0; list.forEach((it) => { const s = Array.isArray(it) ? it[0] : it, pw = tw(s, sz, F.body, 900) + sz * 1.4 + 12; if (cw + pw > w && out[out.length - 1].length) { out.push([]); cw = 0; } out[out.length - 1].push({ s, c: Array.isArray(it) ? it[1] : null, pw }); cw += pw; }); return out; };
+  return K.it("pills", o, (w) => rows(w).length * rowH, (x, y, w, p, e) => {
+    let n = 0;
+    rows(w).forEach((r, i) => {
+      const tot = r.reduce((a, b) => a + b.pw, 0); let cx = o.left ? x : x + (w - tot) / 2;
+      r.forEach((it) => { const k = clamp((e - n * .08) / .3); n++; if (k > 0) pill(it.s, cx, y + i * rowH + rowH / 2, { size: sz, align: "left", fill: it.c || (K.theme === "dm" ? "#2c4466" : C.matchaD), alpha: k }); cx += it.pw; });
+    });
+  });
+};
+/** フロー図（箱 → 箱 → …） */
+K.flow = (nodes, o = {}) => {
+  const sz = o.size || 22, h = o.h || 78;
+  return K.it("flow", o, () => h + (o.labels ? 26 : 0), (x, y, w, p, e) => {
+    const ws = nodes.map((s) => Math.max(...String(s).split("\n").map((l) => tw(l, sz, F.body, 900))) + 40);
+    const gap = o.gap || 64, tot = ws.reduce((a, b) => a + b, 0) + gap * (nodes.length - 1), k = Math.min(1, w / tot);
+    X.save(); X.translate(x + (w - tot * k) / 2, y); X.scale(k, k);
+    let cx = 0;
+    nodes.forEach((s, i) => {
+      const a = clamp((e - i * .32) / .35), col = (o.colors && o.colors[i]) || K.acc();
+      if (i > 0) { arrow(cx - gap + 6, h / 2, cx - 8, h / 2, clamp((e - i * .32 + .2) / .3), { color: C.gold, lw: 3, hs: 12 }); if (o.labels && o.labels[i - 1]) text(o.labels[i - 1], cx - gap / 2, h / 2 - 22, { size: 15, color: C.muted, alpha: a }); }
+      if (a > 0) {
+        X.save(); X.globalAlpha *= a; X.translate(cx + ws[i] / 2, h / 2); X.scale(lerp(.7, 1, E.outB(a)), lerp(.7, 1, E.outB(a)));
+        panel(-ws[i] / 2, -h / 2, ws[i], h, { r: 14, fill: "rgba(10,16,8,.92)", stroke: col, lw: 2.5 });
+        const ls = String(s).split("\n"); ls.forEach((l, j) => text(l, 0, (j - (ls.length - 1) / 2) * sz * 1.25 + 1, { size: j ? sz * .72 : sz, weight: 900, color: j ? C.muted : C.cream }));
+        X.restore();
+      }
+      cx += ws[i] + gap;
+    });
+    X.restore();
+  });
+};
+/** 表：cols は "見出し" または "見出し*"（*＝キー）。hl/st は [ビート, "r1"|"c2"|"1,2", 色] */
+K.tbl = (cols, rows, o = {}) => {
+  const rh = o.rh || 46, hh = o.hh || 48;
+  return K.it("tbl", o, () => hh + rh * rows.length, (x, y, w, p, e, s) => {
+    let sz = o.size || 24;
+    const hs = cols.map((c) => c.replace(/\*$/, ""));
+    const meas = (z) => hs.map((h, j) => Math.max(tw(h, z * .92, F.body, 900), ...rows.map((r) => tw(String(r[j]), z, F.body, 700))) + (o.pad || 30));
+    let ws = meas(sz), tot = ws.reduce((a, b) => a + b, 0);
+    if (o.full || tot > w) { const k = w / tot; if (tot > w) { sz *= k; ws = meas(sz); tot = ws.reduce((a, b) => a + b, 0); } if (o.full) ws = ws.map((v) => (v * w) / tot); }
+    tot = ws.reduce((a, b) => a + b, 0);
+    const x0 = o.left ? x : x + (w - tot) / 2;
+    const act = (arr) => (arr || []).filter(([k]) => s.t >= s.at(k));
+    const hit = (spec, i, j) => spec === "r" + i || spec === "c" + j || spec === i + "," + j;
+    const hl = act(o.hl), stk = act(o.st), dim = act(o.dim);
+    table(x0, y, cols.map((c, j) => ({ h: hs[j], w: ws[j], key: /\*$/.test(c) })), rows, {
+      rh, hh, size: sz, rowP: (i) => clamp((e - .1 - i * .09) / .35),
+      cell: (i, j) => {
+        const st = {};
+        hl.forEach(([k, spec, col]) => { if (hit(spec, i, j)) { const q = P(s.t, s.at(k), .4); st.bg = col === "red" ? `rgba(224,103,92,${.34 * q})` : col === "sky" ? `rgba(143,184,214,${.3 * q})` : `rgba(233,196,106,${.28 * q})`; st.color = col === "red" ? "#ffd9d4" : C.cream; st.weight = 900; } });
+        stk.forEach(([k, spec]) => { if (hit(spec, i, j)) st.strike = P(s.t, s.at(k), .5); });
+        dim.forEach(([k, spec]) => { if (hit(spec, i, j)) st.alpha = 1 - .7 * P(s.t, s.at(k), .4); });
+        return st;
+      },
+    });
+  });
+};
+/** コード（タイプライター＋簡易ハイライト） */
+K.KW = new Set("SELECT FROM WHERE JOIN ON CREATE VIEW AS AND OR GROUP BY ORDER INSERT INTO VALUES UPDATE SET DELETE DROP TABLE LEFT OUTER INNER SUM COUNT MAX MIN AVG IS NULL NOT DISTINCT NATURAL BEGIN COMMIT ROLLBACK import def return for in if".split(" "));
+K.code = (lines, o = {}) => {
+  const fit = (w) => { let z = o.size || 20; const mx = Math.max(...lines.map((l) => tw(l, z, F.code, 700))); if (mx > w - 44) z *= (w - 44) / mx; return z; };
+  return K.it("code", o, (w) => lines.length * fit(Math.min(w, o.w || w)) * 1.62 + 28, (x, y, w, p, e, s, h) => {
+    const cw = Math.min(w, o.w || w), x0 = x + (w - cw) / 2, z = fit(cw), lh = z * 1.62;
+    panel(x0, y, cw, h, { r: 12, fill: "rgba(3,6,3,.95)", stroke: K.acc(), lw: 1.5 });
+    [C.red, C.gold, C.matcha].forEach((c, i) => circle(x0 + cw - 20 - i * 16, y + 13, 4, { fill: c, alpha: .7 }));
+    let left = Math.floor(e * (o.cps || 60)), caret = null;
+    lines.forEach((l, i) => {
+      let cx = x0 + 22; const cy = y + 14 + lh * i + lh / 2;
+      const toks = l.match(/--.*|#.*|"[^"]*"|'[^']*'|[A-Za-z_][\w.]*|\d+(?:\.\d+)?|\s+|./gu) || [];
+      toks.forEach((tk, ti) => {
+        if (left <= 0) return;
+        const sh = tk.slice(0, left); left -= tk.length;
+        let col = C.cream;
+        if (/^(--|#)/.test(tk)) col = C.dim; else if (/^["']/.test(tk)) col = C.sakura; else if (/^\d/.test(tk)) col = C.sky;
+        else if (K.KW.has(tk)) col = K.accL(); else if (/^[A-Za-z_]/.test(tk) && (toks[ti + 1] || "")[0] === "(") col = C.gold;
+        cx += text(sh, cx, cy, { size: z, font: F.code, weight: 700, align: "left", color: col }) || tw(sh, z, F.code, 700);
+        if (left <= 0) caret = [cx, cy];
+      });
+    });
+    if (caret && Math.floor(e * 3) % 2 === 0) { X.save(); X.fillStyle = K.accL(); X.fillRect(caret[0] + 2, caret[1] - z * .55, z * .5, z * 1.1); X.restore(); }
+  });
+};
+/** 余白 */
+K.sp = (h) => K.it("sp", {}, () => h, () => {});
+/** 自由描画 fn(x, y, w, p, e, s) */
+K.cus = (h, fn, o = {}) => K.it("cus", o, () => h, (x, y, w, p, e, s) => fn(x, y, w, p, e, s));
+/** はんこ（座標指定） */
+K.stamp = (s, x, y, o = {}) => K.it("stamp", { ...o, at: [x, y] }, () => 0, (xx, yy, w, p, e) => stamp(s, xx, yy, clamp(e / .35), { color: o.color || C.red, size: o.size || 36, rot: o.rot }));
+/** 矢印（座標指定） */
+K.arr = (x1, y1, x2, y2, o = {}) => K.it("arr", { ...o, at: [0, 0] }, () => 0, (xx, yy, w, p, e) => arrow(x1, y1 + yy, x2, y2 + yy, clamp(e / .5), { color: o.color || C.gold, bend: o.bend || 0, lw: o.lw || 4, dash: o.dash }));
+/** 枠で囲む（座標指定） */
+K.box = (x, y, w, h, o = {}) => K.it("box", { ...o, at: [0, 0] }, () => 0, (xx, yy, ww, p, e, s) => {
+  const k = clamp(e / .4), g = .5 + .5 * Math.sin(s.t * 5);
+  X.save(); X.globalAlpha *= k; rrect(x - 6, y - 6 + yy, w + 12, h + 12, 12); X.setLineDash([10, 7]); X.lineDashOffset = -s.t * 30; X.lineWidth = 3; X.strokeStyle = o.color || C.gold; X.shadowColor = o.color || C.gold; X.shadowBlur = 10 + 10 * g; X.stroke(); X.restore();
+  if (o.label) tag(o.label, x + w / 2, y - 22 + yy, { color: o.color || C.gold, alpha: k });
+});
+
+/* ---------- スライド ---------- */
+/** beats: [字幕, 読み上げ|null, [要素…], {add, clear, shake, flash}] */
+function slide(d) {
+  const B = d.beats.map((b) => ({ cap: b[0], say: b[1] || undefined, items: b[2] || [], ...(b[3] || {}) }));
+  let g = 0; B.forEach((b, k) => { if (b.clear && k) g++; b.g = g; });
+  const items = []; B.forEach((b, k) => b.items.forEach((it, j) => items.push({ ...it, k, j, g: b.g })));
+  const sfx = [];
+  B.forEach((b, k) => {
+    if (b.items.some((it) => it.kind === "stamp")) sfx.push([(s) => s.cueT[k] + .12 + b.items.findIndex((it) => it.kind === "stamp") * .12, "hit"]);
+    else if (b.items.some((it) => it.kind === "tbl" || it.kind === "flow")) sfx.push([(s) => s.cueT[k] + .1, "whoosh"]);
+    else if (b.items.some((it) => it.kind === "code")) sfx.push([(s) => s.cueT[k] + .1, "type"]);
+    else if (b.items.some((it) => it.kind === "big" || it.kind === "fx")) sfx.push([(s) => s.cueT[k] + .1, "chime"]);
+    else if (b.items.length) sfx.push([(s) => s.cueT[k] + .1, "pop"]);
+  });
+  scene({
+    ch: d.ch, tr: d.tr || K.nextTr(), mood: d.mood ?? .45, lead: d.lead ?? .3, tail: d.tail ?? .35, trSfx: d.trSfx,
+    cues: B.map((b) => cue(b.cap, b.say, b.add || 0)), sfx,
+    draw(s) { K.drawSlide(s, d, B, items); },
+  });
+}
+K.place = (items, y0) => {
+  const pos = new Map(), bottom = {};
+  const gs = [...new Set(items.map((it) => it.g))];
+  gs.forEach((g) => {
+    const placed = []; // 横範囲が重なる既存要素の下に積む（左右2段組の下に全幅要素が来ても重ならない）
+    items.filter((it) => it.g === g && !it.o.at).forEach((it) => {
+      const col = it.o.col || "F", [cx, cw] = K.COLS[col], gap = it.o.gap ?? 14;
+      let top = y0; placed.forEach((r) => { if (r.x < cx + cw && cx < r.x + r.w) top = Math.max(top, r.b); });
+      const y = top + (it.o.dy || 0), h = it.h(cw);
+      pos.set(it, { x: cx, y, w: cw, h }); placed.push({ x: cx, w: cw, b: y + h + gap });
+      bottom[g + ":" + it.k] = Math.max(bottom[g + ":" + it.k] || 0, y + h);
+    });
+  });
+  return { pos, bottom };
+};
+K.drawSlide = (s, d, B, items) => {
+  const t = s.t, th = d.theme || K.theme;
+  bg(t, th, { n: 40 });
+  if (d.tag) chapterTag(d.tag, t, th);
+  if (d.title) {
+    kin(d.title, W / 2, 96, t - .05, { size: d.ts || 42, font: F.pop, color: C.cream, st: .022, mode: "up", glow: "rgba(0,0,0,.6)", blur: 12 });
+    const lw = P(t, .35, .6) * Math.min(520, tw(d.title, d.ts || 42, F.pop, 400) + 40);
+    line(W / 2 - lw / 2, 126, W / 2 + lw / 2, 126, { color: K.acc(), lw: 3, alpha: .8 });
+    if (d.sub) text(d.sub, W / 2, 150, { size: 19, color: C.muted, alpha: P(t, .5, .5) });
+  }
+  const y0 = d.y0 || (d.title ? (d.sub ? 176 : 150) : 100);
+  let kNow = 0; for (let k = 0; k < B.length; k++) if (t >= s.at(k)) kNow = k;
+  const { pos, bottom } = K.place(items, y0);
+  // スクロール量：各ビートで現れた要素の下端が Y1 を越えた分
+  const offAt = (k) => { const g = B[k].g; let m = 0; for (let j = 0; j <= k; j++) if (B[j].g === g && bottom[g + ":" + j]) m = Math.max(m, bottom[g + ":" + j]); return Math.max(0, m - K.Y1); };
+  const kPrev = Math.max(0, kNow - 1), sameG = B[kPrev].g === B[kNow].g;
+  const off = lerp(sameG ? offAt(kPrev) : 0, offAt(kNow), E.ioC(P(t, s.at(kNow), .8, E.lin)));
+  const gNow = B[kNow].g, tg = s.at(B.findIndex((b) => b.g === gNow));
+  X.save(); X.beginPath(); X.rect(0, y0 - 12, W, H); X.clip();
+  items.forEach((it) => {
+    const t0 = s.at(it.k) + it.j * .14 + (it.o.delay || 0), e = t - t0;
+    if (e <= 0) return;
+    let alpha = 1, oy = 0;
+    if (it.g !== gNow) { if (it.g > gNow) return; const q = P(t, tg - .05, .4, E.inC); if (q >= 1) return; alpha = 1 - q; oy = -30 * q; }
+    if (it.o.out != null && t >= s.at(it.o.out)) { const q = P(t, s.at(it.o.out), .35, E.inC); if (q >= 1) return; alpha *= 1 - q; }
+    const p = E.outC(clamp(e / .5));
+    X.save(); X.globalAlpha *= clamp(p * 1.4) * alpha;
+    if (it.o.at) {
+      const yy = it.o.fixed ? 0 : -off + oy;
+      it.draw(it.o.at[0], it.o.at[1] + yy, 0, p, e, s, 0);
+    } else {
+      const q = pos.get(it); if (!q) { X.restore(); return; }
+      const yy = q.y - (it.g === gNow ? off : offAt(B.findIndex((b) => b.g === it.g) + B.filter((b) => b.g === it.g).length - 1)) + oy;
+      if (it.o.fx === "pop") { const k = lerp(.86, 1, E.outB(clamp(e / .45))); X.translate(q.x + q.w / 2, yy + q.h / 2); X.scale(k, k); X.translate(-q.x - q.w / 2, -yy - q.h / 2); }
+      else X.translate(0, (1 - p) * 22);
+      it.draw(q.x, yy, q.w, p, e, s, q.h);
+    }
+    X.restore();
+  });
+  X.restore();
+  const b = B[kNow];
+  if (b.shake) { /* 画面全体の揺れは描画後には掛けられないのでフラッシュで代替 */ }
+  if (b.flash) flash(t, s.at(kNow), b.flash === true ? "255,255,255" : b.flash, .4, .5);
+};
+
+/* ---------- 章カード ---------- */
+function chapCard(d) {
+  const cues = d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0));
+  scene({
+    ch: d.ch, tr: d.tr || "ink", mood: d.mood ?? .7, lead: .2, tail: .4,
+    cues, sfx: [[.05, "boom"], [.5, "riser"], [(s) => s.cueT[1] ?? 2, "chime"]],
+    draw(s) {
+      const t = s.t, a = s.at, th = d.theme || K.theme;
+      bg(t, "ink", { n: 60 });
+      X.save(); shake(t, .05, 12, .6);
+      speedLines(t, 360, 330, .32 * (1 - P(t, 1, 1.4)), 60, K.theme === "dm" ? "143,184,214" : "169,207,91");
+      enso(360, 330, 190, P(t, .15, 1.2, E.outC), { color: K.acc(), lw: 30, alpha: .85 });
+      kin(d.no, 360, 300, t - .1, { size: 120, font: F.brush, color: C.cream, st: .08, mode: "drop" });
+      kin(d.title, 360, 430, t - .5, { size: d.ts || 46, font: F.pop, color: C.gold, st: .04, mode: "zoom", ease: E.outE, glow: "rgba(233,196,106,.5)", blur: 20 });
+      X.restore();
+      // 目次
+      const k1 = a(Math.min(1, cues.length - 1));
+      text("この章で覚えること", 900, 150, { size: 22, color: C.muted, alpha: P(t, k1 - .2, .5) });
+      d.items.forEach((s2, i) => {
+        const q = P(t, k1 + i * .22, .45, E.outB);
+        if (q <= 0) return;
+        X.save(); X.globalAlpha *= clamp(q * 2); X.translate((1 - q) * 80, 0);
+        panel(700, 182 + i * 62, 420, 50, { r: 25, fill: "rgba(10,16,8,.9)", stroke: K.acc(), lw: 2 });
+        text(String(i + 1), 728, 207 + i * 62, { size: 22, font: F.pop, color: K.acc() });
+        text(s2, 752, 207 + i * 62, { size: 22, align: "left", color: C.cream, weight: 900 });
+        X.restore();
+      });
+    },
+  });
+}
+
+/* ---------- 確認クイズ ---------- */
+/** d: {q, opts:[...], ans, sayQ, why, sayWhy, ch, tag} */
+function quiz(d) {
+  const L = d.labels || ["ア", "イ", "ウ", "エ", "オ"];
+  const cues = [
+    cue("確認クイズ！", d.intro || "ここで確認クイズ。", .2),
+    cue(d.q, d.sayQ),
+    cue("考えてみよう", "さあ、どれだろう。", 2.6),
+    cue(d.whyCap || `正解は「${L[d.ans]}」。${d.why}`, d.sayWhy || `正解は、${L[d.ans]}。${d.why}`),
+  ];
+  scene({
+    ch: d.ch, tr: d.tr || "flash", mood: .75, lead: .1, tail: .5, cues,
+    sfx: [[.05, "hit"], [(s) => s.cueT[2] + .5, "tick"], [(s) => s.cueT[2] + 1.5, "tick"], [(s) => s.cueT[2] + 2.5, "tick"], [(s) => s.cueT[3] + .05, "ding"]],
+    draw(s) {
+      const t = s.t, a = s.at, th = K.theme;
+      bg(t, "gold", { n: 50 });
+      if (d.tag) chapterTag(d.tag, t, th);
+      // スティンガー
+      const tq = a(1);
+      if (t < tq + .5) {
+        X.save(); X.globalAlpha *= 1 - P(t, tq - .2, .5);
+        speedLines(t, W / 2, H / 2, .4, 60, "233,196,106");
+        kin("QUIZ", W / 2, 320, t, { size: 150, font: F.pop, color: C.gold, st: .07, mode: "zoom", ease: E.outE, glow: "rgba(233,196,106,.7)", blur: 30 });
+        text("確認クイズ", W / 2, 440, { size: 34, font: F.brush, color: C.cream, alpha: P(t, .4, .4) });
+        X.restore();
+      }
+      if (t < tq - .1) return;
+      const e1 = t - tq, rv = t >= a(3), er = t - a(3);
+      // 問題
+      const qh = K.richH(d.q, 1020, { size: 28 }) + 34;
+      X.save(); X.globalAlpha *= P(t, tq, .4); X.translate(0, (1 - P(t, tq, .5)) * -20);
+      panel(110, 84, 1060, qh, { r: 18, fill: "rgba(20,16,6,.92)", stroke: C.gold, lw: 2.5 });
+      pill("Q", 110, 84, { size: 20, fill: C.gold, color: "#1c160a" });
+      K.rich(d.q, 140, 101, 1000, { size: 28 });
+      X.restore();
+      // 選択肢
+      const n = d.opts.length, two = n === 4 && d.opts.every((o) => tw(o, 25) < 440);
+      const oy = 84 + qh + 22, oh = 62;
+      d.opts.forEach((o, i) => {
+        const q = P(t, tq + .5 + i * .18, .4, E.outB); if (q <= 0) return;
+        const cx = two ? (i % 2 ? 650 : 110) : 110, cy = two ? oy + Math.floor(i / 2) * (oh + 14) : oy + i * (oh + 10), w = two ? 520 : 1060;
+        const ok = i === d.ans, glow = rv && ok ? .5 + .5 * Math.sin(t * 6) : 0;
+        X.save(); X.globalAlpha *= clamp(q * 2) * (rv && !ok ? 1 - .6 * P(t, a(3), .4) : 1); X.translate((1 - q) * 40, 0);
+        panel(cx, cy, w, oh, { r: 14, fill: rv && ok ? "rgba(95,138,46,.55)" : "rgba(10,16,8,.92)", stroke: rv && ok ? C.matchaL : "rgba(243,236,210,.25)", lw: rv && ok ? 3 : 2, glow: rv && ok ? `rgba(207,227,154,${.4 + .3 * glow})` : undefined });
+        circle(cx + 30, cy + oh / 2, 18, { fill: rv && ok ? C.gold : "rgba(233,196,106,.2)" });
+        text(L[i], cx + 30, cy + oh / 2 + 1, { size: 20, font: F.pop, color: rv && ok ? "#1c160a" : C.gold });
+        K.rich(o, cx + 60, cy + oh / 2 - 25 * .75, w - 76, { size: 24, lh: 1.25 });
+        X.restore();
+        if (rv && ok) stamp("正解", cx + w - 70, cy + oh / 2, clamp(er / .35), { color: C.red, size: 30, rot: -.15 });
+      });
+      // 解説パネル（正解発表と同時に下から）
+      if (rv) {
+        const rows = two ? Math.ceil(n / 2) : n, by = oy + rows * (oh + (two ? 14 : 10)) + 18;
+        const body = d.whyCard || d.why, bh = K.richH(body, 980, { size: 25 }) + 30, q = P(t, a(3) + .5, .5, E.outC);
+        X.save(); X.globalAlpha *= q; X.translate(0, (1 - q) * 24);
+        panel(110, by, 1060, bh, { r: 16, fill: "rgba(28,40,14,.9)", stroke: K.accL(), lw: 2 });
+        tag("解説", 160, by, { color: K.accL() });
+        K.rich(body, 150, by + 16, 980, { size: 25, color: C.cream });
+        X.restore();
+      }
+      // カウントダウン
+      if (t >= a(2) && !rv) {
+        const k = clamp((t - a(2) - .3) / 2.7), r = 46, cx = 1180, cy = 640 - 40;
+        circle(cx, cy, r, { stroke: "rgba(243,236,210,.2)", lw: 8 });
+        X.save(); X.beginPath(); X.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - k)); X.strokeStyle = C.gold; X.lineWidth = 8; X.lineCap = "round"; X.stroke(); X.restore();
+        text(String(Math.max(1, 3 - Math.floor(k * 3))), cx, cy + 2, { size: 40, font: F.pop, color: C.cream });
+      }
+    },
+  });
+}
+
+/* ---------- 大見出しの間奏（ドラマ用） ---------- */
+function bang(d) {
+  scene({
+    ch: d.ch, tr: d.tr || "flash", mood: d.mood ?? .85, lead: .1, tail: .3,
+    cues: d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0)),
+    sfx: [[.05, "hit"], [.06, "boom"]],
+    draw(s) {
+      const t = s.t;
+      bg(t, d.theme || "red", { n: 60 });
+      X.save(); shake(t, .05, 18, .7);
+      speedLines(t, W / 2, H / 2, .45, 70, d.lc || "224,103,92");
+      kin(d.word, W / 2, 300, t, { size: d.size || 130, font: F.pop, color: d.color || C.red, st: .06, mode: "zoom", ease: E.outE, glow: "rgba(224,103,92,.6)", blur: 30 });
+      if (d.sub) kin(d.sub, W / 2, 440, t - .5, { size: 40, font: F.brush, color: C.cream, st: .04, mode: "up" });
+      X.restore();
+      flash(t, .02, "255,240,220", .35, .7);
+    },
+  });
+}
+
+/* ---------- 完全版のオープニング ---------- */
+/** d: {title, nodes:[[番号, 名前]…], beats:[[字幕, 読み]…]} */
+function opening(d) {
+  const cues = d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0));
+  scene({
+    ch: "オープニング", tr: null, mood: .5, lead: .4, tail: .5,
+    poster: (s) => s.cueT[3] + 1.2, cues,
+    sfx: [[.05, "boom"], [.3, "riser"], [(s) => s.cueT[1] + .1, "whoosh"], [(s) => s.cueT[2] + .1, "pop"], [(s) => s.cueT[3] + .1, "chime"]],
+    draw(s) {
+      const t = s.t, a = s.at, col = K.acc();
+      bg(t, "ink", { n: 70 });
+      X.save(); shake(t, .05, 14, .8);
+      speedLines(t, W / 2, 230, .35 * (1 - P(t, 1.2, 1.5)), 70, K.theme === "dm" ? "143,184,214" : "169,207,91");
+      const up = P(t, a(1) - .3, .9, E.ioC);
+      X.translate(0, -up * 70); const k = lerp(1, .62, up); X.translate(W / 2, 250); X.scale(k, k); X.translate(-W / 2, -250);
+      enso(W / 2, 250, 170, P(t, .2, 1.3), { color: col, lw: 28, alpha: .8 });
+      kin("完全版", W / 2, 230, t - .1, { size: 130, font: F.brush, color: C.cream, st: .12, mode: "drop" });
+      kin(d.title, W / 2, 372, t - .7, { size: 60, font: F.pop, color: col, st: .05, mode: "zoom", ease: E.outE, glow: col, blur: 24 });
+      X.restore();
+      // 講義マップ
+      if (t > a(1) - .1) {
+        const n = d.nodes.length, x0 = 170, x1 = 1110, y = 420, lp = P(t, a(1), 2.2, E.ioC);
+        line(x0, y, x0 + (x1 - x0) * lp, y, { color: col, lw: 4, alpha: .7 });
+        d.nodes.forEach(([no, nm], i) => {
+          const x = x0 + ((x1 - x0) * i) / (n - 1), q = P(t, a(1) + .15 + i * .3, .45, E.outB); if (q <= 0) return;
+          const hot = t > a(2) ? .5 + .5 * Math.sin(t * 3 - i * .8) : 0;
+          X.save(); X.translate(x, y); X.scale(q, q);
+          circle(0, 0, 40, { fill: "rgba(8,12,6,.95)", stroke: i === n - 1 ? C.gold : col, lw: 4, glow: hot ? col : undefined, gb: 10 + 20 * hot });
+          text(no, 0, 2, { size: no.length > 2 ? 22 : 30, font: F.pop, color: i === n - 1 ? C.gold : C.cream });
+          X.restore();
+          text(nm, x, y + 70, { size: 21, color: C.cream, weight: 900, alpha: clamp(q) });
+        });
+      }
+      if (t > a(2)) {
+        const st = [["STAGE 1-5", "芯 → 深掘り"], ["QUIZ", "各回の確認クイズ"], ["FINAL", "小テスト＆総仕上げ"]];
+        st.forEach(([h, b], i) => {
+          const q = P(t, a(2) + i * .35, .45, E.outB); if (q <= 0) return;
+          const x = 250 + i * 390;
+          X.save(); X.globalAlpha *= clamp(q * 2); X.translate(x, 570); X.scale(lerp(.8, 1, q), lerp(.8, 1, q));
+          panel(-170, -34, 340, 68, { r: 34, fill: "rgba(10,16,8,.92)", stroke: i === 2 ? C.gold : col, lw: 2.5 });
+          text(h, -150, 0, { size: 20, font: F.pop, color: i === 2 ? C.gold : col, align: "left" });
+          text(b, 160, 1, { size: 22, color: C.cream, weight: 900, align: "right" });
+          X.restore();
+          if (i < 2) arrow(x + 176, 570, x + 212, 570, q, { color: C.gold, lw: 3, hs: 10 });
+        });
+      }
+    },
+  });
+}
+/* ---------- 完全版のエンディング ---------- */
+function ending(d) {
+  scene({
+    ch: d.ch || "エンディング", tr: "drop", mood: .35, tail: 2.6,
+    cues: d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0)),
+    sfx: [[(s) => s.cueT[1] + .4, "chime"], [(s) => s.cueT[s.cues.length - 1] + .2, "chime"]],
+    draw(s) {
+      const t = s.t, a = s.at, last = d.beats.length - 1;
+      bg(t, "ink", { n: 60 });
+      const bx = W / 2, by = 380, settle = P(t, a(1), 2.2, E.ioC);
+      d.words.forEach((w, i) => {
+        const q = P(t, .2 + i * .07, .6); if (q <= 0) return;
+        const ang = (i / d.words.length) * TAU + t * .1, R = lerp(300 + rnd(i) * 60, 222, settle);
+        X.save(); X.globalAlpha *= q * (1 - P(t, a(last), .8) * .6);
+        tag(w, bx + Math.cos(ang) * R * 1.5, by + Math.sin(ang) * R * .62, { size: 18, fill: K.theme === "dm" ? "rgba(36,54,94,.75)" : "rgba(52,80,26,.75)", stroke: K.theme === "dm" ? "rgba(143,184,214,.5)" : "rgba(169,207,91,.5)" });
+        X.restore();
+      });
+      for (let i = 0; i < 3; i++) {
+        X.save(); X.globalAlpha *= .25 * P(t, .6, 1); X.strokeStyle = C.cream; X.lineWidth = 3; X.lineCap = "round"; X.beginPath();
+        for (let k = 0; k <= 30; k++) { const yy = by - 64 - k * 4, xx = bx - 30 + i * 30 + Math.sin(k * .35 + t * 2 + i) * 9; k ? X.lineTo(xx, yy) : X.moveTo(xx, yy); }
+        X.stroke(); X.restore();
+      }
+      X.save(); X.translate(bx, by); const bk = P(t, .1, .8, E.outB) * 1.9; X.scale(bk, bk); bowl(0, 0, 1, 1); X.restore();
+      enso(bx, by + 20, 190, P(t, a(last), 1.4), { color: K.acc(), lw: 16, alpha: .6 });
+      kin(d.head, W / 2, 110, t - .3, { size: 50, font: F.brush, color: C.cream, st: .05, out: a(last) - .6 });
+      if (t > a(last)) { kin("一服、どうぞ。", W / 2, 110, t - a(last), { size: 70, font: F.brush, color: K.accL(), st: .09, mode: "drop" }); sparkle(bx, by - 10, 150, t, 13, C.gold); }
+    },
+  });
+}
+
+/* ---- scenes_db.js ---- */
+/* ============================================================
+   OPENING ＋ PART 1 データベース
+   ============================================================ */
+const RT = [["001", "青木", "大野研", "4326"], ["002", "井上", "安西研", "4321"], ["003", "上田", "大野研", "4326"], ["004", "青木", "山本研", "4325"]];
+const rtCols = (key = false) => [{ h: "学番", w: 150, key }, { h: "氏名", w: 170 }, { h: "研究室", w: 200 }, { h: "内線", w: 150 }];
+/** 右側の説明カード */
+function card(s, x, y, p, o = {}) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p)), w = o.w || 430, h = o.h || 70, col = o.color || C.gold;
+  X.save(); X.translate(x + (1 - e) * 60, y); X.globalAlpha *= clamp(p * 2) * (o.alpha ?? 1);
+  panel(-w / 2, -h / 2, w, h, { r: 14, fill: o.fill || "rgba(10,16,8,.92)", stroke: col, lw: 3, glow: o.glow });
+  text(s, o.icon ? 22 : 0, 2, { size: o.size || 28, font: o.font || F.pop, color: o.tc || col });
+  if (o.icon) o.icon(-w / 2 + 44, 2);
+  X.restore();
+}
+/** 王冠（絵文字を使わない） */
+
+/* ---------- オープニング ---------- */
+const TERMS = ["正規化", "関数従属性", "BCNF", "ビュー", "ACID", "デッドロック", "無損失分解", "p値", "信頼区間", "AIC", "リフト", "ジニ不純度", "SVM", "カーネル", "SOM", "マージン", "候補キー", "排他ロック", "過学習", "帰無仮説", "推移従属", "支持度"];
+scene({
+  ch: "オープニング", mood: .4, lead: .5, tail: .4,
+  poster: (s) => s.cueT[3] + 1.4,
+  cues: [
+    cue("テスト前。覚えることが多すぎる？", "テスト前。覚えることが、多すぎる？"),
+    cue("大丈夫。本当に大事なところだけを、一服の間に。"),
+    cue("データベースとデータマイニング。2つの芯を、約9分で。"),
+    cue("さあ、お茶を点てよう。", "さあ、お茶を点てよう。", .6),
+  ],
+  sfx: [[.2, "riser"], [(s) => s.cueT[1] + .3, "whoosh"], [(s) => s.cueT[2] + .2, "pop"], [(s) => s.cueT[2] + .7, "pop"], [(s) => s.cueT[3] + .1, "chime"]],
+  draw(s) {
+    const t = s.t, a = s.at;
+    bg(t, "ink", { n: 46 });
+    const suck = P(t, a(1) + .3, 1.5, E.inC), bowlP = P(t, a(1), .8, E.outB);
+    const bx = W / 2, by = 430;
+    X.save();
+    if (t < a(1)) shake(t, a(0) + .4, 6, 2.4);
+    TERMS.forEach((w, i) => {
+      const ap = P(t, .1 + i * .07, .5); if (ap <= 0 || suck >= 1) return;
+      const ang = rnd(i) * TAU + t * (.22 + rnd(i + 1) * .3) * (i % 2 ? 1 : -1);
+      const R = (190 + rnd(i + 2) * 290) * (1 - suck);
+      const x = lerp(W / 2 + Math.cos(ang) * R * 1.3, bx, suck * suck), y = lerp(H / 2 + Math.sin(ang) * R * .78, by - 10, suck * suck);
+      X.save(); X.globalAlpha *= ap * (1 - suck * .9); X.translate(x, y); X.rotate((rnd(i + 3) - .5) * .5 * (1 - suck)); const k = 1 - suck * .75; X.scale(k, k);
+      tag(w, 0, 0, { size: Math.round(17 + rnd(i + 4) * 12), fill: i % 2 ? "rgba(36,54,94,.75)" : "rgba(52,80,26,.75)" });
+      X.restore();
+    });
+    X.restore();
+    kin("覚えること、多すぎ…！？", W / 2, H / 2, t - a(0) - .1, { size: 58, font: F.pop, color: C.cream, mode: "zoom", out: a(1) - a(0) - .2, glow: "rgba(0,0,0,.8)" });
+    // 茶碗と茶筅
+    if (bowlP > 0) {
+      const whisk = P(t, a(3), .3) * (1 - P(t, a(3) + 2.4, .4));
+      X.save(); X.translate(bx, by); X.scale(bowlP * 1.25, bowlP * 1.25);
+      bowl(0, 0, 1, clamp(P(t, a(3), 2) + suck * .3));
+      X.restore();
+      enso(bx, by + 10, 150, P(t, a(3) + .2, 1.4), { color: C.matcha, lw: 14, alpha: .55 });
+      if (whisk > 0) chasen(bx + Math.sin(t * 22) * 26 * whisk, by - 14, 1.05, Math.sin(t * 22) * .16 * whisk);
+      if (t > a(3)) sparkle(bx, by - 30, 110, t, 5, C.matchaL);
+    }
+    kin("大事なところだけ、一服の間に。", W / 2, 150, t - a(1) - .2, { size: 46, font: F.brush, color: C.cream, st: .05, out: a(2) - a(1) - .3 });
+    // タイトルと2つの札
+    if (t > a(2)) {
+      kin("抹茶RUSH!! 解説ムービー", W / 2, 120, t - a(2), { size: 60, font: F.pop, color: C.matchaL, st: .035, mode: "drop", glow: "rgba(169,207,91,.45)" });
+      text("第8〜12回の「芯」をつかむ", W / 2, 190, { size: 26, color: C.cream, weight: 900, alpha: P(t, a(2) + .8, .5) });
+      [[250, "データベース", C.matcha, 0], [1030, "データマイニング", C.sky, 1]].forEach(([x, lb, col, i]) => {
+        const q = P(t, a(2) + .2 + i * .5, .6, E.outB); if (q <= 0) return;
+        X.save(); X.translate(x + (1 - q) * (i ? 300 : -300), 420); X.globalAlpha *= clamp(q * 2);
+        panel(-170, -120, 340, 240, { r: 20, fill: "rgba(8,12,6,.9)", stroke: col, lw: 3, glow: col, gb: 18 });
+        if (i) gem(0, -40, .7, 1, C.sky, Math.sin(t) * .08); else dbIcon(0, -40, .62, 1);
+        text(lb, 0, 58, { size: 30, font: F.pop, color: col });
+        text(i ? "PART 2" : "PART 1", 0, 96, { size: 18, color: C.muted, weight: 900 });
+        X.restore();
+      });
+    }
+  },
+});
+
+/* ---------- DB① 表と関数従属性 ---------- */
+scene({
+  ch: "DB① 表と関数従属性", tr: "drop", mood: .55,
+  cues: [
+    cue("PART 1、データベース。", "パート1、データベース。", 1.2),
+    cue("主役はこの表。学生と研究室、そして内線番号。"),
+    cue("学番が決まれば、氏名も研究室も1つに決まる。"),
+    cue("『Xが決まればYが1つに決まる』。これが関数従属性、X→Y。", "エックスが決まれば、ワイが1つに決まる。これが関数従属性。エックス矢印ワイ。"),
+    cue("研究室が決まれば、内線も決まる。研究室→内線。", "研究室が決まれば、内線も決まる。研究室から内線への従属だ。"),
+    cue("でも、氏名→研究室は成り立たない。青木さんが2人いるから。", "でも、氏名から研究室は決まらない。青木さんが2人いるからだ。"),
+    cue("行を1つに特定できる最小の組が、候補キー。この表では学番。"),
+  ],
+  sfx: [[.05, "boom"], [(s) => s.cueT[2] + .4, "pop"], [(s) => s.cueT[3] + .3, "hit"], [(s) => s.cueT[4] + .4, "pop"], [(s) => s.cueT[5] + .8, "error"], [(s) => s.cueT[6] + .6, "ding"]],
+  draw(s) {
+    const t = s.t, a = s.at;
+    bg(t, "db");
+    const tOut = a(1) - .2;
+    if (t < tOut + .6) {
+      X.save(); X.globalAlpha *= 1 - P(t, tOut, .5);
+      shake(t, .05, 14, .6);
+      speedLines(t, W / 2, H / 2 - 20, .3 * (1 - P(t, 1.2, 1)), 50, "169,207,91");
+      kin(typeof PART1 === "string" ? PART1 : "PART 1", W / 2, 250, t, { size: 120, font: F.pop, color: C.matcha, st: .06, mode: "zoom", ease: E.outE, glow: "rgba(169,207,91,.6)", blur: 30 });
+      kin((typeof PART1_SUB === "string" && PART1_SUB) || "データベース", W / 2, 380, t - .45, { size: 76, font: F.brush, color: C.cream, st: .05, mode: "drop" });
+      dbIcon(W / 2, 530, .7, P(t, 1, .6));
+      X.restore();
+    }
+    if (t < a(1) - .3) return;
+    chapterTag("DB① 表と関数従属性", t - a(1) + .3, "db");
+    const k = P(t, a(1) - .2, .5);
+    X.save(); X.globalAlpha *= k;
+    const in2 = t >= a(2), in4 = t >= a(4) && t < a(6), in5 = t >= a(5) && t < a(6), in6 = t >= a(6);
+    const g = table(80, 250, rtCols(in6), RT, {
+      rh: 62, hh: 56, size: 30,
+      rowP: (i) => P(t, a(1) + .2 + i * .15, .5),
+      cell: (i, j) => {
+        if (in5 && (i === 0 || i === 3)) { if (j === 1) return { bg: "rgba(231,166,184,.3)", color: C.sakura }; if (j === 2) return { bg: "rgba(224,103,92,.25)", color: C.red }; }
+        if (in4 && !in5 && (i === 0 || i === 2) && j >= 2) return { bg: "rgba(169,207,91,.25)", color: C.matchaL };
+        if (in6 && j === 0) return { bg: "rgba(233,196,106,.22)", color: C.gold, weight: 900 };
+        if (in2 && t < a(4) && j === 0) return { color: C.gold, weight: 900 };
+        if (in2 && t < a(4) && (j === 1 || j === 2)) { const r = Math.floor((t - a(2) - .3) / .55) % 4; if (r === i) return { bg: "rgba(233,196,106,.18)" }; }
+        return null;
+      },
+    });
+    // FD の矢印（表の上）
+    const top = 244;
+    if (in2) { const dim = 1 - P(t, a(4), .4) * .7; arrow(g.cx(0), top, g.cx(1), top, P(t, a(2) + .2, .6), { bend: -34, color: C.gold, lw: 4, alpha: dim }); arrow(g.cx(0), top, g.cx(2), top, P(t, a(2) + .5, .7), { bend: -62, color: C.gold, lw: 4, alpha: dim }); }
+    if (t > a(4)) arrow(g.cx(2), top, g.cx(3), top, P(t, a(4) + .2, .6), { bend: -34, color: C.matcha, lw: 4 });
+    if (in5) {
+      arrow(g.cx(1), top, g.cx(2), top, P(t, a(5) + .2, .6), { bend: -100, color: C.red, lw: 4, dash: [8, 8] });
+      const q = P(t, a(5) + .8, .4, E.outB); text("✕", (g.cx(1) + g.cx(2)) / 2, top - 50, { size: 40 * q + 1, font: F.pop, color: C.red, alpha: q });
+    }
+    if (in6) keyIcon(g.cx(0) - 52, g.hy, .9 * P(t, a(6) + .2, .5, E.outB), C.gold);
+    // 右の説明
+    const cx = 1015;
+    headline("関数従属性  X → Y", t, a(3), { y: 150, x: cx, size: 44, color: C.gold });
+    if (t > a(3)) text("Xが決まれば Yが1つに決まる", cx, 205, { size: 24, color: C.cream, weight: 900, alpha: P(t, a(3) + .6, .5) });
+    card("学番 → 氏名, 研究室", cx, 290, P(t, a(2) + .6, .6), { size: 28 });
+    card("研究室 → 内線", cx, 375, P(t, a(4) + .5, .6), { color: C.matcha, tc: C.matchaL });
+    card("氏名 → 研究室  ✕", cx, 460, P(t, a(5) + .8, .6), { color: C.red });
+    card("候補キー ＝ 学番", cx, 545, P(t, a(6) + .4, .6), { color: C.gold, icon: (x, y) => keyIcon(x + 6, y, .8, C.gold) });
+    X.restore();
+  },
+});
+
+/* ---------- DB② 更新異常 ---------- */
+scene({
+  ch: "DB② 更新異常", tr: "zoom", mood: .65,
+  cues: [
+    cue("でもこの表、実は危うい。大野研の内線が、2回書かれている。"),
+    cue("大野研の内線が4330に変わった。1行だけ直すと……矛盾！ 変更異常。", "大野研の内線が4330に変わった。1行だけ直すと、矛盾！ 変更異常。"),
+    cue("井上さんが卒業して行を消すと、安西研の内線まで消える。削除異常。"),
+    cue("学生のいない新しい研究室は、登録すらできない。挿入異常。"),
+    cue("原因は、1つの表に『学生』と『研究室』、2種類の情報が混ざっていること。", "原因は、1つの表に、学生と研究室、2種類の情報が混ざっていること。"),
+  ],
+  sfx: [[(s) => s.cueT[0] + 1.6, "tick"], [(s) => s.cueT[1] + 1.4, "error"], [(s) => s.cueT[2] + 1.2, "whoosh"], [(s) => s.cueT[3] + 1.4, "error"], [(s) => s.cueT[4] + .5, "hit"]],
+  draw(s) {
+    const t = s.t, a = s.at;
+    const red = P(t, a(1) + 1.2, .3) * (1 - P(t, a(2), .4)) + P(t, a(3) + 1.3, .3) * (1 - P(t, a(4), .4)) * .6;
+    bg(t, red > .5 ? "red" : "db");
+    chapterTag("DB② 更新異常", t, "db");
+    X.save();
+    shake(t, a(1) + 1.3, 12, .5); shake(t, a(3) + 1.4, 10, .5);
+    const c0 = t < a(1), c1 = t >= a(1) && t < a(2), c2 = t >= a(2) && t < a(3), c4 = t >= a(4);
+    const rows = RT.map((r) => r.slice());
+    if (c1 && t > a(1) + 1.1) rows[0][3] = "4330";
+    const gone = c2 ? P(t, a(2) + 1.2, .6) : 0;
+    const g = table(80, 220, rtCols(), rows, {
+      rh: 62, hh: 56, size: 30,
+      rowP: (i) => (i !== 1 ? 1 : t < a(2) ? 1 : t < a(3) ? 1 - gone : P(t, a(3), .4)),
+      cell: (i, j) => {
+        if (c0 && (i === 0 || i === 2) && j >= 2) return { bg: `rgba(233,196,106,${.25 * P(t, a(0) + 1.4, .5)})`, color: C.gold };
+        if (c1 && j === 3 && i === 0 && t > a(1) + 1.1) return { bg: "rgba(224,103,92,.4)", color: C.cream, weight: 900 };
+        if (c1 && j === 3 && i === 2 && t > a(1) + 1.1) return { bg: "rgba(224,103,92,.18)", color: C.red };
+        if (c2 && i === 1) return { strike: P(t, a(2) + .5, .6) };
+        if (c4) { if (j <= 1) return { bg: "rgba(169,207,91,.16)" }; if (j === 3) return { bg: "rgba(143,184,214,.2)" }; if (j === 2) return { bg: "rgba(233,196,106,.16)" }; }
+        return null;
+      },
+    });
+    // 重複の印
+    if (c0) {
+      const q = P(t, a(0) + 1.4, .5), x = g.x + g.w + 24;
+      line(x, g.cy(0), x, g.cy(2), { color: C.gold, lw: 4, alpha: q, p: q });
+      line(x - 10, g.cy(0), x, g.cy(0), { color: C.gold, lw: 4, alpha: q }); line(x - 10, g.cy(2), x, g.cy(2), { color: C.gold, lw: 4, alpha: q });
+      tag("同じ情報が2回", x + 12, (g.cy(0) + g.cy(2)) / 2, { size: 22, align: "left", alpha: q });
+    }
+    if (c1 && t > a(1) + 1.1) {
+      const q = P(t, a(1) + 1.2, .4, E.outB);
+      text("4330 ≠ 4326 ？！", g.x + g.w + 30, g.cy(1), { size: 34, font: F.pop, color: C.red, align: "left", alpha: q });
+    }
+    // 消える研究室
+    if (c2 && t > a(2) + 1.3) {
+      const q = P(t, a(2) + 1.3, 1.6, E.outC);
+      text("安西研 4321", g.cx(2) + 60, g.cy(1) - q * 120, { size: 30, font: F.pop, color: C.sky, alpha: 1 - q });
+      text("…消えた", g.x + g.w + 30, g.cy(1), { size: 34, font: F.pop, color: C.sky, align: "left", alpha: P(t, a(2) + 1.8, .4) });
+    }
+    // 入れられない研究室
+    if (t > a(3) && t < a(4) + .3) {
+      const q = P(t, a(3) + .2, .7, E.outB), bounce = P(t, a(3) + 1.1, .5, E.outB), out = P(t, a(4) - .3, .5);
+      const y = lerp(H + 40, g.y + g.h + 42 + bounce * 18, q);
+      X.save(); X.globalAlpha *= 1 - out;
+      table(80, y - 31, [{ h: "", w: 150 }, { h: "", w: 170 }, { h: "", w: 200 }, { h: "", w: 150 }].map((c) => ({ ...c, hbg: "rgba(0,0,0,0)" })), [["？", "？", "天野研", "4320"]], { rh: 62, hh: 0, size: 30, border: C.red, cell: (i, j) => (j < 2 ? { color: C.red, weight: 900 } : { color: C.cream }) });
+      if (bounce > 0) { text("✕", 80 + 75, y, { size: 56 * bounce + 1, font: F.pop, color: C.red }); tag("キー（学番）が空 → 登録できない", 830, y, { size: 22, align: "left", alpha: bounce }); }
+      X.restore();
+    }
+    // 原因
+    if (c4) {
+      const q = P(t, a(4) + .2, .6);
+      const brace = (x1, x2, y, col, lb, dy) => { line(x1 + 6, y, x2 - 6, y, { color: col, lw: 5, alpha: q }); line(x1 + 6, y, x1 + 6, y + 12, { color: col, lw: 5, alpha: q }); line(x2 - 6, y, x2 - 6, y + 12, { color: col, lw: 5, alpha: q }); text(lb, (x1 + x2) / 2, y - dy, { size: 26, font: F.pop, color: col, alpha: q }); };
+      brace(g.xs[0], g.xs[2] + 200, 198, C.matcha, "学生の情報", 22);
+      brace(g.xs[2], g.x + g.w, 154, C.sky, "研究室の情報", 22);
+      text("2種類の情報が混在 → 分ければいい", 640, 620 - 30, { size: 30, font: F.pop, color: C.gold, alpha: P(t, a(4) + 1.2, .5) });
+    }
+    X.restore();
+    // スタンプ
+    const sx = 1065;
+    stamp("変更異常", sx, 300, P(t, a(1) + 1.4, .45) * (1 - P(t, a(4), .4) * .6), { size: 40 });
+    stamp("削除異常", sx, 400, P(t, a(2) + 1.6, .45) * (1 - P(t, a(4), .4) * .6), { size: 40, rot: .08 });
+    stamp("挿入異常", sx, 500, P(t, a(3) + 1.5, .45) * (1 - P(t, a(4), .4) * .6), { size: 40, rot: -.05 });
+  },
+});
+
+/* ---------- DB③ 正規化 ---------- */
+const NF = ["非正規形", "第1正規形", "第2正規形", "第3正規形", "BCNF"];
+scene({
+  ch: "DB③ 正規化と無損失分解", tr: "slice", mood: .7,
+  cues: [
+    cue("解決策が正規化。混ざった情報を、意味ごとの表に分ける。"),
+    cue("第1正規形：1つのセルに値は1つ。電話番号が2つなら、行を分ける。", "第1正規形。1つのセルに値は1つ。電話番号が2つなら、行を分ける。"),
+    cue("第2正規形：キーの『一部』だけで決まる列を追い出す。部分従属をなくす。", "第2正規形。キーの一部だけで決まる列を追い出す。部分従属をなくす。"),
+    cue("成績表のキーは学番と授業コード。でも授業名は、授業コードだけで決まる。だから別の表へ。"),
+    cue("第3正規形：学番→研究室→内線のような、推移従属をなくす。", "第3正規形。学番から研究室、研究室から内線、という推移従属をなくす。"),
+    cue("FD『研究室→内線』を軸に、学生表と研究室表に分ける。", "研究室から内線、の関数従属性を軸に、学生表と研究室表に分ける。"),
+    cue("分けた表を結合すると、元の表にぴったり戻る。これが無損失分解。"),
+    cue("変な列で分けると、結合したとき、ありもしない行が湧いてくる。"),
+    cue("さらに『FDの左辺がすべてスーパーキー』まで進めたのが、BCNF。", "さらに、関数従属性の左辺がすべてスーパーキー、まで進めたのが、ビーシーエヌエフ。"),
+  ],
+  sfx: [[(s) => s.cueT[0] + 1.6, "whoosh"], [(s) => s.cueT[1] + 1.6, "pop"], [(s) => s.cueT[3] + 1.6, "whoosh"], [(s) => s.cueT[5] + .8, "whoosh"], [(s) => s.cueT[6] + 1.4, "ding"], [(s) => s.cueT[7] + 1.6, "error"], [(s) => s.cueT[8] + .4, "chime"]],
+  draw(s) {
+    const t = s.t, a = s.at;
+    bg(t, "db");
+    chapterTag("DB③ 正規化と無損失分解", t, "db");
+    // 左の階段
+    const lv = t < a(1) ? 0 : t < a(2) ? 1 : t < a(4) ? 2 : t < a(8) ? 3 : 4;
+    NF.forEach((n, i) => {
+      const q = P(t, .2 + i * .12, .5, E.outB); if (q <= 0) return;
+      const x = 40 + i * 14, y = 560 - i * 84, on = i === lv, done = i < lv;
+      X.save(); X.translate(x + (1 - q) * -80, y); X.globalAlpha *= clamp(q * 2);
+      panel(0, -30, 200, 60, { r: 12, fill: on ? "rgba(169,207,91,.3)" : "rgba(10,16,8,.85)", stroke: on ? C.matcha : done ? "rgba(169,207,91,.45)" : "rgba(243,236,210,.15)", lw: on ? 3 : 1.5, glow: on ? C.matcha : null, gb: 18 });
+      text(n, 100, 1, { size: 24, weight: 900, color: on ? C.cream : done ? C.matchaL : C.dim });
+      if (done) text("✓", 180, 1, { size: 22, color: C.matcha, weight: 900 });
+      X.restore();
+    });
+    const MX = 770;
+    // cue0：混ざった縞が2つに分かれる
+    if (t < a(1) + .2) {
+      const q = P(t, .3, .6) * (1 - P(t, a(1) - .3, .4)), sp = P(t, a(0) + 1.4, 1.3, E.ioC);
+      X.save(); X.globalAlpha *= q;
+      headline("正規化 ＝ 意味ごとに分ける", t, .3, { x: MX, y: 160, size: 46, font: F.brush });
+      for (let i = 0; i < 8; i++) {
+        const isA = [0, 2, 3, 5, 6].includes(i), ia = [0, 2, 3, 5, 6].indexOf(i), ib = [1, 4, 7].indexOf(i);
+        const x0 = MX - 240 + i * 60, x1 = isA ? MX - 360 + ia * 52 : MX + 90 + ib * 52;
+        const x = lerp(x0, x1, sp);
+        panel(x, 260, isA ? 48 : 48, 220, { r: 8, fill: isA ? "rgba(169,207,91,.75)" : "rgba(143,184,214,.75)", stroke: false });
+      }
+      text("学生の表", MX - 360 + 130, 520, { size: 26, font: F.pop, color: C.matchaL, alpha: sp });
+      text("研究室の表", MX + 90 + 78, 520, { size: 26, font: F.pop, color: C.sky, alpha: sp });
+      X.restore();
+    }
+    // cue1：第1正規形
+    if (t > a(1) - .2 && t < a(2) + .2) {
+      const q = P(t, a(1), .5) * (1 - P(t, a(2) - .3, .4)), sp = P(t, a(1) + 1.8, .6, E.outB);
+      X.save(); X.globalAlpha *= q;
+      headline("第1正規形：1セル1値", t, a(1), { x: MX, y: 160, size: 44 });
+      const rows = sp < .5 ? [["001", "090-1111, 03-2222"]] : [["001", "090-1111"], ["001", "03-2222"]];
+      table(MX - 240, 250, [{ h: "学番", w: 160, key: sp > .5 }, { h: "電話", w: 320, key: sp > .5 }], rows, { rh: 70, hh: 56, size: 30, rowP: (i) => (i ? sp : 1), cell: (i, j) => (sp < .5 && j === 1 ? { bg: `rgba(224,103,92,${.3 * P(t, a(1) + .6, .4)})`, color: C.red } : null) });
+      if (sp < .5) tag("1セルに2つ ✕", MX + 260, 320, { size: 22, align: "left", alpha: P(t, a(1) + .8, .4) });
+      if (sp > .5) text("主キー ＝ {学番, 電話}", MX, 470, { size: 28, font: F.pop, color: C.gold, alpha: P(t, a(1) + 2.3, .5) });
+      X.restore();
+    }
+    // cue2-3：第2正規形
+    if (t > a(2) - .2 && t < a(4) + .2) {
+      const q = P(t, a(2), .5) * (1 - P(t, a(4) - .3, .4)), mv = P(t, a(3) + 2, .9, E.ioC);
+      X.save(); X.globalAlpha *= q;
+      headline("第2正規形：部分従属をなくす", t, a(2), { x: MX, y: 160, size: 44 });
+      const R = [["001", "AM004", "知識工学", "A"], ["001", "AM025", "データベース工学", "B"], ["002", "AM004", "知識工学", "S"]];
+      const g = table(MX - 320, 230, [{ h: "学番", w: 110, key: true }, { h: "授業コード", w: 170, key: true }, { h: "授業名", w: 240 }, { h: "成績", w: 120 }], R, {
+        rh: 46, hh: 50, size: 24, rowP: (i) => P(t, a(2) + .3 + i * .12, .4),
+        cell: (i, j) => (j === 2 ? { alpha: 1 - mv * .85, color: t > a(3) ? C.sakura : C.cream } : j === 1 && t > a(3) ? { color: C.gold, weight: 900 } : null),
+      });
+      text("主キー ＝ {学番, 授業コード}", MX, 214 - 14, { size: 20, color: C.gold, weight: 900, alpha: P(t, a(2) + .8, .4) });
+      if (t > a(3)) {
+        arrow(g.cx(1), g.y + g.h + 8, g.cx(2), g.y + g.h + 8, P(t, a(3) + .6, .6), { bend: 34, color: C.sakura, lw: 4 });
+        tag("キーの一部で決まる＝部分従属", g.cx(2) + 140, g.y + g.h + 36, { size: 20, alpha: P(t, a(3) + 1, .4) * (1 - mv) });
+      }
+      if (mv > 0) {
+        table(MX - 205 + (1 - mv) * 120, 470 + (1 - mv) * -80, [{ h: "授業コード", w: 170, key: true }, { h: "授業名", w: 240 }], [["AM004", "知識工学"], ["AM025", "データベース工学"]], { rh: 44, hh: 46, size: 24, alpha: mv, border: C.sakura });
+        text("授業表へ", MX + 290, 540, { size: 26, font: F.pop, color: C.sakura, alpha: mv });
+      }
+      X.restore();
+    }
+    // cue4-6：第3正規形と無損失分解
+    if (t > a(4) - .2 && t < a(7) + .2) {
+      const q = P(t, a(4), .5) * (1 - P(t, a(7) - .3, .4));
+      const sp = P(t, a(5) + .8, 1, E.ioC) * (1 - P(t, a(6) + .4, 1, E.ioC));
+      X.save(); X.globalAlpha *= q;
+      headline("第3正規形：推移従属をなくす", t, a(4), { x: MX, y: 140, size: 42 });
+      // 連鎖
+      const ny = 215, nodes = [["学番", MX - 260], ["研究室", MX], ["内線", MX + 260]];
+      nodes.forEach(([n, x], i) => { const qq = P(t, a(4) + .4 + i * .3, .4, E.outB); if (qq > 0) { X.save(); X.translate(x, ny); X.scale(qq, qq); pill(n, 0, 0, { size: 26, fill: i === 1 ? C.matchaD : "rgba(10,16,8,.9)", stroke: C.matcha }); X.restore(); } });
+      arrow(MX - 200, ny, MX - 70, ny, P(t, a(4) + .7, .4), { color: C.gold, lw: 4 });
+      arrow(MX + 70, ny, MX + 200, ny, P(t, a(4) + 1, .4), { color: C.gold, lw: 4 });
+      arrow(MX - 240, ny + 26, MX + 240, ny + 26, P(t, a(4) + 1.6, .8), { color: C.sakura, lw: 3, dash: [8, 8], bend: 40 });
+      text("推移的に決まる", MX, ny + 82, { size: 20, color: C.sakura, weight: 900, alpha: P(t, a(4) + 2, .4) * (1 - P(t, a(5), .4)) });
+      // 表：結合状態 ⇄ 分解状態
+      if (t > a(5) - .2) {
+        const qa = P(t, a(5) - .1, .5);
+        X.save(); X.globalAlpha *= qa;
+        const y0 = 300, sx0 = MX - 255;
+        if (sp < 1) table(sx0, y0, [{ h: "学番", w: 110 }, { h: "氏名", w: 120 }, { h: "研究室", w: 160 }, { h: "内線", w: 120 }], RT, { rh: 44, hh: 46, size: 24, alpha: 1 - sp });
+        if (sp > 0) {
+          table(lerp(sx0, MX - 440, sp), y0, [{ h: "学番", w: 110, key: true }, { h: "氏名", w: 120 }, { h: "研究室", w: 160 }], RT.map((r) => r.slice(0, 3)), { rh: 44, hh: 46, size: 24, alpha: sp, border: C.matcha });
+          table(lerp(sx0 + 230, MX + 120, sp), y0, [{ h: "研究室", w: 160, key: true }, { h: "内線", w: 120 }], [["大野研", "4326"], ["安西研", "4321"], ["山本研", "4325"]], { rh: 44, hh: 46, size: 24, alpha: sp, border: C.sky });
+          text("学生", lerp(sx0, MX - 440, sp) + 195, y0 + 250, { size: 24, font: F.pop, color: C.matchaL, alpha: sp });
+          text("研究室", lerp(sx0 + 230, MX + 120, sp) + 140, y0 + 206, { size: 24, font: F.pop, color: C.sky, alpha: sp });
+        }
+        if (t > a(6)) {
+          const qj = P(t, a(6) + .2, .4, E.outB) * (1 - P(t, a(6) + .4, .3));
+          text("⋈", MX, y0 + 110, { size: 80 * qj + 1, font: F.pop, color: C.gold, alpha: qj });
+          stamp("元通り！", MX + 370, y0 + 40, P(t, a(6) + 1.5, .45), { size: 34, color: C.matcha });
+          text("無損失分解", MX, 580, { size: 34, font: F.pop, color: C.gold, alpha: P(t, a(6) + 1.6, .5) });
+        }
+        X.restore();
+      }
+      X.restore();
+    }
+    // cue7：悪い分け方
+    if (t > a(7) - .2 && t < a(8) + .2) {
+      const q = P(t, a(7), .5) * (1 - P(t, a(8) - .3, .4));
+      X.save(); X.globalAlpha *= q;
+      headline("氏名で分けると…？", t, a(7), { x: MX, y: 140, size: 42, color: C.sakura });
+      table(300, 190, [{ h: "学番", w: 90 }, { h: "氏名", w: 100 }], RT.map((r) => [r[0], r[1]]), { rh: 36, hh: 40, size: 21, rowP: (i) => P(t, a(7) + .2 + i * .08, .3) });
+      table(300, 390, [{ h: "氏名", w: 100 }, { h: "研究室", w: 120 }, { h: "内線", w: 90 }], RT.map((r) => [r[1], r[2], r[3]]), { rh: 36, hh: 40, size: 21, rowP: (i) => P(t, a(7) + .4 + i * .08, .3) });
+      arrow(640, 370, 740, 360, P(t, a(7) + .9, .5), { color: C.gold, lw: 4 });
+      text("氏名で結合", 690, 330, { size: 20, color: C.gold, weight: 900, alpha: P(t, a(7) + 1, .4) });
+      const J = [["001", "青木", "大野研", "4326", 0], ["001", "青木", "山本研", "4325", 1], ["002", "井上", "安西研", "4321", 0], ["003", "上田", "大野研", "4326", 0], ["004", "青木", "大野研", "4326", 1], ["004", "青木", "山本研", "4325", 0]];
+      table(770, 190, [{ h: "学番", w: 90 }, { h: "氏名", w: 100 }, { h: "研究室", w: 120 }, { h: "内線", w: 100 }], J.map((r) => r.slice(0, 4)), {
+        rh: 52, hh: 44, size: 22, rowP: (i) => P(t, a(7) + 1.1 + i * .12, .3),
+        cell: (i) => (J[i][4] ? { bg: `rgba(224,103,92,${.4 * P(t, a(7) + 2, .4)})`, color: C.cream, weight: 900 } : null),
+      });
+      tag("ありもしない行 ×2", 980, 560, { size: 22, alpha: P(t, a(7) + 2.2, .4) });
+      X.restore();
+    }
+    // cue8：BCNF
+    if (t > a(8) - .2) {
+      const q = P(t, a(8), .5);
+      X.save(); X.globalAlpha *= q;
+      headline("BCNF", t, a(8), { x: MX, y: 210, size: 80, color: C.gold, mode: "zoom", glow: "rgba(233,196,106,.5)" });
+      card("非自明なFDの左辺が すべてスーパーキー", MX, 340, P(t, a(8) + .6, .6), { w: 700, h: 84, size: 30, color: C.gold });
+      text("その先に 4NF（多値従属）・5NF（結合従属）", MX, 440, { size: 24, color: C.muted, weight: 900, alpha: P(t, a(8) + 1.6, .5) });
+      if (t > a(8) + .2) sparkle(54 + 4 * 14 + 100, 560 - 4 * 84, 120, t, 9, C.gold);
+      X.restore();
+    }
+  },
+});
+
+/* ---------- DB④ ビュー ---------- */
+scene({
+  ch: "DB④ ビュー", tr: "ink", mood: .55,
+  cues: [
+    cue("分けた表は、使うたびに結合するのが面倒。そこでビュー。"),
+    cue("SELECT文に名前を付けて、仮想の表として扱う。中身は持たず、定義だけを保存する。", "セレクト文に名前を付けて、仮想の表として扱う。中身は持たず、定義だけを保存する。"),
+    cue("ビューへの質問は、定義と合成されて、元の表への質問に変わる。"),
+    cue("見せたい列だけにすれば、給与のような機密も隠せる。"),
+  ],
+  sfx: [[(s) => s.cueT[1] + .3, "type"], [(s) => s.cueT[1] + 2.6, "chime"], [(s) => s.cueT[2] + 1.6, "ding"], [(s) => s.cueT[3] + .8, "hit"]],
+  draw(s) {
+    const t = s.t, a = s.at;
+    bg(t, "db");
+    chapterTag("DB④ ビュー", t, "db");
+    // 基底テーブル
+    const hl = t > a(2) + 1.6 && t < a(3);
+    const gS = table(80, 390, [{ h: "学番", w: 90 }, { h: "氏名", w: 100 }, { h: "研究室", w: 120 }], RT.map((r) => r.slice(0, 3)), { rh: 40, hh: 42, size: 21, alpha: P(t, .3, .5), cell: (i) => (hl && (i === 0 || i === 2) ? { bg: "rgba(233,196,106,.25)", color: C.gold } : null) });
+    const gK = table(420, 390, [{ h: "研究室", w: 120 }, { h: "内線", w: 90 }], [["大野研", "4326"], ["安西研", "4321"], ["山本研", "4325"]], { rh: 40, hh: 42, size: 21, alpha: P(t, .5, .5), cell: (i) => (hl && i === 0 ? { bg: "rgba(233,196,106,.25)", color: C.gold } : null) });
+    text("学生（実表）", gS.x + gS.w / 2, gS.y - 22, { size: 20, color: C.matchaL, weight: 900, alpha: P(t, .3, .5) });
+    text("研究室（実表）", gK.x + gK.w / 2, gK.y - 22, { size: 20, color: C.sky, weight: 900, alpha: P(t, .5, .5) });
+    if (t < a(1)) {
+      const q = P(t, .8, .6);
+      for (let i = 0; i < 3; i++) arrow(gS.x + gS.w + 6, gS.cy(i * 1.2), gK.x - 6, gK.cy(i), q, { color: C.sakura, lw: 2, head: false, dash: [6, 6], bend: (i - 1) * 16 });
+      tag("毎回 JOIN するのは面倒…", 760, 480, { size: 22, align: "left", alpha: q });
+    }
+    // 定義
+    codeBlock(["CREATE VIEW 学生内線 AS", "SELECT s.学番, s.氏名, s.研究室, k.内線", "FROM 学生 s JOIN 研究室 k", "  ON s.研究室 = k.研究室;"], 60, 150, P(t, a(1) + .2, 2.4), { w: 610, size: 20, alpha: P(t, a(1), .4) });
+    // 仮想表
+    const vq = P(t, a(1) + 2.4, .8, E.outB);
+    if (vq > 0) {
+      const shimmer = .78 + .12 * Math.sin(t * 3);
+      X.save(); X.globalAlpha *= clamp(vq) * shimmer;
+      const g = table(720, 150, [{ h: "学番", w: 90 }, { h: "氏名", w: 100 }, { h: "研究室", w: 120 }, { h: "内線", w: 100 }], RT, { rh: 40, hh: 44, size: 21, bg: "rgba(36,54,94,.35)", border: "rgba(0,0,0,0)", cell: (i) => (hl && (i === 0 || i === 2) ? { bg: "rgba(233,196,106,.3)", color: C.gold, weight: 900 } : null) });
+      X.save(); rrect(g.x - 6, g.y - 6, g.w + 12, g.h + 12, 16); X.setLineDash([10, 8]); X.lineDashOffset = -t * 30; X.lineWidth = 3; X.strokeStyle = C.gold; X.stroke(); X.restore();
+      X.restore();
+      text("ビュー「学生内線」＝ 仮想表", 720 + 205, 128, { size: 24, font: F.pop, color: C.gold, alpha: vq });
+      text("中身なし・定義だけ保存", 720 + 205, 384, { size: 20, color: C.cream, weight: 900, alpha: P(t, a(1) + 3.2, .4) * (1 - P(t, a(2) - .2, .4)) });
+      // 光の筋
+      if (t > a(1) + 2.4 && t < a(2) + .3) { const b = P(t, a(1) + 2.4, .8) * (1 - P(t, a(2), .3)); [gS, gK].forEach((gg) => arrow(gg.x + gg.w / 2, gg.y - 40, 780 + rnd(gg.x) * 200, 360, b, { color: "rgba(233,196,106,.6)", lw: 2, head: false, dash: [4, 8] })); }
+    }
+    // 質問合成
+    if (t > a(2) - .2 && t < a(3) + .2) {
+      const q = P(t, a(2), .5) * (1 - P(t, a(3) - .3, .4));
+      X.save(); X.globalAlpha *= q;
+      codeBlock(["SELECT * FROM 学生内線", "WHERE 研究室 = '大野研';"], 720, 410, P(t, a(2) + .1, 1.2), { w: 420, size: 20 });
+      arrow(720, 470, gK.x + gK.w + 10, gK.y + 40, P(t, a(2) + 1.2, .6), { color: C.gold, lw: 4, bend: 30 });
+      tag("定義と合成 → 実表へ", 830, 540, { size: 22, alpha: P(t, a(2) + 1.4, .4) });
+      if (t > a(2) + 1.6) text("→ 青木・上田（4326）", 930, 600 - 20, { size: 22, font: F.pop, color: C.gold, alpha: P(t, a(2) + 1.8, .4) });
+      X.restore();
+    }
+    // 機密を隠す
+    if (t > a(3) - .2) {
+      const q = P(t, a(3), .5);
+      X.save(); X.globalAlpha *= q;
+      const g = table(740, 420, [{ h: "id", w: 80 }, { h: "名前", w: 120 }, { h: "給与", w: 140 }], [["101", "社員A", "●●●"], ["102", "社員B", "●●●"]], { rh: 44, hh: 44, size: 22, cell: (i, j) => (j === 2 ? { alpha: .25 } : null) });
+      const lk = P(t, a(3) + .7, .5, E.outB);
+      X.save(); X.translate(g.cx(2), g.y + g.h / 2 + 4); X.scale(lk, lk); lockIcon(0, 0, 1, 1, C.gold); X.restore();
+      text("見せる列だけのビュー → 機密を隠す", 910, 590 - 10, { size: 22, color: C.gold, weight: 900, alpha: P(t, a(3) + 1.2, .4) });
+      X.restore();
+    }
+  },
+});
+
+/* ---------- DB⑤ トランザクションとロック ---------- */
+scene({
+  ch: "DB⑤ トランザクションとロック", tr: "whip", mood: .8,
+  cues: [
+    cue("最後は、みんなで同時に使うときの話。"),
+    cue("残り3席。AさんとBさんが同時に、残席3を読む。", "残り3席。エーさんとビーさんが同時に、残席3を読む。"),
+    cue("Aが2席、Bが3席を予約。制御しないと、残席はマイナス2。", "エーが2席、ビーが3席を予約。制御しないと、残席はマイナス2。"),
+    cue("そこでトランザクション。ひとまとまりの処理を、全部やるか、全くやらないか。"),
+    cue("守るべき4つの性質がACID。原子性、一貫性、独立性、耐久性。", "守るべき4つの性質が、アシッド。原子性、一貫性、独立性、耐久性。"),
+    cue("Aが排他ロックをかけると、Bは待つ。読むだけの共有ロック同士なら、同時にOK。", "エーが排他ロックをかけると、ビーは待つ。読むだけの共有ロック同士なら、同時にオーケー。"),
+    cue("互いに相手のロックを待ち続けるのがデッドロック。DBMSが片方を取り消して解決する。", "互いに相手のロックを待ち続けるのが、デッドロック。ディービーエムエスが、片方をロールバックして解決する。"),
+  ],
+  sfx: [[(s) => s.cueT[1] + .8, "pop"], [(s) => s.cueT[2] + 2.4, "boom"], [(s) => s.cueT[3] + .3, "whoosh"], [(s) => s.cueT[4] + .5, "ding"], [(s) => s.cueT[5] + .6, "hit"], [(s) => s.cueT[6] + 3.6, "hit"]],
+  draw(s) {
+    const t = s.t, a = s.at;
+    const crash = t > a(2) + 2.3 && t < a(3);
+    bg(t, crash ? "red" : "db");
+    chapterTag("DB⑤ トランザクションとロック", t, "db");
+    headline("同時に使うと…？", t, .2, { y: 150, size: 54, out: a(1) - .2 });
+    X.save();
+    shake(t, a(2) + 2.3, 16, .7);
+    // 座席シーン（cue1-2, cue5）
+    const seatOn = (t > a(1) - .2 && t < a(3) + .2) || (t > a(5) - .2 && t < a(6) + .2);
+    if (seatOn) {
+      const q = t < a(4) ? P(t, a(1) - .1, .5) * (1 - P(t, a(3) - .2, .4)) : P(t, a(5), .5) * (1 - P(t, a(6) - .2, .4));
+      X.save(); X.globalAlpha *= q;
+      const ph5 = t > a(5);
+      const ax = 280, bx2 = 1000, py = 280, sx = [520, 640, 760];
+      person(ax, py, 1.4, C.gold, { label: "A" }); person(bx2, py, 1.4, C.sky, { label: "B" });
+      const aTake = ph5 ? P(t, a(5) + 3, .5) : P(t, a(2) + .3, .6), bTake = ph5 ? 0 : P(t, a(2) + 1.3, .6);
+      sx.forEach((x, i) => {
+        let fill = "rgba(169,207,91,.35)", lb = "";
+        if (i < 2 && aTake > .5) { fill = "rgba(233,196,106,.55)"; lb = "A"; }
+        if (bTake > .5) { fill = i < 2 ? "rgba(224,103,92,.65)" : "rgba(143,184,214,.55)"; lb = i < 2 ? "A/B" : "B"; }
+        panel(x - 46, 210, 92, 92, { r: 16, fill, stroke: C.cream, lw: 2 });
+        X.fillStyle = "rgba(0,0,0,.25)"; X.fillRect(x - 36, 286, 72, 10);
+        if (lb) text(lb, x, 254, { size: 26, font: F.pop, color: C.cream });
+      });
+      // 吹き出し
+      const bub = (x, s2, col, p) => { if (p <= 0) return; const bw = tw(s2, 22, F.body, 900) + 44; X.save(); X.globalAlpha *= clamp(p * 2); panel(x - bw / 2, 150, bw, 56, { r: 18, fill: "rgba(10,16,8,.92)", stroke: col, lw: 2 }); text(s2, x, 179, { size: 22, weight: 900, color: col }); X.restore(); };
+      if (!ph5) { bub(ax, "残り3 だ", C.gold, P(t, a(1) + .8, .3) * (1 - P(t, a(2) + .2, .3))); bub(bx2, "残り3 だ", C.sky, P(t, a(1) + 1, .3) * (1 - P(t, a(2) + 1.2, .3))); }
+      // 残席カウンター
+      let v = 3;
+      if (!ph5) { if (aTake > .5) v = 1; if (bTake > .5) v = -2; } else if (aTake > .5) v = 1;
+      const bad = v < 0;
+      text(`残席 ${v}`, 640, 400, { size: bad ? 70 : 56, font: F.pop, color: bad ? C.red : C.cream, glow: bad ? "rgba(224,103,92,.7)" : null });
+      if (!ph5 && bTake > .5) text("3 − 2 − 3 ＝ −2 ？！", 640, 470, { size: 30, font: F.pop, color: C.red, alpha: P(t, a(2) + 2.2, .4) });
+      if (ph5) {
+        const lockP = P(t, a(5) + .4, .5, E.outB), open = P(t, a(5) + 3.2, .4);
+        if (lockP > 0) { X.save(); X.translate(640, 196 - 26); X.scale(lockP, lockP); lockIcon(0, 0, 1.1, 1 - open, C.gold, "X"); X.restore(); }
+        bub(bx2, open > .5 ? "残り1：3席は取れない" : "待ち…", C.sky, P(t, a(5) + .9, .3));
+        tag("排他ロック中", 640, 116, { size: 20, alpha: lockP * (1 - open) });
+        // 両立表
+        const mq = P(t, a(5) + 1.6, .5);
+        table(500, 450, [{ h: "", w: 140 }, { h: "共有", w: 150 }, { h: "排他", w: 150 }], [["共有", "○", "×"], ["排他", "×", "×"]], { rh: 44, hh: 44, size: 24, alpha: mq, cell: (i, j) => (j === 0 ? { color: C.matchaL, weight: 900 } : i === 0 && j === 1 ? { color: C.matcha, weight: 900, size: 30 } : { color: C.red, size: 28 }) });
+      }
+      X.restore();
+    }
+    // トランザクションのカプセル
+    if (t > a(3) - .2 && t < a(5) + .2) {
+      const q = P(t, a(3), .5) * (1 - P(t, a(5) - .3, .4));
+      X.save(); X.globalAlpha *= q;
+      const steps = ["BEGIN", "残席を読む", "予約する", "書き込む", "COMMIT"];
+      panel(120, 190, 1040, 110, { r: 55, fill: "rgba(52,80,26,.35)", stroke: C.matcha, lw: 3, glow: C.matcha, gb: 14 });
+      const half = steps.map((st, i) => (tw(st, i === 0 || i === 4 ? 22 : 24, i === 0 || i === 4 ? F.code : F.body, 900) + (i === 0 || i === 4 ? 22 : 24) * 1.4) / 2);
+      steps.forEach((st, i) => {
+        const x = 220 + i * 210, qq = P(t, a(3) + .3 + i * .25, .4, E.outB);
+        if (i) arrow(x - 210 + half[i - 1] + 10, 245, x - half[i] - 10, 245, qq, { color: C.cream, lw: 3, hs: 12 });
+        X.save(); X.translate(x, 245); X.scale(qq, qq); pill(st, 0, 0, { size: i === 0 || i === 4 ? 22 : 24, fill: i === 4 ? C.matchaD : i === 0 ? "rgba(36,54,94,.9)" : "rgba(10,16,8,.9)", font: i === 0 || i === 4 ? F.code : F.body }); X.restore();
+      });
+      text("失敗したら ROLLBACK（全部取り消し）", 640, 340, { size: 24, color: C.sakura, weight: 900, alpha: P(t, a(3) + 2, .5) });
+      // ACID
+      const acid = [["A", "原子性", "全部か、無か"], ["C", "一貫性", "矛盾を残さない"], ["I", "独立性", "同時でも混ざらない"], ["D", "耐久性", "確定したら消えない"]];
+      acid.forEach(([L, n, d], i) => {
+        const qq = P(t, a(4) + .3 + i * .35, .5, E.outB); if (qq <= 0) return;
+        const x = 250 + i * 260;
+        X.save(); X.translate(x, 480); X.scale(qq, qq);
+        panel(-115, -95, 230, 190, { r: 18, fill: "rgba(10,16,8,.92)", stroke: C.gold, lw: 2.5 });
+        text(L, 0, -48, { size: 60, font: F.pop, color: C.gold, glow: "rgba(233,196,106,.5)" });
+        text(n, 0, 16, { size: 28, font: F.pop, color: C.cream });
+        text(d, 0, 58, { size: 19, color: C.muted, weight: 900 });
+        X.restore();
+      });
+      X.restore();
+    }
+    // デッドロック
+    if (t > a(6) - .2) {
+      const q = P(t, a(6), .5);
+      X.save(); X.globalAlpha *= q;
+      const rb = P(t, a(6) + 3.6, .5);
+      const A = [330, 330], B = [950, 330], RX = [640, 200], RY = [640, 470];
+      const box = (p, lb, col) => { panel(p[0] - 80, p[1] - 44, 160, 88, { r: 14, fill: "rgba(10,16,8,.92)", stroke: col, lw: 3 }); text(lb, p[0], p[1] + 2, { size: 30, font: F.pop, color: col }); };
+      box(RX, "表X", C.matchaL); box(RY, "表Y", C.sky);
+      person(A[0] - 90, A[1], 1.3, C.gold, { label: "A" }); person(B[0] + 90, B[1], 1.3, C.sky, { label: "B", alpha: 1 - rb * .6 });
+      arrow(A[0] - 50, A[1] - 20, RX[0] - 84, RX[1], P(t, a(6) + .3, .5), { color: C.gold, lw: 5, head: false });
+      tag("保持", 450, 240, { size: 18, alpha: P(t, a(6) + .5, .3) });
+      arrow(A[0] - 50, A[1] + 20, RY[0] - 84, RY[1], P(t, a(6) + 1, .5), { color: rb > .5 ? C.gold : C.red, lw: 4, dash: rb > .5 ? null : [8, 8] });
+      tag(rb > .5 ? "獲得！" : "待ち", 450, 430, { size: 18, alpha: P(t, a(6) + 1.2, .3) });
+      X.save(); X.globalAlpha *= 1 - rb;
+      arrow(B[0] + 50, B[1] + 20, RY[0] + 84, RY[1], P(t, a(6) + .6, .5), { color: C.sky, lw: 5, head: false });
+      arrow(B[0] + 50, B[1] - 20, RX[0] + 84, RX[1], P(t, a(6) + 1.3, .5), { color: C.red, lw: 4, dash: [8, 8] });
+      X.restore();
+      if (t > a(6) + 1.6 && rb < 1) { X.save(); X.translate(640, 335); X.rotate(t * 2.4); X.globalAlpha *= P(t, a(6) + 1.6, .4) * (1 - rb); arrow(-40, 0, 40, 0, 1, { bend: 40, color: C.red, lw: 4 }); arrow(40, 0, -40, 0, 1, { bend: 40, color: C.red, lw: 4 }); X.restore(); text("永遠に待つ", 640, 395 - 10, { size: 20, color: C.red, weight: 900, alpha: P(t, a(6) + 1.8, .3) * (1 - rb) }); }
+      stamp("ROLLBACK", B[0] + 60, B[1] - 100, P(t, a(6) + 3.5, .45), { size: 30, color: C.red });
+      X.restore();
+    }
+    X.restore();
+  },
+});
+
+/* ---------- DB まとめ ---------- */
+scene({
+  ch: "DB まとめ", tr: "shoji", mood: .45,
+  cues: [
+    cue("データベースの芯、3行まとめ。"),
+    cue("一、関数従属性を見抜き、正規化で表を分ける。"),
+    cue("二、ビューで、分けた表を使いやすく、安全に見せる。"),
+    cue("三、トランザクションとロックで、同時に使っても壊さない。"),
+  ],
+  sfx: [[(s) => s.cueT[1] + .2, "chime"], [(s) => s.cueT[2] + .2, "chime"], [(s) => s.cueT[3] + .2, "chime"]],
+  draw(s) { recap(s, "db", "データベースの芯", [["正規化", "関数従属性を見抜く ／ 1NF→2NF→3NF→BCNF"], ["ビュー", "仮想表で結合を隠す ／ 見せる列を選んで機密を守る"], ["トランザクション", "ACID ／ 排他ロック・デッドロック"]]); },
+});
+
+/* ---- full_db.js ---- */
+/* ============================================================
+   完全版：データベース工学（第8〜12回＋小テスト③④）
+   ダイジェストのシーンは各回の冒頭に組み込む
+   ============================================================ */
+K.theme = "db";
+PART1 = "STEP 1"; PART1_SUB = "関数従属性";
+const DIG = SCENES.splice(0);
+const use = (i, ch, c0) => { const s = DIG[i]; s.ch = ch; if (c0) s.cues[0] = c0; SCENES.push(s); return s; };
+const T8 = "第8回 正規化", T9 = "第9回 ビュー", T10 = "第10回 設計事例", T11 = "第11回 設計の注意・高次正規形", T12 = "第12回 トランザクション", TQ = "小テスト③④";
+
+opening({
+  title: "データベース工学",
+  nodes: [["8", "正規化"], ["9", "ビュー"], ["10", "設計事例"], ["11", "高次正規形"], ["12", "トランザクション"], ["Q", "小テスト③④"]],
+  beats: [
+    ["完全版　データベース工学", "完全版。データベース工学。", .6],
+    ["第8回〜第12回と小テスト③④。試験に出るところを、全部。", "第8回から第12回、そして小テストの3と4。試験に出るところを、ぜんぶ扱う。"],
+    ["各回の芯をつかみ → 深掘り → 小テストで総仕上げ。", "各回の芯をつかみ、深掘りして、最後に小テストで総仕上げ。"],
+    ["これを見て覚えれば、試験は怖くない。", "これを見て覚えれば、試験は怖くない。さあ、始めよう。", .8],
+  ],
+});
+
+/* ============================================================
+   第8回 正規化
+   ============================================================ */
+chapCard({
+  ch: "第8回 正規化", no: "第8回", title: "正規化",
+  items: ["関数従属性と候補キー", "更新異常", "1NF・2NF・3NF", "無損失分解の定理", "BCNFと従属性保存", "手順とクラス階層"],
+  beats: [["STAGE 1　第8回　正規化", "ステージ1。第8回、正規化。", .3], ["土台の関数従属性から、BCNFと従属性保存まで。", "土台の関数従属性から、BCNFと従属性保存まで。"]],
+});
+use(1, "8-1 表と関数従属性", cue("まずは土台：関数従属性と候補キー", "まずは土台。関数従属性と候補キーから。", .6));
+use(2, "8-2 更新異常");
+use(3, "8-3 正規化と無損失分解");
+slide({
+  ch: "8-4 設計の原則と正規化の定義", tag: T8, title: "設計の4原則と正規化の定義",
+  beats: [
+    ["良い設計の4原則：充足・非冗長・統合・分離。", "良い設計の4原則。充足、非冗長、統合、分離。", [K.def("充足", "必要な情報を**すべて揃える**", { col: "L", tw: 120, size: 22 }), K.def("非冗長", "1つの事実を**2度書かない**", { col: "R", tw: 120, size: 22 }), K.def("統合", "1種類の事実を**複数の関係に分けない**", { col: "L", tw: 120, size: 22 }), K.def("分離", "1関係に**2種類以上の事実を混ぜない**", { col: "R", tw: 120, size: 22 })]],
+    ["全部を1つの表に？ 1000行×3表 → 分ければ3000行、まとめると10億行。", "極端に、全部を1つの表にまとめると？ 1000行の表が3つなら、分ければ3000行。まとめると直積で、10億行。", [K.fx("Universal Relation：1000＋1000＋1000＝**3000**　vs　1000³＝**10億**", { size: 28 })]],
+    ["正規化＝射影による無損失分解。異種の情報を意味単位に分ける。", "正規化とは、射影による無損失分解で、混ざった情報を意味の単位に分けること。1種類のものを2つに分けても、利益は無い。", [K.card("正規化", "射影による**無損失分解**で、関係をより小さな関係群に置き換える設計改善\n**分解原則**：異種の情報を意味単位に分ける　**結合原則**：1種類を2つに分けても利益なし", { size: 22 })], { clear: 1 }],
+    ["DBの正規形＝含まれる関係の『最低』レベル。", "データベース全体の正規形は、含まれる関係の中で、一番低いレベルだ。", [K.pills(["5NF", "5NF", "4NF", "2NF", ["1NF", "#7a2f28"]], { size: 24 }), K.c("→　このDB全体は **1NF**", { size: 28 })]],
+  ],
+});
+slide({
+  ch: "8-5 無損失分解の定理", tag: T8, title: "FDに基づく無損失分解",
+  beats: [
+    ["FD α→β なら、R(αβγ) ＝ R1(αβ) ⋈ R2(αγ)。結合すれば元に戻る。", "関数従属性アルファからベータがあれば、Rは、両辺のR1と、右辺以外のR2に無損失分解できる。結合すれば、元に戻る。", [K.fx("FD **α → β**　⇒　R(α β γ) ＝ R1(**α** β) ⋈ R2(**α** γ)", { size: 32 }), K.c("α・β・γ は属性の**集合**でもよい", { size: 22, color: C.muted })]],
+    ["答案の型：R1はFDの両辺、R2はFDの右辺以外。共通のαが外部キー。", "答案ではこう書く。FDに基づき、R1はFDの両辺、R2は右辺以外。共通のアルファが、外部キーになる。", [K.card("答案の型", "「R(…)上のFD **α→β** に基づき、R1(**FDの両辺**)、R2(**FDの右辺以外**) に無損失分解する」", { color: C.gold })]],
+    ["例：受注明細表で 商品コード→商品名。分解前は推移従属あり → 2NF。", "例。受注明細表で、商品コードから商品名。商品表を切り出す。分解前は推移従属があるので第2正規形。基本情報の過去問だ。", [K.tbl(["受注番号*", "明細番号*", "商品コード", "商品名", "数量"], [["1001", "1", "P01", "抹茶", "3"], ["1001", "2", "P02", "茶筅", "1"], ["1002", "1", "P01", "抹茶", "2"]], { hl: [[2, "c2"], [2, "c3"]], size: 20 }), K.stamp("2NF", 1110, 460, { color: C.gold, size: 40 })], { clear: 1 }],
+  ],
+});
+slide({
+  ch: "8-6 1NF・2NF・3NFの定義", tag: T8, title: "正規形の定義を正確に",
+  beats: [
+    ["1NF：1セル1値。禁止は多値属性・並置属性・構造化属性。", "第1正規形は、1セル1値。禁止は、多値属性、電話1と電話2のような並置属性、そして入れ子の構造化属性。", [K.fx("**1NF** ＝ 1セル1値（属性値の原子性）", { size: 30, w: 760 }), K.pills([["多値属性：1セルに複数", "#7a2f28"], ["並置属性：電話1・電話2", "#7a2f28"], ["構造化属性：入れ子の表", "#7a2f28"]], { size: 21 })]],
+    ["多値属性2つは1つずつ展開（3値×2値＝6行）。子のいない入れ子は空文字列で。", "多値属性が2つあれば、1つずつ展開。3つと2つなら6行。入れ子で子がいない行は、主キーにヌルを入れられないので、空文字列で代用する。", [K.b("平坦化で主キーは複合キーに（ID → **{ID, 電話}**）。**3値×2値＝6行**", { size: 23 }), K.b("子がいない行：主キーは **NULL不可** → **空文字列**で代用", { size: 23 })]],
+    ["2NF：部分従属をなくす。左辺が『候補キーの一部』、右辺が非キー属性。", "第2正規形は部分従属をなくす。部分従属とは、左辺が候補キーの一部で、右辺が非キー属性の関数従属性。", [K.fx("**2NF**：部分従属（候補キーの**一部** → 非キー属性）をなくす", { size: 28 }), K.tbl(["科目番号*", "学籍番号*", "氏名", "成績"], [["DB01", "S01", "青木", "A"], ["DB01", "S02", "井上", "B"], ["DM02", "S01", "青木", "S"]], { hl: [[3, "c1", "red"], [3, "c2", "red"]], size: 20 })], { clear: 1 }],
+    ["学籍番号→氏名 は部分従属 → 別の表へ。候補キーが全部単一属性なら 1NF⇒2NF。", "主キーが科目番号と学籍番号なら、学籍番号から氏名は部分従属。氏名は別の表へ。候補キーがすべて単一属性なら、1NFで自動的に2NFだ。", [K.stamp("部分従属", 1060, 410, { color: C.red, size: 32 })], { flash: "224,103,92" }],
+    ["3NF：推移従属をなくす。α→β→γ かつ β→αは不成立。左辺が非キーのFDは推移従属。", "第3正規形は推移従属をなくす。アルファからベータ、ベータからガンマで、ベータからアルファは決まらないもの。左辺が非キー属性のFDは、必ず推移従属になる。", [K.fx("**3NF**：推移従属（α→β→γ、**β→αは不成立**）をなくす", { size: 28 }), K.flow(["α（主キー）", "β（非キー）", "γ（非キー）"], { gap: 90, size: 24 })], { clear: 1 }],
+    ["部分従属は推移従属の特殊形 → 3NFなら2NF。例外：β→αも成立／γがキー属性。", "部分従属は推移従属の特殊形。だから3NFなら必ず2NF。ただし、ベータからアルファも成り立つ時や、ガンマがキー属性の時は、推移従属にならない。", [K.b("部分従属 ＝ 推移従属の特殊形（{A,B} → B → C）　⇒　**3NFなら必ず2NF**", { size: 23 }), K.warn("推移従属にならない：① **β→α も成立** ② **γ がキー属性** → 3NFはOK、BCNFとは限らない", { label: "例外" })]],
+  ],
+});
+slide({
+  ch: "8-7 BCNFと従属性保存", tag: T8, title: "BCNFとキー破壊・従属性保存",
+  beats: [
+    ["BCNF：非自明なFDの左辺がすべてスーパーキー。BCNF⇒3NF。", "BCNFは、自明でない関数従属性の左辺が、すべてスーパーキー。3NFより、わずかに強い。", [K.fx("**BCNF** ⇔ 非自明なFDの左辺が**すべてスーパーキー**", { size: 30 })]],
+    ["キー破壊：R(A,B,C)、主キー{A,B}、FD C→A。3NFだがBCNFでない。", "その差がキー破壊。主キーがAとBで、CからAが決まる。右辺のAはキー属性なので3NFはオーケー。でも左辺のCはスーパーキーではないので、BCNFではない。", [K.card("3NF ○", "右辺 A は**キー属性** → 非キーへの推移従属ではない", { col: "L", size: 21 }), K.card("BCNF ×", "左辺 C は**スーパーキーでない**（{B,C} が候補キー）", { col: "R", size: 21, color: C.red })]],
+    ["例：R(お客さま, 支店, 社員)。FD1 {お客さま,支店}→社員、FD2 社員→支店。", "例。お客さまと支店から担当の社員が決まり、社員から支店が決まる。これも3NFだがBCNFではない。", [K.def("FD1", "{ お客さま, 支店 } → 社員", { tw: 110 }), K.def("FD2", "社員 → 支店　← 左辺がスーパーキーでない", { tw: 110, color: C.red })], { clear: 1 }],
+    ["FD2で分けるとBCNFに。でも FD1 がどの表にも収まらず消える！", "FD2で、社員と支店、お客さまと社員に分けるとBCNF。ところが、FD1がどの表にも収まらず、消えてしまう。更新のたびに結合してチェックが必要になる。", [K.flow(["R1\n社員, 支店", "R2\nお客さま, 社員"], { labels: ["社員で結合"], gap: 120 }), K.stamp("FD1 消失", 640, 500, { color: C.red, size: 38 })], { flash: "224,103,92" }],
+    ["従属性保存：どのFD α→β も、分解後のどれかの関係に αβ が収まること。", "従属性保存とは、どの関数従属性も、両辺がまるごと、分解後のどれかの関係に収まっていること。", [K.card("従属性保存", "無損失分解 {R1, R2} で、どの FD α→β も **R1 ⊇ αβ　または　R2 ⊇ αβ**", { color: C.gold })], { clear: 1 }],
+    ["A→B→C→D を B→C で先に切ると C→D が消える。数珠つなぎは末端から！", "3NF化でも注意。AからBからCからD、をBからCで先に切ると、CからDが消える。数珠つなぎは、末端から分解する。", [K.flow(["A", "B", "C", "D"], { gap: 90, size: 28, colors: [C.matcha, C.matcha, C.gold, C.gold] }), K.warn("数珠つなぎのFDは**末端（C→D）から**順に分解", { label: "鉄則" })]],
+  ],
+});
+slide({
+  ch: "8-8 正規化の手順・クラス階層", tag: T8, title: "正規化の手順とクラス階層",
+  beats: [
+    ["手順：候補キー → 非自明FD → 問題のFDを抽出 → 末端から分解 → 完了。", "正規化の手順。候補キーを全部見つけ、自明でないFDを全部見つける。左辺が候補キー以外で右辺が非キーのFDを抜き出し、末端から従属性を保存して分解。終われば3NFだ。", [K.n(1, "すべての**候補キー**を見つける", { size: 23 }), K.n(2, "すべての**自明でないFD**を見つける", { size: 23 }), K.n(3, "左辺が**候補キー以外**・右辺が**非キー属性**のFDを抽出", { size: 23 }), K.n(4, "**末端から**、従属性を保存して無損失分解", { size: 23 }), K.n(5, "完了（**3NF**、たいていBCNF以上）", { size: 23 })]],
+    ["3NFでBCNFにならない時は選ぶ。現場は3NFまでが普通。", "3NFでBCNFにならない時は、従属性保存かBCNFかを選ぶ。現場では、3NFまでが普通。", [K.card("従属性保存を優先", "3NFで止める。更新異常はプログラム・運用で防ぐ", { col: "L", size: 21 }), K.card("BCNFを優先", "分解する。失われたFDはプログラムでチェック", { col: "R", size: 21, color: C.gold })], { clear: 1 }],
+    ["クラス階層：結合で生成（差が大きい）か、1テーブルに全部（差が小さい）か。", "クラス階層の表し方は2つ。共通の列と特有の列を結合で作る方法は、差が大きい時向き。1つの表に全部入れる方法は、差が小さい時向きだが、ヌルが増える。", [K.tbl(["表現方法", "作り方", "向く場合", "弱点"], [["① 結合で生成", "共通列 ＋ 特有列を NATURAL JOIN", "サブタイプ間の差が大", "JOINが多く遅い"], ["② 1テーブル", "全列の表を選択・射影", "差が小・共通処理が多い", "NULLが多い"]], { size: 19, full: true, rh: 48 })], { clear: 1 }],
+  ],
+});
+quiz({
+  ch: "8-Q 確認クイズ", tag: T8,
+  q: "R(A, B, C, D)、主キー {A, B}、FD：A→C、AB→D。この関係の正規形は？",
+  sayQ: "主キーはAとBの組。AからC、AとBからDが決まる。正規形は？ ア、1NFだが2NFではない。イ、2NFだが3NFではない。ウ、3NFだがBCNFではない。エ、BCNF。",
+  opts: ["1NFだが2NFではない", "2NFだが3NFではない", "3NFだがBCNFではない", "BCNF"], ans: 0,
+  why: "Cが主キーの一部Aだけで決まる（部分従属）。",
+  sayWhy: "正解は、ア。Cが、主キーの一部のAだけで決まる部分従属があるから。複合キーだから、ではない点に注意。",
+});
+
+/* ============================================================
+   第9回 ビュー
+   ============================================================ */
+chapCard({
+  ch: "第9回 ビュー", no: "第9回", title: "ビュー",
+  items: ["ビューの正体と作り方", "質問合成", "更新の制約", "3層スキーマとデータ独立", "非正規化"],
+  beats: [["STAGE 2　第9回　ビュー", "ステージ2。第9回、ビュー。", .3]],
+});
+use(4, "9-1 ビューのイメージ");
+slide({
+  ch: "9-2 ビューの作り方と目的", tag: T9, title: "ビュー＝SELECTで定義した仮想表",
+  beats: [
+    ["保存されるのは定義だけ。行は参照した時に作られる。普通の表は基底テーブル。", "ビューは、セレクト文で定義した仮想的な表。保存されるのは定義だけで、行は参照した時に作られる。普通の表は、基底テーブルと呼ぶ。", [K.def("ビュー", "CREATE VIEW の SELECT で定義した**仮想表**。**定義だけ**を保存", { tw: 200 }), K.def("基底テーブル", "普通の（実）テーブル", { tw: 200 })]],
+    ["作り方は3通り：射影（列を隠す）・選択（行を絞る）・結合（表をつなぐ）。", "作り方は3通り。列を絞る射影ビューで給与を隠す。行を絞る選択ビューで書籍売場だけ。結合ビューで部署と社員をつなぐ。結合ビューは非正規形でいい。", [K.code(["CREATE VIEW employee_names AS SELECT id, name FROM employees;  -- 射影", "CREATE VIEW book_employees AS SELECT e.* FROM employees e", "  JOIN departments d ON e.manager_id = d.manager_id WHERE d.name = '書籍';  -- 選択", "CREATE VIEW department_employees AS SELECT d.name AS department_name,", "  e.name AS employee_name, e.salary FROM departments d JOIN employees e ...;  -- 結合"], { size: 18 })]],
+    ["目的：①見せてよい部分だけ見せる ②正規化した表を利用者の求める形に。", "目的は2つ。必要な部分、見せてよい部分だけを見せること。そして、正規化で分けた表を、利用者が求める形にすること。", [K.card("目的①", "必要な部分・**開示可能な部分**だけ提供（アクセス権と組み合わせ）", { col: "L", size: 21 }), K.card("目的②", "正規化した表を**利用者が求める構造**に（よく使う結合をビュー化）", { col: "R", size: 21 })], { clear: 1 }],
+    ["SQLiteでは .tables に両方出る。.schema の CREATE TABLE / CREATE VIEW で区別。", "見た目は普通の表。エスキューライトのドットテーブルズにも出る。ドットスキーマで、クリエイトテーブルかクリエイトビューかを見て区別する。", [K.code([".tables", "departments  employee_names  employees", ".schema employee_names", "CREATE VIEW employee_names AS SELECT id, name FROM employees;"], { size: 20, w: 900 })]],
+  ],
+});
+slide({
+  ch: "9-3 質問合成と更新の制約", tag: T9, title: "質問合成と更新の制約",
+  beats: [
+    ["質問合成：ビューへの質問は定義と合成され、基底テーブルへの質問になる。", "ビューへの質問は、ビュー定義と合成され、基底テーブルへの質問に書き換えて実行される。多段のビューは性能問題になりやすい。", [K.flow(["ビューへの質問", "＋ ビュー定義", "基底テーブルへの質問"], { gap: 80 }), K.code(["SELECT * FROM department_employees WHERE department_name = '家具';", "-- ↓ 同じ結果", "SELECT d.name, e.name, e.salary FROM departments d JOIN employees e", "  ON e.manager_id = d.manager_id WHERE d.name = '家具';"], { size: 19 })]],
+    ["ビューは基本『読み取り専用』。消すと多数消える／追加が見えない／結合はどちらを消す？", "ビューは基本、読み取り専用。1行消すと多数消える。追加した行が見えない。結合ビューでは、どちらの表を消すか決まらない。", [K.fx("ビューは基本 **読み取り専用**", { size: 30, w: 640 }), K.pills([["1行消すと多数消える", "#7a2f28"], ["追加行が現れない", "#7a2f28"], ["追加以外の行が現れる", "#7a2f28"], ["結合ビューの削除は多義的", "#7a2f28"]], { size: 20 })], { clear: 1 }],
+    ["DROPの順番：V2がV1を参照 → V2が先。表を参照するビューがあればDROP TABLEもエラー。", "削除の順番。V2がV1を参照していたら、V2を先に消す。表を参照するビューがあると、ドロップテーブルもエラーになる。", [K.code(["DROP VIEW V1;   -- エラー（V2 が参照している）", "DROP VIEW V2;", "DROP VIEW V1;   -- OK"], { size: 21, w: 760 })]],
+  ],
+});
+slide({
+  ch: "9-4 3層スキーマとデータ独立", tag: T9, title: "3層スキーマとデータ独立性",
+  beats: [
+    ["外部スキーマ（ビュー）／概念スキーマ（テーブル）／内部スキーマ（インデックス・物理配置）。", "3層スキーマ。外側の外部スキーマはビューで、アプリが使う。真ん中の概念スキーマはテーブル。内側の内部スキーマは、インデックスやファイルの物理配置。", [K.tbl(["層", "内容", "性質"], [["外部スキーマ（外側）", "ビュー・アプリが利用", "冗長"], ["概念スキーマ", "エンティティ・関連・テーブル", "非冗長・無矛盾"], ["内部スキーマ（内側）", "インデックス・物理的配置", "—"]], { size: 21, rh: 46 })]],
+    ["データ独立性＝DBMSが介在する真の目的。物理データ独立と論理データ独立。", "データ独立性こそ、DBMSを使う真の目的。物理データ独立は、インデックスの追加などからアプリを守る。論理データ独立は、概念レベルの変更から守る。変更前の構造をビューで見せればいい。", [K.def("物理データ独立", "インデックス付与など**物理レベルの変更**からアプリを守る", { tw: 230 }), K.def("論理データ独立", "**概念レベルの変更**から守る（変更前の構造をビューに）", { tw: 230 })]],
+    ["スキーマ成長：分解しても、旧名のビューで旧アプリを守れる。", "例。レンタルショップに支店が増え、アイテム表に部分従属が生まれた。分解した上で、旧名と同じビューで合計個数を見せれば、旧アプリはそのまま動く。", [K.code(["CREATE VIEW アイテム (id, 名称, ジャンル, 個数) AS", "  SELECT id, 名称, ジャンル, SUM(個数)", "  FROM アイテム1 JOIN アイテム2 ON アイテム1.id = アイテム2.アイテム1_id", "  GROUP BY id, 名称, ジャンル;   -- 全店舗の合計"], { size: 20 })], { clear: 1 }],
+    ["非正規化：性能のための最後の手段。一旦正規化したうえで。FDチェックはプログラムで。", "逆に、性能のため、あえて結合した設計にするのが非正規化。ほかの手段を尽くした後の最後の手段で、一旦正規化してから行う。FDのチェックはプログラムで行う。", [K.warn("非正規化は**最後の手段**。**一旦正規化したうえで**行う（途中までの正規化ではない）", { label: "非正規化" })]],
+  ],
+});
+quiz({
+  ch: "9-Q 確認クイズ", tag: T9,
+  q: "ビュー employee_names(id, name) に `SELECT * FROM employee_names WHERE id >= 103;` を実行すると？",
+  sayQ: "アイディーと名前だけのビューに、アイディーが103以上、という条件で全列を選ぶと？ ア、103以上の社員のアイディーと名前だけ。イ、103以上の社員の給与も含む全列。ウ、ビューにウェアは使えずエラー。エ、全社員のアイディーと名前。",
+  opts: ["id≥103 の社員の id と name だけ", "id≥103 の社員の全列（給与も含む）", "エラー（ビューに WHERE は使えない）", "全社員の id と name"], ans: 0,
+  why: "WHEREは使えるが、ビューに無い列は出ない。",
+  sayWhy: "正解は、ア。ビューにもウェアは使える。でも、ビューに無い給与の列は出てこない。ビューはデータを複製しないし、複数の表からも作れる。",
+});
+
+/* ============================================================
+   第10回 データベース設計事例
+   ============================================================ */
+chapCard({
+  ch: "第10回 設計事例", no: "第10回", title: "データベース設計事例",
+  items: ["設計の段階", "属性かエンティティか", "ER図のループ", "音楽教室の事例", "名前と人工キー", "NULLと外部結合"],
+  beats: [["STAGE 3　第10回　データベース設計事例", "ステージ3。第10回、データベース設計事例。", .3]],
+});
+slide({
+  ch: "10-1 設計の進め方", tag: T10, title: "設計の段階と考え方",
+  beats: [
+    ["概念設計 → 論理設計 → 正規化。", "設計は3段階。概念設計でエンティティと関連を見つけ、ER図を描く。論理設計でテーブル、主キー、外部キー。そして正規化。", [K.flow(["概念設計\nエンティティ・関連・ER図", "論理設計\nテーブル・主キー・外部キー", "正規化\n1NF → 2NF・3NF"], { gap: 70, h: 90 })]],
+    ["設計は積み重ね。変更が必要なら該当フェーズまで戻る。", "設計は積み重ね。前の工程の結果に基づいて進め、変更が必要なら、その工程まで戻ってやり直す。巨大な表を作ってから正規化するのは無意味だ。", [K.warn("前フェーズに基づかない設計（**巨大な表を作って正規化**）は無意味。一方通行ではなく**戻ってよい**", { label: "注意" })]],
+    ["対象境界：同じものでも範囲しだいで、属性にもエンティティにもなる。", "価格や日付は、それだけではエンティティにならない。同じものでも、対象の範囲しだいで属性にもエンティティにもなる。Jリーグなら国は選手の属性。ワールドカップなら国はチームそのもの。", [K.card("映画DB", "監督の人格を扱わない → 監督は映画の**属性**", { col: "L", size: 21 }), K.card("Jリーグ ／ W杯", "Jリーグ：国は選手の**属性**　W杯：国＝チームで**エンティティ**", { col: "R", size: 21, color: C.gold })], { clear: 1 }],
+    ["過剰分解はNG：1エンティティの並列分解、候補キー同士の分離。", "やり過ぎも禁物。1つのエンティティを列ごとに分けたり、アイディーとメールのような候補キー同士を分けたりしない。左辺が候補キーなら、分解しない。", [K.warn("✕ emp → emp1(id, name)・emp2(id, tel)　✕ 候補キーの分離（**FDの左辺が候補キーなら分解しない**）", { label: "過剰分解" })]],
+  ],
+});
+slide({
+  ch: "10-2 ER図のループ", tag: T10, title: "ER図：そのループは必要か？",
+  beats: [
+    ["教員は科目を『担当』、学生は科目を『履修』。", "教員が科目を担当し、学生が科目を履修する。", [K.cus(380, erLoop)]],
+    ["教員–学生の『卒論指導』は独立した意味がある → ループでもOK。", "教員と学生を直接つなぐ卒論指導は、独立した意味がある。ループになっても問題ない。"],
+    ["『習っている』は 担当＋履修 から導ける → 冗長でNG。", "でも、習っている、は担当と履修から導ける。冗長なのでダメだ。", [], { flash: "224,103,92" }],
+    ["1対多の関連は無名でよい（外部キー）。多対多は名前が必要（中間テーブル）。", "1対多の関連は名前なしでよく、外部キーになる。多対多は名前を付け、中間テーブルになる。"],
+  ],
+});
+function erLoop(x, y, w, p, e, s) {
+  const ent = (cx, cy, s2) => { panel(cx - 80, cy - 30, 160, 60, { r: 8, fill: "rgba(10,16,8,.95)", stroke: C.cream, lw: 2.5 }); text(s2, cx, cy + 1, { size: 26, font: F.pop, color: C.cream }); };
+  const rel = (cx, cy, s2, col, k, dash) => {
+    if (k <= 0) return;
+    X.save(); X.globalAlpha *= clamp(k * 2); X.translate(cx, cy); X.scale(lerp(.6, 1, E.outB(k)), lerp(.6, 1, E.outB(k)));
+    const hw = tw(s2, 20, F.body, 900) / 2 + 30;
+    X.beginPath(); X.moveTo(-hw, 0); X.lineTo(0, -30); X.lineTo(hw, 0); X.lineTo(0, 30); X.closePath();
+    X.fillStyle = "rgba(10,16,8,.95)"; X.fill(); X.lineWidth = 2.5; X.strokeStyle = col; if (dash) X.setLineDash([8, 6]); X.stroke(); X.setLineDash([]);
+    text(s2, 0, 1, { size: 20, weight: 900, color: col }); X.restore();
+  };
+  const A = [x + 220, y + 60], B = [x + w - 220, y + 60], S = [x + w / 2, y + 320], a = s.at;
+  const k0 = P(s.t, a(0), .6), k1 = P(s.t, a(1), .6), k2 = P(s.t, a(2), .6);
+  line(A[0] + 80, A[1], B[0] - 80, B[1], { color: C.muted, lw: 2, alpha: k0 });
+  line(B[0], B[1] + 30, S[0] + 60, S[1] - 30, { color: C.muted, lw: 2, alpha: k0 });
+  line(A[0] - 30, A[1] + 30, S[0] - 80, S[1], { color: C.matcha, lw: 3, alpha: k1, p: k1 });
+  line(A[0] + 40, A[1] + 30, S[0] - 20, S[1] - 30, { color: C.red, lw: 3, alpha: k2, dash: [8, 6], p: k2 });
+  ent(A[0], A[1], "教員"); ent(B[0], B[1], "科目"); ent(S[0], S[1], "学生");
+  rel((A[0] + B[0]) / 2, A[1], "担当", C.gold, k0);
+  rel((B[0] + S[0]) / 2 + 40, (B[1] + S[1]) / 2, "履修", C.gold, k0);
+  rel((A[0] + S[0]) / 2 - 120, (A[1] + S[1]) / 2 + 20, "卒論指導", C.matcha, k1);
+  rel((A[0] + S[0]) / 2 + 30, (A[1] + S[1]) / 2 - 10, "習っている", C.red, k2, true);
+  if (k1 > 0) stamp("OK", (A[0] + S[0]) / 2 - 240, (A[1] + S[1]) / 2 + 30, clamp((s.t - a(1) - .3) / .35), { color: C.matcha, size: 30 });
+  if (k2 > 0) stamp("冗長", (A[0] + S[0]) / 2 + 170, (A[1] + S[1]) / 2 - 30, clamp((s.t - a(2) - .3) / .35), { color: C.red, size: 30 });
+  if (s.t > a(3)) { const q = P(s.t, a(3), .5); tag("1対多 → 無名でよい（外部キー）", x + 220, y + 410 - 40, { alpha: q, size: 19 }); tag("多対多 → 命名（中間テーブル）", x + w - 220, y + 410 - 40, { alpha: q, size: 19, color: C.gold }); }
+}
+slide({
+  ch: "10-3 事例：音楽教室", tag: T10, title: "事例：音楽教室のレッスン管理",
+  beats: [
+    ["生徒・保護者・指導者は属性が同じで兼任もある → 『人』1テーブルにサブタイプ化。", "音楽教室のレッスン管理。エンティティは、拠点、レッスン、指導者、生徒、保護者。人の3種類は属性が同じで兼任もあるので、サブタイプ化して、人という1つの表にする。", [K.pills(["拠点", "レッスン", ["指導者", "#5c4a1e"], ["生徒", "#5c4a1e"], ["保護者", "#5c4a1e"]], { size: 24 }), K.c("指導者・生徒・保護者 → **人**（1テーブル）", { size: 26 })]],
+    ["拠点(拠点ID, 拠点名, レッスン室) は非正規形 → 平坦化で1NF。", "拠点の表は、レッスン室が多値なので非正規形。平坦化すると、主キーは拠点IDとレッスン室の組。", [K.tbl(["拠点ID", "拠点名", "レッスン室"], [["K1", "本町", "A室, B室"], ["K2", "駅前", "C室"]], { col: "L", hl: [[1, "0,2", "red"]] }), K.tbl(["拠点ID*", "拠点名", "レッスン室*"], [["K1", "本町", "A室"], ["K1", "本町", "B室"], ["K2", "駅前", "C室"]], { col: "R", delay: .5, hl: [[2, "c1", "red"]] })], { clear: 1 }],
+    ["拠点ID→拠点名 は部分従属 → 分解。レッスン室に人工キー → BCNF。", "拠点IDから拠点名は部分従属。拠点とレッスン室に分ける。レッスン室は名前なので人工キーを付ける。候補キーは、レッスン室IDと、拠点IDとレッスン室名の組。これでBCNF。", [K.flow(["拠点\n拠点ID, 拠点名", "レッスン室\nレッスン室ID, 拠点ID, レッスン室名"], { gap: 100 })]],
+    ["レッスンは『レッスン室ID』だけを持つ。拠点IDも持つと推移従属で冗長。", "完成したスキーマ。レッスンは拠点IDを持たず、レッスン室IDだけを持つ。拠点はレッスン室からわかるので、両方持つと推移従属で冗長になる。", [K.code(["拠点(拠点ID, 拠点名)", "レッスン室(レッスン室ID, 拠点ID→拠点, レッスン室名)", "人(人ID, 氏名, 住所, 固定電話, 携帯電話, メールアドレス, 保護者ID→人)", "レッスン(コースID→コース, 曜日, 開始時刻, レッスン室ID→レッスン室,", "        生徒ID→人, 指導者ID→人)", "コース(コースID, コース名)        -- すべてBCNF"], { size: 19 })], { clear: 1 }],
+    ["候補キーは {曜日, 開始時刻} ＋ レッスン室ID／生徒ID／指導者ID。要件が変わればFDも変わる。", "レッスンの候補キーは3つ。曜日と開始時刻に、レッスン室、生徒、指導者のどれかを加えた組。もし指導者が1コースしか担当しない要件なら、指導者IDからコースIDが生まれ、3NFではなくなる。", [K.warn("要件しだいで候補キーやFDが変わる → **自動正規化は難しい**", { label: "注意" })]],
+  ],
+});
+slide({
+  ch: "10-4 キーとNULL", tag: T10, title: "名前と人工キー、NULLと外部結合",
+  beats: [
+    ["名前は同名・改名・類似名があり主キーに不向き。既存IDか人工キーを。", "名前は、同名、改名、似た名前があるので主キーに向かない。学籍番号などの既存のIDか、人工キーを使う。", [K.b("主キーに不向き：**同名・改名・類似名**。既存ID（学籍番号・商品コード）か**人工キー**", { size: 23 })]],
+    ["人工キーで主キーが1列になっても、部分従属は消えない。", "注意。人工キーで主キーを1列にしても、部分従属は消えない。部分従属は、候補キーの一部の話だからだ。3NFになるまで分解し、3NFになったらそれ以上は分けない。", [K.warn("部分従属は「**候補キーの一部**」の話 → 人工キーを足しても消えない", { label: "注意" })]],
+    ["NULLは値ではない。= NULL は選ばれない（3値論理）→ IS NULL。", "ヌルは値ではない。イコールヌルは不明扱いで、1行も選ばれない。3値論理だ。イズヌルを使う。", [K.code(["SELECT * FROM persons WHERE guardian_id = NULL;     -- 0件（unknown）", "SELECT * FROM persons WHERE guardian_id IS NULL;    -- 保護者なし"], { size: 20 })], { clear: 1 }],
+    ["普通のJOINだと保護者がいない人が消える → LEFT OUTER JOIN なら NULL で残る。", "保護者の名前を付けた一覧。普通の結合だと、保護者がいない人が消える。左外部結合なら、保護者名がヌルのまま残る。", [K.code(["SELECT s.id, s.name AS student_name, g.name AS guardian_name", "FROM persons s LEFT OUTER JOIN persons g ON s.guardian_id = g.id;"], { size: 20 }), K.tbl(["id", "student_name", "guardian_name"], [["1", "青木", "青木（父）"], ["2", "井上", "NULL"]], { hl: [[3, "1,2", "sky"]], size: 20 })]],
+  ],
+});
+quiz({
+  ch: "10-Q 確認クイズ", tag: T10,
+  q: "学生–科目「履修」、教員–科目「担当」がある。学生–教員の関連「習っている」は？",
+  sayQ: "学生と科目に履修、教員と科目に担当がある。学生と教員の関連、習っている、はどうする？ ア、必要。ループは常に必要。イ、冗長なので不要。ウ、多対多なので必ず残す。エ、1対多なので名前なしで残す。",
+  opts: ["必要（ループは常に必要）", "冗長なので不要（履修＋担当から導ける）", "多対多なので必ず残す", "1対多なので無名で残す"], ans: 1,
+  why: "履修と担当から導ける関連は冗長。",
+  sayWhy: "正解は、イ。履修と担当から導ける関連は冗長。卒論指導のように、独立した意味がある関連なら残す。",
+});
+
+/* ============================================================
+   第11回 設計の注意・Web・高次正規形
+   ============================================================ */
+chapCard({
+  ch: "第11回 設計の注意・高次正規形", no: "第11回", title: "設計の注意・高次正規形", ts: 40,
+  items: ["設計の注意", "Web3層と高可用性", "多値従属性と4NF", "結合従属性と5NF", "演習の答え"],
+  beats: [["STAGE 4　第11回　設計の注意・Web・高次正規形", "ステージ4。第11回、設計の注意、ウェブ、そして高次正規形。", .3]],
+});
+slide({
+  ch: "11-1 設計の注意とWeb", tag: T11, title: "設計の注意とWebの仕組み",
+  beats: [
+    ["関連の認識間違い（多対多↔多対1 など）は致命的。正規化では直らない。", "関連の多重度の認識間違いは致命的。正規化では直らない。兄弟やいとこは親子から導けるので、関連にしない。", [K.warn("**関連の認識間違い**（多対多↔多対1、多対1↔1対1…）は致命的。**正規化では直らない**", { label: "致命的" }), K.b("兄弟・いとこは親子から導出できる → 関連にしない（必要ならビュー）", { size: 23 })]],
+    ["なぜ正規化？ 更新時異常を防ぐため。電話番号は文字列型。", "正規化するのは、更新時異常を防ぐため。更新しないデータなら別の選択肢もある。電話番号は、先頭のゼロやハイフンがあるので文字列型にする。", [K.b("なぜ正規化？ → **更新時異常を防ぐ**ため（更新しないならDWHなど別の選択も）", { size: 23 }), K.b("電話番号は**文字列型**（先頭0・ハイフン・＋）。姓名は1カラムが無難", { size: 23 })]],
+    ["Web3層：ブラウザ → Webサーバ → APサーバ → DBサーバ。", "ウェブの3層構造。ブラウザからウェブサーバへ。動的な処理はAPサーバへ中継し、APサーバがSQLでDBサーバに問い合わせる。", [K.flow(["ブラウザ", "Webサーバ\n静的はそのまま返す", "APサーバ\nアプリで処理", "DBサーバ\nRDBMS"], { labels: ["HTTP(S)", "CGI・WSGI", "SQL"], gap: 76, h: 86 })], { clear: 1 }],
+    ["高可用性：ACT-ACT（全台稼働）と ACT-STB（1台稼働）。DBサーバは ACT-STB。", "高可用性のため、各層を多重化する。全台が動くアクトアクトは、ウェブやAPサーバ向き。DBサーバは、1台だけが動くアクトスタンバイ。待機系へ常に複製する、ホットスタンバイだ。", [K.card("ACT-ACT", "全台 Active。ロードバランサで負荷分散（Web・APサーバ）", { col: "L", size: 21 }), K.card("ACT-STB", "1台だけ Active、故障時に切替。**DBサーバ**はこれ（ホットスタンバイ）", { col: "R", size: 21, color: C.gold })]],
+    ["埋め込みSQL／HTTPSはTLSで認証・暗号化／URLの6つの部品。", "SQLはデータ副言語。親言語のプログラムに埋め込んで使う。HTTPSは、TLSで認証と暗号化。URLは、スキーム、ホスト、ポート、パス、クエリ、フラグメントに分かれる。", [K.cus(130, urlParts)], { clear: 1 }],
+  ],
+});
+function urlParts(x, y, w, p, e) {
+  const parts = [["https", "Scheme", C.sakura], ["://", null], ["example.com", "Host", C.gold], [":", null], ["8042", "Port", C.sky], ["/over/there", "Path", C.matcha], ["?", null], ["name=ferret", "Query", C.fuji], ["#", null], ["nose", "Fragment", C.seiji]];
+  const sz = 34, tot = parts.reduce((a, [s]) => a + tw(s, sz, F.code, 700), 0);
+  let cx = x + (w - tot) / 2, n = 0;
+  parts.forEach(([s, lb, col]) => {
+    const ww = tw(s, sz, F.code, 700);
+    text(s, cx, y + 30, { size: sz, font: F.code, align: "left", color: col || C.muted });
+    if (lb) { const k = clamp((e - .3 - n * .2) / .35); n++; if (k > 0) { line(cx + 2, y + 58, cx + ww - 2, y + 58, { color: col, lw: 3, alpha: k }); text(lb, cx + ww / 2, y + 86, { size: 19, weight: 900, color: col, alpha: k }); } }
+    cx += ww;
+  });
+}
+slide({
+  ch: "11-2 多値従属性と4NF", tag: T11, title: "多値従属性（MVD）と第4正規形",
+  beats: [
+    ["資格と扶養家族、2つの多値属性を平坦化すると全組合せの行ができる。", "社員の資格と扶養家族。どちらも多値なので平坦化すると、IDと資格と扶養家族名の、全組み合わせの行ができる。", [K.tbl(["ID", "資格", "扶養家族名"], [["2", "X", "B"], ["2", "X", "C"], ["2", "Y", "B"], ["2", "Y", "C"]], { col: "L", rh: 38 })]],
+    ["MVD α↠β｜γ：αが決まると、βのグループとγのグループが独立に決まる。", "これが多値従属性。アルファが決まると、ベータのグループと、ガンマのグループが、独立に決まる。", [K.fx("MVD　**α ↠ β ｜ γ**", { col: "R", size: 34 }), K.c("αが決まると β群 と γ群 が**独立**に決まる（全組合せが存在）", { col: "R", size: 22 })]],
+    ["ID↠資格｜扶養家族名 で R21(ID, 資格) と R22(ID, 扶養家族名) に。結合で元の4行。", "IDから資格の多値従属性で分けると、IDと資格、IDと扶養家族名の2つ。結合すれば、元の4行に戻る。", [K.tbl(["ID", "資格"], [["2", "X"], ["2", "Y"]], { col: "R", rh: 36 }), K.tbl(["ID", "扶養家族名"], [["2", "B"], ["2", "C"]], { col: "R", rh: 36, delay: .3 })]],
+    ["FD ⇒ MVD（逆は×）。MVDは2分割の無損失分解の『必要十分条件』、FDは『十分条件』。", "関数従属性なら多値従属性も成り立つが、逆は成り立たない。多値従属性は、2つへの無損失分解の必要十分条件。関数従属性は十分条件に過ぎない。", [K.fx("FD ⇒ MVD（逆は不成立）", { size: 30, w: 700 }), K.card("定理", "MVD α↠β なら R1(αβ)・R2(αγ) は無損失分解。**MVD＝必要十分条件**、**FD＝十分条件**", { color: C.gold, size: 22 })], { clear: 1 }],
+    ["4NF：非自明なMVDの左辺がすべてスーパーキー。複数の多値属性を平坦化した時に必要。", "第4正規形は、自明でない多値従属性の左辺が、すべてスーパーキー。BCNFの定義のFDを、MVDに変えただけ。必要になるのは、ほぼ、複数の多値属性を平坦化した時だけだ。", [K.card("4NF", "すべての非自明なMVD α↠β で **α がスーパーキー**（BCNFの「FD」を「MVD」にしただけ）", { size: 22 }), K.b("自明なMVD：β⊂α または α∪β＝R。対称性：α↠β なら α↠γ", { size: 21 })]],
+  ],
+});
+slide({
+  ch: "11-3 結合従属性と5NF", tag: T11, title: "結合従属性（JD）と第5正規形",
+  beats: [
+    ["JD ＊(α,β,…)：その射影が無損失分解になること。5NF：JDの各要素がスーパーキー。", "結合従属性は、指定した属性の集まりへの射影が、無損失分解になること。第5正規形は、自明でない結合従属性の、各要素がスーパーキーであること。", [K.def("JD", "**＊(α, β, …, ω)**：これらへの射影が無損失分解になる", { tw: 120 }), K.def("5NF", "すべての非自明なJDで、**JDの各要素がスーパーキー**", { tw: 120, color: C.gold })]],
+    ["相互従属性：2分割はできないが、3分割 ＊(AB, BC, AC) なら無損失。", "例。オーケストラ、指揮者、曲。2つには無損失に分けられないのに、3つに分けて全部結合すると元に戻る。これが相互従属性。", [K.tbl(["オーケストラ", "指揮者", "曲"], [["ベルリン", "ベーム", "ベト3"], ["ベルリン", "カラヤン", "ベト3"], ["ベルリン", "ベーム", "ブラ1"], ["ウィーン", "ベーム", "ブラ1"]], { col: "L", rh: 36, size: 19 }), K.pills(["R1(オケ, 指揮者)", "R2(指揮者, 曲)", "R3(オケ, 曲)"], { col: "R", size: 20 }), K.c("3つ全部を結合 → **元の4行**", { col: "R", size: 24 })], { clear: 1 }],
+    ["包含：5NF ⊂ 4NF ⊂ BCNF ⊂ 3NF。候補キーが全部単一属性なら 3NF ⇒ 5NF。", "包含関係。FDはMVDの特殊形、MVDはJDの特殊形。だから5NFなら4NF、4NFならBCNF。そして、候補キーがすべて単一属性なら、3NFで自動的に5NFだ。", [K.cus(340, nfNest)], { clear: 1 }],
+  ],
+});
+function nfNest(x, y, w, p, e) {
+  const L = ["1NF", "2NF", "3NF", "BCNF", "4NF", "5NF"], cx = x + 360;
+  L.forEach((s, i) => {
+    const k = clamp((e - i * .18) / .4); if (k <= 0) return;
+    const ww = 660 - i * 100, hh = 330 - i * 52;
+    X.save(); X.globalAlpha *= k;
+    panel(cx - ww / 2, y + 165 - hh / 2, ww, hh, { r: 18, fill: `rgba(${30 + i * 12},${50 + i * 14},${20 + i * 6},.55)`, stroke: i === 5 ? C.gold : K.acc(), lw: 2 });
+    text(s, cx - ww / 2 + 14, y + 165 - hh / 2 + 14, { size: 17, font: F.pop, align: "left", color: i === 5 ? C.gold : C.matchaL });
+    X.restore();
+  });
+  const k = clamp((e - 1.4) / .5);
+  if (k > 0) { X.save(); X.globalAlpha *= k; K.rich("FD ⊂ MVD ⊂ JD\n**候補キーが全部単一属性**なら\n**3NF ⇒ 5NF**", x + 740, y + 90, 380, { size: 26 }); X.restore(); }
+}
+slide({
+  ch: "11-4 演習の答え", tag: T11, title: "第11回　演習の答え",
+  beats: [
+    ["課題4：製品表に無いP8の注文は内部結合で消える。NULL行も出ない → ウ。", "課題4。製品表に無いP8の注文は、内部結合で消える。ヌルの行も出ない。答えはウ。", [K.code(["SELECT p.name, o.quantity FROM orders o JOIN products p ON o.product_id = p.id;"], { size: 19 }), K.pills(["テレビ 120", "PC 100", "冷蔵庫 50", "PC 100", "掃除機 70", ["P8 → 消える", "#7a2f28"]], { size: 21 })]],
+    ["課題5：orders と products は2NF〜5NFをすべて満たす。", "課題5。2つの表は、非自明FDの左辺がすべてスーパーキーで、他のMVDもJDも無い。2NFから5NFまで全部満たす。", [K.stamp("2NF〜5NF", 900, 470, { color: C.gold, size: 34 })]],
+    ["5NFの条件は『JDの各要素がスーパーキー』で覚える。", "5NFの条件は、JDの各要素がスーパーキー、で覚えよう。第12回の解答例では左辺と表現しているが、第11回の定義で覚えるのが安全だ。", [K.warn("5NF：第11回の定義「JDの**各要素**がスーパーキー」で覚える（第12回の解答例は「左辺」と表現）", { label: "表記ゆれ" })]],
+  ],
+});
+
+/* ============================================================
+   第12回 トランザクション
+   ============================================================ */
+chapCard({
+  ch: "第12回 トランザクション", no: "第12回", title: "トランザクション",
+  items: ["ACID特性", "ロックとデッドロック", "障害回復", "分散DB・CAP・2相コミット", "PythonとSQLite", "SQLインジェクション"],
+  beats: [["STAGE 5　第12回　トランザクション", "ステージ5。第12回、トランザクション。", .3]],
+});
+use(5, "12-1 同時実行とロックのイメージ", cue("みんなで同時に使うとき、何が起きる？", "みんなで同時に使うとき、何が起きるか。"));
+slide({
+  ch: "12-2 ACIDとロック", tag: T12, title: "ACID特性とロック",
+  beats: [
+    ["トランザクション＝意味のある1まとまりの操作。コミット（確定）かロールバック（取消し）で終わる。", "トランザクションは、意味のある1まとまりの操作。コミットで確定、ロールバックで取り消し。ロックや書き込みに失敗した時もロールバックする。", [K.code(["BEGIN;", "UPDATE 口座 SET 残高 = 残高 - 1000 WHERE id = 'A';", "UPDATE 口座 SET 残高 = 残高 + 1000 WHERE id = 'B';", "COMMIT;   -- 失敗したら ROLLBACK"], { size: 20, w: 820 })]],
+    ["ACID：原子性・一貫性・独立性・耐久性。", "アシッド。原子性は、全部やるか全くやらないか。一貫性は、前後で矛盾がない。独立性は、他の処理と干渉しない。耐久性は、終わった結果は障害でも消えない。", [K.tbl(["特性", "和名", "内容"], [["Atomicity", "原子性", "完全に行うか、全く行わなかったように取り消すか"], ["Consistency", "一貫性", "処理の前後で矛盾がなく整合性が保たれる"], ["Isolation", "独立性", "変更中のデータは他のトランザクションで処理できない"], ["Durability", "耐久性", "正常終了した結果は障害が起きても失われない"]], { size: 20, rh: 44, full: true })], { clear: 1 }],
+    ["両立するのは『共有ロック＋共有ロック』だけ。", "ロックの両立表。読み出し用の共有ロックは、複数が同時にかけられる。更新用の排他ロックは、何とも両立しない。両立するのは、共有と共有だけだ。", [K.tbl(["後から＼既に", "共有ロック", "排他ロック"], [["共有ロック", "○", "×"], ["排他ロック", "×", "×"]], { size: 26, rh: 54, hl: [[2, "0,1"]] }), K.c("共有ロック＝読み出し用（**占有**ではない）／排他ロック＝更新用（占有・専有ロック）", { size: 22 })], { clear: 1 }],
+    ["デッドロック：DBMSが検知し、一方を失敗させて自動ロールバック。", "デッドロックは、DBMSが検知して、一方を失敗させ自動でロールバックする。ロックが外れて、残りが進む。どちらを失敗させるかは、DBMSと設定しだい。", [K.b("互いの専有ロックを待ち合う → DBMSが**一方を自動ロールバック** → 残りが進む", { size: 23 })]],
+  ],
+});
+slide({
+  ch: "12-3 障害回復", tag: T12, title: "障害回復：先へ進めるか、巻き戻すか",
+  beats: [
+    ["ログファイル＝更新前と更新後の値を記録したファイル。", "障害回復の主役は、ログファイル。更新前と更新後の値を記録したファイルだ。", [K.cus(250, recovery)]],
+    ["ロールフォワード：バックアップ＋ログで、コミット済みを反映し障害直前へ。", "ロールフォワードは、バックアップとログを使い、コミット済みの処理を反映して、障害の直前まで先に進める。"],
+    ["ロールバック：ログで取り消し、処理開始前の状態へ巻き戻す。", "ロールバックは、ログで取り消して、処理を始める前の状態に巻き戻す。"],
+    ["コミット時には必ずログがディスクへ。チェックポイント＝DB更新をディスクに書くこと。", "コミットの時には、必ずログがディスクに書き出される。だからコミット済みは復元でき、コミット前は復元不要。チェックポイントは、DBの更新をディスクに書き込むことで、即時ではない。", [K.def("チェックポイント", "DBの更新をディスクに書き込むこと（**即時ではない**）", { tw: 230 }), K.def("コミット時", "**必ずログがディスクに書かれる** → コミット済みは復元可", { tw: 230, color: C.gold })]],
+  ],
+});
+function recovery(x, y, w, p, e, s) {
+  const a = s.at, x0 = x + 60, x1 = x + w - 60, yy = y + 104;
+  line(x0, yy, x1, yy, { color: C.cream, lw: 3 });
+  const pt = (f, lb, col, up) => { const px = lerp(x0, x1, f); circle(px, yy, 9, { fill: col }); text(lb, px, yy + (up ? -32 : 34), { size: 19, weight: 900, color: col }); return px; };
+  const bk = pt(.04, "バックアップ", C.sky, true), t1 = pt(.3, "T1 コミット", C.matcha), t2 = pt(.55, "T2 コミット", C.matcha), t3 = pt(.78, "T3 実行中", C.gold);
+  const fx = lerp(x0, x1, .95);
+  X.save(); X.translate(fx, yy); X.beginPath(); X.moveTo(-6, -40); X.lineTo(10, -8); X.lineTo(-2, -6); X.lineTo(8, 30); X.lineTo(-12, -2); X.lineTo(0, -4); X.closePath(); X.fillStyle = C.red; X.shadowColor = C.red; X.shadowBlur = 16; X.fill(); X.restore();
+  text("障害！", fx, yy + 54, { size: 20, font: F.pop, color: C.red });
+  const k1 = P(s.t, a(1), 1.2), k2 = P(s.t, a(2), .8);
+  if (k1 > 0) { arrow(bk, yy - 70, lerp(bk, t2 + 30, k1), yy - 70, 1, { color: C.matcha, lw: 5, hs: 14 }); text("ロールフォワード（先へ）", (bk + t2) / 2, yy - 96, { size: 20, font: F.pop, color: C.matcha, alpha: k1 }); }
+  if (k2 > 0) { arrow(fx - 20, yy + 90, lerp(fx - 20, t2 + 20, k2), yy + 90, 1, { color: C.red, lw: 5, hs: 14 }); text("ロールバック（T3を巻き戻す）", (t2 + fx) / 2, yy + 118, { size: 20, font: F.pop, color: C.red, alpha: k2 }); }
+}
+slide({
+  ch: "12-4 分散DBと過去問", tag: T12, title: "分散データベースと過去問",
+  beats: [
+    ["透過性：分散を意識せず1つのDBのように扱える。CAP定理：C・A・Pは同時に2つまで。", "分散データベースは、複数のDBMSを1つに見せる。分散を意識せず使えることを、透過性という。CAP定理。一貫性、可用性、分断耐性は、同時に2つまでしか満たせない。", [K.def("透過性", "分散を意識せず、**1つのDBのように**扱える", { tw: 180 }), K.def("CAP定理", "一貫性(C)・可用性(A)・分断耐性(P)は**同時に最大2つ**まで", { tw: 180, color: C.gold })]],
+    ["2相コミット：全員にコミット要求 → 1つでもNGなら全ロールバック、全OKならコミット。", "2相コミット。調停者が全DBMSにコミットの準備を求めるのが第1相。1つでもダメなら全部ロールバック、全部オーケーならコミットを指示するのが第2相。", [K.flow(["第1相\n全DBMSにコミット要求", "1つでもNG\n→ 全ロールバック", "全OK\n→ 第2相：コミット指示"], { gap: 64, h: 88, colors: [C.matcha, C.red, C.gold] })]],
+    ["過去問の答えを一気に。", "過去問の答えを一気に確認しよう。", [K.tbl(["問い", "答え"], [["完全に行うか、全く行わないか", "原子性"], ["同時更新の矛盾を防ぐ", "排他制御"], ["正しいロック動作", "共有ロック済みに共有ロックを認める"], ["コミット後の障害をバックアップ＋ログで復旧", "ロールフォワード"], ["更新前後の値を記録", "ログファイル"], ["1台のサーバのようにアクセスできる", "透過性"]], { size: 20, rh: 42, hl: [[3, "c1"]] })], { clear: 1 }],
+  ],
+});
+slide({
+  ch: "12-5 PythonとSQLインジェクション", tag: T12, title: "Python＋SQLite3 と SQLインジェクション",
+  beats: [
+    ["connect → cursor → execute。文末の ; は不要。rollback で取消し、commit で確定。", "パイソンから使う。コネクトでファイルに接続、無ければ新規作成。エグゼキュートの文末にセミコロンは付けない。ロールバックで未コミットを取り消し、コミットで確定。コミットの後にロールバックしても戻らない。", [K.code(["con = sqlite3.connect('filename.db'); cur = con.cursor()", "cur.execute(\"UPDATE products SET price=500 WHERE name='シャーペン'\")", "con.rollback()   # 未コミットを取消し → 200 に戻る", "con.commit()     # 確定（INSERT 1つでも必要）"], { size: 19 })]],
+    ["fetchone＝タプル1件（無ければNone）、fetchall＝タプルのリスト。", "フェッチワンはタプル1件、無ければナン。フェッチオールはタプルのリスト。型はナンがヌル、イントがインテジャー、ストリングがテキストに対応する。", [K.pills(["None ↔ NULL", "int ↔ INTEGER", "float ↔ REAL", "str ↔ TEXT", "bytes ↔ BLOB"], { size: 21 })]],
+    ["SQLインジェクション：' OR 'A' = 'A を埋め込まれると条件が常に真 → 全件漏洩。", "危険なのがSQLインジェクション。f文字列で入力をそのまま埋め込むと、シングルクォート、オア、エーイコールエー、を入れられて、条件が常に真になる。全件漏洩だ。", [K.code(["name = \"' OR 'A' = 'A\"", "cur.execute(f\"SELECT * FROM user WHERE name = '{name}'\")", "# → WHERE name = '' OR 'A' = 'A'   ← 常に真"], { size: 20 }), K.stamp("全件漏洩", 1080, 300, { out: 3, color: C.red, size: 34 })], { clear: 1, flash: "224,103,92" }],
+    ["対策：プレースホルダ ? でパラメータ化。1要素のタプルは (x, )。", "対策は、プレースホルダの、はてなマークでパラメータ化すること。1要素のタプルは、カンマを付ける。表名や列名はパラメータ化できない。", [K.code(["cur.execute('SELECT * FROM user WHERE id=?', (user_id, ))"], { size: 22, w: 900 })]],
+  ],
+});
+quiz({
+  ch: "12-Q 確認クイズ", tag: T12,
+  q: "コミット後に障害が発生。バックアップとログを使い、障害直前の状態に戻す処理は？",
+  sayQ: "コミットの後に障害が発生した。バックアップとログを使って、障害の直前の状態に戻す処理は？ ア、ロールバック。イ、ロールフォワード。ウ、チェックポイント。エ、2相コミット。",
+  opts: ["ロールバック", "ロールフォワード", "チェックポイント", "2相コミット"], ans: 1,
+  why: "コミット済みの処理を先へ進めて反映する。",
+  sayWhy: "正解は、イ、ロールフォワード。コミット済みの処理を、ログで先へ進めて反映する。巻き戻すのはロールバックだ。",
+});
+
+/* ============================================================
+   小テスト③④ 総仕上げ
+   ============================================================ */
+chapCard({
+  ch: "小テスト③④ 総仕上げ", no: "小テスト", title: "③④ 総仕上げ",
+  items: ["キーとSQLの読み取り", "FDと正規形の判定", "関係演算と3層スキーマ", "ビュー"],
+  beats: [["FINAL　小テスト③④で総仕上げ", "ファイナル。小テストの3と4で、総仕上げ。", .3]],
+});
+slide({
+  ch: "Q-1 キーとSQLの読み取り", tag: TQ, title: "キーとSQLを読む",
+  beats: [
+    ["主キーになりうる列＝全行で値が重複しない列。", "主キーになりうるのは、全部の行で値が重複しない列。同じ値が2回出る列は使えない。", [K.b("主キー候補 ＝ **全行で重複しない列**（同じ値が2回出る列は✕）", { size: 24 })]],
+    ["COUNT(*)＝条件に合う行数。OR はどちらか一方でよい。AND は両方。", "カウントアスタリスクは、条件に合う行の数。オアは、どちらか一方を満たせばいい。アンドは両方。", [K.code(["SELECT COUNT(*) FROM s WHERE gender = '女';            -- 条件に合う行数", "SELECT MAX(id)  FROM s WHERE team = 'B' OR grade = 4;  -- どちらか一方でよい", "SELECT r.name FROM r JOIN s ON r.id = s.id", "  WHERE s.grade = 3 AND s.team = 'C';                  -- 両方を満たす"], { size: 19 })]],
+  ],
+});
+slide({
+  ch: "Q-2 FDと正規形の判定", tag: TQ, title: "FDと正規形を判定する",
+  beats: [
+    ["表からFDを読む：左辺が同じ行で右辺が必ず同じか。推移的に成り立つものも含む。", "表からFDを読むときは、左辺が同じ行で、右辺が必ず同じかを確かめる。学番から学科コード、学科コードから学科名なら、学番から学科名も成り立つ。氏名から学番は、同姓同名があるので成り立たない。", [K.b("No.→部署 は成立、受注日→数量 は不成立（同じ日に違う数量）", { size: 23 }), K.b("学番→学科コード→学科名 なら **学番→学科名 も成立**。氏名→学番 は同姓同名で✕", { size: 23 })]],
+    ["正規形の判定を一気に。", "正規形の判定問題を、一気に確認しよう。", [K.tbl(["関係とFD", "判定"], [["R(A,B,C,D) 主キー{A,B}、A→C、AB→D", "2NFではない（部分従属）"], ["R(A,B,C,D) 主キーA、A→B、A→C、C→D", "最高で2NF（推移従属）"], ["R(A,B,C,D,E) 主キー{A,B}、A→C、AB→D、D→E", "R1(A,C)・R2(A,B,D)・R3(D,E)"], ["R(id,email,name,dept)、email は候補キー", "すでにBCNF（分解不要）"], ["電話番号が複数ある表の1NF化", "行を分け {学生番号, 電話番号} が主キー"]], { size: 19, rh: 44, full: true })], { clear: 1 }],
+  ],
+});
+quiz({
+  ch: "Q-3 確認クイズ", tag: TQ, intro: "小テストの再現クイズ。",
+  q: "R(A, B, C, D)、主キー A、FD：A→B、A→C、C→D。この関係は最高で何正規形？",
+  sayQ: "主キーはA。AからB、AからC、CからD。この関係は最高で何正規形？ ア、1NF。イ、2NF。ウ、3NF。エ、BCNF。",
+  opts: ["1NF", "2NF", "3NF", "BCNF"], ans: 1,
+  why: "部分従属は無いが、A→C→D の推移従属がある。",
+  sayWhy: "正解は、イ、2NF。主キーが1列なので部分従属は無い。でもAからC、CからDの推移従属があるので、3NFにはなれない。",
+});
+slide({
+  ch: "Q-4 関係演算・3層スキーマ・ビュー", tag: TQ, title: "関係演算・3層スキーマ・ビュー",
+  beats: [
+    ["選択＝必要な行／射影＝必要な列／結合＝表を組み合わせる／挿入＝行を追加。", "選択は必要な行だけ。射影は必要な列だけ。結合は複数の表を組み合わせて新しい表に。挿入は行の追加。", [K.def("選択", "必要な**行**だけ取り出す", { col: "L", tw: 110, size: 22 }), K.def("射影", "必要な**列**だけ取り出す", { col: "R", tw: 110, size: 22 }), K.def("結合", "複数の表を組み合わせて新しい表", { col: "L", tw: 110, size: 22 }), K.def("挿入", "**行**を追加する", { col: "R", tw: 110, size: 22 })]],
+    ["3層スキーマ図：外側のアプリから A外部 → B概念 → C内部。", "3層スキーマの図は、外側のアプリから順に、A外部スキーマ、B概念スキーマ、C内部スキーマ。", [K.flow(["アプリ", "A 外部スキーマ", "B 概念スキーマ", "C 内部スキーマ", "記憶装置"], { gap: 50, size: 20, colors: [C.muted, C.matcha, C.gold, C.sky, C.muted] })]],
+    ["3NFまで正規化する目的：冗長性を排除し更新時異常を回避。ビューで結合を隠す。", "3NFまで正規化する目的は、冗長性を排除して、更新時異常を回避すること。分けた表の結合をビューにしておけば、毎回複雑な結合を書かずに済む。", [K.b("ビューへの質問の合成：ビュー定義の FROM・JOIN を使い、**department_name を d.name に**置き換えた SELECT が同じ結果", { size: 22 })]],
+  ],
+});
+
+/* ============================================================
+   総まとめ・エンディング
+   ============================================================ */
+use(6, "総まとめ① 3行で", cue("データベースの芯、3行まとめ。", "最後に、データベースの芯を3行でまとめよう。"));
+slide({
+  ch: "総まとめ② チェックリスト", title: "試験前チェックリスト", mood: .55,
+  beats: [
+    ["正規化まわり：言えるかチェック。", "試験前のチェックリスト。言えるか、確かめよう。", [K.chk("FD・候補キー・スーパーキーを説明できる", { col: "L", size: 22 }), K.chk("部分従属 → 2NF、推移従属 → 3NF", { col: "L", size: 22 }), K.chk("無損失分解の答案の型（両辺／右辺以外）", { col: "L", size: 22 }), K.chk("キー破壊と従属性保存、末端から分解", { col: "L", size: 22 }), K.chk("MVD → 4NF、JD → 5NF、相互従属性", { col: "L", size: 22 })]],
+    ["ビュー・設計・トランザクション。", "ビュー、設計、トランザクション。", [K.chk("ビュー＝定義だけ・質問合成・読み取り専用", { col: "R", size: 22 }), K.chk("3層スキーマと物理／論理データ独立", { col: "R", size: 22 }), K.chk("ER図のループ・人工キー・NULLと外部結合", { col: "R", size: 22 }), K.chk("ACID・共有／排他ロック・デッドロック", { col: "R", size: 22 }), K.chk("ロールフォワード／ロールバック・SQLインジェクション", { col: "R", size: 22 })]],
+  ],
+});
+ending({
+  head: "芯をつかめば、怖くない。",
+  words: ["関数従属性", "候補キー", "2NF", "3NF", "BCNF", "従属性保存", "無損失分解", "ビュー", "3層スキーマ", "4NF", "5NF", "ACID", "ロック", "ロールフォワード"],
+  beats: [
+    ["第8回から第12回まで、全部つながった。", "これで、第8回から第12回まで、全部つながった。"],
+    ["あとは問題を解いて、自分の言葉で説明できるようにしよう。"],
+    ["一服、どうぞ。", "一服、どうぞ。", .6],
+  ],
+});
+
+/* ---- player.js ---- */
+/* ============================================================
+   プレイヤー：時計・UI・字幕・読み上げ・BGM/効果音
+   ============================================================ */
+buildTimeline();
+const $id = (s) => document.getElementById(s);
+const mv = $id("mv"), cv = $id("cv"), capEl = $id("cap");
+X = cv.getContext("2d");
+const PREF_KEY = "matcha-movie-v1";
+const pref = Object.assign({ voice: true, snd: true, cc: true, rate: 1 }, (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); } catch (e) { return {}; } })());
+const savePref = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(pref)); } catch (e) { /* noop */ } };
+let T = 0, playing = false, last = 0, dirty = true, ended = false, uiTimer = 0, posterMode = false;
+const fmtT = (s) => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const ICON = { play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>' };
+
+/* ---------- 解像度 ---------- */
+function resize() {
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(320, Math.round(Math.min(1920, r.width * dpr)));
+  if (cv.width !== w) { cv.width = w; cv.height = Math.round((w * 9) / 16); }
+  dirty = true;
+}
+new ResizeObserver(resize).observe(mv);
+
+/* ---------- 音（Web Audio で生成） ---------- */
+const AU = {
+  ctx: null, on: false, step: 0, next: 0, timer: 0, level: 0, chord: -1,
+  init() {
+    if (this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = (this.ctx = new AC());
+    this.master = c.createGain(); this.master.gain.value = .8;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+    this.master.connect(comp); comp.connect(c.destination);
+    this.bgm = c.createGain(); this.bgm.gain.value = .3; this.bgm.connect(this.master);
+    this.sfxG = c.createGain(); this.sfxG.gain.value = .55; this.sfxG.connect(this.master);
+    // 簡易リバーブ
+    const len = c.sampleRate * 2.4, buf = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    this.rev = c.createConvolver(); this.rev.buffer = buf;
+    this.revG = c.createGain(); this.revG.gain.value = .38; this.rev.connect(this.revG); this.revG.connect(this.master);
+    this.lp = c.createBiquadFilter(); this.lp.type = "lowpass"; this.lp.frequency.value = 1400; this.lp.connect(this.bgm); this.lp.connect(this.rev);
+    this.noise = c.createBuffer(1, c.sampleRate, c.sampleRate); const nd = this.noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  },
+  start() {
+    if (!pref.snd) return;
+    this.init(); if (!this.ctx) return;
+    this.ctx.resume(); this.on = true;
+    this.next = Math.max(this.next, this.ctx.currentTime + .05);
+    clearInterval(this.timer); this.timer = setInterval(() => this.sched(), 30);
+  },
+  stop() { this.on = false; clearInterval(this.timer); if (this.ctx) this.ctx.suspend(); },
+  duck(on) { if (!this.ctx) return; this.bgm.gain.setTargetAtTime(on ? .16 : .3, this.ctx.currentTime, .25); },
+  // D ドリアン寄りのコード進行
+  CH: [[50, 57, 62, 65, 69, 72], [46, 53, 58, 62, 65, 69], [48, 55, 60, 64, 67, 71], [45, 52, 57, 60, 64, 67]],
+  PENTA: [62, 64, 65, 69, 72, 74, 76, 77, 81],
+  hz: (m) => 440 * Math.pow(2, (m - 69) / 12),
+  env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); },
+  tone(type, f, t, a, peak, d, dest, detune = 0) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = f; o.detune.value = detune; this.env(g, t, a, peak, d);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + a + d + .05);
+  },
+  noiseHit(t, dur, peak, type, f0, f1, dest) {
+    const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise; fl.type = type; fl.Q.value = 1.2; fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    this.env(g, t, .01, peak, dur); s.connect(fl); fl.connect(g); g.connect(dest); s.start(t); s.stop(t + dur + .05);
+  },
+  sched() {
+    if (!this.on || !this.ctx) return;
+    const c = this.ctx, spb = 60 / 88 / 4; // 16分
+    const lvTarget = moodAt(T);
+    this.level += (lvTarget - this.level) * .05;
+    this.lp.frequency.setTargetAtTime(700 + this.level * 2600, c.currentTime, .4);
+    while (this.next < c.currentTime + .14) {
+      const t = this.next, st = this.step % 16, bar = Math.floor(this.step / 16), ci = Math.floor(bar / 2) % 4, chord = this.CH[ci];
+      if (st === 0 && bar % 2 === 0) {
+        chord.slice(1).forEach((m, k) => { this.tone("triangle", this.hz(m), t, 1.1, .035, 4.6, this.lp, (k - 2) * 6); this.tone("sine", this.hz(m), t, 1.4, .03, 4.4, this.lp, 7); });
+        this.tone("sine", this.hz(chord[0] - 12), t, .05, .16, 2.6, this.bgm);
+      }
+      const L = this.level;
+      if (L > .25 && (st === 0 || st === 8 || (L > .75 && st === 11))) { // キック
+        const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + .18);
+        this.env(g, t, .005, .55 * L, .28); o.connect(g); g.connect(this.bgm); o.start(t); o.stop(t + .4);
+      }
+      if (L > .45 && st % 2 === 0) this.noiseHit(t, .05, (st % 4 === 2 ? .07 : .035) * L, "highpass", 7000, 9000, this.bgm);
+      if (L > .65 && (st === 4 || st === 12)) this.noiseHit(t, .16, .12 * L, "bandpass", 1800, 1200, this.bgm);
+      if (st % 2 === 0 && rnd(this.step * 1.7 + 3) < .18 + L * .3) { // 琴っぽい分散音
+        const m = this.PENTA[Math.floor(rnd(this.step * 3.1) * this.PENTA.length)] + (rnd(this.step) > .8 ? 12 : 0);
+        this.tone("triangle", this.hz(m), t, .004, .05, .9, this.lp); this.tone("sine", this.hz(m * 1 + 12), t, .004, .015, .5, this.rev);
+      }
+      this.next += spb; this.step++;
+    }
+  },
+  sfx(name) {
+    if (!pref.snd || !this.ctx || !this.on) return;
+    const c = this.ctx, t = c.currentTime + .01, d = this.sfxG;
+    switch (name) {
+      case "whoosh": this.noiseHit(t, .45, .5, "bandpass", 300, 3800, d); break;
+      case "hit": { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(36, t + .5); this.env(g, t, .005, .9, .6); o.connect(g); g.connect(d); o.start(t); o.stop(t + .7); this.noiseHit(t, .25, .35, "lowpass", 3000, 300, d); break; }
+      case "chime": [1318, 1976, 2637].forEach((f, k) => this.tone("sine", f, t + k * .07, .005, .16 / (k + 1), 1.6, this.rev)); [1318, 1976].forEach((f, k) => this.tone("sine", f, t + k * .07, .005, .08, .9, d)); break;
+      case "pop": this.tone("sine", 880, t, .005, .25, .12, d); this.tone("sine", 1320, t + .05, .005, .18, .12, d); break;
+      case "tick": this.tone("square", 2200, t, .002, .05, .04, d); break;
+      case "error": this.tone("square", 330, t, .005, .14, .16, d); this.tone("square", 247, t + .16, .005, .14, .3, d); break;
+      case "ding": [784, 988, 1175, 1568].forEach((f, k) => this.tone("triangle", f, t + k * .06, .005, .18, .5, d)); break;
+      case "riser": this.noiseHit(t, 1.2, .25, "bandpass", 200, 6000, d); this.tone("sawtooth", 110, t, 1.1, .05, .2, d, 1200); break;
+      case "boom": this.tone("sine", 55, t, .01, 1, 1.4, d); this.noiseHit(t, .8, .5, "lowpass", 1200, 80, d); break;
+      case "type": this.noiseHit(t, .03, .12, "highpass", 3000, 5000, d); break;
+    }
+  },
+};
+function moodAt(t) { const s = SCENES[sceneAt(t)]; return s.mood ?? .4; }
+
+/* ---------- ナレーション（事前生成した音声トラックを映像と同期） ---------- */
+const NA = {
+  el: null, ok: false, waiting: false, waitT: 0, duck: null, badT: 0, fixes: 0,
+  init() {
+    if (typeof NARR_SRC === "undefined" || !NARR_SRC) return;
+    const a = (this.el = new Audio()); a.preload = "metadata"; a.src = NARR_SRC; this.ok = true;
+    a.muted = !pref.voice;
+    const wait = (v) => { this.waiting = v; this.waitT = performance.now(); };
+    a.addEventListener("waiting", () => wait(true));
+    a.addEventListener("seeking", () => { if (!a.paused) wait(true); });
+    a.addEventListener("playing", () => wait(false));
+    a.addEventListener("seeked", () => { if (a.readyState >= 3) wait(false); });
+    a.addEventListener("canplay", () => { if (!a.paused) wait(false); });
+    a.addEventListener("loadedmetadata", () => { try { a.currentTime = T; } catch (e) { /* noop */ } });
+    a.addEventListener("error", () => this.fail());
+  },
+  fail() { if (!this.ok) return; this.ok = false; this.waiting = false; if (this.el) this.el.pause(); toast("ナレーション音声を読み込めませんでした（字幕で視聴できます）"); updUI(); },
+  master() { return this.ok && this.el && !this.el.paused && !this.el.ended; },
+  play() {
+    if (!this.ok) return;
+    const a = this.el; a.playbackRate = pref.rate;
+    try { if (a.readyState >= 1 && Math.abs(a.currentTime - T) > .04) a.currentTime = T; } catch (e) { /* noop */ }
+    this.waiting = true; this.waitT = performance.now();
+    const p = a.play(); if (p && p.catch) p.catch(() => { this.waiting = false; });
+  },
+  pause() { if (this.el) this.el.pause(); this.waiting = false; },
+  seek(t) { if (this.ok && this.el.readyState >= 1) { try { this.el.currentTime = t; } catch (e) { /* noop */ } } },
+  /** 再生中の時計：音声が主、映像が従。音声の読み込み待ちでは映像も待つ */
+  advance(dt) {
+    if (!this.master()) return T + dt;
+    if (this.waiting) { if (performance.now() - this.waitT > 8000) this.fail(); return T; }
+    const a = this.el.currentTime, n = T + dt, d = a - n, now = performance.now();
+    if (Math.abs(d) > 1) { // シークできない配信など：合わせ直し、だめなら映像だけで進む
+      if (!this.badT) this.badT = now;
+      else if (now - this.badT > 1500) { this.badT = 0; if (++this.fixes > 2) { this.fail(); return n; } try { this.el.currentTime = T; } catch (e) { /* noop */ } }
+      return n;
+    }
+    this.badT = 0; if (Math.abs(d) < .3) this.fixes = 0;
+    return Math.abs(d) > .3 ? a : n + d * .08;
+  },
+  tickDuck() { const on = pref.voice && this.ok && playing && cueAt(T) >= 0; if (on !== this.duck) { this.duck = on; AU.duck(on); } },
+};
+let cueIdx = 0;
+function cueAt(t) {
+  if (!CUES.length) return -1;
+  if (cueIdx >= CUES.length || CUES[cueIdx].start > t) cueIdx = 0;
+  while (cueIdx + 1 < CUES.length && CUES[cueIdx + 1].start <= t) cueIdx++;
+  const c = CUES[cueIdx];
+  return t >= c.start && t < c.end ? cueIdx : -1;
+}
+
+/* ---------- 再生制御 ---------- */
+function play() {
+  if (posterMode) { posterMode = false; T = 0; dirty = true; lastCap = null; }
+  if (ended || T >= TOTAL - .05) { T = 0; ended = false; mv.classList.remove("ended"); }
+  playing = true; last = performance.now();
+  $id("poster").classList.add("hide");
+  AU.start(); NA.play();
+  updUI(); poke();
+  if (window.top !== window.self) window.parent.postMessage({ type: "matcha-movie", action: "play" }, "*");
+}
+function pause() { playing = false; NA.pause(); AU.stop(); updUI(); mv.classList.add("ui"); }
+function toggle() { playing ? pause() : play(); }
+function seek(t) {
+  posterMode = false; T = clamp(t, 0, TOTAL - .01); dirty = true; NA.seek(T);
+  if (ended && T < TOTAL - .1) { ended = false; mv.classList.remove("ended"); }
+  updUI();
+}
+function loop(now) {
+  if (playing) {
+    const dt = Math.min(.1, (now - last) / 1000) * pref.rate, prev = T;
+    T = Math.max(prev, NA.advance(dt));
+    if (T >= TOTAL) { T = TOTAL - .001; playing = false; ended = true; NA.pause(); AU.stop(); mv.classList.add("ended", "ui"); updUI(); }
+    fireSfx(prev, T);
+    NA.tickDuck();
+    dirty = true;
+  }
+  last = now;
+  if (dirty) { render(T); dirty = false; updCap(); updBar(); }
+  requestAnimationFrame(loop);
+}
+function fireSfx(a, b) {
+  if (b - a > .5) return;
+  for (let i = sceneAt(a); i <= sceneAt(b); i++) {
+    const s = SCENES[i];
+    if (s.start > a && s.start <= b && s.tr) AU.sfx(s.trSfx || ({ ink: "chime", drop: "chime", shoji: "whoosh", flash: "hit" })[s.tr] || "whoosh");
+    (s.sfx || []).forEach(([lt, name]) => { const g = s.start + (typeof lt === "function" ? lt(s) : lt); if (g > a && g <= b) AU.sfx(name); });
+  }
+}
+
+/* ---------- UI ---------- */
+const seekEl = $id("seek"), fillEl = $id("fill"), knobEl = $id("knob"), tipEl = $id("tip");
+CHAPTERS.forEach((c, i) => { if (!i) return; const d = document.createElement("i"); d.className = "tick"; d.style.left = `${(c.t / TOTAL) * 100}%`; seekEl.querySelector(".rail").appendChild(d); });
+function chapAt(t) { let k = 0; CHAPTERS.forEach((c, i) => { if (c.t <= t + .01) k = i; }); return k; }
+function updBar() {
+  const r = (T / TOTAL) * 100; fillEl.style.width = r + "%"; knobEl.style.left = r + "%";
+  $id("time").textContent = `${fmtT(T)} / ${fmtT(TOTAL)}`;
+  const k = chapAt(T); $id("chapLbl").textContent = CHAPTERS[k] ? CHAPTERS[k].title : "";
+}
+let lastCap = null;
+function updCap() { const i = cueAt(T), s = i >= 0 && !posterMode ? CUES[i].text : ""; if (s !== lastCap) { capEl.textContent = s; lastCap = s; } }
+function updUI() {
+  $id("play").innerHTML = playing ? ICON.pause : ICON.play;
+  $id("voice").classList.toggle("off", !pref.voice || !NA.ok);
+  $id("snd").classList.toggle("off", !pref.snd);
+  $id("cc").classList.toggle("off", !pref.cc); mv.classList.toggle("nocap", !pref.cc);
+  $id("spd").textContent = `${pref.rate}×`;
+  updBar();
+}
+function poke() { mv.classList.add("ui"); clearTimeout(uiTimer); uiTimer = setTimeout(() => { if (playing && !$id("menu").classList.contains("on") && !seekEl.classList.contains("drag")) mv.classList.remove("ui"); }, 2600); }
+function toast(s) { const el = $id("toast"); el.textContent = s; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600); }
+function posFrom(ev) { const r = seekEl.getBoundingClientRect(); return clamp((ev.clientX - r.left) / r.width) * TOTAL; }
+seekEl.addEventListener("pointerdown", (ev) => { seekEl.setPointerCapture(ev.pointerId); seekEl.classList.add("drag"); seek(posFrom(ev)); poke(); });
+seekEl.addEventListener("pointermove", (ev) => {
+  const t = posFrom(ev), r = seekEl.getBoundingClientRect();
+  tipEl.style.left = `${clamp((ev.clientX - r.left) / r.width, .06, .94) * 100}%`;
+  tipEl.textContent = `${fmtT(t)}　${CHAPTERS[chapAt(t)].title}`;
+  if (seekEl.classList.contains("drag")) seek(t);
+});
+seekEl.addEventListener("pointerup", () => seekEl.classList.remove("drag"));
+seekEl.addEventListener("keydown", (ev) => { if (ev.key === "ArrowLeft") { seek(T - 5); ev.preventDefault(); } if (ev.key === "ArrowRight") { seek(T + 5); ev.preventDefault(); } });
+$id("play").onclick = toggle;
+$id("bigPlay").onclick = play;
+$id("back").onclick = () => { seek(T - 10); poke(); };
+$id("voice").onclick = () => { if (!NA.ok) { toast("ナレーション音声がありません（字幕で視聴できます）"); return; } pref.voice = !pref.voice; savePref(); NA.el.muted = !pref.voice; NA.duck = null; toast(pref.voice ? "ナレーション ON" : "ナレーション OFF"); updUI(); };
+$id("snd").onclick = () => { pref.snd = !pref.snd; savePref(); if (pref.snd && playing) AU.start(); else if (!pref.snd) AU.stop(); toast(pref.snd ? "BGM・効果音 ON" : "BGM・効果音 OFF"); updUI(); };
+$id("cc").onclick = () => { pref.cc = !pref.cc; savePref(); updUI(); };
+$id("spd").onclick = () => { const L = [1, 1.25, 1.5, .85]; pref.rate = L[(L.indexOf(pref.rate) + 1) % L.length]; savePref(); if (NA.el) NA.el.playbackRate = pref.rate; toast(`再生速度 ${pref.rate}×`); updUI(); };
+const menuEl = $id("menu");
+menuEl.innerHTML = CHAPTERS.map((c, i) => `<button type="button" data-i="${i}"><span>${fmtT(c.t)}</span><span>${c.title}</span></button>`).join("");
+menuEl.querySelectorAll("button").forEach((b) => { b.onclick = () => { seek(CHAPTERS[+b.dataset.i].t + .01); menuEl.classList.remove("on"); if (!playing) play(); }; });
+$id("chaps").onclick = () => { menuEl.classList.toggle("on"); menuEl.querySelectorAll("button").forEach((b, i) => b.classList.toggle("cur", i === chapAt(T))); poke(); };
+$id("fs").onclick = () => {
+  const d = document;
+  if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+  const req = mv.requestFullscreen || mv.webkitRequestFullscreen;
+  if (req && (d.fullscreenEnabled || d.webkitFullscreenEnabled)) req.call(mv);
+  else if (window.top !== window.self) window.open(location.href, "_blank");
+  else toast("この端末は全画面に対応していません");
+};
+$id("again").onclick = () => { seek(0); play(); };
+$id("goQuiz").onclick = () => {
+  if (window.top !== window.self) window.parent.postMessage({ type: "matcha-movie", action: "quiz" }, "*");
+  else location.href = "testsite.html";
+};
+cv.addEventListener("click", () => {
+  if (menuEl.classList.contains("on")) { menuEl.classList.remove("on"); return; }
+  if (matchMedia("(hover: none)").matches && !mv.classList.contains("ui") && playing) { poke(); return; }
+  toggle(); poke();
+});
+mv.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") poke(); });
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.closest && ev.target.closest("input,textarea")) return;
+  const k = ev.key;
+  if (k === " " || k === "k" || k === "K") { toggle(); ev.preventDefault(); }
+  else if (k === "ArrowLeft" && ev.target !== seekEl) seek(T - 5);
+  else if (k === "ArrowRight" && ev.target !== seekEl) seek(T + 5);
+  else if (k === "j" || k === "J") seek(T - 10);
+  else if (k === "l" || k === "L") seek(T + 10);
+  else if (k === "c" || k === "C") $id("cc").click();
+  else if (k === "f" || k === "F") $id("fs").click();
+  else if (k === "m" || k === "M") $id("snd").click();
+  else if (k === "v" || k === "V") $id("voice").click();
+  else if (/^[0-9]$/.test(k)) seek((TOTAL * +k) / 10);
+  else return;
+  poke();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); });
+window.addEventListener("message", (ev) => { const d = ev.data || {}; if (d.type === "matcha-movie-cmd") { if (d.cmd === "pause" && playing) pause(); if (d.cmd === "chapter" && CHAPTERS[d.i]) seek(CHAPTERS[d.i].t + .01); } });
+
+$id("posterLbl").innerHTML = `${typeof MOVIE_LABEL === "string" ? MOVIE_LABEL : "解説ムービー"}（${fmtT(TOTAL)}）<small>ナレーション・字幕付き ／ チャプター移動可</small>`;
+const PS = SCENES.find((s) => s.poster), POSTER_T = PS ? PS.start + PS.poster(PS) : 8;
+const qs = new URLSearchParams(location.search);
+if (qs.has("t")) T = clamp(+qs.get("t") || 0, 0, TOTAL - .01); else { T = POSTER_T; posterMode = true; }
+// 日本語フォントは文字範囲ごとに分割配信されるため、台本で使う全文字を先に読み込む
+const SRC_CHARS = [...new Set([...((document.currentScript && document.currentScript.textContent) || "")].filter((c) => c.charCodeAt(0) > 127))].join("") + "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const fontsReady = document.fonts ? Promise.race([Promise.all(["400 40px \"Dela Gothic One\"", "400 40px \"Yuji Syuku\"", "700 40px \"Zen Maru Gothic\"", "900 40px \"Zen Maru Gothic\"", "700 20px \"M PLUS 1 Code\""].map((f) => document.fonts.load(f, SRC_CHARS).catch(() => null))), new Promise((r) => setTimeout(r, 4000))]) : Promise.resolve();
+if (document.fonts) document.fonts.addEventListener("loadingdone", () => { dirty = true; });
+NA.init(); resize(); updUI();
+fontsReady.then(() => { dirty = true; requestAnimationFrame(loop); });
+window.__mv = { fonts: fontsReady, get T() { return T; }, set T(v) { seek(v); }, render: (t) => { T = t; render(t); }, TOTAL: () => TOTAL, CUES: () => CUES, CHAPTERS: () => CHAPTERS, SCENES, play, pause, narr: () => NA };
+
+</script>
+</body>
+</html>
