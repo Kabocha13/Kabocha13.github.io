@@ -211,7 +211,7 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 .settings { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 12px 14px; border-radius: 16px; margin-top: 16px; font-size: .85rem; }
 .seg { display: inline-flex; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
 .seg button { padding: 6px 12px; font-weight: 900; font-size: .8rem; background: rgba(255, 255, 255, .05); }
-.seg button.on { background: linear-gradient(135deg, var(--pink), var(--violet)); }
+.seg button.on { background: linear-gradient(135deg, #8db446, #5f8a2e); }
 .linkish { color: var(--muted); text-decoration: underline; font-size: .78rem; }
 
 /* ===== バトル ===== */
@@ -756,6 +756,11 @@ body.lite .chasen, body.lite .title-bowl .chasen { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { #bg *, .btn.pulse, .title-bowl .chasen, .stage .boss-mini, .boss .face { animation: none !important; } }
 body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none !important; }
 @media (max-width: 640px) { #bg .kake { opacity: .55; top: auto; bottom: 14vh; } }
+.modes.three { grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+.modes.three .mode { padding: 22px 18px; min-height: 132px; }
+.modes.three .mode .ic { width: 64px; height: 64px; font-size: 2.4rem; }
+.modes.three .mode b { font-size: 1.15rem; }
+@media (max-width: 720px) { .modes.three { grid-template-columns: 1fr; } .modes.three .mode { min-height: 0; padding: 18px 16px; } }
 </style>
 </head>
 <body>
@@ -5641,7 +5646,7 @@ const stageLabel = (key) => (/^s\d+$/.test(key) ? `STAGE ${key.slice(1).padStart
 function startBattle(key, forced) {
   if (busy) return;
   const pool = forced || poolFor(key);
-  if (!pool.length) { toast(key === "weak" ? "苦手な問題はまだありません。まずはステージで遊ぼう！" : "問題がありません"); return; }
+  if (!pool.length) { toast(key === "weak" ? "苦手な問題はまだありません。まずはミックスRUSHで一服どうぞ！" : "問題がありません"); return; }
   const n = S.set.len ? Math.min(S.set.len, pool.length) : pool.length;
   const list = forced ? forced.slice() : choose(pool, n);
   G = { mode: "battle", key, meta: metaOf(key), lec: /^s\d+$/.test(key) ? +key.slice(1) : null, list, i: 0, score: 0, combo: 0, maxCombo: 0, hp: 5, maxHp: 5, correct: 0, wrong: 0, log: [], bossMax: Math.max(100, Math.round(list.length * 100 * .72)), ev: null, lastEv: -9, phase: 0, golden: 0, conts: 0, ko: false, done: false, answered: false };
@@ -6100,7 +6105,7 @@ function titleScreen() {
     ${ex ? `<div class="exam-badge">📅 ${esc(SUB.name)}の${esc(ex)}</div>` : ""}
     <div class="title-bowl" aria-hidden="true"><div class="chasen">${CHASEN_SVG}</div><div class="bowl"><div class="matcha"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <h1 class="mega"><span class="l1 glitch" data-text="${esc(SUB.short)}">${esc(SUB.short)}</span><span class="l2">抹茶RUSH!!</span></h1>
-    <div class="subtitle">${esc(SUB.name)} 期末ブースト<small>第8〜12回 ${SUB.bank.length}問 ＋ 小テスト①〜④ ${SUB.quizBank.length}問 ＋ ○✕ ${tfPool().length}問</small></div>
+    <div class="subtitle">${esc(SUB.name)} 期末ブースト<small>第8〜12回 ${SUB.bank.length}問 ＋ 小テスト①〜④ ${SUB.quizBank.length}問</small></div>
     ${subjSwitch()}
     <button class="btn press pulse" id="startBtn" type="button">いざ、一服</button>
     <div class="title-stats"><span class="chip">Lv.${li.lv} ${esc(titleOf(li.lv))}</span><span class="chip">🃏 ${ownedCards()}/${SUB.cards.length}</span><span class="chip">🍵 BEST ${fmt(S.best[pk("speed")] || 0)}</span></div>
@@ -6112,25 +6117,13 @@ function titleScreen() {
 function hub() {
   G = null;
   document.body.classList.remove("fever"); Sound.setFever(false);
-  const stageBtn = (key) => {
-    const meta = metaOf(key), pool = poolFor(key);
-    const mm = mastery(pool), rk = S.rank[pk(key)];
-    if (!pool.length) return `<div class="stage soon" style="--c:${meta.c}"><span class="boss-mini">${meta.face}</span><span class="no">${esc(meta.no)}<small>STAGE</small></span><span class="nm">${esc(meta.name)}</span><span class="meta"><span>準備中</span></span></div>`;
-    return `<button class="stage" type="button" style="--c:${meta.c}" data-go="${key}"><span class="boss-mini">${meta.face}</span><span class="no${meta.no.length > 3 ? " long" : ""}">${esc(meta.no)}<small>${/^s\d/.test(key) ? "STAGE" : /^q\d/.test(key) ? "QUIZ" : "EXTRA"}</small></span><span class="nm">${esc(meta.name)}</span><span class="meta"><span>全${pool.length}問</span>${rk ? `<span class="rank-badge rank-${rk}">${rk}</span>` : "<span>未プレイ</span>"}</span><span class="meter"><i style="width:${mm}%"></i></span><span class="meta"><span>習熟度</span><span>${mm}%</span></span></button>`;
-  };
   const weakN = poolFor("weak").length;
-  const labN = poolFor("lab").length;
   const ex = examLabel();
   $("#app").innerHTML = `<section class="screen">
     <p class="calm-note">一服、一問。${ex ? `<small>📅 ${esc(SUB.name)} ${esc(ex)}・4号館431講義室・60分・持ち込み不可</small>` : ""}</p>
     ${subjSwitch()}
-    <h2 class="sec-title">🍵 お品書き — 第8〜12回</h2>
-    <div class="stages">${[8, 9, 10, 11, 12].map((l) => stageBtn(`s${l}`)).join("")}</div>
-    <h2 class="sec-title">📝 小テスト①〜④</h2>
-    <div class="stages">${[1, 2, 3, 4].map((n) => stageBtn(`q${n}`)).join("")}${labN ? stageBtn("lab") : ""}</div>
-    <h2 class="sec-title">⚡ SPECIAL MODE</h2>
-    <div class="modes">
-      <button class="mode" type="button" style="--c:#e9c46a" data-mode="speed"><span class="ic">🍵</span><b>○✕ 千本点て</b><span>時間制限なし・ミス3回まで！ 5コンボごとにボーナス　BEST ${fmt(S.best[pk("speed")] || 0)}</span></button>
+    <h2 class="sec-title">🍵 お品書き</h2>
+    <div class="modes three">
       <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テストの全形式からランダム出題</span></button>
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
@@ -6138,11 +6131,10 @@ function hub() {
     <div class="settings glass"><span>1席の問題数</span><div class="seg" id="lenSeg">${[10, 12, 20, 0].map((n) => `<button type="button" data-n="${n}" class="${S.set.len === n ? "on" : ""}">${n || "全部"}</button>`).join("")}</div><span class="sql-note">時間制限なし。苦手・未出題の問題ほど優先して出題されます</span><button class="linkish" type="button" id="resetBtn">記録をリセット</button></div>
     <p class="foot">進捗はこのブラウザの localStorage に保存されます。効果音・BGMはWeb Audioで生成しています。授業資料（第8〜12回）と小テスト①〜④をもとにした自習用の問題です。</p>
   </section>`;
-  $$("[data-go]").forEach((b) => { b.onclick = () => { Sound.play("click"); startBattle(b.dataset.go); }; });
   $$("[data-mode]").forEach((b) => { b.onclick = () => {
     Sound.play("click");
     const md = b.dataset.mode;
-    if (md === "speed") startSpeed(); else if (md === "dex") go(() => dex("all"), "CARDS"); else startBattle(md);
+    if (md === "dex") go(() => dex("all"), "CARDS"); else startBattle(md);
   }; });
   $$("#lenSeg button").forEach((b) => { b.onclick = () => { S.set.len = +b.dataset.n; save(); $$("#lenSeg button").forEach((x) => x.classList.toggle("on", x === b)); Sound.play("click"); }; });
   $("#resetBtn").onclick = () => { if (confirm("レベル・カード・習熟度などの記録をすべて消去します。よろしいですか？")) { localStorage.removeItem(KEY); location.reload(); } };
@@ -6152,7 +6144,7 @@ function dex(filter) {
   const list = SUB.cards.filter((c) => filter === "all" || c.lec === +filter);
   $("#app").innerHTML = `<section class="screen">
     <div class="dex-head"><h2 class="sec-title" style="margin:0;flex:1">🃏 ${esc(SUB.name)} 用語カード ${ownedCards()}/${SUB.cards.length}</h2><button class="btn ghost small" id="backBtn" type="button">◀ 戻る</button></div>
-    <p class="sql-note">各席と千本点ての結果でカードがドロップ。レア度：N → R → SR → SSR → UR</p>
+    <p class="sql-note">ミックスRUSH・弱点FIXの結果でカードがドロップ。レア度：N → R → SR → SSR → UR</p>
     <div class="dex-filter">${["all", 8, 9, 10, 11, 12].map((f) => `<button type="button" class="chip${String(f) === String(filter) ? " on" : ""}" data-f="${f}">${f === "all" ? "すべて" : `第${f}回`}</button>`).join("")}</div>
     <div class="dex">${list.map((c) => {
       const n = S.cards[c.id];
