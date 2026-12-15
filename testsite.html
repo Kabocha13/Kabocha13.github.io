@@ -760,6 +760,13 @@ body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none
 .modes.three .mode { padding: 22px 18px; min-height: 132px; }
 .modes.three .mode .ic { width: 64px; height: 64px; font-size: 2.4rem; }
 .modes.three .mode b { font-size: 1.15rem; }
+.modes.three .mode.base-mode { grid-column: 1 / -1; min-height: 0; padding: 16px 20px; border-color: color-mix(in srgb, var(--c) 55%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, transparent), var(--glass) 70%); }
+.mode.base-mode b small { font-size: .68rem; font-weight: 900; padding: 2px 9px; border-radius: 99px; background: var(--c); color: #1a1405; margin-left: 8px; vertical-align: 2px; }
+.base-bar { display: block; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; margin: 8px 0 4px; }
+.base-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a9cf5b, #e9c46a); transition: width .6s ease; }
+.base-cnt { display: block; font-weight: 800; color: var(--text, #f3ecd2); }
+.base-res { padding: 12px 14px; border-radius: 16px; margin-bottom: 12px; }
+.base-res b { font-family: var(--font-ui); }
 @media (max-width: 720px) { .modes.three { grid-template-columns: 1fr; } .modes.three .mode { min-height: 0; padding: 18px 16px; } }
 /* ===== 解説ムービー（タイトル画面の上部） ===== */
 .movie-dock { position: relative; max-width: 1000px; margin: 0 auto; padding: 72px max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); }
@@ -4576,6 +4583,7 @@ const SUBJECTS = {
 };
 const COMMON_MODES = {
   mix: { no: "MIX", name: "ミックスRUSH", boss: "カオス大宗匠", face: "🌀", rage: "🌪️", c: "#e7a6b8", tag: "何が来るかわからない！" },
+  base: { no: "BASE", name: "最低ライン", full: "最低ライン：小テスト③④の問題だけ", boss: "合格ラインの番人", face: "🎯", rage: "🔥", c: "#e9c46a", tag: "小テストの問題を落とさなければ、最低ラインは越えられる。" },
   weak: { no: "FIX", name: "弱点FIX", full: "ミスした問題・苦手な問題", boss: "弱点の影", face: "🌑", rage: "🌚", c: "#9aa4b8", tag: "過去の自分を超えていけ！" },
   speed: { no: "○✕", name: "千本点て", full: "○✕ 千本点て", boss: "", face: "🍵", c: "#e9c46a" }
 };
@@ -4614,6 +4622,7 @@ function poolFor(key) {
   if (/^q\d$/.test(key)) return SUB.quizBank.filter((q) => q.quiz === +key.slice(1));
   if (key === "lab") return allQ().filter((q) => q.type === SUB.labType);
   if (key === "mix") return [...allQ(), ...SUB.speed];
+  if (key === "base") return SUB.quizBank.slice();
   if (key === "weak") return [...allQ(), ...SUB.speed].filter((q) => { const r = S.rec[q.id]; return r && (r.m < 70 || r.last === 0); });
   return [];
 }
@@ -4624,6 +4633,9 @@ function setSubject(id) {
   const hb = document.getElementById("homeBtn"); if (hb) hb.textContent = `${SUB.short} 抹茶RUSH!!`;
   document.title = `${SUB.short} 抹茶RUSH!! ${SUB.name} 期末ブースト`;
 }
+/** 最低ライン：小テスト問題のうち「直近で正解」した数 */
+function baseStat() { const n = SUB.quizBank.length, ok = SUB.quizBank.filter((q) => S.rec[q.id] && S.rec[q.id].last === 1).length; return { ok, n, pct: n ? Math.round(ok / n * 100) : 0 }; }
+function baseBar() { const b = baseStat(); return `<span class="base-bar" aria-hidden="true"><i style="width:${b.pct}%"></i></span><span class="base-cnt">習得 ${b.ok}/${b.n}${b.ok === b.n ? " — 最低ライン突破！🎉" : `（あと${b.n - b.ok}問）`}</span>`; }
 function mastery(pool) { if (!pool.length) return 0; return Math.round(pool.reduce((a, q) => a + ((S.rec[q.id] || {}).m || 0), 0) / pool.length); }
 function record(q, ok) {
   const r = S.rec[q.id] || (S.rec[q.id] = { n: 0, c: 0, s: 0, m: 0, t: 0, last: 1 });
@@ -5350,7 +5362,7 @@ function metaOf(key) {
   if (key === "mix") return { ...COMMON_MODES.mix, full: `${SUB.name} 全範囲ランダム` };
   return COMMON_MODES[key];
 }
-const stageLabel = (key) => (/^s\d+$/.test(key) ? `STAGE ${key.slice(1).padStart(2, "0")}` : /^q\d$/.test(key) ? "小テスト" : "EXTRA");
+const stageLabel = (key) => (/^s\d+$/.test(key) ? `STAGE ${key.slice(1).padStart(2, "0")}` : /^q\d$/.test(key) || key === "base" ? "小テスト③④" : "EXTRA");
 function startBattle(key, forced) {
   if (busy) return;
   const pool = forced || poolFor(key);
@@ -5747,6 +5759,7 @@ function resultScreen(r) {
       <div class="stat"><div class="v">${G.maxCombo}</div><div class="k">MAX COMBO</div></div>
       <div class="stat"><div class="v">${fmt(best)}</div><div class="k">BEST</div></div>
     </div>
+    ${G.key === "base" ? `<div class="base-res glass"><b>🎯 最低ライン</b>${baseBar()}</div>` : ""}
     <div class="xpline glass" style="padding:12px 14px"><div class="txt"><span>EXP +${fmt(r.xpGain)}</span><span id="rLv">Lv.${r.before.lv}</span></div><div class="bar"><i id="rXp" style="width:${(r.before.cur / r.before.need) * 100}%"></i></div></div>
     ${r.drops.length ? `<div class="sec-title">🎴 CARD DROP ×${r.drops.length}</div><p class="sql-note" style="text-align:center;margin:-4px 0 0">カードをタップしてめくろう！</p><div class="drops">${r.drops.map((d, k) => `<div class="gcard rar-${d.c.rar}" data-k="${k}" role="button" tabindex="0" aria-label="カードをめくる"><div class="in"><div class="back">?</div><div class="face">${d.isNew ? '<span class="newmark">NEW</span>' : ""}<span class="rar">${d.c.rar}</span><span class="cname">${esc(d.c.name)}</span><span class="cdesc">${esc(d.c.desc)}</span><span class="clec">${esc(SUB.short)} 第${d.c.lec}回${d.isNew ? "" : "・ダブり +25EXP"}</span></div></div></div>`).join("")}</div>` : ""}
     <div class="actions"><button class="btn pulse" id="againBtn" type="button">もう一服！</button>${nextKey ? `<button class="btn cyan" id="nextStageBtn" type="button">次の席へ ▶</button>` : ""}<button class="btn ghost" id="hubBtn" type="button">お品書きへ</button></div>
@@ -5809,7 +5822,7 @@ function bindSubj(rerender) {
 const MOVIES = [
   { id: "digest", src: "testsite-movie.html", tab: "ダイジェスト", len: "約9分", head: "DB × DM の「芯」を約9分で", title: "解説ムービー：データベースとデータマイニングの要点" },
   { id: "db", src: "testsite-movie-db.html", tab: "DB完全版", len: "約21分", head: "データベース工学 第8〜12回＋小テスト③④を網羅", title: "完全版ムービー：データベース工学", subj: "db" },
-  { id: "dm", src: "testsite-movie-dm.html", tab: "DM完全版", len: "準備中", head: "データマイニング 第8〜12回＋小テスト③④を網羅", title: "完全版ムービー：データマイニング", subj: "dm", soon: true },
+  { id: "dm", src: "testsite-movie-dm.html", tab: "DM完全版", len: "約38分", head: "データマイニング 第8〜12回＋小テスト③④を網羅（たとえ話つき）", title: "完全版ムービー：データマイニング", subj: "dm" },
 ];
 const MovieDock = {
   el: null, frame: null, shown: false, cur: null,
@@ -5877,6 +5890,7 @@ function hub() {
     ${subjSwitch()}
     <h2 class="sec-title">🍵 お品書き</h2>
     <div class="modes three">
+      <button class="mode base-mode" type="button" style="--c:#e9c46a" data-mode="base"><span class="ic">🎯</span><b>最低ラインMODE<small>まずはここ</small></b><span>小テスト③④の問題（${SUB.quizBank.length}問）だけを出題。未習得・ミスした問題から優先して出ます。${baseBar()}</span></button>
       <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テスト＋○✕の全問からランダム出題</span></button>
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>

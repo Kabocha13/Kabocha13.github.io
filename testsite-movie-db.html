@@ -1768,6 +1768,9 @@ PART1 = "STEP 1"; PART1_SUB = "関数従属性";
 const DIG = SCENES.splice(0);
 const use = (i, ch, c0) => { const s = DIG[i]; s.ch = ch; if (c0) s.cues[0] = c0; SCENES.push(s); return s; };
 const T8 = "第8回 正規化", T9 = "第9回 ビュー", T10 = "第10回 設計事例", T11 = "第11回 設計の注意・高次正規形", T12 = "第12回 トランザクション", TQ = "小テスト③④";
+/* 流用シーンの章ラベルを「第◯回」表記にそろえる */
+const TAGMAP = { "DB① 表と関数従属性": T8, "DB② 更新異常": T8, "DB③ 正規化と無損失分解": T8, "DB④ ビュー": T9, "DB⑤ トランザクションとロック": T12 };
+const _chapterTag = chapterTag; chapterTag = (s, t, th) => _chapterTag(TAGMAP[s] || s, t, th);
 
 opening({
   title: "データベース工学",
