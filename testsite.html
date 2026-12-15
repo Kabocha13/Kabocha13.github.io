@@ -1686,7 +1686,7 @@ const BANK = [
   answer: true, exp: "トランザクションはコミットかロールバックのどちらかで終わります。" }
 ];
 
-/* ===== 千本点て（○✕）専用の追加問題 ===== */
+/* ===== ○✕ 追加問題（ミックスRUSHで出題） ===== */
 const SPEED = [
   [8, "BCNFならば、3NFの条件も満たしている。", true],
   [8, "2NFならば、3NFの条件も満たしている。", false],
@@ -1740,7 +1740,7 @@ const SPEED = [
   [12, "con.rollback() は、変更をなかったことにして巻き戻す。", true],
   [12, "デッドロックはDBMSが検知し、一方をロールバックして解除する。", true],
   [12, "分散DBの透過性とは、ユーザが分散を意識しなくてよいことである。", true]
-].map(([lec, q, answer], i) => ({ id: `SP-${String(i + 1).padStart(2, "0")}`, lec, type: "tf", q, answer, speedOnly: true, src: `第${lec}回 千本点て`, exp: "" }));
+].map(([lec, q, answer], i) => ({ id: `SP-${String(i + 1).padStart(2, "0")}`, lec, type: "tf", q, answer, speedOnly: true, src: `第${lec}回 ○✕`, exp: "" }));
 
 </script>
 <script>
@@ -2780,7 +2780,7 @@ const DM_BANK = [
   answers: [0, 1, 2, 3], exp: "k-nn やSVMは教師あり学習（ニューラルネット、ロジスティック回帰、決定木と同じ側）。" }
 ];
 
-/* ===== 千本点て（○✕）専用の追加問題 ===== */
+/* ===== ○✕ 追加問題（ミックスRUSHで出題） ===== */
 const DM_SPEED = [
   [8, "母比率の95%信頼区間では、係数1.96を使う。", true],
   [8, "母比率の99%信頼区間では、係数1.96を使う。", false],
@@ -2842,7 +2842,7 @@ const DM_SPEED = [
   [12, "SOMの topo=\"hexagonal\" は蜂の巣型の位相構造である。", true],
   [12, "主成分分析は教師あり学習である。", false],
   [12, "強化学習は自律エージェント(AI)の行動学習に使われる。", true]
-].map(([lec, q, answer], i) => ({ id: `MSP-${String(i + 1).padStart(2, "0")}`, lec, type: "tf", q, answer, speedOnly: true, src: `第${lec}回 千本点て`, exp: "" }));
+].map(([lec, q, answer], i) => ({ id: `MSP-${String(i + 1).padStart(2, "0")}`, lec, type: "tf", q, answer, speedOnly: true, src: `第${lec}回 ○✕`, exp: "" }));
 
 /* ===== DM 用語カード ===== */
 const DM_CARDS = [
@@ -4905,8 +4905,8 @@ function poolFor(key) {
   if (/^s\d+$/.test(key)) return SUB.bank.filter((q) => q.lec === +key.slice(1));
   if (/^q\d$/.test(key)) return SUB.quizBank.filter((q) => q.quiz === +key.slice(1));
   if (key === "lab") return allQ().filter((q) => q.type === SUB.labType);
-  if (key === "mix") return allQ();
-  if (key === "weak") return allQ().filter((q) => { const r = S.rec[q.id]; return r && (r.m < 70 || r.last === 0); });
+  if (key === "mix") return [...allQ(), ...SUB.speed];
+  if (key === "weak") return [...allQ(), ...SUB.speed].filter((q) => { const r = S.rec[q.id]; return r && (r.m < 70 || r.last === 0); });
   return [];
 }
 function setSubject(id) {
@@ -6105,7 +6105,7 @@ function titleScreen() {
     ${ex ? `<div class="exam-badge">📅 ${esc(SUB.name)}の${esc(ex)}</div>` : ""}
     <div class="title-bowl" aria-hidden="true"><div class="chasen">${CHASEN_SVG}</div><div class="bowl"><div class="matcha"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <h1 class="mega"><span class="l1 glitch" data-text="${esc(SUB.short)}">${esc(SUB.short)}</span><span class="l2">抹茶RUSH!!</span></h1>
-    <div class="subtitle">${esc(SUB.name)} 期末ブースト<small>第8〜12回 ${SUB.bank.length}問 ＋ 小テスト①〜④ ${SUB.quizBank.length}問</small></div>
+    <div class="subtitle">${esc(SUB.name)} 期末ブースト<small>第8〜12回 ${SUB.bank.length}問 ＋ 小テスト①〜④ ${SUB.quizBank.length}問 ＋ ○✕ ${SUB.speed.length}問</small></div>
     ${subjSwitch()}
     <button class="btn press pulse" id="startBtn" type="button">いざ、一服</button>
     <div class="title-stats"><span class="chip">Lv.${li.lv} ${esc(titleOf(li.lv))}</span><span class="chip">🃏 ${ownedCards()}/${SUB.cards.length}</span><span class="chip">🍵 BEST ${fmt(S.best[pk("speed")] || 0)}</span></div>
@@ -6124,7 +6124,7 @@ function hub() {
     ${subjSwitch()}
     <h2 class="sec-title">🍵 お品書き</h2>
     <div class="modes three">
-      <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テストの全形式からランダム出題</span></button>
+      <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テスト＋○✕の全問からランダム出題</span></button>
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
