@@ -765,6 +765,59 @@ body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none
 .base-bar { display: block; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; margin: 8px 0 4px; }
 .base-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a9cf5b, #e9c46a); transition: width .6s ease; }
 .base-cnt { display: block; font-weight: 800; color: var(--text, #f3ecd2); }
+.pred { padding: 14px 18px; border-radius: 18px; margin: 4px 0 6px; border: 1px solid color-mix(in srgb, #e9c46a 40%, transparent); }
+.pred-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.pred-lbl { font-family: var(--font-ui); font-weight: 900; font-size: .95rem; }
+.pred-lbl small { color: var(--muted); font-weight: 700; margin-left: 6px; font-size: .75rem; }
+.pred-num b { font-family: var(--font-ui); font-size: 2.6rem; line-height: 1; color: #f3e3a6; text-shadow: 0 0 18px rgba(233, 196, 106, .35); }
+.pred-num small { font-weight: 900; margin-left: 2px; }
+.pred-range { font-weight: 800; font-size: .9rem; }
+.pred-range small { color: var(--muted); font-weight: 700; margin-left: 6px; font-size: .75rem; }
+.pred-bar { position: relative; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .08); margin: 10px 0 14px; }
+.pred-bar i { display: block; height: 100%; border-radius: inherit; transition: width .8s ease; }
+.pred-bar .pass { position: absolute; top: -4px; bottom: -4px; width: 2px; background: rgba(243, 236, 210, .55); }
+.pred-bar .pass em { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: .62rem; color: var(--muted); white-space: nowrap; }
+.pred-secs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 16px; }
+.ps { display: grid; grid-template-columns: 9em 1fr 2.8em; align-items: center; gap: 8px; font-size: .8rem; }
+.ps .nm small { color: var(--muted); margin-left: 4px; font-size: .68rem; }
+.ps .mini { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.ps .mini i { display: block; height: 100%; }
+.ps b { text-align: right; }
+.pred-note { margin: 10px 0 0; font-size: .72rem; color: var(--muted); line-height: 1.6; }
+.pred-note b { color: var(--text, #f3ecd2); }
+.pred-res { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; margin-bottom: 12px; font-weight: 800; }
+.pred-res b { font-family: var(--font-ui); font-size: 1.2rem; }
+.pred-res em { font-style: normal; font-weight: 900; padding: 2px 10px; border-radius: 99px; background: rgba(255, 255, 255, .08); }
+.pred-res em.up { color: #1a1405; background: #a9cf5b; }
+.pred-res em.down { color: #fff; background: #b4574c; }
+@media (max-width: 720px) { .pred-secs { grid-template-columns: 1fr 1fr; } .pred-num b { font-size: 2.2rem; } }
+@media (max-width: 420px) { .pred-secs { grid-template-columns: 1fr; } }
+.modes.three.quad { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 720px) { .modes.three.quad { grid-template-columns: 1fr; } }
+.prac-tag { font-weight: 900; font-size: .85rem; color: #8fb8d6; white-space: nowrap; }
+.hintbox { margin-top: 16px; padding-top: 12px; border-top: 1px dashed color-mix(in srgb, #8fb8d6 45%, transparent); }
+.hint-bar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.btn.hint-btn { background: linear-gradient(135deg, #8fb8d6, #9fd3c0); color: #0f1c24; border-color: transparent; }
+.hint-cnt { font-size: .8rem; opacity: .78; line-height: 1.5; }
+.hint-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.hint-list > li { display: grid; grid-template-columns: 1.9em 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #8fb8d6 9%, transparent); border: 1px solid color-mix(in srgb, #8fb8d6 32%, transparent); animation: hintIn .35s cubic-bezier(.2, .9, .2, 1.2); }
+.hint-list > li.ans { background: color-mix(in srgb, #e9c46a 14%, transparent); border-color: color-mix(in srgb, #e9c46a 60%, transparent); }
+.hint-list > li.tail { background: color-mix(in srgb, #a9cf5b 7%, transparent); border-color: color-mix(in srgb, #a9cf5b 30%, transparent); }
+.hint-list .hn { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; font-weight: 900; font-size: .8rem; background: color-mix(in srgb, #8fb8d6 30%, transparent); }
+.hint-list > li.ans > .hn { background: #e9c46a; color: #1a1405; }
+.hint-list .hbody { line-height: 1.65; min-width: 0; overflow-wrap: anywhere; }
+.hint-list .htag { display: inline-block; font-size: .7rem; font-weight: 900; padding: 1px 8px; margin-right: 8px; border-radius: 99px; background: #8fb8d6; color: #0f1c24; vertical-align: 1px; }
+.hint-list > li.ans .htag { background: #e9c46a; color: #1a1405; }
+.hint-list > li.tail .htag { background: #a9cf5b; color: #13200a; }
+.hint-list .hbody pre.code { margin: 6px 0 0; white-space: pre-wrap; }
+.hint-list .hbody ul, .hint-list .hbody ol { margin: 4px 0 0; padding-left: 1.3em; }
+.hint-list .hq { font-weight: 700; }
+.hint-list .ha { margin-top: 4px; }
+.hint-list .hx { display: block; margin-top: 4px; font-size: .88rem; opacity: .85; }
+.choice.elim, .ladder button.elim { opacity: .25; text-decoration: line-through; filter: grayscale(1); }
+.choice.hinted, .ladder button.hinted, .tf button.hinted, th.pick.hinted { outline: 2px dashed #e9c46a; outline-offset: 3px; }
+.chip.hint-chip { border-color: #8fb8d6; color: #8fb8d6; margin-left: 6px; }
+@keyframes hintIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
 .base-res { padding: 12px 14px; border-radius: 16px; margin-bottom: 12px; }
 .base-res b { font-family: var(--font-ui); }
 @media (max-width: 720px) { .modes.three { grid-template-columns: 1fr; } .modes.three .mode { min-height: 0; padding: 18px 16px; } }
@@ -4584,6 +4637,7 @@ const SUBJECTS = {
 const COMMON_MODES = {
   mix: { no: "MIX", name: "ミックスRUSH", boss: "カオス大宗匠", face: "🌀", rage: "🌪️", c: "#e7a6b8", tag: "何が来るかわからない！" },
   base: { no: "BASE", name: "最低ライン", full: "最低ライン：小テスト③④の問題だけ", boss: "合格ラインの番人", face: "🎯", rage: "🔥", c: "#e9c46a", tag: "小テストの問題を落とさなければ、最低ラインは越えられる。" },
+  hint: { no: "HINT", name: "ヒント練習", full: "ヒント練習：押すたびにヒントが増える", boss: "やさしい師匠", face: "🧑‍🏫", rage: "🙂", c: "#8fb8d6", tag: "わからなくても大丈夫。ヒントは何回でも。茶葉は減りません。" },
   weak: { no: "FIX", name: "弱点FIX", full: "ミスした問題・苦手な問題", boss: "弱点の影", face: "🌑", rage: "🌚", c: "#9aa4b8", tag: "過去の自分を超えていけ！" },
   speed: { no: "○✕", name: "千本点て", full: "○✕ 千本点て", boss: "", face: "🍵", c: "#e9c46a" }
 };
@@ -4598,7 +4652,7 @@ const KEY = "testsite.dbrush.v1";
 const S = (() => {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { s = {}; }
-  return Object.assign({ rec: {}, xp: 0, cards: {}, best: {}, rank: {}, set: {}, plays: 0, subj: "db" }, s);
+  return Object.assign({ rec: {}, hist: {}, mvw: {}, xp: 0, cards: {}, best: {}, rank: {}, set: {}, plays: 0, subj: "db" }, s);
 })();
 const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 S.set = Object.assign({ sfx: true, bgm: true, fx: reduced ? "lite" : "max", len: 12 }, S.set);
@@ -4623,6 +4677,7 @@ function poolFor(key) {
   if (key === "lab") return allQ().filter((q) => q.type === SUB.labType);
   if (key === "mix") return [...allQ(), ...SUB.speed];
   if (key === "base") return SUB.quizBank.slice();
+  if (key === "hint") return allQ();
   if (key === "weak") return [...allQ(), ...SUB.speed].filter((q) => { const r = S.rec[q.id]; return r && (r.m < 70 || r.last === 0); });
   return [];
 }
@@ -4633,11 +4688,71 @@ function setSubject(id) {
   const hb = document.getElementById("homeBtn"); if (hb) hb.textContent = `${SUB.short} 抹茶RUSH!!`;
   document.title = `${SUB.short} 抹茶RUSH!! ${SUB.name} 期末ブースト`;
 }
+/* ---------- 本番予想点 ----------
+   ・各問の正答確率＝回答履歴の重み付き平均。重み＝0.5^(経過日数/2) × 0.6^(新しい順の何番目か)
+     → 直近の結果ほど重く、古いほど影響が小さい
+   ・配点：小テスト③④型 40%、第8〜12回 各12%（小テストのレベル感を本番の基準とみなす）
+   ・未回答の問題は「その回の実力」→「科目全体の実力（6割だけ持ち越し）」→ 0.3 の順に縮約して推定（○✕は50%、択一は25%が下限）
+   ・動画視聴は、視聴した割合ぶん少しだけ加点（3日で効果半分）            */
+const PRED = { half: 2, rank: .6, prior: .3, k: .6, vidHalf: 3, bucket: 15, quiz: .4, lec: .12 };
+const TYPE_W = { tf: .6, choice: 1, multi: 1.1, match: 1.1, order: 1.1, bins: 1.1, fill: 1.1, nf: 1.2, cols: 1.2, num: 1.2, decomp: 1.2, sql: 1.2, r: 1.2 };
+const GUESS = { tf: .5, choice: .25 };
+function legacyHist(r) {
+  if (!r || !r.n) return [];
+  const h = [[r.t || Date.now(), r.last]];
+  if (r.n > 1) h.push([(r.t || Date.now()) - 864e5, Math.max(0, Math.min(1, (r.c - r.last) / (r.n - 1)))]);
+  return h;
+}
+const histOf = (q) => (S.hist[q.id] && S.hist[q.id].length ? S.hist[q.id] : legacyHist(S.rec[q.id]));
+function watchedFrac(id, now) {
+  const w = S.mvw[id]; if (!w || !w.b) return 0;
+  return ((w.b.match(/1/g) || []).length / w.b.length) * Math.pow(.5, Math.max(0, now - w.t) / 864e5 / PRED.vidHalf);
+}
+function predict(sub = SUB) {
+  const now = Date.now(), day = 864e5, secs = {}, order = ["quiz", "L8", "L9", "L10", "L11", "L12"];
+  const add = (q, key) => {
+    let num = 0, den = 0;
+    histOf(q).forEach(([t, ok], i) => { const w = Math.pow(.5, Math.max(0, now - t) / day / PRED.half) * Math.pow(PRED.rank, i); num += w * ok; den += w; });
+    (secs[key] || (secs[key] = [])).push({ q, num, den, tw: TYPE_W[q.type] || 1 });
+  };
+  sub.quizBank.forEach((q) => add(q, "quiz"));
+  [...sub.bank, ...sub.speed].forEach((q) => { if (q.lec) add(q, "L" + q.lec); });
+  const all = Object.values(secs).flat(), sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
+  // 他の回の出来は6割だけ持ち越す（解いていない回を楽観しすぎない）
+  const p0 = PRED.prior + ((sum(all, (x) => x.num) + 3 * PRED.prior) / (sum(all, (x) => x.den) + 3) - PRED.prior) * .6;
+  const out = order.filter((k) => secs[k]).map((key) => {
+    const it = secs[key], ps = (sum(it, (x) => x.num) + 2 * p0) / (sum(it, (x) => x.den) + 2);
+    const tw = sum(it, (x) => x.tw);
+    const acc = sum(it, (x) => x.tw * Math.max(GUESS[x.q.type] || 0, (x.num + PRED.k * ps) / (x.den + PRED.k))) / tw;
+    const cov = sum(it, (x) => x.tw * Math.min(1, x.den)) / tw;
+    return { key, name: key === "quiz" ? "小テスト③④型" : `第${key.slice(1)}回`, share: key === "quiz" ? PRED.quiz : PRED.lec, acc, cov, n: it.length, seen: it.filter((x) => x.den > 0).length };
+  });
+  const shareSum = sum(out, (x) => x.share);
+  const base = 100 * sum(out, (x) => x.share * x.acc) / shareSum;
+  const vid = 2 * watchedFrac("digest", now) + 5 * watchedFrac(sub.id, now);
+  const bonus = vid * (1 - base / 100);
+  const score = Math.min(100, base + bonus);
+  const half = 100 * sum(out, (x) => x.share * (.05 + .2 * (1 - x.cov))) / shareSum;
+  const weak = [...out].sort((a, b) => b.share * (1 - b.acc) - a.share * (1 - a.acc))[0];
+  return { score: Math.round(score), lo: Math.max(0, Math.round(score - half)), hi: Math.min(100, Math.round(score + half)), base, bonus, secs: out, weak, seen: sum(out, (x) => x.seen), n: sum(out, (x) => x.n) };
+}
+function predPanel() {
+  const P = predict(), col = (a) => (a >= .75 ? "#a9cf5b" : a >= .6 ? "#e9c46a" : "#e39b5b");
+  return `<div class="pred glass" id="predPanel">
+    <div class="pred-top"><div class="pred-lbl">📈 本番予想 <small>${esc(SUB.name)}</small></div><div class="pred-num"><b>${P.score}</b><small>点</small></div><div class="pred-range">${P.lo}〜${P.hi}点<small>（解いた問題 ${P.seen}/${P.n}）</small></div></div>
+    <div class="pred-bar" aria-hidden="true"><i style="width:${P.score}%;background:${col(P.score / 100)}"></i><span class="pass" style="left:60%"><em>60</em></span></div>
+    <div class="pred-secs">${P.secs.map((x) => `<div class="ps"><span class="nm">${esc(x.name)}<small>${Math.round(x.share * 100)}%</small></span><span class="mini"><i style="width:${Math.round(x.acc * 100)}%;background:${col(x.acc)}"></i></span><b>${Math.round(x.acc * 100)}%</b></div>`).join("")}</div>
+    <p class="pred-note">直近の結果ほど重く（2日で影響半分）・小テスト型を配点40%で重視・動画視聴 <b>+${P.bonus.toFixed(1)}点</b>。伸びしろ最大：<b>${esc(P.weak.name)}</b>（予想正答率${Math.round(P.weak.acc * 100)}%）</p>
+  </div>`;
+}
+
 /** 最低ライン：小テスト問題のうち「直近で正解」した数 */
 function baseStat() { const n = SUB.quizBank.length, ok = SUB.quizBank.filter((q) => S.rec[q.id] && S.rec[q.id].last === 1).length; return { ok, n, pct: n ? Math.round(ok / n * 100) : 0 }; }
 function baseBar() { const b = baseStat(); return `<span class="base-bar" aria-hidden="true"><i style="width:${b.pct}%"></i></span><span class="base-cnt">習得 ${b.ok}/${b.n}${b.ok === b.n ? " — 最低ライン突破！🎉" : `（あと${b.n - b.ok}問）`}</span>`; }
 function mastery(pool) { if (!pool.length) return 0; return Math.round(pool.reduce((a, q) => a + ((S.rec[q.id] || {}).m || 0), 0) / pool.length); }
 function record(q, ok) {
+  if (!S.hist[q.id]) S.hist[q.id] = legacyHist(S.rec[q.id]);
+  S.hist[q.id] = [[Date.now(), ok ? 1 : 0], ...S.hist[q.id]].slice(0, 8);
   const r = S.rec[q.id] || (S.rec[q.id] = { n: 0, c: 0, s: 0, m: 0, t: 0, last: 1 });
   r.n++;
   if (ok) { r.c++; r.s++; r.m = Math.min(100, r.m + (r.n === 1 ? 60 : 20 + r.s * 6)); }
@@ -5362,7 +5477,7 @@ function metaOf(key) {
   if (key === "mix") return { ...COMMON_MODES.mix, full: `${SUB.name} 全範囲ランダム` };
   return COMMON_MODES[key];
 }
-const stageLabel = (key) => (/^s\d+$/.test(key) ? `STAGE ${key.slice(1).padStart(2, "0")}` : /^q\d$/.test(key) || key === "base" ? "小テスト③④" : "EXTRA");
+const stageLabel = (key) => (/^s\d+$/.test(key) ? `STAGE ${key.slice(1).padStart(2, "0")}` : /^q\d$/.test(key) || key === "base" ? "小テスト③④" : key === "hint" ? "練習" : "EXTRA");
 function startBattle(key, forced) {
   if (busy) return;
   const pool = forced || poolFor(key);
@@ -5370,7 +5485,8 @@ function startBattle(key, forced) {
   const n = S.set.len ? Math.min(S.set.len, pool.length) : pool.length;
   const list = forced ? forced.slice() : choose(pool, n);
   G = { mode: "battle", key, meta: metaOf(key), lec: /^s\d+$/.test(key) ? +key.slice(1) : null, list, i: 0, score: 0, combo: 0, maxCombo: 0, hp: 5, maxHp: 5, correct: 0, wrong: 0, log: [], bossMax: Math.max(100, Math.round(list.length * 100 * .72)), ev: null, lastEv: -9, phase: 0, golden: 0, conts: 0, ko: false, done: false, answered: false };
-  G.bossHp = G.bossMax;
+  G.bossHp = G.bossMax; G.pred0 = predict().score;
+  G.practice = key === "hint"; G.hintTotal = 0;
   go(() => { renderBattle(); stageIntro(); }, "いざ!!");
 }
 function renderBattle() {
@@ -5391,7 +5507,8 @@ function renderBattle() {
 function updateHud(anim, lostAt = -1) {
   if (!G || G.mode !== "battle") return;
   const hearts = $("#hearts");
-  if (hearts) hearts.innerHTML = Array.from({ length: G.maxHp }, (_, k) => `<span class="h${k >= G.hp ? " lost" : ""}${k === lostAt ? " break" : ""}">🍃</span>`).join("");
+  if (hearts && G.practice) hearts.innerHTML = '<span class="prac-tag">💡 練習中・ノーダメージ</span>';
+  else if (hearts) hearts.innerHTML = Array.from({ length: G.maxHp }, (_, k) => `<span class="h${k >= G.hp ? " lost" : ""}${k === lostAt ? " break" : ""}">🍃</span>`).join("");
   const sc = $("#score");
   if (sc) { countTo(sc, G.score); if (anim) { sc.classList.remove("bump"); void sc.offsetWidth; sc.classList.add("bump"); } }
   const cb = $("#combo");
@@ -5433,7 +5550,7 @@ async function nextQuestion(first) {
   renderQuestion();
 }
 async function rollEvent() {
-  const pool = EVENTS.filter((e) => !(e.id === "heal" && G.hp >= G.maxHp));
+  const pool = EVENTS.filter((e) => !(e.id === "heal" && G.hp >= G.maxHp) && !(G.practice && (e.id === "rage" || e.id === "heal")));
   const ev = pick(pool);
   G.ev = ev; G.lastEv = G.i;
   const o = $("#overlay");
@@ -5460,12 +5577,14 @@ function renderQuestion() {
     <div class="qhead"><span class="tbadge" style="--tc:${tc}">${tl}</span>${lecLabel ? `<span class="chip">${esc(lecLabel)}</span>` : ""}${evChip}${ko}<span class="qsrc">${esc(q.src || "")}</span></div>
     ${questionBody(q)}
     <div class="answer" id="answer"></div>
+    ${G.practice ? hintBox() : ""}
   </article>`;
   const fb = $("#feedback");
   fb.className = "feedback glass"; fb.innerHTML = "";
   const ctx = { q, area: $("#answer"), done: (ok, info) => finishAnswer(q, ok, info) };
   G.ctx = ctx;
   RENDER[q.type](ctx);
+  if (G.practice) { G.hint = { gen: hintGen(q), n: 0, before: 0 }; $("#hintBtn").onclick = addHint; }
   updateHud(false);
 }
 const GREAT = ["見事!!", "天晴!!", "雅!!", "極上!!", "粋!!", "結構!!"];
@@ -5473,7 +5592,9 @@ const MILESTONE = { 5: ["FEVER!!", "茶筅が加速！ スコア2倍・BGM加速
 function finishAnswer(q, ok, info = {}) {
   if (!G || G.answered) return;
   G.answered = true;
-  record(q, ok);
+  const hb = G.practice && G.hint ? G.hint.before : 0;
+  if (!hb) record(q, ok);
+  if (G.practice) hintLabel();
   const ev = G.ev; G.ev = null;
   const face = $("#bossFace"), bowl = $("#bowl");
   const [bx, by] = bowl ? centerOf(bowl) : [innerWidth / 2, 160];
@@ -5483,7 +5604,7 @@ function finishAnswer(q, ok, info = {}) {
     G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.correct++;
     const mult = 1 + Math.min(G.combo - 1, 20) * .1, fever = G.combo >= 5;
     const crit = Math.random() < .28 || (ev && ev.id === "crit");
-    gain = Math.round((crit ? 1500 : 1100) * mult * (fever ? 2 : 1) * (ev && ev.id === "x3" ? 3 : 1) * (G.ko ? 1.5 : 1));
+    gain = Math.round((crit ? 1500 : 1100) * mult * (fever ? 2 : 1) * (ev && ev.id === "x3" ? 3 : 1) * (G.ko ? 1.5 : 1) * (hb ? Math.max(.3, 1 - hb * .15) : 1));
     const dmg = Math.round(100 * (crit ? 1.5 : 1) * (ev && ev.id === "crit" ? 2 : 1));
     G.score += gain;
     const before = G.bossHp;
@@ -5511,13 +5632,13 @@ function finishAnswer(q, ok, info = {}) {
     else if (G.phase < 2 && ratio <= .25) { G.phase = 2; setTimeout(() => band("仕上げ!!", "あと少しで一服完成！", "#e9c46a"), 900); }
   } else {
     G.combo = 0; G.wrong++;
-    const hurt = ev && ev.id === "rage" ? 2 : 1;
+    const hurt = G.practice ? 0 : ev && ev.id === "rage" ? 2 : 1;
     const before = G.hp;
     G.hp = Math.max(0, G.hp - hurt);
     Sound.play("ng"); Sound.play("hurt");
     shake(hurt > 1 ? 3 : 2);
     flash("rgba(255,75,58,.85)");
-    stamp(hurt > 1 ? "大失態!!" : pick(["ダマが…", "ぬるい…", "泡が粗い…"]), "miss", 900);
+    stamp(hurt > 1 ? "大失態!!" : G.practice ? "惜しい…" : pick(["ダマが…", "ぬるい…", "泡が粗い…"]), "miss", 900);
     popText(pick(["苦い！", "ぬるい！", "まだまだ！", "粉っぽい…", "やり直し！"]), fx, fy - 10, "bad");
     if (bowl) { bowl.classList.remove("spill"); void bowl.offsetWidth; bowl.classList.add("spill"); }
     document.body.classList.remove("fever"); Sound.setFever(false);
@@ -5547,13 +5668,175 @@ function showFeedback(q, ok, info, gain) {
   const last = G.i + 1 >= G.list.length;
   const showAns = !ok || q.type === "sql";
   fb.className = `feedback glass show ${ok ? "ok" : "ng"}`;
-  fb.innerHTML = `<div class="fb-head"><b>${ok ? pick(["正解！", "お見事！", "結構！"]) : "不正解…"}</b>${ok ? `<span class="fb-gain">+${fmt(gain)} pts</span>` : '<span class="chip">茶葉 −1</span>'}</div>
+  fb.innerHTML = `<div class="fb-head"><b>${ok ? pick(["正解！", "お見事！", "結構！"]) : "不正解…"}</b>${ok ? `<span class="fb-gain">+${fmt(gain)} pts</span>` : `<span class="chip">${G.practice ? "練習：ノーダメージ" : "茶葉 −1"}</span>`}${G.practice && G.hint && G.hint.before ? `<span class="chip hint-chip">💡×${G.hint.before} 記録なし</span>` : ""}</div>
     ${showAns ? `<div class="fb-ans"><span class="lbl">${ok ? "模範解答" : "正解"}</span>${answerText(q)}</div>` : ""}
     ${q.exp ? `<p class="fb-exp">${esc(q.exp)}</p>` : ""}
     <div class="fb-src">${esc(q.src || "")}</div>
     <div class="fb-actions"><button class="btn ${ok ? "lime" : ""} pulse" id="nextBtn" type="button">${last ? "結果へ ▶" : "次の一服 ▶"} <span class="kbd">Enter</span></button></div>`;
   $("#nextBtn").onclick = advance;
   setTimeout(() => { if (fb.isConnected) fb.scrollIntoView({ behavior: isMax() ? "smooth" : "auto", block: "nearest" }); }, 300);
+}
+/* ---------- ヒント練習（押すたびにヒントが増え続ける） ---------- */
+const sents = (s) => String(s || "").split(/(?<=[。！？])/).map((x) => x.trim()).filter(Boolean);
+const shortQ = (x) => { const t = String(x.q || "").split("\n")[0]; return t.length > 80 ? `${t.slice(0, 80)}…` : t; };
+function numRange(a, w, r) {
+  const span = Math.max(Math.abs(a) * w * 2, w * 2);
+  let lo = a - span * r, hi = a + span * (1 - r);
+  const mag = Number.isInteger(a) ? Math.max(1, Math.pow(10, Math.floor(Math.log10(span)) - 1)) : Math.pow(10, Math.floor(Math.log10(span)) - 1);
+  lo = Math.floor(lo / mag) * mag; hi = Math.ceil(hi / mag) * mag;
+  if (a >= 0 && lo < 0) lo = 0;
+  if (hi <= lo) hi = lo + mag;
+  const f = (v) => String(+v.toPrecision(6));
+  return [f(lo), f(hi)];
+}
+function sqlParts(sql) {
+  const re = /\b(SELECT|FROM|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|JOIN|ON)\b/gi, idx = [];
+  let m;
+  while ((m = re.exec(sql))) idx.push(m.index);
+  if (!idx.length || idx[0] !== 0) idx.unshift(0);
+  return idx.map((s, k) => sql.slice(s, idx[k + 1] ?? sql.length).trim()).filter(Boolean);
+}
+function guessLec(q) {
+  if (q.lec) return q.lec;
+  const txt = `${q.q} ${q.exp || ""} ${(q.choices || []).join(" ")}`, cnt = {};
+  SUB.cards.forEach((c) => { if (txt.includes(c.name)) cnt[c.lec] = (cnt[c.lec] || 0) + c.name.length; });
+  const best = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+  return best ? +best[0] : null;
+}
+function hintMark(find, cls) {
+  return () => {
+    const area = $("#answer");
+    const b = area && find(area);
+    if (!b) return;
+    if (cls === "elim" && (b.classList.contains("sel") || b.classList.contains("on"))) b.click();
+    b.classList.add(cls);
+    if (cls === "elim") b.disabled = true;
+  };
+}
+const byAttr = (sel, key, val) => (area) => $$(sel, area).find((b) => b.dataset[key] === String(val));
+function coreHints(q) {
+  const H = [], T = (tag, t, extra = {}) => H.push({ tag, t, ...extra });
+  switch (q.type) {
+    case "choice": {
+      const wrong = shuffle(q.choices.map((_, i) => i).filter((i) => i !== q.answer));
+      wrong.slice(0, wrong.length - 1).forEach((i) => T("消去法", `「${q.choices[i]}」は不正解。`, { act: hintMark(byAttr(".choice", "ci", i), "elim") }));
+      break;
+    }
+    case "multi": {
+      T("個数", `正解は ${q.answers.length} 個（${q.choices.length}個中）。`);
+      const idx = shuffle(q.choices.map((_, i) => i));
+      idx.slice(0, idx.length - 1).forEach((i) => (q.answers.includes(i)
+        ? T("確定", `「${q.choices[i]}」は正解に含まれる。`, { act: hintMark(byAttr(".choice", "ci", i), "hinted") })
+        : T("消去法", `「${q.choices[i]}」は含まれない。`, { act: hintMark(byAttr(".choice", "ci", i), "elim") })));
+      break;
+    }
+    case "nf": {
+      const ai = NF.indexOf(q.answer);
+      NF.map((n, i) => ({ n, d: Math.abs(i - ai) })).filter((x) => x.n !== q.answer).sort((a, b) => b.d - a.d).slice(0, NF.length - 2)
+        .forEach((x) => T("消去法", `${x.n} ではない。`, { act: hintMark(byAttr(".ladder button", "n", x.n), "elim") }));
+      break;
+    }
+    case "match":
+      shuffle(q.pairs.slice()).slice(0, q.pairs.length - 1).forEach(([a, b]) => T("ペア", `「${a}」⇔「${b}」`));
+      break;
+    case "order":
+      q.items.slice(0, Math.max(1, q.items.length - 2)).forEach((t, k) => T("順番", `${k + 1}番目は「${t}」。`));
+      break;
+    case "bins":
+      T("個数", q.bins.map((b, bi) => `${b}：${q.items.filter((x) => x[1] === bi).length}個`).join(" ／ "));
+      shuffle(q.items.slice()).slice(0, q.items.length - 1).forEach(([t, b]) => T("仕分け", `「${t}」→「${q.bins[b]}」`));
+      break;
+    case "decomp": {
+      const common = q.r1.filter((a) => q.r2.includes(a));
+      T("形", `関係①は ${q.r1.length} 属性、関係②は ${q.r2.length} 属性。`);
+      if (common.length) T("共通属性", `両方に入る属性（結合のカギ）は ${common.join(", ")}。`);
+      T("関係①", `関係①＝(${q.r1.join(", ")})`);
+      break;
+    }
+    case "cols":
+      T("個数", `答えは ${q.answer.length} 列の組。`);
+      shuffle(q.answer.slice()).slice(0, q.answer.length - 1).forEach((c) => T("列", `「${c}」は含まれる。`, { act: hintMark(byAttr("th.pick", "col", c), "hinted") }));
+      break;
+    case "fill":
+      q.answers.slice(0, q.answers.length - 1).forEach((a, i) => T("空欄", `空欄${i + 1}＝「${a}」`));
+      break;
+    case "num": {
+      if (q.unit) T("単位", `答えの単位は「${q.unit}」。`);
+      const r = .25 + Math.random() * .5;
+      [.5, .2, .05].forEach((w) => { const [lo, hi] = numRange(q.answer, w, r); T("範囲", `答えは ${lo} 〜 ${hi} の間。`); });
+      break;
+    }
+    case "sql": {
+      try { const ex = execSql(q, q.expected); T("結果の形", `正しい結果は ${ex.columns.length}列 × ${ex.rows.length}行（列：${ex.columns.join(", ")}）。`); } catch (e) { /* 結果なし */ }
+      const ps = sqlParts(q.expected);
+      T("使う句", [...new Set(ps.map((p) => p.split(/\s+/).slice(0, /^(GROUP|ORDER|CREATE)/i.test(p) ? 2 : 1).join(" ").toUpperCase()))].join(" → "));
+      for (let k = 1; k < ps.length; k++) T("途中まで", "", { code: `${ps.slice(0, k).join(" ")} …` });
+      break;
+    }
+    case "r": {
+      const fns = [...new Set(q.expected.match(/[A-Za-z_.][\w.]*(?=\s*\()/g) || [])];
+      if (fns.length) T("使う関数", fns.map((f) => `${f}()`).join("　"));
+      try { const ex = MiniR.run(q.expected, q.data || {}); if (ex.output) T("正しい出力", "", { code: ex.output }); } catch (e) { /* 出力なし */ }
+      const st = q.expected.split(/;|\n/).map((s) => s.trim()).filter(Boolean);
+      for (let k = 1; k < st.length; k++) T("途中まで", "", { code: `${st.slice(0, k).join("; ")} …` });
+      break;
+    }
+    default: break;
+  }
+  return H;
+}
+function answerMark(q) {
+  if (q.type === "choice") return hintMark(byAttr(".choice", "ci", q.answer), "hinted");
+  if (q.type === "nf") return hintMark(byAttr(".ladder button", "n", q.answer), "hinted");
+  if (q.type === "tf") return hintMark(byAttr(".tf button", "v", q.answer ? 1 : 0), "hinted");
+  return null;
+}
+const cardHint = (c, tag) => ({ tag, tail: true, html: `<b>${esc(c.name)}</b>（第${c.lec}回）<br>${esc(c.desc)}` });
+const qHint = (x, tag) => ({ tag, tail: true, html: `<span class="hq">Q. ${esc(shortQ(x))}</span><div class="ha">答え：${answerText(x)}</div>${x.exp ? `<span class="hx">${esc(x.exp)}</span>` : ""}` });
+function* hintGen(q) {
+  const lbl = qLabel(q), shown = new Set();
+  const head = [{ tag: "出典", t: `${q.src || lbl}${lbl && !(q.src || "").includes(lbl) ? `（${lbl}）` : ""}の内容。` }];
+  SUB.cards.filter((c) => q.q.includes(c.name)).slice(0, 3).forEach((c) => { shown.add(c.id); head.push({ tag: "キーワード", t: `「${c.name}」：${c.desc}` }); });
+  const steps = [...head, ...coreHints(q), ...sents(q.exp).map((s) => ({ tag: "解説", t: s })), { tag: "答え", html: answerText(q), ans: true, act: answerMark(q) }];
+  for (const h of steps) { if (!G || G.answered) break; yield h; }
+  const lec = guessLec(q);
+  const rc = shuffle(SUB.cards.filter((c) => c.lec === lec && !shown.has(c.id)));
+  const rq = shuffle(allQ().filter((x) => x.id !== q.id && x.exp && (lec ? guessLec(x) === lec : x.quiz === q.quiz)));
+  for (let k = 0; k < Math.max(rc.length, rq.length); k++) {
+    if (rc[k]) yield cardHint(rc[k], "関連カード");
+    if (rq[k]) yield qHint(rq[k], "関連問題");
+  }
+  for (let round = 1; ; round++) {
+    const all = shuffle([...SUB.cards.map((c) => ({ c })), ...allQ().filter((x) => x.id !== q.id && x.exp).map((x) => ({ x }))]);
+    if (!all.length) return;
+    for (const it of all) yield it.c ? cardHint(it.c, `復習${round}周目`) : qHint(it.x, `復習${round}周目`);
+  }
+}
+function hintBox() {
+  return `<div class="hintbox" id="hintbox"><div class="hint-bar"><button class="btn hint-btn" id="hintBtn" type="button">💡 ヒント <span class="kbd">H</span></button><span class="hint-cnt" id="hintCnt">何回でも押せます。ヒントを使った問題は記録・予想点に入りません</span></div><ol class="hint-list" id="hintList"></ol></div>`;
+}
+function addHint() {
+  if (!G || !G.practice || !G.hint || G.done) return;
+  const r = G.hint.gen.next();
+  if (r.done) return;
+  const h = r.value;
+  G.hint.n++; G.hintTotal++;
+  if (!G.answered) G.hint.before++;
+  const li = document.createElement("li");
+  li.className = `hint${h.ans ? " ans" : ""}${h.tail ? " tail" : ""}`;
+  li.innerHTML = `<span class="hn">${G.hint.n}</span><div class="hbody"><span class="htag">${esc(h.tag)}</span>${h.html ?? esc(h.t || "")}${h.code ? `<pre class="code">${esc(h.code)}</pre>` : ""}</div>`;
+  $("#hintList").appendChild(li);
+  if (h.act) { try { h.act(); } catch (e) { /* 対象なし */ } }
+  hintLabel();
+  Sound.play(h.ans ? "ding" : "tick");
+  if (isMax()) { const [x, y] = centerOf($("#hintBtn")); FX.burst(x, y, { n: h.ans ? 30 : 12, colors: ["#8fb8d6", "#e9c46a", "#fff"] }); }
+  li.scrollIntoView({ behavior: isMax() ? "smooth" : "auto", block: "nearest" });
+}
+function hintLabel() {
+  const b = $("#hintBtn"), c = $("#hintCnt");
+  if (!b || !G || !G.hint) return;
+  b.innerHTML = `${G.answered ? "📚 関連知識をもう1つ" : G.hint.n ? "💡 ヒントをもう1つ" : "💡 ヒント"} <span class="kbd">H</span>`;
+  if (c && G.hint.n) c.textContent = G.answered ? `ヒント ${G.hint.n} 個表示中 — 解答後も関連知識を無限に追加できます` : `ヒント ${G.hint.n} 個使用（この問題は記録・予想点に入りません）`;
 }
 async function advance() {
   if (!G || G.mode !== "battle" || !G.answered || G.advancing || G.done) return;
@@ -5625,7 +5908,7 @@ function endBattle() {
   const prevBest = S.best[rk] || 0;
   S.best[rk] = Math.max(prevBest, G.score);
   save();
-  const head = cleared ? "一服完成!! 🍵" : G.hp <= 0 ? "茶葉切れ…" : "完走！ 一服まであと一歩";
+  const head = G.practice ? `練習おつかれさま！ 💡ヒント ${G.hintTotal}個` : cleared ? "一服完成!! 🍵" : G.hp <= 0 ? "茶葉切れ…" : "完走！ 一服まであと一歩";
   go(() => resultScreen({ rank, acc, xpGain, before, after: lvInfo(S.xp), drops, head, newBest: G.score > prevBest }), cleared ? "一服完成!!" : "RESULT");
 }
 
@@ -5759,6 +6042,7 @@ function resultScreen(r) {
       <div class="stat"><div class="v">${G.maxCombo}</div><div class="k">MAX COMBO</div></div>
       <div class="stat"><div class="v">${fmt(best)}</div><div class="k">BEST</div></div>
     </div>
+    ${(() => { const p1 = predict().score, d = p1 - (G.pred0 ?? p1); return `<div class="pred-res glass"><span>📈 本番予想</span><b>${G.pred0 ?? p1} → ${p1}点</b><em class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${d > 0 ? "+" : ""}${d}</em></div>`; })()}
     ${G.key === "base" ? `<div class="base-res glass"><b>🎯 最低ライン</b>${baseBar()}</div>` : ""}
     <div class="xpline glass" style="padding:12px 14px"><div class="txt"><span>EXP +${fmt(r.xpGain)}</span><span id="rLv">Lv.${r.before.lv}</span></div><div class="bar"><i id="rXp" style="width:${(r.before.cur / r.before.need) * 100}%"></i></div></div>
     ${r.drops.length ? `<div class="sec-title">🎴 CARD DROP ×${r.drops.length}</div><p class="sql-note" style="text-align:center;margin:-4px 0 0">カードをタップしてめくろう！</p><div class="drops">${r.drops.map((d, k) => `<div class="gcard rar-${d.c.rar}" data-k="${k}" role="button" tabindex="0" aria-label="カードをめくる"><div class="in"><div class="back">?</div><div class="face">${d.isNew ? '<span class="newmark">NEW</span>' : ""}<span class="rar">${d.c.rar}</span><span class="cname">${esc(d.c.name)}</span><span class="cdesc">${esc(d.c.desc)}</span><span class="clec">${esc(SUB.short)} 第${d.c.lec}回${d.isNew ? "" : "・ダブり +25EXP"}</span></div></div></div>`).join("")}</div>` : ""}
@@ -5837,6 +6121,7 @@ const MovieDock = {
     const saved = MOVIES.find((m) => m.id === S.set.mv && !m.soon);
     this.pick(saved ? saved.id : "digest", true);
     new MutationObserver(() => this.sync()).observe($("#app"), { childList: true });
+    this.ticks = 0; setInterval(() => { try { this.watch(); } catch (e) { /* フレーム切替中 */ } }, 2000);
     window.addEventListener("message", (ev) => {
       if (!this.frame || ev.source !== this.frame.contentWindow) return;
       const d = ev.data || {};
@@ -5854,6 +6139,18 @@ const MovieDock = {
     const h = document.getElementById("mvHead"); if (h) h.textContent = m.head;
     document.querySelectorAll("#mvTabs [data-mv]").forEach((b) => { const on = b.dataset.mv === id; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     if (!first) { S.set.mv = id; save(); }
+  },
+  watch() {
+    const w = this.frame && this.frame.contentWindow, mv = w && w.__mv;
+    if (!mv || !this.cur || typeof mv.TOTAL !== "function") { this.prevT = null; return; }
+    const T = mv.T, prev = this.prevT; this.prevT = T;
+    if (prev == null || this.prevId !== this.cur) { this.prevId = this.cur; return; }
+    if (!(T - prev > .5 && T - prev < 8)) return;
+    const n = Math.max(1, Math.ceil(mv.TOTAL() / PRED.bucket));
+    const rec = S.mvw[this.cur] && S.mvw[this.cur].b.length === n ? S.mvw[this.cur] : (S.mvw[this.cur] = { b: "0".repeat(n), t: 0 });
+    const a = rec.b.split(""); for (let k = Math.floor(prev / PRED.bucket); k <= Math.min(n - 1, Math.floor(T / PRED.bucket)); k++) a[k] = "1";
+    rec.b = a.join(""); rec.t = Date.now();
+    if (++this.ticks % 5 === 0) save();
   },
   sync() {
     if (!this.el) return;
@@ -5874,7 +6171,7 @@ function titleScreen() {
     <div class="subtitle">${esc(SUB.name)} 期末ブースト<small>第8〜12回 ${SUB.bank.length}問 ＋ 小テスト③④ ${SUB.quizBank.length}問 ＋ ○✕ ${SUB.speed.length}問</small></div>
     ${subjSwitch()}
     <button class="btn press pulse" id="startBtn" type="button">いざ、一服</button>
-    <div class="title-stats"><span class="chip">Lv.${li.lv} ${esc(titleOf(li.lv))}</span><span class="chip">🃏 ${ownedCards()}/${SUB.cards.length}</span><span class="chip">🍵 BEST ${fmt(S.best[pk("speed")] || 0)}</span></div>
+    <div class="title-stats"><span class="chip">Lv.${li.lv} ${esc(titleOf(li.lv))}</span><span class="chip">🃏 ${ownedCards()}/${SUB.cards.length}</span><span class="chip">📈 本番予想 ${predict().score}点</span></div>
     <div class="exam-info">${esc(SUB.examInfo)}</div>
   </div></section>`;
   $("#startBtn").onclick = () => { Sound.init(); Sound.play("start"); Sound.music(true); go(hub, "いざ!!"); };
@@ -5888,11 +6185,13 @@ function hub() {
   $("#app").innerHTML = `<section class="screen">
     <p class="calm-note">一服、一問。${ex ? `<small>📅 ${esc(SUB.name)} ${esc(ex)}・4号館431講義室・60分・持ち込み不可</small>` : ""}</p>
     ${subjSwitch()}
+    ${predPanel()}
     <h2 class="sec-title">🍵 お品書き</h2>
-    <div class="modes three">
+    <div class="modes three quad">
       <button class="mode base-mode" type="button" style="--c:#e9c46a" data-mode="base"><span class="ic">🎯</span><b>最低ラインMODE<small>まずはここ</small></b><span>小テスト③④の問題（${SUB.quizBank.length}問）だけを出題。未習得・ミスした問題から優先して出ます。${baseBar()}</span></button>
       <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テスト＋○✕の全問からランダム出題</span></button>
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
+      <button class="mode" type="button" style="--c:#8fb8d6" data-mode="hint"><span class="ic">💡</span><b>ヒント練習</b><span>押すたびにヒントが無限に増える。ノーダメージ。ヒントを使った問題は予想点に入らない</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
     <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーを見る（ダイジェスト／完全版）</button></div>
@@ -5937,6 +6236,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (!G || G.mode !== "battle" || G.done || busy || $("#overlay").classList.contains("block")) return;
   const tag = (e.target.tagName || "").toLowerCase();
+  if (G.practice && e.key.toLowerCase() === "h" && !e.ctrlKey && !e.metaKey && !e.altKey && tag !== "textarea" && tag !== "input") { e.preventDefault(); addHint(); return; }
   if (G.answered) {
     if ((e.key === "Enter" || e.key === " ") && tag !== "textarea") { e.preventDefault(); advance(); }
     return;
@@ -5959,7 +6259,7 @@ $("#fxBtn").onclick = () => { S.set.fx = isMax() ? "lite" : "max"; save(); updat
 document.addEventListener("visibilitychange", () => Sound.suspend(document.hidden));
 
 /* テスト用フック（自動テストでのみ使用） */
-window.__dbrush = { SUBJECTS, get SUB() { return SUB; }, setSubject, poolFor, tfPool, execSql, sqlDb, RENDER, answerText, get G() { return G; }, startBattle, startSpeed, hub, titleScreen };
+window.__dbrush = { predict, get SUB() { return SUB; }, setSubject, poolFor, tfPool, execSql, sqlDb, RENDER, answerText, get G() { return G; }, startBattle, startSpeed, hub, titleScreen };
 
 setSubject(SUB.id);
 updateTop();
