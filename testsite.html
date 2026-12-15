@@ -3,34 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0e08">
+  <meta name="theme-color" content="#10170c">
   <title>抹茶RUSH!! データベース工学・データマイニング 期末ブースト</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Syuku&family=M+PLUS+1+Code:wght@400;700&family=Orbitron:wght@600;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Syuku&family=M+PLUS+1+Code:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
 :root {
-  --bg: #0a0e08;
+  --bg: #10170c;
   --ink: #fbf7ea;
   --muted: #bcc7a5;
   --dim: #76845f;
-  --pink: #ff6fae;
-  --cyan: #6fe3d6;
-  --lime: #a6e83a;
-  --yellow: #ffcf4a;
-  --orange: #ff8a3d;
-  --red: #ff4b3a;
-  --violet: #9d7bff;
-  --glass: rgba(18, 28, 14, .72);
+  --pink: #e7a6b8;
+  --cyan: #9fd3c0;
+  --lime: #a9cf5b;
+  --yellow: #e9c46a;
+  --orange: #e39b5b;
+  --red: #d9645a;
+  --violet: #b4a5d6;
+  --glass: rgba(22, 32, 17, .84);
   --glass-2: rgba(30, 44, 22, .6);
   --line: rgba(255, 255, 255, .13);
-  --accent: var(--pink);
+  --accent: var(--lime);
   --radius: 18px;
   --font-display: "Yuji Syuku", "Dela Gothic One", "Zen Kaku Gothic New", serif;
   --font-pop: "Dela Gothic One", "Zen Kaku Gothic New", system-ui, sans-serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
-  --font-num: "Orbitron", "Zen Kaku Gothic New", sans-serif;
-  --font-ui: "Orbitron", "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
+  --font-num: "Zen Maru Gothic", "Zen Kaku Gothic New", sans-serif;
+  --font-ui: "Zen Maru Gothic", "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
   --font-code: "M PLUS 1 Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 * { box-sizing: border-box; }
@@ -53,18 +53,18 @@ button:disabled { cursor: default; }
 
 /* ===== 背景：ネオン雲＋シンセウェイヴの床＋走査線 ===== */
 #bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-#bg .blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .5; mix-blend-mode: screen; will-change: transform; }
-#bg .b1 { background: radial-gradient(circle, rgba(255, 111, 174, .55), transparent 62%); left: -25vmax; top: -30vmax; animation: drift1 19s ease-in-out infinite alternate; }
-#bg .b2 { background: radial-gradient(circle, rgba(111, 227, 214, .42), transparent 62%); right: -30vmax; top: -10vmax; animation: drift2 23s ease-in-out infinite alternate; }
-#bg .b3 { background: radial-gradient(circle, rgba(157, 123, 255, .55), transparent 62%); left: 10vmax; bottom: -45vmax; animation: drift3 27s ease-in-out infinite alternate; }
-@keyframes drift1 { to { transform: translate(18vmax, 14vmax) scale(1.15); } }
-@keyframes drift2 { to { transform: translate(-16vmax, 20vmax) scale(.9); } }
-@keyframes drift3 { to { transform: translate(-10vmax, -18vmax) scale(1.2); } }
+#bg .blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .32; mix-blend-mode: screen; will-change: transform; }
+#bg .b1 { background: radial-gradient(circle, rgba(140, 180, 70, .5), transparent 62%); left: -25vmax; top: -30vmax; animation: drift1 70s ease-in-out infinite alternate; }
+#bg .b2 { background: radial-gradient(circle, rgba(243, 236, 210, .28), transparent 62%); right: -30vmax; top: -10vmax; animation: drift2 85s ease-in-out infinite alternate; }
+#bg .b3 { background: radial-gradient(circle, rgba(90, 130, 50, .55), transparent 62%); left: 10vmax; bottom: -45vmax; animation: drift3 100s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(6vmax, 5vmax) scale(1.05); } }
+@keyframes drift2 { to { transform: translate(-5vmax, 6vmax) scale(.97); } }
+@keyframes drift3 { to { transform: translate(-4vmax, -6vmax) scale(1.06); } }
 #bg .floor {
   position: absolute; left: -50%; right: -50%; bottom: -10vh; height: 55vh;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 111, 174, .35) 0 2px, transparent 2px 80px),
-    repeating-linear-gradient(0deg, rgba(111, 227, 214, .28) 0 2px, transparent 2px 80px);
+    repeating-linear-gradient(90deg, rgba(231, 166, 184, .35) 0 2px, transparent 2px 80px),
+    repeating-linear-gradient(0deg, rgba(159, 211, 192, .28) 0 2px, transparent 2px 80px);
   transform: perspective(380px) rotateX(62deg);
   transform-origin: center top;
   mask-image: linear-gradient(to bottom, transparent, #000 40%);
@@ -76,13 +76,14 @@ button:disabled { cursor: default; }
 #bg .sun {
   position: absolute; left: 50%; bottom: 36vh; width: 46vmin; height: 46vmin; transform: translateX(-50%);
   border-radius: 50%;
-  background: linear-gradient(to bottom, #ffcf4a, #ff8a3d 45%, #ff6fae 80%);
+  background: linear-gradient(to bottom, #e9c46a, #e39b5b 45%, #e7a6b8 80%);
   mask-image: repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 20px);
   -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 20px);
   opacity: .22; filter: blur(.5px);
 }
 #bg .scan { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px); }
-body.fever #bg { animation: feverHue 3.2s linear infinite; }
+body.fever #bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(233, 196, 106, .16), transparent 60%); animation: feverGlow 6s ease-in-out infinite alternate; }
+@keyframes feverGlow { from { opacity: .5; } to { opacity: 1; } }
 body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 @keyframes feverHue { to { filter: hue-rotate(360deg); } }
 
@@ -103,7 +104,7 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 }
 #top .logo { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: .02em; white-space: nowrap; background: linear-gradient(90deg, var(--cyan), var(--pink), var(--yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 2px 4px; }
 #top .lv { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
-#top .lv-badge { font-family: var(--font-num); font-weight: 900; font-size: .78rem; padding: 3px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--violet), var(--pink)); white-space: nowrap; box-shadow: 0 0 14px rgba(255, 111, 174, .5); }
+#top .lv-badge { font-family: var(--font-num); font-weight: 900; font-size: .78rem; padding: 3px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--violet), var(--pink)); white-space: nowrap; box-shadow: 0 0 14px rgba(231, 166, 184, .5); }
 #top .lv-title { font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #top .xp { position: relative; flex: 1; min-width: 50px; max-width: 220px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
 #top .xp i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--cyan), var(--lime)); border-radius: inherit; transition: width .8s cubic-bezier(.2, .9, .2, 1); box-shadow: 0 0 10px var(--cyan); }
@@ -129,44 +130,44 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 .neon-border { position: relative; }
 .neon-border::before {
   content: ""; position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px); padding: 2px; z-index: -1;
-  background: conic-gradient(from var(--ang, 0deg), var(--pink), var(--cyan), var(--lime), var(--yellow), var(--pink));
+  background: linear-gradient(160deg, rgba(169, 207, 91, .7), rgba(243, 236, 210, .25) 45%, rgba(169, 207, 91, .15) 70%, rgba(233, 196, 106, .5));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: spin 4s linear infinite; opacity: .85;
+  opacity: .8;
 }
 @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes spin { to { --ang: 360deg; } }
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 14px 26px; border-radius: 16px; font-family: var(--font-ui); font-weight: 900; font-size: 1.02rem; letter-spacing: .04em;
-  background: linear-gradient(135deg, var(--pink), var(--violet)); color: #fff;
-  box-shadow: 0 6px 0 #4f6b2a, 0 0 28px rgba(255, 111, 174, .45);
+  background: linear-gradient(135deg, #8db446, #5f8a2e); color: #fbf7ea;
+  box-shadow: 0 5px 0 #34501a, 0 0 18px rgba(169, 207, 91, .22);
   transition: transform .12s, box-shadow .12s, filter .2s;
 }
 .btn:hover:not(:disabled) { filter: brightness(1.12); }
-.btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #4f6b2a, 0 0 18px rgba(255, 111, 174, .4); }
+.btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #34501a, 0 0 12px rgba(169, 207, 91, .2); }
 .btn:disabled { filter: grayscale(.9) brightness(.6); box-shadow: none; }
-.btn.cyan { background: linear-gradient(135deg, #00c6ff, #2f9d6a); box-shadow: 0 6px 0 #003c8a, 0 0 26px rgba(111, 227, 214, .45); }
-.btn.lime { background: linear-gradient(135deg, #a6e83a, #00c853); color: #071400; box-shadow: 0 6px 0 #2f6b00, 0 0 26px rgba(166, 232, 58, .4); }
-.btn.gold { background: linear-gradient(135deg, #ffcf4a, #ff8a3d); color: #2a1200; box-shadow: 0 6px 0 #8a3b00, 0 0 26px rgba(255, 196, 60, .45); }
+.btn.cyan { background: linear-gradient(135deg, #7fb89a, #2f9d6a); box-shadow: 0 6px 0 #003c8a, 0 0 26px rgba(159, 211, 192, .45); }
+.btn.lime { background: linear-gradient(135deg, #a9cf5b, #00c853); color: #071400; box-shadow: 0 6px 0 #2f6b00, 0 0 26px rgba(169, 207, 91, .4); }
+.btn.gold { background: linear-gradient(135deg, #e9c46a, #e39b5b); color: #2a1200; box-shadow: 0 6px 0 #8a3b00, 0 0 26px rgba(233, 196, 106, .45); }
 .btn.ghost { background: rgba(255, 255, 255, .08); border: 1px solid var(--line); box-shadow: none; font-family: var(--font-body); font-weight: 900; }
 .btn.small { padding: 9px 16px; font-size: .9rem; border-radius: 12px; }
-.btn.pulse { animation: pulse 1.2s ease-in-out infinite; }
-@keyframes pulse { 50% { transform: scale(1.05); filter: brightness(1.2); } }
+.btn.pulse { animation: pulse 3.2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.025); filter: brightness(1.08); } }
 .kbd { font-family: var(--font-num); font-size: .62rem; padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .3); opacity: .75; }
-.chip.on { background: linear-gradient(135deg, var(--pink), var(--violet)); border-color: transparent; }
+.chip.on { background: linear-gradient(135deg, #8db446, #5f8a2e); border-color: transparent; }
 .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 900; background: rgba(255, 255, 255, .08); border: 1px solid var(--line); white-space: nowrap; }
 
 /* ===== タイトル ===== */
 .title-screen { min-height: calc(100dvh - 140px); display: grid; place-items: center; text-align: center; }
 .title-inner { display: grid; gap: 18px; justify-items: center; }
-.exam-badge { display: inline-flex; gap: 10px; align-items: center; padding: 6px 16px; border-radius: 999px; background: linear-gradient(90deg, rgba(255, 75, 58, .25), rgba(255, 138, 61, .25)); border: 1px solid rgba(255, 138, 61, .6); font-weight: 900; font-size: .9rem; animation: blink 1s steps(2) infinite; }
-@keyframes blink { 50% { border-color: var(--yellow); box-shadow: 0 0 20px rgba(255, 207, 74, .45); } }
+.exam-badge { display: inline-flex; gap: 10px; align-items: center; padding: 6px 16px; border-radius: 999px; background: linear-gradient(90deg, rgba(217, 100, 90, .25), rgba(227, 155, 91, .25)); border: 1px solid rgba(227, 155, 91, .6); font-weight: 900; font-size: .9rem; }
+@keyframes blink { 50% { border-color: var(--yellow); box-shadow: 0 0 20px rgba(233, 196, 106, .45); } }
 .mega { position: relative; font-family: var(--font-display); font-size: clamp(4rem, 19vw, 10rem); line-height: .9; letter-spacing: -.02em; margin: 0; }
-.mega .l1 { display: block; color: #fff; text-shadow: 0 0 30px rgba(111, 227, 214, .8), 4px 4px 0 var(--pink), -4px -4px 0 var(--cyan); }
-.mega .l2 { display: block; font-size: .62em; background: linear-gradient(90deg, var(--yellow), var(--orange), var(--pink), var(--violet), var(--cyan)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: grad 3s linear infinite; filter: drop-shadow(0 0 18px rgba(255, 111, 174, .6)); }
+.mega .l1 { display: block; color: #fff; color: #f3ecd2; text-shadow: 0 0 24px rgba(169, 207, 91, .35), 3px 3px 0 #3f5d22; }
+.mega .l2 { display: block; font-size: .62em; background: linear-gradient(90deg, var(--yellow), var(--orange), var(--pink), var(--violet), var(--cyan)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(169, 207, 91, .3)); }
 @keyframes grad { to { background-position: 300% 0; } }
 .glitch { position: relative; display: inline-block; }
-.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
+.glitch::before, .glitch::after { display: none; }
 .glitch::before { color: var(--cyan); transform: translate(-3px, 0); clip-path: inset(0 0 60% 0); animation: gl1 2.6s infinite steps(1); mix-blend-mode: screen; }
 .glitch::after { color: var(--pink); transform: translate(3px, 0); clip-path: inset(55% 0 0 0); animation: gl2 2.1s infinite steps(1); mix-blend-mode: screen; }
 @keyframes gl1 { 0%, 86%, 100% { clip-path: inset(0 0 100% 0); } 87% { clip-path: inset(10% 0 55% 0); transform: translate(-8px, 2px); } 90% { clip-path: inset(40% 0 30% 0); transform: translate(6px, -2px); } 93% { clip-path: inset(70% 0 5% 0); transform: translate(-4px, 0); } }
@@ -177,15 +178,9 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 .title-stats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .exam-info { font-size: .78rem; color: var(--muted); }
 
-/* ===== ティッカー ===== */
-.ticker { overflow: hidden; white-space: nowrap; border-block: 1px solid var(--line); background: rgba(0, 0, 0, .35); margin: 4px -14px 18px; padding: 6px 0; font-size: .8rem; font-weight: 700; }
-.ticker > div { display: inline-block; padding-left: 100%; animation: ticker 70s linear infinite; }
-.ticker b { color: var(--yellow); margin: 0 .4em 0 2.2em; }
-@keyframes ticker { to { transform: translateX(-100%); } }
-
 /* ===== HUB ===== */
 .sec-title { display: flex; align-items: center; gap: 10px; font-family: var(--font-ui); font-weight: 900; font-size: 1.15rem; letter-spacing: .03em; margin: 26px 0 12px; }
-.sec-title::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--pink), transparent); }
+.sec-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(169, 207, 91, .6), transparent); }
 .stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 12px; }
 .stage {
   position: relative; text-align: left; padding: 14px 14px 12px; border-radius: 18px; overflow: hidden;
@@ -200,7 +195,7 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 .stage .no small { display: block; font-size: .3em; margin-top: 4px; color: var(--ink); text-shadow: none; letter-spacing: .25em; }
 .stage .no.long { font-size: 1.7rem; }
 .stage .nm { font-weight: 900; font-size: 1rem; line-height: 1.3; }
-.stage .boss-mini { position: absolute; right: 8px; top: 6px; font-size: 2.6rem; filter: drop-shadow(0 0 12px var(--c)); animation: bob 3s ease-in-out infinite; }
+.stage .boss-mini { position: absolute; right: 8px; top: 6px; font-size: 2.6rem; filter: drop-shadow(0 0 12px var(--c)); animation: bob 7s ease-in-out infinite; }
 .stage .meta { font-size: .72rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
 .meter { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
 .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--c, var(--cyan)), #fff); border-radius: inherit; transition: width 1s; }
@@ -229,7 +224,7 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 @keyframes heartBreak { 30% { transform: scale(1.6) rotate(-20deg); } 60% { transform: scale(.6) rotate(15deg); } }
 .score-box { text-align: center; line-height: 1.1; }
 .score-box .lbl { font-family: var(--font-num); font-size: .6rem; letter-spacing: .25em; color: var(--muted); }
-.score-box .val { font-family: var(--font-num); font-weight: 900; font-size: 1.5rem; letter-spacing: .04em; text-shadow: 0 0 14px rgba(111, 227, 214, .7); }
+.score-box .val { font-family: var(--font-num); font-weight: 900; font-size: 1.5rem; letter-spacing: .04em; text-shadow: 0 0 14px rgba(159, 211, 192, .7); }
 .score-box .val.bump { animation: bump .35s; }
 @keyframes bump { 40% { transform: scale(1.25); color: var(--yellow); } }
 .combo-box { justify-self: end; text-align: right; line-height: 1.05; }
@@ -239,7 +234,7 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 .combo-box .lbl { font-family: var(--font-num); font-size: .58rem; letter-spacing: .2em; color: var(--muted); }
 .combo-box .mult { font-size: .72rem; font-weight: 900; color: var(--lime); }
 .boss { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; position: relative; overflow: hidden; }
-.boss .face { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px var(--c)); animation: bob 2.4s ease-in-out infinite; transition: filter .2s; }
+.boss .face { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px var(--c)); animation: bob 6s ease-in-out infinite; transition: filter .2s; }
 .boss .face.hit { animation: bossHit .45s; }
 .boss .face.rage { filter: drop-shadow(0 0 22px var(--red)) hue-rotate(-40deg) saturate(1.6); }
 .boss .face.dead { animation: bossDie 1.2s forwards; }
@@ -275,15 +270,15 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 .tbadge { font-weight: 900; font-size: .78rem; padding: 3px 10px; border-radius: 8px; background: var(--tc, var(--cyan)); color: #0d130b; transform: skewX(-8deg); }
 .qsrc { font-size: .72rem; color: var(--muted); }
 .qtext { font-size: clamp(1.02rem, 2.9vw, 1.22rem); font-weight: 900; line-height: 1.65; margin: 0; white-space: pre-wrap; }
-pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .5); border: 1px solid rgba(111, 227, 214, .25); font-family: var(--font-code); font-size: .9rem; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-break: break-all; color: #e4fff4; }
+pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .5); border: 1px solid rgba(159, 211, 192, .25); font-family: var(--font-code); font-size: .9rem; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-break: break-all; color: #e4fff4; }
 .deps { display: flex; flex-wrap: wrap; gap: 6px; }
-.deps span { font-family: var(--font-code); font-size: .85rem; padding: 3px 10px; border-radius: 8px; background: rgba(166, 232, 58, .1); border: 1px solid rgba(166, 232, 58, .4); color: var(--lime); }
+.deps span { font-family: var(--font-code); font-size: .85rem; padding: 3px 10px; border-radius: 8px; background: rgba(169, 207, 91, .1); border: 1px solid rgba(169, 207, 91, .4); color: var(--lime); }
 
 /* 表 */
 .tables { display: grid; gap: 10px; }
 .data-table { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .35); -webkit-overflow-scrolling: touch; }
 .data-table table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: .82rem; }
-.data-table caption { caption-side: top; text-align: left; padding: 7px 10px; font-weight: 900; font-size: .8rem; background: rgba(111, 227, 214, .08); border-bottom: 1px solid var(--line); }
+.data-table caption { caption-side: top; text-align: left; padding: 7px 10px; font-weight: 900; font-size: .8rem; background: rgba(159, 211, 192, .08); border-bottom: 1px solid var(--line); }
 .data-table caption .tlabel { color: var(--muted); font-weight: 700; margin-left: 8px; }
 .data-table th, .data-table td { padding: 5px 10px; border-bottom: 1px solid rgba(255, 255, 255, .06); text-align: left; white-space: nowrap; }
 .data-table th { background: rgba(255, 255, 255, .05); font-weight: 900; color: var(--cyan); }
@@ -292,12 +287,12 @@ pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(
 .data-table td.num { text-align: right; font-family: var(--font-code); }
 .data-table .null { color: var(--dim); font-style: italic; }
 .data-table td.empty { text-align: center; color: var(--muted); }
-.data-table.result caption { background: rgba(255, 111, 174, .12); }
+.data-table.result caption { background: rgba(231, 166, 184, .12); }
 .data-table th.pick { cursor: pointer; user-select: none; transition: background .15s, color .15s, transform .1s; }
-.data-table th.pick:hover { background: rgba(255, 111, 174, .2); }
+.data-table th.pick:hover { background: rgba(231, 166, 184, .2); }
 .data-table th.pick.on { background: linear-gradient(135deg, var(--pink), var(--violet)); color: #fff; }
-.data-table th.pick.ok { background: rgba(166, 232, 58, .35); color: #fff; }
-.data-table th.pick.ng { background: rgba(255, 75, 58, .45); color: #fff; }
+.data-table th.pick.ok { background: rgba(169, 207, 91, .35); color: #fff; }
+.data-table th.pick.ng { background: rgba(217, 100, 90, .45); color: #fff; }
 .data-table th.pick.miss { box-shadow: inset 0 0 0 3px var(--lime); }
 .view-def { font-size: .78rem; }
 .view-def b { color: var(--pink); }
@@ -310,14 +305,14 @@ pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(
   font-weight: 700; font-size: .98rem; line-height: 1.5;
   transition: transform .12s, background .15s, border-color .15s, box-shadow .15s;
 }
-.choice:hover:not(:disabled) { background: rgba(255, 111, 174, .14); border-color: var(--pink); transform: translateX(4px); box-shadow: -4px 0 0 var(--pink); }
+.choice:hover:not(:disabled) { background: rgba(231, 166, 184, .14); border-color: var(--pink); transform: translateX(4px); box-shadow: -4px 0 0 var(--pink); }
 .choice:active:not(:disabled) { transform: scale(.98); }
 .choice .key { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font-family: var(--font-num); font-weight: 900; background: rgba(0, 0, 0, .35); border: 1px solid var(--line); }
-.choice.sel { background: rgba(111, 227, 214, .16); border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(111, 227, 214, .35); }
+.choice.sel { background: rgba(159, 211, 192, .16); border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(159, 211, 192, .35); }
 .choice.sel .key { background: var(--cyan); color: #0b1a10; }
-.choice.correct { background: rgba(166, 232, 58, .18); border-color: var(--lime); box-shadow: 0 0 24px rgba(166, 232, 58, .35); animation: okPulse .6s; }
+.choice.correct { background: rgba(169, 207, 91, .18); border-color: var(--lime); box-shadow: 0 0 24px rgba(169, 207, 91, .35); animation: okPulse .6s; }
 .choice.correct .key { background: var(--lime); color: #142000; }
-.choice.wrong { background: rgba(255, 75, 58, .2); border-color: var(--red); animation: ngShake .4s; }
+.choice.wrong { background: rgba(217, 100, 90, .2); border-color: var(--red); animation: ngShake .4s; }
 .choice.wrong .key { background: var(--red); }
 .choice.missed { border-style: dashed; border-color: var(--lime); }
 .choice.dim { opacity: .45; }
@@ -327,12 +322,12 @@ pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(
 /* ○✕ */
 .tf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .tf button { height: 118px; border-radius: 22px; font-family: var(--font-display); font-size: 3.6rem; line-height: 1; display: grid; place-items: center; border: 2px solid; transition: transform .12s, box-shadow .2s; }
-.tf .no { color: var(--red); border-color: rgba(255, 75, 58, .6); background: rgba(255, 75, 58, .1); }
-.tf .yes { color: var(--cyan); border-color: rgba(111, 227, 214, .6); background: rgba(111, 227, 214, .1); }
+.tf .no { color: var(--red); border-color: rgba(217, 100, 90, .6); background: rgba(217, 100, 90, .1); }
+.tf .yes { color: var(--cyan); border-color: rgba(159, 211, 192, .6); background: rgba(159, 211, 192, .1); }
 .tf button:hover:not(:disabled) { transform: translateY(-4px) scale(1.02); box-shadow: 0 0 34px currentColor; }
 .tf button small { font-family: var(--font-body); font-size: .75rem; font-weight: 900; }
-.tf button.correct { background: rgba(166, 232, 58, .2); border-color: var(--lime); color: var(--lime); }
-.tf button.wrong { animation: ngShake .4s; background: rgba(255, 75, 58, .3); }
+.tf button.correct { background: rgba(169, 207, 91, .2); border-color: var(--lime); color: var(--lime); }
+.tf button.wrong { animation: ngShake .4s; background: rgba(217, 100, 90, .3); }
 .tf button.dim { opacity: .35; }
 
 /* 正規形メーター */
@@ -340,7 +335,7 @@ pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(
 .ladder button { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; font-family: var(--font-num); font-weight: 900; font-size: 1.05rem; background: linear-gradient(90deg, color-mix(in srgb, var(--lc) 35%, transparent), rgba(255, 255, 255, .03)); border: 1px solid color-mix(in srgb, var(--lc) 60%, transparent); text-align: left; transition: transform .12s, box-shadow .15s; }
 .ladder button::after { content: ""; flex: 1; height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--lc), transparent); width: var(--w); max-width: var(--w); }
 .ladder button:hover:not(:disabled) { transform: translateX(6px); box-shadow: 0 0 22px color-mix(in srgb, var(--lc) 60%, transparent); }
-.ladder button.correct { box-shadow: 0 0 0 3px var(--lime), 0 0 26px rgba(166, 232, 58, .5); }
+.ladder button.correct { box-shadow: 0 0 0 3px var(--lime), 0 0 26px rgba(169, 207, 91, .5); }
 .ladder button.wrong { box-shadow: 0 0 0 3px var(--red); animation: ngShake .4s; }
 .ladder button.dim { opacity: .35; }
 .ladder .lvl { font-size: .62rem; color: var(--muted); letter-spacing: .2em; }
@@ -350,22 +345,22 @@ pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(
 .match .col { display: grid; gap: 8px; align-content: start; }
 .mitem { position: relative; padding: 10px 12px; border-radius: 12px; text-align: left; font-weight: 700; font-size: .88rem; line-height: 1.45; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); transition: transform .12s, background .15s, border-color .15s; }
 .mitem:hover:not(:disabled) { border-color: var(--cyan); }
-.mitem.active { border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow), 0 0 20px rgba(255, 207, 74, .35); transform: scale(1.02); }
+.mitem.active { border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow), 0 0 20px rgba(233, 196, 106, .35); transform: scale(1.02); }
 .mitem[data-pair] { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 18%, transparent); }
 .mitem .tag { position: absolute; top: -8px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px; display: grid; place-items: center; font-family: var(--font-num); font-size: .7rem; font-weight: 900; background: var(--pc); color: #0d130b; }
 .mitem.ok { border-color: var(--lime); }
-.mitem.ng { border-color: var(--red); background: rgba(255, 75, 58, .15); }
+.mitem.ng { border-color: var(--red); background: rgba(217, 100, 90, .15); }
 .mitem .fix { display: block; margin-top: 4px; font-size: .76rem; color: var(--lime); }
 .order-slots { display: grid; gap: 8px; min-height: 60px; padding: 10px; border-radius: 14px; border: 2px dashed rgba(255, 255, 255, .2); counter-reset: ord; }
 .order-slots:empty::before { content: "↓ 下のカードを正しい順にタップ"; color: var(--dim); font-size: .82rem; text-align: center; }
 .order-pool { display: flex; flex-wrap: wrap; gap: 8px; }
 .ochip { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 12px; text-align: left; font-weight: 700; font-size: .9rem; line-height: 1.4; background: rgba(255, 255, 255, .07); border: 1px solid var(--line); transition: transform .12s, background .15s; }
-.order-slots .ochip { counter-increment: ord; background: rgba(111, 227, 214, .12); border-color: rgba(111, 227, 214, .5); animation: slotIn .25s cubic-bezier(.2, 1.4, .4, 1); }
+.order-slots .ochip { counter-increment: ord; background: rgba(159, 211, 192, .12); border-color: rgba(159, 211, 192, .5); animation: slotIn .25s cubic-bezier(.2, 1.4, .4, 1); }
 .order-slots .ochip::before { content: counter(ord); font-family: var(--font-num); font-weight: 900; min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: var(--cyan); color: #0b1a10; }
 @keyframes slotIn { from { transform: scale(.7); opacity: 0; } }
-.ochip:hover:not(:disabled) { transform: translateY(-2px); background: rgba(255, 111, 174, .16); }
-.order-slots .ochip.ok { background: rgba(166, 232, 58, .16); border-color: var(--lime); }
-.order-slots .ochip.ng { background: rgba(255, 75, 58, .18); border-color: var(--red); }
+.ochip:hover:not(:disabled) { transform: translateY(-2px); background: rgba(231, 166, 184, .16); }
+.order-slots .ochip.ok { background: rgba(169, 207, 91, .16); border-color: var(--lime); }
+.order-slots .ochip.ng { background: rgba(217, 100, 90, .18); border-color: var(--red); }
 .bins { display: grid; gap: 10px; }
 .bin-row { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); }
 .bin-row .it { font-weight: 900; font-size: .92rem; }
@@ -373,33 +368,33 @@ pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(
 .bin-row .opts button { padding: 6px 12px; border-radius: 10px; font-size: .8rem; font-weight: 900; background: rgba(255, 255, 255, .07); border: 1px solid var(--line); transition: transform .1s, background .15s; }
 .bin-row .opts button:hover:not(:disabled) { border-color: var(--bc); }
 .bin-row .opts button.on { background: var(--bc); color: #0d130b; border-color: var(--bc); transform: scale(1.05); }
-.bin-row.ok { border-color: var(--lime); background: rgba(166, 232, 58, .08); }
-.bin-row.ng { border-color: var(--red); background: rgba(255, 75, 58, .1); }
+.bin-row.ok { border-color: var(--lime); background: rgba(169, 207, 91, .08); }
+.bin-row.ng { border-color: var(--red); background: rgba(217, 100, 90, .1); }
 .bin-row .fix { font-size: .78rem; color: var(--lime); font-weight: 900; }
 .decomp { display: grid; gap: 10px; }
 .decomp .grid { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 10px; align-items: center; }
 .decomp .grid .h { font-family: var(--font-num); font-size: .7rem; font-weight: 900; color: var(--muted); text-align: center; }
 .decomp .attr { font-weight: 900; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
 .tog { width: 64px; height: 40px; border-radius: 12px; font-family: var(--font-num); font-weight: 900; font-size: .85rem; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); transition: transform .1s, background .15s, box-shadow .15s; }
-.tog.on.r1 { background: var(--pink); color: #fff; box-shadow: 0 0 16px rgba(255, 111, 174, .6); }
-.tog.on.r2 { background: var(--cyan); color: #0b1a10; box-shadow: 0 0 16px rgba(111, 227, 214, .6); }
+.tog.on.r1 { background: var(--pink); color: #fff; box-shadow: 0 0 16px rgba(231, 166, 184, .6); }
+.tog.on.r2 { background: var(--cyan); color: #0b1a10; box-shadow: 0 0 16px rgba(159, 211, 192, .6); }
 .tog:active:not(:disabled) { transform: scale(.9); }
 .decomp .preview { display: grid; gap: 6px; font-family: var(--font-code); font-size: .9rem; }
 .decomp .preview div { padding: 8px 12px; border-radius: 10px; background: rgba(0, 0, 0, .35); border-left: 4px solid var(--pc); }
-.fill-code { font-family: var(--font-code); font-size: .92rem; line-height: 2.1; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .5); border: 1px solid rgba(111, 227, 214, .25); white-space: pre-wrap; word-break: break-all; color: #e4fff4; }
+.fill-code { font-family: var(--font-code); font-size: .92rem; line-height: 2.1; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .5); border: 1px solid rgba(159, 211, 192, .25); white-space: pre-wrap; word-break: break-all; color: #e4fff4; }
 .fill-text { font-size: 1rem; line-height: 2.1; white-space: pre-wrap; }
-.slot { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 30px; padding: 0 8px; margin: 0 2px; border-radius: 8px; vertical-align: middle; font-family: var(--font-code); font-weight: 700; border: 2px dashed rgba(255, 207, 74, .6); color: var(--yellow); background: rgba(255, 207, 74, .07); transition: transform .1s; }
-.slot.active { border-style: solid; box-shadow: 0 0 0 2px var(--yellow), 0 0 16px rgba(255, 207, 74, .5); animation: pulse 1s infinite; }
-.slot.filled { border-style: solid; border-color: var(--cyan); color: #fff; background: rgba(111, 227, 214, .15); }
-.slot.ok { border-color: var(--lime); background: rgba(166, 232, 58, .2); }
-.slot.ng { border-color: var(--red); background: rgba(255, 75, 58, .25); }
+.slot { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 30px; padding: 0 8px; margin: 0 2px; border-radius: 8px; vertical-align: middle; font-family: var(--font-code); font-weight: 700; border: 2px dashed rgba(233, 196, 106, .6); color: var(--yellow); background: rgba(233, 196, 106, .07); transition: transform .1s; }
+.slot.active { border-style: solid; box-shadow: 0 0 0 2px var(--yellow), 0 0 16px rgba(233, 196, 106, .5); animation: pulse 2.4s infinite; }
+.slot.filled { border-style: solid; border-color: var(--cyan); color: #fff; background: rgba(159, 211, 192, .15); }
+.slot.ok { border-color: var(--lime); background: rgba(169, 207, 91, .2); }
+.slot.ng { border-color: var(--red); background: rgba(217, 100, 90, .25); }
 .tokens { display: flex; flex-wrap: wrap; gap: 8px; }
 .token { padding: 8px 14px; border-radius: 10px; font-family: var(--font-code); font-weight: 700; background: rgba(255, 255, 255, .08); border: 1px solid var(--line); transition: transform .1s, background .15s; }
-.token:hover:not(:disabled) { background: rgba(255, 111, 174, .2); transform: translateY(-2px); }
+.token:hover:not(:disabled) { background: rgba(231, 166, 184, .2); transform: translateY(-2px); }
 .token.used { opacity: .3; }
 .num-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.num-box input { width: 180px; font-family: var(--font-num); font-weight: 900; font-size: 1.6rem; padding: 10px 14px; border-radius: 14px; border: 2px solid rgba(111, 227, 214, .5); background: rgba(0, 0, 0, .45); color: var(--ink); text-align: right; }
-.num-box input:focus { outline: none; box-shadow: 0 0 0 3px rgba(111, 227, 214, .35), 0 0 24px rgba(111, 227, 214, .4); }
+.num-box input { width: 180px; font-family: var(--font-num); font-weight: 900; font-size: 1.6rem; padding: 10px 14px; border-radius: 14px; border: 2px solid rgba(159, 211, 192, .5); background: rgba(0, 0, 0, .45); color: var(--ink); text-align: right; }
+.num-box input:focus { outline: none; box-shadow: 0 0 0 3px rgba(159, 211, 192, .35), 0 0 24px rgba(159, 211, 192, .4); }
 .num-box .unit { font-weight: 900; font-size: 1.1rem; }
 .num-box input.ok { border-color: var(--lime); } .num-box input.ng { border-color: var(--red); }
 .submit-row { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
@@ -409,30 +404,30 @@ pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(
 .sql-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sql-row .lbl { font-family: var(--font-num); font-size: .62rem; letter-spacing: .15em; color: var(--muted); margin-right: 4px; }
 .sql-chip { padding: 4px 10px; border-radius: 8px; font-family: var(--font-code); font-size: .8rem; font-weight: 700; background: rgba(255, 255, 255, .07); border: 1px solid var(--line); transition: transform .1s, background .15s; }
-.sql-chip:hover:not(:disabled) { background: rgba(111, 227, 214, .18); }
+.sql-chip:hover:not(:disabled) { background: rgba(159, 211, 192, .18); }
 .sql-chip:active:not(:disabled) { transform: scale(.92); }
-.sql-chip.t { color: var(--yellow); border-color: rgba(255, 207, 74, .4); }
+.sql-chip.t { color: var(--yellow); border-color: rgba(233, 196, 106, .4); }
 .sql-chip.c { color: var(--cyan); }
 .sql-chip.k { color: var(--pink); }
-textarea.sql { width: 100%; min-height: 110px; resize: vertical; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, .55); color: #f2fff6; border: 2px solid rgba(111, 227, 214, .35); font-family: var(--font-code); font-size: .95rem; line-height: 1.6; }
-textarea.sql:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 24px rgba(111, 227, 214, .3); }
+textarea.sql { width: 100%; min-height: 110px; resize: vertical; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, .55); color: #f2fff6; border: 2px solid rgba(159, 211, 192, .35); font-family: var(--font-code); font-size: .95rem; line-height: 1.6; }
+textarea.sql:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 24px rgba(159, 211, 192, .3); }
 .sql-out { display: grid; gap: 8px; }
 .sql-err { color: #ff9db3; font-weight: 900; font-size: .88rem; }
 .sql-note { color: var(--muted); font-size: .8rem; font-weight: 700; }
-.model-sql { font-family: var(--font-code); font-size: .85rem; padding: 8px 12px; border-radius: 10px; background: rgba(166, 232, 58, .08); border: 1px solid rgba(166, 232, 58, .35); white-space: pre-wrap; word-break: break-all; }
+.model-sql { font-family: var(--font-code); font-size: .85rem; padding: 8px 12px; border-radius: 10px; background: rgba(169, 207, 91, .08); border: 1px solid rgba(169, 207, 91, .35); white-space: pre-wrap; word-break: break-all; }
 
 /* フィードバック */
 .feedback { display: none; padding: 16px 18px; border-radius: var(--radius); gap: 10px; }
 .feedback.show { display: grid; animation: fbIn .45s cubic-bezier(.2, 1.2, .3, 1); }
 @keyframes fbIn { from { opacity: 0; transform: translateY(24px) scale(.96); } }
-.feedback.ok { border-color: rgba(166, 232, 58, .6); box-shadow: 0 0 40px rgba(166, 232, 58, .15) inset; }
-.feedback.ng { border-color: rgba(255, 75, 58, .6); box-shadow: 0 0 40px rgba(255, 75, 58, .15) inset; }
+.feedback.ok { border-color: rgba(169, 207, 91, .6); box-shadow: 0 0 40px rgba(169, 207, 91, .15) inset; }
+.feedback.ng { border-color: rgba(217, 100, 90, .6); box-shadow: 0 0 40px rgba(217, 100, 90, .15) inset; }
 .fb-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .fb-head b { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; }
 .feedback.ok .fb-head b { color: var(--lime); }
 .feedback.ng .fb-head b { color: var(--red); }
 .fb-gain { font-family: var(--font-num); font-weight: 900; color: var(--yellow); }
-.fb-ans { font-size: .9rem; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: rgba(166, 232, 58, .07); border: 1px solid rgba(166, 232, 58, .3); }
+.fb-ans { font-size: .9rem; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: rgba(169, 207, 91, .07); border: 1px solid rgba(169, 207, 91, .3); }
 .fb-ans .lbl { display: inline-block; font-weight: 900; font-size: .75rem; color: #142000; background: var(--lime); padding: 0 8px; border-radius: 6px; margin-right: 8px; }
 .fb-ans ul { margin: 6px 0 0; padding-left: 1.2em; }
 .fb-exp { margin: 0; font-size: .95rem; line-height: 1.75; }
@@ -446,7 +441,7 @@ textarea.sql:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 2
 #stamp .s.crit { background: linear-gradient(180deg, var(--yellow), var(--orange), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #stamp .s.miss { color: var(--red); }
 #stamp .s.ko { font-size: clamp(4rem, 22vw, 11rem); background: linear-gradient(90deg, var(--yellow), var(--pink), var(--cyan), var(--lime)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: stampBig 1.8s cubic-bezier(.2, 1.5, .3, 1) forwards, grad 1s linear infinite; }
-#stamp .s.fever { background: linear-gradient(90deg, #ff6fae, #ffcf4a, #6fe3d6, #a6e83a, #ff6fae); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: stamp 1.2s cubic-bezier(.2, 1.5, .3, 1) forwards, grad .8s linear infinite; }
+#stamp .s.fever { background: linear-gradient(90deg, #e7a6b8, #e9c46a, #9fd3c0, #a9cf5b, #e7a6b8); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: stamp 1.2s cubic-bezier(.2, 1.5, .3, 1) forwards, grad .8s linear infinite; }
 #stamp .s small { display: block; font-size: .28em; -webkit-text-stroke: 1.5px #0d130b; text-align: center; margin-top: .3em; color: #fff; }
 @keyframes stamp { 0% { opacity: 0; transform: rotate(-8deg) scale(3); } 18% { opacity: 1; transform: rotate(-8deg) scale(.92); } 26% { transform: rotate(-8deg) scale(1.04); } 70% { opacity: 1; transform: rotate(-8deg) scale(1); } 100% { opacity: 0; transform: rotate(-8deg) scale(1.15) translateY(-30px); } }
 @keyframes stampBig { 0% { opacity: 0; transform: rotate(-8deg) scale(4); } 15% { opacity: 1; transform: rotate(-8deg) scale(.9); } 22% { transform: rotate(-8deg) scale(1.05); } 80% { opacity: 1; transform: rotate(-8deg) scale(1); } 100% { opacity: 0; transform: rotate(-8deg) scale(1.3); } }
@@ -466,10 +461,10 @@ textarea.sql:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 2
 .band .sub { font-weight: 900; font-size: clamp(.9rem, 3vw, 1.2rem); color: #0d130b; }
 @keyframes bandIn { 0% { transform: rotate(-6deg) translateX(110%); } 22% { transform: rotate(-6deg) translateX(0); } 78% { transform: rotate(-6deg) translateX(0); opacity: 1; } 100% { transform: rotate(-6deg) translateX(-110%); opacity: 0; } }
 .slot-banner { display: grid; justify-items: center; gap: 10px; animation: screenIn .3s; }
-.reel { width: 120px; height: 120px; border-radius: 26px; display: grid; place-items: center; font-size: 4.2rem; background: rgba(0, 0, 0, .6); border: 3px solid var(--yellow); box-shadow: 0 0 40px rgba(255, 207, 74, .5), inset 0 0 24px rgba(255, 207, 74, .25); }
+.reel { width: 120px; height: 120px; border-radius: 26px; display: grid; place-items: center; font-size: 4.2rem; background: rgba(0, 0, 0, .6); border: 3px solid var(--yellow); box-shadow: 0 0 40px rgba(233, 196, 106, .5), inset 0 0 24px rgba(233, 196, 106, .25); }
 .reel.spin span { animation: reelSpin .08s linear infinite; }
 @keyframes reelSpin { from { transform: translateY(-30%); filter: blur(2px); } to { transform: translateY(30%); filter: blur(2px); } }
-.slot-banner .ev { font-family: var(--font-display); font-size: clamp(1.6rem, 7vw, 2.8rem); text-align: center; line-height: 1.1; background: linear-gradient(90deg, var(--yellow), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px rgba(255, 138, 61, .6)); }
+.slot-banner .ev { font-family: var(--font-display); font-size: clamp(1.6rem, 7vw, 2.8rem); text-align: center; line-height: 1.1; background: linear-gradient(90deg, var(--yellow), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px rgba(227, 155, 91, .6)); }
 .slot-banner .evd { font-weight: 900; font-size: 1.05rem; }
 .intro { display: grid; justify-items: center; gap: 6px; text-align: center; }
 .intro .stg { font-family: var(--font-num); font-weight: 900; letter-spacing: .4em; color: var(--c); font-size: 1rem; animation: screenIn .4s both; }
@@ -482,11 +477,11 @@ textarea.sql:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 2
 @keyframes slam { from { opacity: 0; transform: scale(2.6); filter: blur(8px); } }
 @keyframes bossIn { from { opacity: 0; transform: translateY(-120px) scale(.3) rotate(-30deg); } }
 .levelup { display: grid; justify-items: center; gap: 4px; text-align: center; animation: slam .5s cubic-bezier(.2, 1.6, .3, 1); }
-.levelup .t { font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 6rem); line-height: 1; background: linear-gradient(180deg, #fff, var(--yellow), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 30px rgba(255, 207, 74, .6)); }
+.levelup .t { font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 6rem); line-height: 1; background: linear-gradient(180deg, #fff, var(--yellow), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 30px rgba(233, 196, 106, .6)); }
 .levelup .n { font-family: var(--font-num); font-weight: 900; font-size: 2rem; }
 .levelup .ttl { font-weight: 900; color: var(--cyan); }
 .continue-box { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 30px; }
-.continue-box .t { font-family: var(--font-display); font-size: clamp(2.4rem, 11vw, 4.6rem); color: var(--red); text-shadow: 0 0 30px rgba(255, 75, 58, .7); }
+.continue-box .t { font-family: var(--font-display); font-size: clamp(2.4rem, 11vw, 4.6rem); color: var(--red); text-shadow: 0 0 30px rgba(217, 100, 90, .7); }
 .continue-box .cd { font-family: var(--font-num); font-weight: 900; font-size: 5rem; line-height: 1; color: var(--yellow); }
 
 /* ===== 瞬間判定 ===== */
@@ -539,7 +534,7 @@ textarea.sql:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 2
 .cdesc { font-size: .68rem; line-height: 1.5; color: #eef2dc; overflow: hidden; }
 .clec { font-size: .62rem; color: var(--muted); font-weight: 900; }
 .newmark { position: absolute; top: 6px; right: 6px; font-family: var(--font-num); font-size: .6rem; font-weight: 900; padding: 1px 6px; border-radius: 6px; background: var(--yellow); color: #2a1200; }
-.rar-N { --rc: #9aa4b8; } .rar-R { --rc: #5fb8ff; } .rar-SR { --rc: #c98bff; } .rar-SSR { --rc: #ffc400; } .rar-UR { --rc: #ff6fae; }
+.rar-N { --rc: #9aa4b8; } .rar-R { --rc: #8fb8d6; } .rar-SR { --rc: #c3a6d6; } .rar-SSR { --rc: #ffc400; } .rar-UR { --rc: #e7a6b8; }
 .rar-UR .face, .rar-UR .back, .rar-UR.card { animation: urGlow 2s linear infinite; }
 @keyframes urGlow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
 .review { display: grid; gap: 8px; }
@@ -627,26 +622,26 @@ body.lite .stage .boss-mini, body.lite .boss .face { animation: none; }
 #bg .shoji { position: absolute; inset: 0; opacity: .07;
   background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 120px), repeating-linear-gradient(0deg, #fff 0 2px, transparent 2px 160px); }
 #bg .enso { position: absolute; left: 50%; top: 9vh; width: 52vmin; height: 52vmin; transform: translateX(-50%) rotate(-20deg); border-radius: 50%;
-  background: conic-gradient(from 10deg, transparent 0 6%, rgba(166, 232, 58, .9) 10%, rgba(255, 207, 74, .75) 45%, rgba(255, 111, 174, .7) 80%, transparent 94%);
+  background: conic-gradient(from 10deg, transparent 0 6%, rgba(169, 207, 91, .9) 10%, rgba(140, 180, 70, .8) 50%, rgba(243, 236, 210, .5) 82%, transparent 94%);
   -webkit-mask: radial-gradient(circle, transparent 60%, #000 61.5%, #000 69%, transparent 70.5%); mask: radial-gradient(circle, transparent 60%, #000 61.5%, #000 69%, transparent 70.5%);
-  opacity: .22; filter: blur(.6px); animation: ensoSpin 40s linear infinite; }
+  opacity: .16; filter: blur(.6px); }
 @keyframes ensoSpin { to { transform: translateX(-50%) rotate(340deg); } }
 #bg .tatami { position: absolute; left: -50%; right: -50%; bottom: -10vh; height: 52vh;
   background:
     repeating-linear-gradient(90deg, rgba(30, 44, 22, .95) 0 6px, transparent 6px 180px),
     repeating-linear-gradient(0deg, rgba(30, 44, 22, .95) 0 6px, transparent 6px 90px),
-    repeating-linear-gradient(90deg, rgba(166, 232, 58, .10) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(169, 207, 91, .10) 0 1px, transparent 1px 5px),
     linear-gradient(rgba(120, 140, 60, .35), rgba(60, 80, 30, .35));
   transform: perspective(380px) rotateX(62deg); transform-origin: center top;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%); mask-image: linear-gradient(to bottom, transparent, #000 40%);
-  animation: tatami 2.4s linear infinite; opacity: .6; }
+  opacity: .5; }
 @keyframes tatami { to { background-position: 0 0, 0 90px, 0 0, 0 0; } }
-#bg .steam { position: absolute; bottom: 30vh; width: 18vmin; height: 40vmin; border-radius: 50%; background: radial-gradient(ellipse at 50% 60%, rgba(255, 255, 255, .16), transparent 65%); filter: blur(10px); animation: steam 7s ease-in-out infinite; }
-#bg .s1 { left: 22%; } #bg .s2 { left: 48%; animation-delay: -2.3s; } #bg .s3 { left: 70%; animation-delay: -4.6s; }
+#bg .steam { position: absolute; bottom: 30vh; width: 18vmin; height: 40vmin; border-radius: 50%; background: radial-gradient(ellipse at 50% 60%, rgba(255, 255, 255, .16), transparent 65%); filter: blur(12px); animation: steam 16s ease-in-out infinite; }
+#bg .s1 { left: 22%; } #bg .s2 { left: 48%; animation-delay: -5.3s; } #bg .s3 { left: 70%; animation-delay: -10.6s; }
 @keyframes steam { 0% { transform: translateY(20vh) scaleX(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-40vh) scaleX(1.4) rotate(12deg); opacity: 0; } }
 #bg .washi { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 4px), repeating-linear-gradient(25deg, rgba(255, 255, 255, .014) 0 1px, transparent 1px 6px); }
-body.fever #bg .tatami { animation-duration: .7s; opacity: .85; }
-body.fever #bg .enso { opacity: .45; animation-duration: 6s; }
+body.fever #bg .tatami { opacity: .62; }
+body.fever #bg .enso { opacity: .3; }
 
 /* 毛筆体の大見出しは太く見えるよう縁取り */
 .mega, .intro .ttl, .intro .go, .band .big, #stamp .s, .countdown, .levelup .t { font-weight: 400; }
@@ -660,14 +655,14 @@ body.fever #bg .enso { opacity: .45; animation-duration: 6s; }
 .subj-switch button b { font-size: .95rem; }
 .subj-switch button small { font-size: .7rem; color: var(--muted); }
 .subj-switch button:hover { transform: translateY(-2px); }
-.subj-switch button.on { border-color: var(--lime); background: linear-gradient(135deg, rgba(166, 232, 58, .22), rgba(255, 207, 74, .14)); box-shadow: 0 0 22px rgba(166, 232, 58, .35); }
+.subj-switch button.on { border-color: var(--lime); background: linear-gradient(135deg, rgba(169, 207, 91, .22), rgba(233, 196, 106, .14)); box-shadow: 0 0 22px rgba(169, 207, 91, .35); }
 .subj-switch button.on b { color: var(--lime); }
 .title-inner .subj-switch { margin: 0; }
 
 /* 茶碗と茶筅 */
 .bowl-wrap { position: relative; width: 74px; height: 64px; --f: 0; }
 .bowl { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border-radius: 8px 8px 38px 38px / 6px 6px 34px 34px;
-  background: radial-gradient(ellipse at 30% 30%, #6b4b34, #2b1a10 70%); box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .5), 0 6px 18px rgba(0, 0, 0, .5), 0 0 calc(var(--f) * 28px) rgba(166, 232, 58, .55); }
+  background: radial-gradient(ellipse at 30% 30%, #6b4b34, #2b1a10 70%); box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .5), 0 6px 18px rgba(0, 0, 0, .5), 0 0 calc(var(--f) * 28px) rgba(169, 207, 91, .55); }
 .bowl::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -5px; height: 6px; border-radius: 0 0 6px 6px; background: #20140c; }
 .matcha { position: absolute; left: 4px; right: 4px; top: 2px; height: 15px; border-radius: 50%; overflow: hidden;
   background: radial-gradient(ellipse at 50% 45%, hsl(80, 70%, calc(32% + var(--f) * 48%)) 0 45%, hsl(88, 60%, calc(24% + var(--f) * 34%)) 100%);
@@ -675,14 +670,14 @@ body.fever #bg .enso { opacity: .45; animation-duration: 6s; }
 .matcha i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 240, .9); opacity: calc(var(--f) * 1.2 - .1); transform: scale(calc(.4 + var(--f))); }
 .matcha i:nth-child(1) { left: 18%; top: 30%; } .matcha i:nth-child(2) { left: 40%; top: 55%; } .matcha i:nth-child(3) { left: 62%; top: 25%; }
 .matcha i:nth-child(4) { left: 78%; top: 50%; } .matcha i:nth-child(5) { left: 30%; top: 10%; } .matcha i:nth-child(6) { left: 52%; top: 15%; }
-.bowl-wrap.done .bowl { box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .5), 0 0 26px rgba(255, 207, 74, .9), 0 0 60px rgba(255, 207, 74, .5); }
+.bowl-wrap.done .bowl { box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .5), 0 0 26px rgba(233, 196, 106, .9), 0 0 60px rgba(233, 196, 106, .5); }
 .bowl-wrap.done .matcha { background: radial-gradient(ellipse at 50% 45%, #fbffe6 0 40%, #cdef7a 100%); }
 .bowl-wrap.spill .bowl { animation: spill .5s; }
 @keyframes spill { 25% { transform: rotate(-12deg) translateX(-4px); } 60% { transform: rotate(9deg); } }
 .chasen { position: absolute; left: 50%; top: -14px; transform: translateX(-50%) rotate(8deg); transform-origin: 50% 100%; z-index: 2; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
 .chasen.go { animation: whisk .55s ease-in-out; }
 .chasen.go2 { animation: whisk .3s ease-in-out 3; }
-body.fever .chasen { animation: whisk .28s ease-in-out infinite; }
+body.fever .chasen { animation: whisk .6s ease-in-out infinite; }
 @keyframes whisk { 0%, 100% { transform: translateX(-50%) rotate(8deg); } 25% { transform: translateX(calc(-50% - 12px)) rotate(-14deg); } 75% { transform: translateX(calc(-50% + 12px)) rotate(18deg); } }
 
 /* 茶席パネル（旧ボス枠） */
@@ -692,8 +687,8 @@ body.fever .chasen { animation: whisk .28s ease-in-out infinite; }
 .chaseki .face.bow { animation: bow 1.2s ease-in-out; }
 @keyframes bow { 40% { transform: rotate(0) translateY(6px) scale(1.15); } }
 .foambar { position: relative; height: 18px; border-radius: 99px; background: rgba(0, 0, 0, .45); border: 1px solid var(--line); overflow: hidden; margin-top: 4px; }
-.foambar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #4f8f1e, var(--lime), #f3ffd9); box-shadow: 0 0 14px rgba(166, 232, 58, .8); transition: width .45s cubic-bezier(.2, 1.2, .3, 1); }
-.foambar .fill::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, .7) 0 2px, transparent 3px) 0 0 / 14px 18px; animation: foamMove 1.2s linear infinite; }
+.foambar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #4f8f1e, var(--lime), #f3ffd9); box-shadow: 0 0 14px rgba(169, 207, 91, .8); transition: width .45s cubic-bezier(.2, 1.2, .3, 1); }
+.foambar .fill::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, .7) 0 2px, transparent 3px) 0 0 / 14px 18px; animation: foamMove 5s linear infinite; }
 @keyframes foamMove { to { background-position: 14px 0; } }
 .foambar .pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: .66rem; font-weight: 900; letter-spacing: .06em; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
 .chaseki .qno { white-space: nowrap; }
@@ -701,9 +696,9 @@ body.fever .chasen { animation: whisk .28s ease-in-out infinite; }
 
 /* タイトルの茶碗 */
 .title-bowl { position: relative; width: 120px; height: 96px; --f: .9; margin-bottom: -10px; }
-.title-bowl .bowl { height: 62px; border-radius: 10px 10px 60px 60px / 8px 8px 54px 54px; box-shadow: inset 0 -8px 14px rgba(0, 0, 0, .5), 0 0 40px rgba(166, 232, 58, .45); }
+.title-bowl .bowl { height: 62px; border-radius: 10px 10px 60px 60px / 8px 8px 54px 54px; box-shadow: inset 0 -8px 14px rgba(0, 0, 0, .5), 0 0 40px rgba(169, 207, 91, .45); }
 .title-bowl .matcha { height: 22px; left: 6px; right: 6px; }
-.title-bowl .chasen { top: -20px; animation: whisk .5s ease-in-out infinite; }
+.title-bowl .chasen { top: -20px; animation: whisk 2.4s ease-in-out infinite; }
 .title-bowl .chasen svg { width: 40px; height: 72px; }
 
 /* 千本点て */
@@ -719,8 +714,8 @@ body.fever .chasen { animation: whisk .28s ease-in-out infinite; }
 .r-data .lbl, .r-console .lbl { font-size: .7rem; font-weight: 900; color: var(--muted); letter-spacing: .08em; }
 pre.code.r-def { font-size: .84rem; padding: 8px 12px; white-space: pre-wrap; word-break: break-all; }
 .r-console { display: grid; gap: 4px; margin-top: 8px; }
-.r-console pre { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, .55); border: 1px solid rgba(166, 232, 58, .3); font-family: var(--font-code); font-size: .85rem; white-space: pre-wrap; word-break: break-all; color: #e9ffd0; }
-.r-console.expected pre { border-color: rgba(255, 207, 74, .5); color: #fff3c4; }
+.r-console pre { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, .55); border: 1px solid rgba(169, 207, 91, .3); font-family: var(--font-code); font-size: .85rem; white-space: pre-wrap; word-break: break-all; color: #e9ffd0; }
+.r-console.expected pre { border-color: rgba(233, 196, 106, .5); color: #fff3c4; }
 .fig { display: grid; place-items: center; }
 .fig svg { max-width: 100%; height: auto; }
 .stage.soon { opacity: .45; pointer-events: none; }
@@ -735,10 +730,36 @@ pre.code.r-def { font-size: .84rem; padding: 8px 12px; white-space: pre-wrap; wo
   .subj-switch button b { font-size: .82rem; }
 }
 body.lite .chasen, body.lite .title-bowl .chasen { animation: none !important; }
+
+/* ===== 静かな茶室：掛け軸・茶葉・抹茶の粉 ===== */
+#bg .kake { position: absolute; right: max(3vw, 14px); top: 84px; padding: 22px 12px; writing-mode: vertical-rl; font-family: var(--font-display); font-size: clamp(1.3rem, 3.4vw, 2.2rem); letter-spacing: .5em; color: rgba(243, 236, 210, .13); border-inline: 1px solid rgba(243, 236, 210, .07); background: linear-gradient(rgba(243, 236, 210, .025), rgba(243, 236, 210, .045)); }
+#bg .kake::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 9px; height: 9px; transform: translateX(-50%); border-radius: 50%; background: rgba(176, 72, 60, .28); }
+#bg .leaf { position: absolute; width: 34px; height: 16px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, rgba(150, 190, 80, .28), rgba(70, 105, 40, .22)); box-shadow: inset 0 0 0 1px rgba(200, 230, 140, .08); animation: leafSway 18s ease-in-out infinite; }
+#bg .leaf::after { content: ""; position: absolute; left: 10%; right: 10%; top: 50%; height: 1px; background: rgba(200, 230, 140, .16); transform: rotate(-24deg); }
+#bg .l1 { left: 7%; top: 30%; transform: rotate(-28deg); }
+#bg .l2 { left: 15%; top: 72%; transform: rotate(34deg) scale(.8); animation-delay: -6s; }
+#bg .l3 { right: 16%; top: 62%; transform: rotate(-60deg) scale(1.15); animation-delay: -12s; }
+#bg .l4 { left: 42%; top: 18%; transform: rotate(12deg) scale(.65); animation-delay: -3s; }
+@keyframes leafSway { 50% { translate: 0 10px; rotate: 6deg; } }
+#bg .powder { position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(rgba(169, 207, 91, .16) 1px, transparent 1.5px), radial-gradient(rgba(243, 236, 210, .08) 1px, transparent 1.5px);
+  background-size: 38px 38px, 61px 61px; background-position: 0 0, 19px 27px; }
+#bg .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(6, 10, 4, .55) 100%); }
+.mega .l2 { background: linear-gradient(90deg, #cfe39a, #a9cf5b 40%, #e9c46a); -webkit-background-clip: text; background-clip: text; }
+#top .logo { background: linear-gradient(90deg, #cfe39a, #a9cf5b, #e9c46a); -webkit-background-clip: text; background-clip: text; }
+#top .lv-badge { background: linear-gradient(135deg, #8db446, #5f8a2e); box-shadow: none; }
+#top .xp i { box-shadow: none; }
+.exam-badge { background: rgba(233, 196, 106, .08); border-color: rgba(233, 196, 106, .35); }
+.stage .no, .stage .boss-mini, .boss .face { text-shadow: none; filter: none; }
+.calm-note { text-align: center; font-family: var(--font-display); color: rgba(243, 236, 210, .5); font-size: .95rem; letter-spacing: .3em; margin: 4px 0 14px; }
+.calm-note small { display: block; font-family: var(--font-body); letter-spacing: .04em; font-size: .72rem; color: var(--muted); margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { #bg *, .btn.pulse, .title-bowl .chasen, .stage .boss-mini, .boss .face { animation: none !important; } }
+body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none !important; }
+@media (max-width: 640px) { #bg .kake { opacity: .55; top: auto; bottom: 14vh; } }
 </style>
 </head>
 <body>
-  <div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="shoji"></div><div class="enso"></div><div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div><div class="tatami"></div><div class="washi"></div></div>
+  <div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="shoji"></div><div class="enso"></div><div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div><div class="tatami"></div><div class="washi"></div><div class="powder"></div><div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="leaf l4"></div><div class="kake">和敬清寂</div><div class="vignette"></div></div>
   <div id="flash" aria-hidden="true"></div>
   <header id="top">
     <button class="logo" id="homeBtn" type="button" aria-label="ホームへ">抹茶RUSH!!</button>
@@ -755,7 +776,7 @@ body.lite .chasen, body.lite .title-bowl .chasen { animation: none !important; }
   <div id="stamp" aria-hidden="true"></div>
   <div id="overlay"></div>
   <div id="wipe" aria-hidden="true"><div class="bar" style="left:0%;--i:0"></div><div class="bar" style="left:14.28%;--i:1"></div><div class="bar" style="left:28.57%;--i:2"></div><div class="bar" style="left:42.85%;--i:3"></div><div class="bar" style="left:57.14%;--i:4"></div><div class="bar" style="left:71.42%;--i:5"></div><div class="bar" style="left:85.71%;--i:6"></div><div class="wl">抹茶RUSH!!</div></div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="clockGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe3d6"/><stop offset=".5" stop-color="#ff6fae"/><stop offset="1" stop-color="#ffcf4a"/></linearGradient></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="clockGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3c0"/><stop offset=".5" stop-color="#e7a6b8"/><stop offset="1" stop-color="#e9c46a"/></linearGradient></defs></svg>
 <script>
 /* ===== 第8〜12回 問題データ ===== */
 const T_JUCHU = {
@@ -933,7 +954,7 @@ const BANK = [
   exp: "|U| = 1000×1000×1000 = 10⁹（10億）。分けておけば合計3000タプルで済むのに、1つにまとめると無駄が大きすぎます。" },
 { id: "N8-04", lec: 8, type: "choice", src: "第8回 正規化とは",
   q: "「正規化」の説明として最も適切なものはどれか。",
-  choices: ["射影による無損失分解で、関係をより小さな関係群に置き換える設計改善手法", "すべての関係を直積で1つの関係にまとめる手法", "結合（JOIN）によって関係を大きくし、検索を速くする手法", "関係のタプルを主キーの順に並べ替える手法"],
+  choices: ["射影による無損失分解で、関係を小さな関係群に置き換える手法", "すべての関係を直積で1つの大きな関係にまとめ、冗長性をなくす手法", "結合（JOIN）によって関係を大きくし、検索を速くする設計改善手法", "関係のタプルを主キーの順に並べ替え、重複行を削除して整理する手法"],
   answer: 0, exp: "正規化＝射影による無損失分解で関係を小さな関係群に置き換える設計改善。情報部品の細分化を推進します。" },
 { id: "N8-05", lec: 8, type: "tf", src: "第8回 分解の利益とは",
   q: "関係は分解すればするほど良い設計になる。",
@@ -970,7 +991,7 @@ const BANK = [
   exp: "非正規形→1NFは平坦化、1NF→2NF/3NF/BCNFはFD、4NFはMVD、5NFはJDに基づく分解。" },
 { id: "N8-13", lec: 8, type: "multi", src: "第8回 第1正規形(1NF)",
   q: "第1正規形の条件「属性値の原子性」によって禁止されるものをすべて選べ。",
-  choices: ["多値属性（1つのセルに複数の値）", "同一属性の複数配置（電話1, 電話2…の並置属性）", "構造化属性（入れ子表・セル結合）", "複数の属性からなる主キー（複合キー）", "外部キー"],
+  choices: ["多値属性（1つのセルに複数の値）", "並置属性（電話1, 電話2…と同じ属性を並べる）", "構造化属性（入れ子表・セル結合）", "複数の属性からなる主キー（複合キー）", "他の表の主キーを参照する外部キー"],
   answers: [0, 1, 2], exp: "簡単に言うと「1つのセルには1つの値だけ」。多値属性・並置属性・入れ子表を平坦化（繰り返しを排除）すると1NFになります。複合キーや外部キーは禁止されません。" },
 { id: "N8-14", lec: 8, type: "num", src: "第8回 例3：複数の多値属性",
   q: "1タプル (A=a, B={b1, b2, b3}, C={c1, c2}) を、多値属性をひとつずつ展開して1NFにすると何タプルになるか。",
@@ -1011,11 +1032,11 @@ const BANK = [
   answer: true, exp: "部分従属は「FDの左辺が候補キーの一部」。候補キーが単一属性なら「一部」が存在しないので、部分従属は起こりません。" },
 { id: "N8-24", lec: 8, type: "choice", src: "第8回 第2正規形(2NF)",
   q: "部分関数従属（部分従属）の説明として正しいものはどれか。",
-  choices: ["FDの左辺が候補キーの一部で、右辺が非キー属性", "FDの左辺が非キー属性で、右辺も非キー属性", "FDの左辺が候補キー全体で、右辺が非キー属性", "FDの左辺が非キー属性で、右辺がキー属性"],
+  choices: ["FDの左辺が候補キーの一部で、右辺が非キー属性", "FDの左辺が非キー属性で、右辺も非キー属性", "FDの左辺が候補キー全体で、右辺が非キー属性のもの", "FDの左辺が非キー属性で、右辺がキー属性"],
   answer: 0, exp: "2NFの条件は「非キー属性に対する部分関数従属の禁止」。FDの左辺が候補キー（複合キー）の一部のときが部分従属です。主キーの一部も該当します。" },
 { id: "N8-25", lec: 8, type: "choice", src: "第8回 第3正規形(3NF)",
   q: "推移的関数従属 α → β → γ が成り立つ条件はどれか。",
-  choices: ["α → β かつ β → γ かつ β ↛ α", "α → β かつ β → γ かつ β → α", "α → γ かつ γ → β", "α ↠ β かつ β ↠ γ"],
+  choices: ["α → β かつ β → γ かつ β ↛ α", "α → β かつ β → γ かつ β → α", "α → γ かつ γ → β かつ β ↛ γ", "α ↠ β かつ β ↠ γ かつ γ ↛ α"],
   answer: 0, exp: "β ↛ α（βからαへのFDが無い）が必要。もし β → α なら α と β は等価で、推移従属にはなりません。" },
 { id: "N8-26", lec: 8, type: "tf", src: "第8回 3NFと2NF",
   q: "関係が3NFならば、2NFの条件も必ず満たしている。",
@@ -1037,19 +1058,19 @@ const BANK = [
   answer: "3NF", exp: "FD2の右辺「支店」はキー属性なので3NFは満たすが、左辺「社員」はスーパーキーではないのでBCNFではありません（キー破壊）。" },
 { id: "N8-31", lec: 8, type: "choice", src: "第8回 例7 / 従属性保存",
   q: "例7の R(お客さま, 支店, 社員) を FD2: 社員 → 支店 に基づき R1(社員, 支店), R2(お客さま, 社員) に分解するとBCNFになる。このとき生じる問題はどれか。",
-  choices: ["FD1 {お客さま, 支店} → 社員 が失われ、FD1に反するデータが挿入できてしまう", "損失分解になり、R1 ⋈ R2 で元の関係に戻らない", "R1, R2 とも1NFを満たさなくなる", "社員 → 支店 が成立しなくなる"],
-  answer: 0, exp: "従属性が保存されないため、更新のたびに R1 ⋈ R2 を計算しないと FD1 を満たしているか確認できません。（R2を(お客さま, 支店)にすると損失分解になります）" },
+  choices: ["FD1 が失われ、FD1に反するデータが挿入できてしまう", "損失分解になり、R1 ⋈ R2 で元の関係に戻らなくなる", "R1, R2 とも1NFを満たさなくなり、再度平坦化が必要になる", "FD2 社員 → 支店 が成立しなくなり、支店が決まらない"],
+  answer: 0, exp: "FD1 {お客さま, 支店} → 社員 が保存されない。従属性が保存されないため、更新のたびに R1 ⋈ R2 を計算しないと FD1 を満たしているか確認できません。（R2を(お客さま, 支店)にすると損失分解になります）" },
 { id: "N8-32", lec: 8, type: "choice", src: "第8回 従属性保存",
   q: "R の無損失分解 {R1, R2} が FD集合 F を保存する（従属性保存）とは、F中の任意の FD: α → β について何が成り立つことか。",
-  choices: ["R1 ⊇ αβ または R2 ⊇ αβ", "R1 ⊇ α かつ R2 ⊇ β", "R1 ∩ R2 = α", "R1 ∪ R2 = αβ"],
+  choices: ["R1 ⊇ αβ または R2 ⊇ αβ", "R1 ⊇ α かつ R2 ⊇ β が成り立つ", "R1 ∩ R2 = α かつ β ⊄ R1", "R1 ∪ R2 = αβ かつ R1 ∩ R2 = ∅"],
   answer: 0, exp: "どのFDも、分解後のどちらか一方の関係の中に両辺がそろっていればチェックできる＝保存されている、ということです。" },
 { id: "N8-33", lec: 8, type: "choice", src: "第8回 従属性保存(3NF)",
   q: "R(A, B, C, D) に FD: A → B, B → C, C → D がある。従属性を保存しながら3NFへ分解するにはどうするか。",
-  choices: ["数珠繋ぎの末端（C → D）から順番に分解する", "先頭（A → B）から順番に分解する", "どのFDから分解しても必ず保存される", "BCNFを優先して従属性保存はあきらめる"],
+  choices: ["数珠繋ぎの末端（C → D）から順番に分解する", "数珠繋ぎの先頭（A → B）から順番に分解する", "どのFDから分解しても従属性は必ず保存される", "BCNFを優先し、従属性保存はあきらめて分解する"],
   answer: 0, exp: "先に B → C で分解すると C → D が消えてしまいます。末端の FD から順に分解するのがコツ。" },
 { id: "N8-34", lec: 8, type: "choice", src: "第8回 更新異常",
   q: "名簿(学生, 研究室, 内線) で「唯一の学生が卒業すると研究室の内線情報が失われる」「学生未配置の新研究室を追加できない」「内線変更で一部だけ変更すると矛盾が生じる」——これらの問題をまとめて何と呼ぶか。",
-  choices: ["更新異常（update anomaly）", "デッドロック", "SQLインジェクション", "ロストアップデート"],
+  choices: ["更新異常（update anomaly）", "デッドロック（deadlock）", "ロストアップデート（lost update）", "SQLインジェクション（SQL injection）"],
   answer: 0, exp: "3NFやBCNFではない関係では異種の情報がタプル内に入れ子状に混在し、情報表現の依存性があるため更新異常が起こります。" },
 { id: "N8-35", lec: 8, type: "order", src: "第8回 テーブルを正規化する手順",
   q: "テーブルを正規化する手順を正しい順に並べよ。",
@@ -1080,7 +1101,7 @@ const BANK = [
 /* ================= 第9回 ビュー ================= */
 { id: "N9-01", lec: 9, type: "choice", src: "第9回 ビュー(view)",
   q: "ビューの説明として正しいものはどれか。",
-  choices: ["CREATE VIEW文中のSELECT文によって定義し、名前を付ける仮想的な表", "SELECT文の結果をコピーして保存した実テーブル", "インデックスやファイルの物理的配置を定義したもの", "トランザクションの更新履歴を記録した表"],
+  choices: ["SELECT文で定義し、名前を付けた仮想的な表", "SELECT文の結果をコピーして保存した実テーブル", "インデックスやファイルの物理的配置を定義したもの", "トランザクションの更新履歴を時系列に記録した表"],
   answer: 0, exp: "ビュー＝SELECT文で定義し名前を付けた仮想的な表。普通のテーブルは基底テーブル・実テーブルと呼ばれます。" },
 { id: "N9-02", lec: 9, type: "multi", src: "第9回 ビューの基本性質",
   q: "ビューの基本性質として正しいものをすべて選べ。",
@@ -1132,15 +1153,15 @@ const BANK = [
   exp: "正規化はデータ管理面（非冗長・整合性）で有利だが検索のたびに結合が面倒。頻繁に使う結合をビューにしておくと便利です。" },
 { id: "N9-12", lec: 9, type: "choice", src: "第9回 質問合成",
   q: "ビューに対する質問はどのように実行されるか。",
-  choices: ["質問とビュー定義を合成し、実在のテーブルに対する質問に変換して実行する", "ビューを順に生成して実体化し、その結果に対して質問を実行する", "前回生成したビューのキャッシュに対して質問を実行する", "ビューに対する質問は実行できない"],
+  choices: ["質問とビュー定義を合成し、実テーブルへの質問に変換して実行する", "ビューを順に生成して実体化し、その結果に対して質問を実行する", "前回生成したビューのキャッシュに対して、そのまま質問を実行する", "ビューに対する質問は実行できず、必ずエラーとして扱われる"],
   answer: 0, exp: "ビューは実在しないので、V1:=f(R,S), V2:=g(V1,T), 回答:=Q(V2,U) を 回答:=Qfg(R,S,T,U) のように合成して実行します。" },
 { id: "N9-13", lec: 9, type: "tf", src: "第9回 質問合成",
   q: "ビュー定義の中で他のビューを使う「多段ビュー」は、パフォーマンスの問題につながることが多いので避けた方がよい。",
   answer: true, exp: "多段ビューはパフォーマンスの問題につながることが多いので避けた方がよいとされています。" },
 { id: "N9-14", lec: 9, type: "choice", src: "第9回 ビューを通じた更新",
   q: "結合を含むビュー department_employees の1行を削除しようとしたときの問題はどれか。",
-  choices: ["departmentsだけ消すのか、employeesだけ消すのか、両方消すのか解釈が多義的になる", "ビューは削除するとDBごと消える", "ビューの行は主キーを持たないので必ずエラーになる", "削除すると自動的に全行が消える"],
-  answer: 0, exp: "基本的にビューは読み取り専用。単純な定義のビューでは更新を許すRDBMSもありますが、結合ビューは解釈の多義性があり「1行消したらたくさん消えた」「追加した行が現れない」などの問題が起こります。" },
+  choices: ["どのテーブルの行を消すのか、解釈が多義的になる", "ビューの行を削除すると、データベースごと消えてしまう", "ビューの行は主キーを持たないので、必ず構文エラーになる", "1行を削除すると、ビューの全行が自動的に消える"],
+  answer: 0, exp: "departments だけ消すのか、employees だけか、両方か——解釈が多義的。基本的にビューは読み取り専用。単純な定義のビューでは更新を許すRDBMSもありますが、結合ビューは解釈の多義性があり「1行消したらたくさん消えた」「追加した行が現れない」などの問題が起こります。" },
 { id: "N9-15", lec: 9, type: "bins", src: "第9回 ANSI/X3/SPARCの3層スキーマ",
   q: "3層スキーマアーキテクチャの各層に当てはまるものを仕分けよ。",
   bins: ["外部スキーマ", "概念スキーマ", "内部スキーマ"],
@@ -1148,7 +1169,7 @@ const BANK = [
   exp: "概念レベルを安定させることで、物理レベル（内部）の変更の自由度を高くし、外部レベルの要求を調整します。" },
 { id: "N9-16", lec: 9, type: "choice", src: "第11回 課題3（応用情報 過去問）",
   q: "データベースの3層スキーマ構造に関する記述のうち、適切なものはどれか。",
-  choices: ["外部スキーマは、データの利用者からの見方を表現する", "概念スキーマは、データの物理的関係を表現する", "内部スキーマは、データの論理的関係を表現する", "物理スキーマは、データの物理的関係を表現する"],
+  choices: ["外部スキーマは、データの利用者からの見方を表現する", "概念スキーマは、データの物理的な格納方法を表現する", "内部スキーマは、利用者ごとの論理的な見方を表現する", "物理スキーマは、外部スキーマと概念スキーマの対応を表す"],
   answer: 0, exp: "外部スキーマ＝利用者（アプリ）からの見方（ビュー）。概念スキーマは論理的関係、内部スキーマは物理的関係を表します。3層は外部・概念・内部で「物理スキーマ」はありません。" },
 { id: "N9-17", lec: 9, type: "match", src: "第9回 データ独立性",
   q: "データ独立性の種類と、その意味を結べ。",
@@ -1165,7 +1186,7 @@ const BANK = [
   exp: "FD: id, 店舗_id → 個数 は左辺が主キーで問題なし。FD: id → 名称, ジャンル は左辺が主キーの一部なので部分従属。アイテム1(id, 名称, ジャンル), アイテム2(id, 店舗_id, 個数) に分解します。" },
 { id: "N9-20", lec: 9, type: "choice", src: "第9回 スキーマ成長4",
   q: "アイテムをアイテム1・アイテム2に分解した後も、元の「アイテム」テーブルを使うアプリを動かし続けるにはどうするか。",
-  choices: ["元のテーブル名「アイテム」でビューを作る（論理データ独立）", "アプリをすべて書き換える", "分解をやめて非正規形に戻す", "インデックスを付与する（物理データ独立）"],
+  choices: ["元の名前「アイテム」でビューを作る（論理データ独立）", "アプリをすべて新しいテーブル名に合わせて書き換える", "分解をやめて、元の非正規形のテーブルに戻す", "アイテム1・2にインデックスを付与する（物理データ独立）"],
   answer: 0, exp: "CREATE VIEW アイテム AS SELECT … FROM アイテム1 JOIN アイテム2 … で、全店舗の合計や本店の情報を元の名前で見せられます。" },
 { id: "N9-21", lec: 9, type: "order", src: "第9回 ビューの削除 / ビューとテーブル削除",
   q: "テーブルRを参照するビューV1があり、さらにV1を参照するビューV2がある。すべて削除するときの正しい実行順に並べよ。",
@@ -1181,8 +1202,8 @@ const BANK = [
   exp: ".schema で見ると CREATE TABLE で定義されているのが実テーブル、CREATE VIEW で定義されているのがビューです。" },
 { id: "N9-24", lec: 9, type: "choice", src: "第10回 前回の課題2(4)",
   q: "SQLite3のドットコマンド .schema の結果から、実テーブルとビューを見分ける方法はどれか。",
-  choices: ["CREATE TABLE で定義されていれば実テーブル、CREATE VIEW ならビュー", "名前が複数形なら実テーブル", "行数が表示されていればビュー", ".schema ではビューは表示されない"],
-  answer: 0, exp: ".tables では区別なく並びますが、.schema では定義文が表示されるので見分けられます。" },
+  choices: ["CREATE VIEW で定義されていればビュー", "テーブル名が複数形なら実テーブル、単数形ならビュー", "行数が表示されていればビュー、なければ実テーブル", ".schema ではビューは表示されないので区別できない"],
+  answer: 0, exp: "CREATE TABLE なら実テーブル、CREATE VIEW ならビュー。.tables では区別なく並びますが、.schema では定義文が表示されるので見分けられます。" },
 { id: "N9-25", lec: 9, type: "num", src: "第9回 正規化の復習（スパゲティ）",
   q: "スパゲティ表の「材料」（多値属性）を平坦化して1NFにすると、全部で何タプルになるか。",
   tables: [T_PASTA_NF],
@@ -1208,7 +1229,7 @@ const BANK = [
   exp: "スパゲティ(id, ソース, 品名, パスタ太さ) と 材料(id, 材料) に分解。材料のidはスパゲティを参照する外部キーなので「スパゲティ_id」と名前を付け替えて完了。すべての非自明なFDの左辺が主キーになりBCNF。" },
 { id: "N9-30", lec: 9, type: "choice", src: "第9回 非正規化",
   q: "「非正規化」の説明として正しいものはどれか。",
-  choices: ["いったん正規化したうえで、パフォーマンス向上のため結合した設計を採用すること", "正規化を途中（2NFなど）でやめること", "非正規形のテーブルを1NFにすること", "ビューを削除して基底テーブルだけにすること"],
+  choices: ["正規化したうえで、性能向上のため結合した設計を採用すること", "正規化を途中（2NFなど）でやめて、設計を簡単にすること", "非正規形のテーブルを平坦化して、1NFにすること", "ビューをすべて削除して、基底テーブルだけにすること"],
   answer: 0, exp: "結合が多いと検索の負担になるため結合した設計を採ることがある。ただしビューの使用など他のあらゆる手段を講じても駄目なときの「泣く泣く」の最後の手段で、中途までの正規化という意味ではありません。" },
 { id: "N9-31", lec: 9, type: "bins", src: "第9回 正規化設計と非正規化設計",
   q: "正規化設計と非正規化設計の特徴を仕分けよ。",
@@ -1217,8 +1238,8 @@ const BANK = [
   exp: "非正規化設計では挿入時に FD: department_id → department_name などをアプリのコードでチェックしないと、おかしい組み合わせがそのまま挿入されてしまいます。" },
 { id: "N9-32", lec: 9, type: "choice", src: "第9回 非正規化設計におけるFDの検査",
   q: "非正規化テーブル department_employees(employee_id, name, department_id, department_name, telephone, salary) に、既存行で department_id=10 が「販売」なのに (1234, 田中, 10, 研究開発, …) を挿入しようとしている。何が問題か。",
-  choices: ["FD: department_id → department_name に反する組み合わせで、アプリで検査しないと矛盾したまま挿入される", "employee_id が重複している", "salary が NULL である", "テーブルが多すぎて結合コストがかかる"],
-  answer: 0, exp: "正規化設計ならこの確認はDBMSのキー条件チェックで済みますが、非正規化設計ではアプリ側のコードが必要です。" },
+  choices: ["FD: department_id → department_name に反する行が入る", "employee_id 1234 が既存の行と重複し、主キー違反になる", "salary が NULL のため、NOT NULL 制約違反でエラーになる", "テーブルが多すぎて、結合のコストがかかりすぎる"],
+  answer: 0, exp: "department_id=10 は既存行で「販売」なので、FD に反する矛盾データ。アプリで検査しないとそのまま挿入されます。正規化設計ならこの確認はDBMSのキー条件チェックで済みますが、非正規化設計ではアプリ側のコードが必要です。" },
 { id: "N9-33", lec: 9, type: "nf", src: "第9回 課題3",
   q: "学生科目得点(学生番号, 氏名, 学科, 科目ID, 履修科目, 得点) の正規形は？",
   tables: [T_TOKUTEN],
@@ -1258,12 +1279,12 @@ const BANK = [
   exp: "スカラー値はまずエンティティにならない。代表的エンティティでも扱いが「軽い」（対象境界にある）なら名称だけを属性に。キーと値だけならコード表、それ以外の属性があればエンティティ。" },
 { id: "N10-05", lec: 10, type: "multi", src: "第10回 過剰分解は無意味なので避ける",
   q: "避けるべき「過剰分解」に当たるものをすべて選べ。",
-  choices: ["emp(id, name, tel, manager, dept) を emp1(id, name), emp2(id, tel), emp3(id, manager, dept) に分ける", "emp(id, email, name, dept)（emailは候補キー）を FD: email → name で分解する", "部分従属のFDに基づいて分解する", "推移従属のFDに基づいて分解する"],
-  answers: [0, 1], exp: "単一エンティティの並列分解や候補キーの分離は無意味。FDの左辺が主キー・候補キーの場合は分解しません。" },
+  choices: ["emp(id, name, tel, manager, dept) を emp1(id, name), emp2(id, tel), emp3(id, manager, dept) に分ける", "emp(id, email, name, dept)（email は候補キー）を FD: email → name で分解する", "受注(受注No., 商品コード, 商品名) を FD: 商品コード → 商品名 で分解する", "貸出(貸出コード, 学生コード, 学生名) を FD: 学生コード → 学生名 で分解する"],
+  answers: [0, 1], exp: "単一エンティティの並列分解や候補キーの分離は無意味。FDの左辺が主キー・候補キーの場合は分解しません。受注・貸出の例は、部分従属・推移従属に基づく利益のある分解（正しい正規化）です。" },
 { id: "N10-06", lec: 10, type: "choice", src: "第10回 ER図のループ",
   q: "ER図にループがあってもよいのはどんな場合か。",
-  choices: ["本質的に2通り以上の異なった関連が存在する場合（理由を明記する）", "他の関連から導出可能な関連を分かりやすく表現する場合", "エンティティが5つ以上ある場合", "1対多の関連が含まれる場合"],
-  answer: 0, exp: "例：普通の科目の「履修」と「卒論指導」は異なった関連なのでOK。「習っている」は科目を経由すれば導出可能なので冗長→NG（主要なエンティティと関連の発見に戻って修正）。" },
+  choices: ["本質的に2通り以上の異なった関連が存在する場合", "他の関連から導出可能な関連を分かりやすく表現する場合", "エンティティが5つ以上あり、図が複雑になる場合", "1対多の関連と多対多の関連が混在する場合"],
+  answer: 0, exp: "ループを残すときは理由を明記します。例：普通の科目の「履修」と「卒論指導」は異なった関連なのでOK。「習っている」は科目を経由すれば導出可能なので冗長→NG（主要なエンティティと関連の発見に戻って修正）。" },
 { id: "N10-07", lec: 10, type: "tf", src: "第10回 ER図のループ",
   q: "音楽教室の設計で、生徒と指導者はレッスンを介して繋がっているので、「師弟」関連で直接繋ぐべきではない。",
   answer: true, exp: "他のエンティティを介して導出可能なエンティティ同士は直接繋げません（ループになる）。" },
@@ -1277,11 +1298,11 @@ const BANK = [
   answers: [0, 1, 2, 3, 4], exp: "エンティティは拠点・レッスン・指導者・生徒・保護者。曜日・時間帯（開始時刻）・コース・レッスン室・連絡先情報・氏名などはエンティティの属性にしました。" },
 { id: "N10-10", lec: 10, type: "choice", src: "第10回 サブタイプ化（クラス階層化）を検討",
   q: "生徒・保護者・指導者を「人」にまとめ、「ひとつのテーブルに全部入れる」方法を採用した理由はどれか。",
-  choices: ["属性が「氏名・連絡先情報」で同じで、複数の役割を兼ねる人がいる（共通の処理が多い）から", "サブタイプ間の差異が大きいから", "JOINを増やしてパフォーマンスを上げたいから", "人数が少ないから"],
-  answer: 0, exp: "保護者が生徒になる、指導者が保護者になる、若手指導者がベテランの生徒になる…など役割が重複するため。差異が多くなる要件なら「結合によるサブタイプの生成」も選択肢です。" },
+  choices: ["属性が同じで、複数の役割を兼ねる人がいるから", "サブタイプ間の属性の差異が大きく、共通点が少ないから", "JOINを増やして、検索のパフォーマンスを上げたいから", "生徒・保護者・指導者の人数がそれぞれ少ないから"],
+  answer: 0, exp: "属性が「氏名・連絡先情報」で同じで、共通の処理が多い。保護者が生徒になる、指導者が保護者になる、若手指導者がベテランの生徒になる…など役割が重複するため。差異が多くなる要件なら「結合によるサブタイプの生成」も選択肢です。" },
 { id: "N10-11", lec: 10, type: "choice", src: "第10回 名前と人工キー",
   q: "拠点名や氏名に人工キー（拠点ID・人ID）を付与した理由はどれか。",
-  choices: ["名前は同名・改名・類似名があり得るので主キーに適さないから", "名前は文字数が多く検索が遅くなるから", "名前はNULLにできないから", "日本語は主キーに使えないから"],
+  choices: ["同名・改名・類似名があり得て主キーに適さないから", "名前は文字数が多く、インデックスを張っても検索が遅いから", "名前はNULLにできず、未入力の人を登録できないから", "日本語の文字列はSQLの主キーに使えない仕様だから"],
   answer: 0, exp: "学籍番号・社員番号・商品コードなど同名を区別できる既存のIDがあれば自然キーとして使い、規格化されていない名前しかないなら人工キーを振ります。" },
 { id: "N10-12", lec: 10, type: "cols", src: "第10回 正規化1・2",
   q: "拠点(拠点ID, 拠点名, レッスン室) の多値属性「レッスン室」を平坦化した。主キーをタップして選べ。",
@@ -1302,15 +1323,15 @@ const BANK = [
   answers: [0, 1, 2], exp: "同じ曜日・時刻に、同じ部屋・同じ生徒・同じ指導者のレッスンは1つだけ。{曜日, 開始時刻, レッスン室ID} を主キーにしました。" },
 { id: "N10-16", lec: 10, type: "choice", src: "第10回 自動的に正規化？",
   q: "もし「1人の指導者は1つのコースのみを担当する」という要件だったら、レッスン(コースID, 曜日, 開始時刻, レッスン室ID, 生徒ID, 指導者ID) はどうなるか。",
-  choices: ["FD: 指導者ID → コースID が生じて3NFになれず、さらに分解が必要になる", "何も変わらずBCNFのまま", "候補キーがなくなる", "4NFになる"],
+  choices: ["FD: 指導者ID → コースID が生じ、3NFになれない", "何も変わらず、BCNFのまま分解は不要である", "候補キーがなくなり、主キーを定義できなくなる", "多値従属性が生じ、4NFになって分解が不要になる"],
   answer: 0, exp: "同じスキーマでも要件が違えば候補キーやFDが変わり、正規化後の構造も変わります。だから正規化を全自動で判断するのは難しい。複雑にならないよう要件を調整するのもよい。" },
 { id: "N10-17", lec: 10, type: "choice", src: "第10回 正規化？1",
   q: "人(人ID, 氏名, 住所, 固定電話, 携帯電話, メールアドレス, 保護者ID) で、住所 → 固定電話 がFDにならない理由はどれか。",
-  choices: ["2世帯住宅など同一住所に複数回線がありえるから", "住所はNULLにできないから", "固定電話は数値型だから", "住所が主キーだから"],
+  choices: ["2世帯住宅など同一住所に複数回線がありえるから", "住所はNULLにできず、固定電話のない家を登録できないから", "固定電話は数値型なので、住所から決定できないから", "住所が主キーなので、他の属性を決定できないから"],
   answer: 0, exp: "氏名は同姓同名があるのでFDの左辺にならず、固定電話・携帯・メール・保護者IDはNULLが複数人ありうるので左辺にならない。よって人はすでにBCNF。" },
 { id: "N10-18", lec: 10, type: "choice", src: "第10回 共通で使うテーブル？",
   q: "生徒・保護者・指導者を別々のテーブルにし、共通のメールアドレステーブルを各IDで紐づける設計がダメな理由はどれか。",
-  choices: ["外部キーの参照先が1つに決められない（IDが重複するかもしれない）", "メールアドレスは主キーにできない", "テーブルが少なすぎる", "メールアドレスは多値属性だから"],
+  choices: ["外部キーの参照先を1つに決められないから", "メールアドレスは主キーにできない型だから", "テーブル数が少なすぎて正規化できないから", "メールアドレスは多値属性なので1NFに反するから"],
   answer: 0, exp: "バラバラのテーブルだとIDが重複してデータ挿入できないこともある。サブタイプ化してスーパータイプ（人）のテーブルを参照すればOK。" },
 { id: "N10-19", lec: 10, type: "tf", src: "第10回 名前と人工キー",
   q: "人工キーを付与すれば主キーが単独属性になるので、部分従属の心配はなくなる。",
@@ -1321,7 +1342,7 @@ const BANK = [
   answers: [0, 1, 2, 3], exp: "同名を区別できる既存のIDや、重複しないよう規格化された文字列は自然キーに使える。名前（氏名・商品名）は同名・改名・類似名があるので不適。" },
 { id: "N10-21", lec: 10, type: "choice", src: "第10回 正規化（基準）",
   q: "設計事例で示された正規化の基準はどれか。",
-  choices: ["3NFになるまでは無損失分解・FD保存し、3NFになったらそれ以上は分解しない", "テーブル数が増えないよう2NFで止める", "必ず5NFまで分解する", "BCNFにならない場合は非正規化する"],
+  choices: ["3NFまで無損失・FD保存で分解し、そこで止める", "テーブル数が増えないよう、2NFで分解を止める", "結合コストを無視して、必ず5NFまで分解しきる", "BCNFにならない場合は、非正規化して1表に戻す"],
   answer: 0, exp: "テーブルの数が多くなっても3NFに必要であれば構わない。過剰分解はしない。BCNFは3NF以上なのでそれ以上分解しません。" },
 { id: "N10-22", lec: 10, type: "bins", src: "第10回 無いものの表現方法",
   q: "「無い」ことの表現方法を、ケースごとに仕分けよ。",
@@ -1351,15 +1372,15 @@ const BANK = [
   answer: 0, exp: "条件式が true の行のみ選択されるので、unknown になる行は選択されません。" },
 { id: "N10-28", lec: 10, type: "choice", src: "第10回 複数の電話番号やメールアドレス",
   q: "電話番号を多値にして正規化したDBを検索したら、電話番号だけが違って他のカラムが同じ行が出てきた。これはどういうことか。",
-  choices: ["正しい。RDBMSは1NF以上でないと扱えないので平坦化した状態で出力される（見やすくするなら逆平坦化）", "正規化に失敗しているので設計をやり直す", "主キー制約が壊れている", "SELECT文にDISTINCTを付け忘れた"],
-  answer: 0, exp: "人間に見やすくしたいなら「逆平坦化」処理をする必要があります。" },
+  choices: ["正しい。RDBMSは平坦化した1NFの形で出力する", "正規化に失敗しているので、設計をやり直す必要がある", "主キー制約が壊れているので、重複行を削除する", "SELECT文に DISTINCT を付け忘れている"],
+  answer: 0, exp: "RDBMSは1NF以上でないと扱えないので、平坦化した状態で出力されます。人間に見やすくしたいなら「逆平坦化」処理をする必要があります。" },
 { id: "N10-29", lec: 10, type: "tf", src: "第10回 CSVインポート",
   q: "SQLite3のCSVインポート機能は、NULLもそのまま扱える。",
   answer: false, exp: "大量データの用意に便利だが、NULLを扱えないなど不便なところがある。腕に覚えがあれば、CSVからINSERT文の.sqlファイルを生成するスクリプトを作るのもよい。" },
 { id: "N10-30", lec: 10, type: "choice", src: "第10回 連絡先情報",
   q: "生徒・保護者・指導者の連絡先情報（住所・固定電話・携帯電話・メールアドレス）の扱いとして、設計事例が勧めるシンプルな方法はどれか。",
-  choices: ["個人ごと・項目ごとにバラバラに管理し、無い項目はNULLや空文字列にする", "子どもの住所は必ず保護者と同じにして共通化する", "年齢によって携帯電話の有無を自動で決める", "連絡先は1つの文字列にまとめて多値で持つ"],
-  answer: 0, exp: "高校生が下宿している、小学生がスマホを持っている…などイレギュラーがあるので共通化は難しい。" },
+  choices: ["個人ごと・項目ごとに管理し、無い項目はNULLにする", "子どもの住所は必ず保護者と同じにして共通化する", "年齢によって携帯電話の有無を自動で決めて登録する", "連絡先は1つの文字列にまとめ、多値属性で持つ"],
+  answer: 0, exp: "無い項目は NULL や空文字列にします。高校生が下宿している、小学生がスマホを持っている…などイレギュラーがあるので共通化は難しい。" },
 
 /* ================= 第11回 Webとデータベース・高次正規形 ================= */
 { id: "N11-01", lec: 11, type: "tf", src: "第11回 設計の間違い",
@@ -1371,7 +1392,7 @@ const BANK = [
   answer: 0, exp: "正規化はスキーマ設計の改良で、更新時異常を防ぐため。更新あってこそのRDBMSです。" },
 { id: "N11-03", lec: 11, type: "choice", src: "第11回 課題2（基本情報 過去問）",
   q: "RDBMSにおけるスキーマの説明として、適切なものはどれか。",
-  choices: ["データの性質、形式、他のデータとの関連などのデータ定義の集合である", "実表ではない、利用者の視点による仮想的な表である", "データの挿入、更新、削除、検索などのデータベース操作の総称である", "データベースの一貫性を保持するための各種制約条件の総称である"],
+  choices: ["データの性質・形式・関連などのデータ定義の集合", "実表ではない、利用者の視点による仮想的な表である", "データの挿入、更新、削除、検索などのデータベース操作の総称である", "データベースの一貫性を保持するための各種制約条件の総称である"],
   answer: 0, exp: "「仮想的な表」はビュー、「操作の総称」はデータ操作、「制約条件の総称」は整合性制約の説明です。" },
 { id: "N11-04", lec: 11, type: "tf", src: "第11回 冗長な関連の例",
   q: "親子関係が記録されていれば兄弟姉妹やいとこは導出できるので、それらを表す多対多の関連や外部キーは設定せず、必要ならビューを定義する。",
@@ -1381,7 +1402,7 @@ const BANK = [
   answer: true, exp: "更新時異常を起こさないことがRDBMSを使う理由の一つ。更新しないならDWHなど他の選択肢もあるが、現場ではありもののRDBMSにログを相乗りさせ、ログのテーブルだけ非正規化することがあります。" },
 { id: "N11-06", lec: 11, type: "choice", src: "第11回 電話番号",
   q: "電話番号のカラムを整数型ではなく文字列型にするのが無難な一番の理由はどれか。",
-  choices: ["整数型だと冒頭の「0」が消えて区別できなくなる", "整数型は桁数が足りない", "文字列型のほうが検索が速い", "整数型はNULLを扱えない"],
+  choices: ["整数型だと冒頭の「0」が消えて区別できなくなる", "整数型では電話番号の11桁を表せる桁数が足りない", "文字列型の方が整数型よりも検索が速いから", "整数型のカラムにはNULLを格納できないから"],
   answer: 0, exp: "多くの番号は0で始まり、「00」や「+」で始まる表記もある。ハイフンの位置は人間に入れさせる方が簡単。名寄せするなら表記ゆれにも注意。" },
 { id: "N11-07", lec: 11, type: "tf", src: "第11回 氏名",
   q: "氏名は姓と名でカラムを分けておくのが常に無難である。",
@@ -1401,7 +1422,7 @@ const BANK = [
   exp: "RDBMSは1か所で集中管理しなければならないので、DBサーバはACT-STBにし、ACTの更新は常にSTBへレプリケーションします。" },
 { id: "N11-11", lec: 11, type: "choice", src: "第11回 ACT/STB",
   q: "DBサーバを ACT-STB 構成にする理由はどれか。",
-  choices: ["RDBMSは1か所で集中管理しなければならないから", "DBサーバは故障しないから", "負荷分散した方が一貫性を保ちやすいから", "STBは電源OFFにして節電できるから"],
+  choices: ["RDBMSは1か所で集中管理する必要があるから", "DBサーバは故障しないので、待機系は飾りだから", "負荷分散した方が、一貫性を保ちやすくなるから", "STBは電源OFFにして、電気代を節約できるから"],
   answer: 0, exp: "ホットスタンバイ（STBも電源ON）でデータを常にACTと同期し、系切換しても業務を継続できるようにします。SANとRAIDでストレージを冗長化する構成もあります。" },
 { id: "N11-12", lec: 11, type: "tf", src: "第11回 HTTP(S)",
   q: "HTTPはTLSによる認証・暗号化あり、HTTPSはTLSによる認証・暗号化なしである。",
@@ -1417,18 +1438,18 @@ const BANK = [
   exp: "リクエスト＝リクエストライン＋リクエストヘッダ＋リクエストボディ（GETのときは無し）。レスポンス＝レスポンスヘッダ＋レスポンスボディ。" },
 { id: "N11-15", lec: 11, type: "choice", src: "第11回 埋め込みSQL",
   q: "埋め込みSQLの説明として正しいものはどれか。",
-  choices: ["SQLはもともとdatabase sublanguageで、親言語のプログラムに埋め込んでDBとの入出力部分を受け持つ", "SQLだけでWebアプリ全体を記述する方式", "HTMLの中にSQLを書いてブラウザが直接DBを操作する方式", "SQLをPythonに変換して実行する方式"],
-  answer: 0, exp: "例：PythonプログラムにSQLを埋め込んで実行する（第12回の sqlite3 モジュール）。" },
+  choices: ["親言語のプログラムにSQLを埋め込み、DBとの入出力を担わせる", "SQLだけでWebアプリ全体を記述し、親言語を使わない方式", "HTMLの中にSQLを書いて、ブラウザが直接DBを操作する方式", "SQLをPythonのコードに変換してから実行する方式"],
+  answer: 0, exp: "SQLはもともと database sublanguage で、DBとの入出力部分を受け持ちます。例：PythonプログラムにSQLを埋め込んで実行する（第12回の sqlite3 モジュール）。" },
 { id: "N11-16", lec: 11, type: "num", src: "第11回 多値属性の無損失分解1",
   q: "R(ID, 氏名, 資格*, 扶養家族名*)（*は多値）で、渡辺さんの資格が {X, Y, Z}、扶養家族名が {B, C}。1NFにすると渡辺さんの行は何タプルになるか。",
   answer: 6, unit: "タプル", exp: "資格3通り × 扶養家族2通り = 6タプル。資格と扶養家族は無関係なのに全組み合わせを持つので冗長→MVDによる分解の出番です。" },
 { id: "N11-17", lec: 11, type: "choice", src: "第11回 多値従属性のイメージ",
   q: "R(A, B, C) で多値従属性 A ↠ B | C が成り立つとはどういうことか。",
-  choices: ["Aが決まれば、B内のグループとC内のグループが（互いに独立に）決まる", "Aが決まれば、Bの値が1つに決まる", "BとCが決まれば、Aが決まる", "AとBが決まれば、Cの値が1つに決まる"],
+  choices: ["Aが決まれば、BのグループとCのグループが独立に決まる", "Aが決まれば、Bの値がただ1つに決まり、Cも決まる", "BとCが決まれば、Aの値がただ1つに決まる", "AとBが決まれば、Cの値がただ1つに決まる"],
   answer: 0, exp: "FD（Aが決まればBが1つに決まる）に対し、MVDは「値の集合（グループ）」が決まる。BのグループとCのグループの全組み合わせが現れます。" },
 { id: "N11-18", lec: 11, type: "choice", src: "第11回 多値従属性(MVD)の定義",
   q: "R(αβγ) で MVD: α ↠ β が成立する条件はどれか（γ = R − αβ）。",
-  choices: ["αが一致する任意のタプル s, t に対し、αが一致し βが sと一致し γが tと一致するタプル u が R に存在する", "αが一致する任意のタプル s, t は、βも一致する", "βが一致する任意のタプル s, t は、αも一致する", "αが一致するタプルは R に1つしか存在しない"],
+  choices: ["αが一致する任意のタプル s, t に対し、αが一致し βが sと一致し γが tと一致するタプル u が R に存在する", "αが一致する任意のタプル s, t に対し、βも一致し γも一致するタプルが R に必ず存在する", "βが一致する任意のタプル s, t に対し、αが一致し γが sと一致するタプル u が R に存在する", "αが一致するタプル s, t に対し、βが tと一致し γも tと一致するタプル u が R に存在しない"],
   answer: 0, exp: "∀s,t∈R s[α]=t[α] ⇒ ∃u∈R (u[α]=s[α] ∧ u[β]=s[β] ∧ u[γ]=t[γ])。s, t を逆にした u' も存在することになります。" },
 { id: "N11-19", lec: 11, type: "tf", src: "第11回 FDとMVD",
   q: "FD: α → β が成り立てば、MVD: α ↠ β も成り立つ。",
@@ -1438,7 +1459,7 @@ const BANK = [
   answer: false, exp: "逆は成り立ちません。例：ID ↠ 資格 は成り立つが、IDが決まっても資格は1つに決まらない。" },
 { id: "N11-21", lec: 11, type: "choice", src: "第11回 自明なMVDとMVDの対称性",
   q: "関係Rのスキーマを R とするとき、MVD: α ↠ β が自明（必ず成立）になる条件はどれか。",
-  choices: ["β ⊂ α または α ∪ β = R", "α ∩ β = ∅", "α が主キー", "β が非キー属性"],
+  choices: ["β ⊂ α または α ∪ β = R", "α ∩ β = ∅ または α ∪ β ⊂ R", "α が主キー かつ β が非キー属性", "β ⊄ α かつ α ∩ β = ∅"],
   answer: 0, exp: "また R(αβγ) で α ↠ β なら必ず α ↠ γ（相補律）なので、まとめて α ↠ β | γ と表記します。" },
 { id: "N11-22", lec: 11, type: "match", src: "第11回 MVDとFDの導出規則",
   q: "導出規則と内容を結べ。",
@@ -1450,7 +1471,7 @@ const BANK = [
   answer: 0, exp: "定理：R(αβγ) で MVD α ↠ β なら R1(αβ), R2(αγ) は無損失分解。MVDは2関係への無損失分解の必要十分条件です。" },
 { id: "N11-24", lec: 11, type: "choice", src: "第11回 第4正規形(4NF)",
   q: "第4正規形(4NF)の定義はどれか。",
-  choices: ["R上のすべての自明でないMVD α ↠ β について、αがスーパーキー", "R上のすべての自明でないFD α → β について、αがスーパーキー", "R上のすべての自明でないJDの各要素がスーパーキー", "非キー属性に対する推移従属がない"],
+  choices: ["R上のすべての自明でないMVD α ↠ β について、αがスーパーキー", "R上のすべての自明でないFD α → β について、αがスーパーキーである", "R上のすべての自明でないJDの各要素が、スーパーキーである", "非キー属性に対する推移従属も部分従属もない"],
   answer: 0, exp: "BCNFの定義と似ていて、FDかMVDかの違いだけ。定理：関係Rが4NFならRはBCNF。" },
 { id: "N11-25", lec: 11, type: "decomp", src: "第11回 多値属性の無損失分解3",
   q: "R2(ID, 資格, 扶養家族名) を多値従属性に基づいて無損失分解し、冗長性を除去せよ。",
@@ -1466,12 +1487,12 @@ const BANK = [
   exp: "MVDはJDの特殊形なので5NFなら4NF、FDはMVDの特殊形なので4NFならBCNF、BCNFなら3NF、3NFなら2NF…。" },
 { id: "N11-28", lec: 11, type: "choice", src: "第11回 結合従属性(JD)と5NF",
   q: "結合従属性 JD: *(α, β, …, ω) の意味はどれか。",
-  choices: ["属性集合 α, β, …, ω への射影が無損失分解となる", "αが決まれば β, …, ω が1つに決まる", "α, β, …, ω がすべて主キー", "α, β, …, ω を直積すると元に戻らない"],
+  choices: ["属性集合 α, β, …, ω への射影が無損失分解となる", "αが決まれば、β, …, ω の値がそれぞれ1つに決まる", "α, β, …, ω がすべて関係 R の主キーである", "α, β, …, ω の射影を自然結合しても元に戻らない"],
   answer: 0, exp: "JDは無損失分解そのものを定義とする従属性。R上のすべての自明でないJDの各要素がスーパーキーならRは5NF。" },
 { id: "N11-29", lec: 11, type: "choice", src: "第11回 JDの特殊性（相互従属性）",
   q: "相互従属性（mutual dependency）とはどのような状況か。",
-  choices: ["MVDでは2関係に無損失分解できないのに、*(AB, BC, AC) の3関係への無損失分解が成立する", "2つの関係が互いに外部キーで参照し合う", "FDとMVDが同時に成り立つ", "2つのトランザクションが互いのロックを待つ"],
-  answer: 0, exp: "例：録音(オーケストラ, 指揮者, 曲) を R1(オーケストラ, 指揮者), R2(指揮者, 曲), R3(オーケストラ, 曲) に分解。最後の選択肢はデッドロックです。" },
+  choices: ["2関係には無損失分解できないが、3関係になら分解できる", "2つの関係が互いに外部キーで参照し合い、削除できない", "FDとMVDが同じ属性集合で同時に成り立ち、4NFにならない", "2つのトランザクションが互いのロックを待ち続ける状況"],
+  answer: 0, exp: "MVDでは2関係に無損失分解できないのに、*(AB, BC, AC) の3関係へは無損失分解できる状況。例：録音(オーケストラ, 指揮者, 曲) を R1(オーケストラ, 指揮者), R2(指揮者, 曲), R3(オーケストラ, 曲) に分解。最後の選択肢はデッドロックです。" },
 { id: "N11-30", lec: 11, type: "multi", src: "第11回 相互従属の例",
   q: "録音(オーケストラ, 指揮者, 曲) を JD に基づいて無損失分解したときの3つの関係をすべて選べ。",
   choices: ["(オーケストラ, 指揮者)", "(指揮者, 曲)", "(オーケストラ, 曲)", "(オーケストラ, 指揮者, 曲)", "(曲)"],
@@ -1481,7 +1502,7 @@ const BANK = [
   answer: true, exp: "複合キーが無ければ分解が必要になるMVDやJDは無い。MVDとJDは中間テーブルのようなテーブルで気を付けます。" },
 { id: "N11-32", lec: 11, type: "choice", src: "第11回 MVDとER図 / JDとER図",
   q: "分解が必要な MVD や JD が現れる主な原因はどれか。",
-  choices: ["ER図で複数の関連が混じっている", "人工キーを付与していない", "NULLを含むカラムがある", "ビューを定義していない"],
+  choices: ["ER図で複数の関連が混じっている", "主キーに人工キーを付与していない", "NULLを含むカラムがテーブルにある", "ビューを1つも定義していない"],
   answer: 0, exp: "ER図で関連が混じらないように設計すれば、MVDやJDに基づく無損失分解は不要になります。" },
 { id: "N11-33", lec: 11, type: "num", src: "第11回 課題4",
   q: "orders と products に対して SELECT p.name, o.quantity FROM orders o JOIN products p ON o.product_id = p.id; を実行すると何行出力されるか。",
@@ -1499,8 +1520,8 @@ const BANK = [
 /* ================= 第12回 トランザクション・PythonとSQL ================= */
 { id: "N12-01", lec: 12, type: "choice", src: "第12回 トランザクション",
   q: "トランザクションの説明として正しいものはどれか。",
-  choices: ["ユーザが行う意味のある1まとまりの操作（例：読み出したデータを加工して書き込む）", "1つのSQL文のこと", "データベースのバックアップのこと", "テーブルの1行のこと"],
-  answer: 0, exp: "トランザクションはコミットかロールバックのどちらかで終わります。" },
+  choices: ["ユーザが行う意味のある1まとまりの操作", "1つのSQL文を実行すること、またはその結果", "データベースのバックアップを取得する処理", "テーブルに格納された1行分のデータ"],
+  answer: 0, exp: "例：読み出したデータを加工して書き込む。トランザクションはコミットかロールバックのどちらかで終わります。" },
 { id: "N12-02", lec: 12, type: "match", src: "第12回 ACID特性",
   q: "ACID特性と説明を結べ。",
   pairs: [["Atomicity 原子性", "更新処理を完全に行うか、まったく処理しなかったように取り消すかのいずれか"], ["Consistency 一貫性", "処理の前後でデータの矛盾がなく整合性が保たれる"], ["Isolation 独立性", "複数のトランザクションは独立して実行でき、変更中のデータは他方で処理できない"], ["Durability 耐久性", "障害が発生しても正常終了したトランザクションの結果は失われず復旧できる"]],
@@ -1524,7 +1545,7 @@ const BANK = [
   exp: "共有ロックは読み出し用（複数同時OK、書き込み不可）。排他ロック（占有・専有ロック）は更新用で、他は共有も排他もかけられない。実際はロックが解除されるまで一定時間待ちます。" },
 { id: "N12-07", lec: 12, type: "choice", src: "第12回 デッドロック",
   q: "デッドロックの説明として正しいものはどれか。",
-  choices: ["複数のトランザクションが互いに相手がロックしているデータを使おうとして、永遠に待ち状態になること", "障害でDBのデータが消えること", "ロックを取らずに更新して他の更新が失われること", "1つのトランザクションが長時間コミットしないこと"],
+  choices: ["複数のトランザクションが互いのロック解除を待ち、永遠に進まないこと", "障害が発生して、データベースのデータが消えてしまうこと", "ロックを取らずに更新したため、他の更新が失われること", "1つのトランザクションが長時間コミットせず、ロックを保持し続けること"],
   answer: 0, exp: "DBMSはデッドロックを検知して、一方のトランザクションを失敗させ自動的にロールバック→ロック解除→残りが先に進む、という仕組みで自動解除します。" },
 { id: "N12-08", lec: 12, type: "order", src: "第12回 デッドロック",
   q: "デッドロックの発生から解消までを順に並べよ。",
@@ -1555,7 +1576,7 @@ const BANK = [
   answers: [0, 1, 2, 3], exp: "ディスク上のデータ書き換えは時間がかかるので書き換え直後には行われない。チェックポイント前のデータはメモリ障害で失われうるので、ログで補完します。" },
 { id: "N12-15", lec: 12, type: "choice", src: "第12回 課題2(3)",
   q: "分散データベースの透過性の説明として適切なものはどれか。",
-  choices: ["アプリは複数サーバー上のDBにアクセスするが、あたかも一つのサーバー上で稼働しているかのようにアクセスできる", "アプリは複数サーバー上のDBにアクセスし、どのサーバー上のDBにアクセスするか知っている必要がある", "複数のクライアントのアプリが、一つのサーバー上のDBを共有してアクセスする", "通信障害で分断されても処理を継続できる"],
+  choices: ["アプリは複数サーバー上のDBに、あたかも1つのDBのようにアクセスできる", "アプリは複数サーバー上のDBにアクセスし、どのサーバー上のDBにアクセスするか知っている必要がある", "複数のクライアントのアプリが、一つのサーバー上のDBを共有してアクセスする", "通信障害で分断されても、各サーバーが処理を継続できる"],
   answer: 0, exp: "ユーザは分散されていることを意識しなくてよい＝透過性。最後の選択肢はCAP定理の分断耐性です。" },
 { id: "N12-16", lec: 12, type: "match", src: "第12回 CAP定理",
   q: "CAP定理の3つの性質と説明を結べ。",
@@ -1563,15 +1584,15 @@ const BANK = [
   exp: "互いにトレードオフの関係にあり、3つのうち同時に満たせるのは最大2つまで。" },
 { id: "N12-17", lec: 12, type: "choice", src: "第12回 CAP定理",
   q: "CAP定理の主張はどれか。",
-  choices: ["一貫性・可用性・分断耐性のうち、同時に満たせるのは最大2つまで", "3つすべてを同時に満たすべきである", "可用性さえあれば一貫性は自動的に満たされる", "分散DBではACID特性は不要である"],
-  answer: 0, exp: "どれを優先するかを設計で選ぶ必要があります。" },
+  choices: ["C・A・Pのうち同時に満たせるのは最大2つまで", "一貫性・可用性・分断耐性の3つすべてを同時に満たすべき", "可用性と分断耐性を満たせば、一貫性は自動的に満たされる", "分散データベースでは、ACID特性は不要になる"],
+  answer: 0, exp: "一貫性(C)・可用性(A)・分断耐性(P)。どれを優先するかを設計で選ぶ必要があります。" },
 { id: "N12-18", lec: 12, type: "order", src: "第12回 2相コミット",
   q: "2相コミットの流れを順に並べよ（すべてのDBMSがOKの場合）。",
   items: ["トランザクションをサブトランザクションに分割し、サイトごとに実行", "調停者（主サイト）がすべてのDBMSにコミット要求（第1相）", "すべてのDBMSからOKが返る", "調停者がコミットを決定し、すべてのDBMSにコミットを指示（第2相）"],
   exp: "第1相で1つでもNGが返ったら、すべてのDBMSにロールバックを指示。第2相で障害が起きたらロールフォワードで全DBMSをコミット後の状態に揃えます。" },
 { id: "N12-19", lec: 12, type: "choice", src: "第12回 2相コミット",
   q: "2相コミットの第1相で、1つのDBMSからでもNGが返ってきたら調停者はどうするか。",
-  choices: ["すべてのDBMSに対してロールバックを指示する", "OKを返したDBMSだけコミットさせる", "NGのDBMSだけロールフォワードする", "そのまま第2相に進む"],
+  choices: ["すべてのDBMSに対してロールバックを指示する", "OKを返したDBMSだけにコミットを指示する", "NGを返したDBMSだけにロールフォワードを指示する", "NGを無視して、そのまま第2相のコミットに進む"],
   answer: 0, exp: "複数DBMSにまたがるトランザクションのコミットを全体でまとめて行う＝全部コミットか全部ロールバック（原子性）。" },
 { id: "N12-20", lec: 12, type: "fill", src: "第12回 PythonのSQLite3モジュール",
   q: "PythonでSQLiteを使うコードを完成させよ。",
@@ -1589,7 +1610,7 @@ const BANK = [
   answer: 0, exp: "fetchone() は1件をタプルで、fetchall() はタプルのリストで返す。res（cur.execute() の返り値）は cur と同じものです。" },
 { id: "N12-23", lec: 12, type: "choice", src: "第12回 PythonのSQLite3モジュール2",
   q: "con.row_factory = sqlite3.Row を設定すると、検索結果はどうなるか。",
-  choices: ["タプルではなく、row['employee_name'] のようにカラム名でアクセスできる型で返る", "すべての値が文字列に変換される", "結果が1行だけになる", "自動でコミットされるようになる"],
+  choices: ["row['employee_name'] のようにカラム名でアクセスできる", "すべての値が文字列型に変換されて、タプルで返る", "検索結果が先頭の1行だけに絞られて返る", "execute() のたびに自動でコミットされるようになる"],
   answer: 0, exp: "dict型ではないが、ほぼdict型のように扱え、dict型に変換もできます。" },
 { id: "N12-24", lec: 12, type: "choice", src: "第12回 例題(4)",
   q: "シャーペンの price は 200。cur.execute(\"UPDATE products SET price=500 WHERE name='シャーペン'\") を実行し（コミットしない）、con.rollback() を実行した。シャーペンの price はいくつか。",
@@ -1605,7 +1626,7 @@ const BANK = [
 { id: "N12-27", lec: 12, type: "choice", src: "第12回 SQLインジェクション攻撃",
   q: "cur.execute(f\"SELECT * FROM user WHERE id='{user_id}'\") の user_id に「' OR 'A' = 'A」を入力されると、何が起こるか。",
   code: "SELECT * FROM user WHERE id='' OR 'A' = 'A'",
-  choices: ["条件が常に真になり、user_idでの選択が効かず全レコードが漏洩する", "構文エラーになり何も起こらない", "user テーブルが削除される", "IDが「' OR 'A' = 'A」のユーザだけが検索される"],
+  choices: ["条件が常に真になり、全レコードが漏洩する", "構文エラーになり、検索は実行されない", "user テーブルが削除されてしまう", "IDが「' OR 'A' = 'A」のユーザだけが検索される"],
   answer: 0, exp: "「user_idが空文字列 または 'A' = 'A'」は常に成り立つ。過去の攻撃ではなく、現在でもこの脆弱性で情報漏洩事件が起きています。" },
 { id: "N12-28", lec: 12, type: "fill", src: "第12回 パラメータ化によるSQLインジェクション対策",
   q: "プレースホルダを使った安全なコードを完成させよ。",
@@ -1624,7 +1645,7 @@ const BANK = [
   answer: false, exp: "授業資料では cur.execute('SELECT ...') のように文末のセミコロンは付けません。" },
 { id: "N12-32", lec: 12, type: "choice", src: "第12回 インデックス",
   q: "インデックスの説明として正しいものはどれか。",
-  choices: ["大量のデータから目的のデータを素早く検索するための索引", "データの更新履歴を記録したファイル", "仮想的な表", "トランザクションの処理を確定させる指示"],
+  choices: ["目的のデータを素早く検索するための索引", "データの更新履歴を時系列に記録したファイル", "SELECT文で定義した仮想的な表", "トランザクションの処理を確定させる指示"],
   answer: 0, exp: "最初から1つずつ調べるのは非効率。DBMSにはインデックスが用意されています（3層スキーマでは内部スキーマに属する）。" },
 { id: "N12-33", lec: 12, type: "multi", src: "第12回 Google Colabの制限",
   q: "Google Colab で切断（実行環境の初期化）が起きると失われるものをすべて選べ。",
@@ -1854,7 +1875,7 @@ const DB_QUIZ = [
   answer: 0, exp: "変数はプログラム終了で消える（揮発性）。長く使う情報はデータベースなどに永続化する。" },
 { id: "DQ1-02", quiz: 1, type: "choice", src: "小テスト① 問題1(2)",
   q: "データを永続化する方法として、ファイルを直接読み書きする方法とデータベースを利用する方法がある。データベースを利用する利点として最も適切なものはどれか。",
-  choices: ["複数のプログラムが同時にデータを利用する場合に、データ破損のリスクを抑えられる", "データ量や読み書きの頻度が増えても、性能低下がまったく起こらなくなる", "データを保存するためのプログラムが不要になる", "プログラマは、データを読み書きする処理を一切考えなくてよくなる"],
+  choices: ["複数のプログラムが同時にデータを利用する場合に、データ破損のリスクを抑えられる", "データ量や読み書きの頻度がどれだけ増えても、性能低下がまったく起こらなくなる", "データを保存するためのプログラムが不要になる", "プログラマは、データを読み書きする処理を一切考えなくてよくなる"],
   answer: 0, exp: "DBMSは同時アクセスを制御してデータの破損を防ぐ。「まったく」「一切」「不要」といった言い切りは誤り。" },
 { id: "DQ1-03", quiz: 1, type: "choice", src: "小テスト① 問題1(3)",
   q: "データ中心アプローチ（Data Oriented Approach）の説明として最も適切なものはどれか。",
@@ -1936,7 +1957,7 @@ const DB_QUIZ = [
   answer: 0, exp: "社員の上司（e.manager_id）が売場マネージャ（d.manager_id）と一致する売場に所属。salary は employees の列なので e.salary < 10000。" },
 { id: "DQ2-06", quiz: 2, type: "choice", src: "小テスト② 問題2(1)",
   q: "データベースの概念設計について、最も適切な説明を1つ選べ。",
-  choices: ["データベースの対象となる業務や要件を理解し、実体・関連・属性を整理してER図を作成する。", "既存のテーブルを正規化し、関数従属性に基づいて分解する。", "SQLのCREATE TABLE文を使って、実際にデータベース内にテーブルを作成する。", "データベースの処理性能を高めるため、インデックスの種類や配置を決定する。", "ER図に基づいて、各テーブルの主キーや外部キーを定義する。"],
+  choices: ["データベースの対象となる業務や要件を理解し、実体・関連・属性を整理してER図を作成する。", "既存のテーブルを正規化し、関数従属性に基づいて分解する。", "SQLのCREATE TABLE文を使って、実際にデータベース内にテーブルを作成する。", "データベースの処理性能を高めるため、物理的なインデックスの種類やファイルの配置を決定する。", "ER図に基づいて、各テーブルの主キーや外部キーを定義する。"],
   answer: 0, exp: "概念設計＝ER図づくり。主キー・外部キーの定義は論理設計、CREATE TABLEやインデックスは物理設計・実装。" },
 { id: "DQ2-07", quiz: 2, type: "choice", src: "小テスト② 問題2(2)",
   q: "データベース設計の原則について、最も適切な説明を1つ選べ。",
@@ -1974,7 +1995,7 @@ const DB_QUIZ = [
   answer: 0, exp: "1対多では「多」側（科目）に「1」側（教員）の主キーを外部キーとして持たせる。中間テーブルは多対多のとき。" },
 { id: "DQ2-15", quiz: 2, type: "choice", src: "小テスト② 問題3(5)",
   q: "自然キー（ナチュラルキー）と人工キー（サロゲートキー）について、最も適切な説明はどれか。",
-  choices: ["主キーに適したカラムがもともと存在しない場合、一意な値を持つ人工キーを新たに設ける方法がある。", "自然キーが存在する場合でも、論理設計では必ず人工キーに置き換えなければならない。", "自然キーは必ず複数のカラムから構成され、人工キーは必ず1つのカラムから構成される。", "人工キーとは、学籍番号や社員番号など、業務上もともと存在する識別子である。", "自然キーとは、データベース管理システムが自動的に生成する連番などの識別子である。"],
+  choices: ["主キーに適したカラムがもともと存在しない場合、一意な値を持つ人工キーを新たに設ける方法がある。", "自然キーが存在する場合でも、論理設計では必ず人工キーに置き換えなければならない。", "自然キーは必ず複数のカラムを組み合わせて構成され、人工キーは必ず1つのカラムだけで構成される。", "人工キーとは、学籍番号や社員番号など、業務上もともと存在する識別子である。", "自然キーとは、データベース管理システムが自動的に生成する連番などの識別子である。"],
   answer: 0, exp: "学籍番号・社員番号のように業務上もともとある識別子が自然キー。適当なものが無いときに連番などの人工キーを設ける。" },
 
 /* ================= 小テスト③ ================= */
@@ -2070,7 +2091,7 @@ const DB_QUIZ = [
   answer: 0, exp: "公開したい列 id, name だけを射影し、全社員を対象にする。WHERE で人を絞るのは要件と違う。" },
 { id: "DQ4-09", quiz: 4, type: "choice", src: "小テスト④ 問題2(4)",
   q: "正規化されたデータベースでは情報が複数のテーブルに分けて記録される。このようなデータベースでビューを利用する目的として最も適切なものはどれか。",
-  choices: ["正規化によって分割されたテーブルを結合したビューを定義し、利用者が複雑な結合処理を毎回記述せずに済むようにする。", "ビューを使用すると、正規化されたテーブル間の外部キーが不要になる。", "ビューは正規化されていないテーブルに対してのみ使用できるため、正規化されたデータベースでは利用しない。", "正規化されたテーブルをビューに置き換えることで、基底テーブルを削除できるようにする。", "ビューを使用することで、基底テーブルの正規形のレベルを自動的に向上させる。"],
+  choices: ["正規化によって分割されたテーブルを結合したビューを定義し、利用者が複雑な結合処理を毎回記述せずに済むようにする。", "ビューを使用すると、正規化されたテーブル間の外部キーが不要になる。", "ビューは正規化されていないテーブルに対してのみ使用できるため、正規化されたデータベースではビューを一切利用しない。", "正規化されたテーブルをビューに置き換えることで、基底テーブルを削除できるようにする。", "ビューを使用することで、基底テーブルの正規形のレベルを自動的に向上させる。"],
   answer: 0, exp: "分割した表を結合するビューを用意しておけば、利用者は毎回JOINを書かなくてよい。" },
 { id: "DQ4-10", quiz: 4, type: "choice", src: "小テスト④ 問題2(5)",
   q: "ビュー department_employees に対する SELECT employee_name, salary FROM department_employees WHERE department_name = '書籍'; と同じ結果を得るSQL文はどれか。",
@@ -2083,7 +2104,7 @@ const DB_QUIZ = [
   answer: 0, exp: "概念設計→論理設計→正規化は前工程に基づく。問題が見つかれば該当工程まで戻ってやり直す。" },
 { id: "DQ4-12", quiz: 4, type: "choice", src: "小テスト④ 問題3(2)",
   q: "概念設計で、ある事物を独立したエンティティとして扱うか、他のエンティティの属性として扱うかについて、最も適切な説明はどれか。",
-  choices: ["同じ事物であっても、データベースの対象範囲や要件によって、エンティティとして扱う場合と属性として扱う場合がある。", "現実世界で独立して存在する事物は、データベースの要件に関係なく、必ずエンティティとして扱う。", "複数の属性を持つ事物は必ずエンティティとし、属性が1つしかない事物は必ず他のエンティティの属性とする。", "一度エンティティとして定義した事物は、要件が変更されても属性として扱うことはできない。", "データベースの対象境界は、実装するDBMSの種類によって決まるため、概念設計の段階では考慮する必要がない。"],
+  choices: ["同じ事物であっても、データベースの対象範囲や要件によって、エンティティとして扱う場合と属性として扱う場合がある。", "現実世界で独立して存在する事物は、データベースの要件に関係なく、必ずエンティティとして扱う。", "複数の属性を持つ事物は必ずエンティティとし、属性が1つしかない事物は必ず他のエンティティの属性とする。", "一度エンティティとして定義した事物は、要件が変更されても属性として扱うことはできない。", "データベースの対象境界は、実装に使うDBMSの製品や種類によって決まるため、概念設計の段階では考慮する必要がない。"],
   answer: 0, exp: "エンティティか属性かは対象範囲（対象境界）と要件しだい。" },
 { id: "DQ4-13", quiz: 4, type: "choice", src: "小テスト④ 問題3(3)",
   q: "R(id, email, name, dept)。id が主キー、email がもう1つの候補キー、name と dept は非キー属性。自明でないFDはすべて候補キーから導かれるものに限る。この関係の正規化について最も適切な説明はどれか。",
@@ -2115,7 +2136,7 @@ const DM_BANK = [
 /* ================= 第8回 推定・重回帰・過学習・AIC・ロジスティック回帰 ================= */
 { id: "M8-01", lec: 8, type: "choice", src: "第8回 推定(estimation)",
   q: "統計学における「推定」の説明として最も適切なものは？",
-  choices: ["母集団を特徴づけるパラメータ（平均など）を、標本から統計学的に推定すること", "母集団の全員を調査して、パラメータを正確に求めること", "標本の値を並べ替えて、最も多い値を選ぶこと", "仮説を立て、背理法で真偽を検証すること"],
+  choices: ["標本から、母集団の平均などのパラメータを推測すること", "母集団の全員を調査して、パラメータを正確に求めること", "標本の値を並べ替えて、最も多く出現した値を選ぶこと", "仮説を立てて、背理法によりその真偽を検証すること"],
   answer: 0, exp: "全員（母集団）を調べるのは現実的に不可能なので、一部（標本）を調べて母集団の情報を推測します。仮説の真偽を調べるのは「検定」。" },
 { id: "M8-02", lec: 8, type: "match", src: "第8回 点推定・区間推定",
   q: "用語とその意味を結べ。",
@@ -2143,7 +2164,7 @@ const DM_BANK = [
   exp: "95%は1.96、99%は2.58。信頼度を上げると区間は広がります。" },
 { id: "M8-08", lec: 8, type: "choice", src: "第8回 1.96はどこからきたもの？",
   q: "95%信頼区間の係数1.96はどこから来たものか。",
-  choices: ["標準正規分布で両側5%（片側2.5%）を除いた範囲の境界", "t分布で片側5%を除いた範囲の境界", "標本サイズ n の平方根", "標準正規分布の平均と標準偏差の和"],
+  choices: ["標準正規分布の両側5%（片側2.5%）の境界", "t分布の片側5%（上側のみ）の境界", "標本サイズ n の平方根を2で割った値", "標準正規分布の平均0に標準偏差を足した値"],
   answer: 0, exp: "確率分布では囲まれた部分の面積が確率（総面積は1）。両側に2.5%ずつ残す点が ±1.96 です。" },
 { id: "M8-09", lec: 8, type: "r", src: "第8回 例題（区間推定）",
   q: "良品480台・不良品20台が確認された。不良率の95%信頼区間（下限・上限）を求めるRのコードを書け。",
@@ -2165,11 +2186,11 @@ const DM_BANK = [
   answer: true, exp: "√(p̂(1−p̂)/n) の n が大きくなるほど幅は小さくなります（課題1：150人 → 課題2：4500人）。" },
 { id: "M8-13", lec: 8, type: "choice", src: "第8回 第6回課題4(2)解答例",
   q: "アイスの売り上げの回帰式が、外れ値1件を追加しただけで y = 5.439x + 27.864 から y = 4.159x + 67.773 に変わった。この理由は？",
-  choices: ["最小二乗法による回帰分析は外れ値に弱い分析方法だから", "外れ値を加えると決定係数が必ず上がるから", "気温と売り上げに相関がないから", "説明変数が多すぎて過学習したから"],
+  choices: ["最小二乗法による回帰分析は外れ値に弱いから", "外れ値を加えると、決定係数が必ず上がるから", "気温と売り上げの間に、相関がまったくないから", "説明変数が多すぎて、過学習を起こしたから"],
   answer: 0, exp: "外れ値の影響で回帰直線が変わり、残差の中心がずれ、決定係数と自由度調整済決定係数も大幅に下がりました。" },
 { id: "M8-14", lec: 8, type: "choice", src: "第8回 第6回課題4(1)解説",
   q: "回帰分析における「残差(residual)」とは？",
-  choices: ["目的変数の実際の値と、予測モデルの予測値の差", "説明変数どうしの差", "回帰式の切片", "決定係数と自由度調整済決定係数の差"],
+  choices: ["実際の値と、モデルの予測値との差", "説明変数どうしの値の差を合計したもの", "回帰式の切片から傾きを引いた値", "決定係数と自由度調整済決定係数の差"],
   answer: 0, exp: "指定したモデルのパラメータでは説明できない部分。2乗誤差を最小にしているので、残差のヒストグラムは0付近が多くなります。" },
 { id: "M8-15", lec: 8, type: "r", src: "第8回 第6回課題5(3)",
   q: "重回帰式 y = 53.31x1 − 1006.92x2 + 2988.12x3 + 142x4 − 11015.32x5 + 3043.63 を使い、降水量0.0mm(x1)、平均風速3.0m/s(x2)、平均気温29.8℃(x3)、平均湿度75%(x4)、日曜日(x5=1)の電力需要量を計算するRのコードを書け。",
@@ -2178,7 +2199,7 @@ const DM_BANK = [
   exp: "答え 88703.53。土日祝のダミー変数 x5 は日曜日なので1。" },
 { id: "M8-16", lec: 8, type: "choice", src: "第8回 第6回課題5(5)",
   q: "夏場のデータで作った電力需要の重回帰式を、冬場の予測に利用できない理由は？",
-  choices: ["冬場は夏場と異なり、気温が下がるにつれて電力需要が増加する傾向にあるから", "冬場は降水量のデータが取れないから", "冬場は土日祝日がないから", "重回帰式は1年に1回しか使えないから"],
+  choices: ["冬場は気温が下がるほど電力需要が増える傾向だから", "冬場は降水量のデータが取れず、変数が足りないから", "冬場は土日祝日が少なく、ダミー変数が使えないから", "重回帰式は、1年に1回しか作り直せないから"],
   answer: 0, exp: "気温と電力需要の関係が夏と冬で逆向きになるため、1本の線形式では表せません。" },
 { id: "M8-17", lec: 8, type: "multi", src: "第8回 第6回課題5(6)",
   q: "1年間分（春夏秋冬）のデータで電力需要予測を行うための改善案として、資料で示されたものをすべて選べ。",
@@ -2186,7 +2207,7 @@ const DM_BANK = [
   answers: [0, 1], exp: "案1：非線形モデル（ニューラルネットなど）、案2：季節ごとに別モデル。" },
 { id: "M8-18", lec: 8, type: "choice", src: "第8回 変数毎の影響度の違い",
   q: "重回帰式で、変数ごとの影響度の違いを係数で比較したい。どうすればよいか。",
-  choices: ["標準化により無単位化してから回帰分析し、係数を比較する", "係数の値をそのまま比較する", "切片の大きさで比較する", "変数を1つずつ削除してデータ数を比較する"],
+  choices: ["標準化して無単位化してから回帰し、係数を比較する", "係数の値を、単位はそのままで直接比較する", "各変数の平均値で係数を割り、その大きさで比較する", "変数を1つずつ削除して、決定係数の増減だけを比較する"],
   answer: 0, exp: "各変数は桁・単位が違うので、そのままでは比較できません。" },
 { id: "M8-19", lec: 8, type: "bins", src: "第8回 ニューラルネット",
   q: "回帰に使うニューラルネットの特徴を仕分けよ。",
@@ -2195,7 +2216,7 @@ const DM_BANK = [
   exp: "精度は高いが根拠を説明できない。重回帰分析なら「気温が1℃上昇すると電力需要が2988.12上昇」のように係数で確認できます。" },
 { id: "M8-20", lec: 8, type: "choice", src: "第8回 過学習（オーバーフィット）",
   q: "過学習（オーバーフィット）の説明として最も適切なものは？",
-  choices: ["学習精度がある程度まで向上すると、以降は未知のデータへの精度を失ってしまう現象", "学習データが少なすぎて、学習精度が全く上がらない現象", "説明変数を標準化したことで係数が変わる現象", "外れ値を除去したことで決定係数が下がる現象"],
+  choices: ["学習データには合うが、未知のデータへの精度を失う現象", "学習データが少なすぎて、学習精度が全く上がらない現象", "説明変数を標準化したことで、係数の値が変わる現象", "外れ値を除去したことで、決定係数が下がる現象"],
   answer: 0, exp: "無駄に複雑なモデルだと過学習になります。イメージは「丸暗記していると初めて見る問題を解けない」。" },
 { id: "M8-21", lec: 8, type: "num", src: "第8回 AIC パラメータ数",
   q: "重回帰式 y = a1x1 + a2x2 + … + apxp + b で、p = 5 のときのパラメータ数（求めたい値の数）はいくつか。",
@@ -2223,19 +2244,19 @@ const DM_BANK = [
   answers: [0, 1], exp: "AICは重回帰分析やロジスティック回帰で用います。ニューラルネットや深層学習では使えません。" },
 { id: "M8-27", lec: 8, type: "choice", src: "第8回 赤池情報量規準(AIC)",
   q: "赤池情報量規準(AIC)を考案した人物は？",
-  choices: ["赤池弘次（日本の統計学者）", "ゴードン・ムーア", "オッカム", "コホネン"], answer: 0,
+  choices: ["赤池弘次", "ゴードン・ムーア", "オッカム", "コホネン"], answer: 0,
   exp: "赤池弘次（1927〜2009）。2017年11月5日にはGoogleのトップページにもなりました。" },
 { id: "M8-28", lec: 8, type: "choice", src: "第8回 オッカムの剃刀",
   q: "「オッカムの剃刀(Ockham's razor)」の考え方として正しいものは？",
-  choices: ["ある事柄を説明するためには、必要以上に多くを仮定するべきでない（シンプル・イズ・ベスト）", "変数は多ければ多いほど良い", "データは剃刀のように細かく分割するべきである", "外れ値は必ず削除するべきである"],
-  answer: 0, exp: "14世紀の哲学者オッカム（William of Ockham）。" },
+  choices: ["必要以上に多くを仮定するべきでない", "説明に使う変数や仮定は、多ければ多いほど良い", "データは剃刀のように細かく分割して分析するべき", "外れ値は剃刀で切るように、必ず削除するべき"],
+  answer: 0, exp: "14世紀の哲学者オッカム（William of Ockham）。要するにシンプル・イズ・ベスト。" },
 { id: "M8-29", lec: 8, type: "choice", src: "第8回 ロジスティック回帰",
   q: "ロジスティック回帰の説明として正しいものは？",
-  choices: ["名前は回帰だが識別（分類）のための手法で、目的変数が0, 1の二値の場合に利用する", "目的変数が連続値の場合にだけ使う回帰分析", "教師なし学習のクラスタリング手法", "データを高次元空間に写像してマージンを最大化する手法"],
+  choices: ["名前は回帰だが、0/1の二値を識別（分類）する手法", "目的変数が連続値の場合にだけ使う、回帰分析の手法", "正解ラベルを使わない、教師なしのクラスタリング手法", "データを高次元空間に写像し、マージンを最大化する手法"],
   answer: 0, exp: "分類される確率が求められます。パーセプトロンによく似た構造です。" },
 { id: "M8-30", lec: 8, type: "choice", src: "第8回 ロジスティック関数",
   q: "ロジスティック回帰でシグモイド関数（ロジスティック関数）を用いる理由は？",
-  choices: ["値を0以上1以下に変換でき、確率とみなして2値判別できるから", "値を−1以上1以下に変換できるから", "計算が速くなるから", "外れ値を自動的に除去できるから"],
+  choices: ["0〜1の値に変換でき、確率とみなせるから", "−1〜1の値に変換でき、相関係数とみなせるから", "計算が速くなり、大量データを扱えるから", "外れ値を自動的に除去してくれるから"],
   answer: 0, exp: "普通の回帰 y = ax + b だと、0か1のはずの y が3や4にもなりえてしまいます。" },
 { id: "M8-31", lec: 8, type: "r", src: "第8回 ロジスティック回帰分析",
   q: "f(x) = 1 / (1 + exp(−(ax + b))) で a = 0.8, b = −2 のとき、x = 5 の判別確率を求めるRのコードを書け。",
@@ -2251,13 +2272,13 @@ const DM_BANK = [
   answer: true, exp: "ゲームAIでは深層学習が主流ですが、単純なモデルのロジスティック回帰もデータ分析以外で色々と利用されています。" },
 { id: "M8-34", lec: 8, type: "choice", src: "第8回 Mtcarsデータセット",
   q: "第8回の課題5で使った mtcars データセットで、目的変数としたものは？",
-  choices: ["燃費（マイル／ガロン）", "馬力", "重量", "気筒数"], answer: 0,
+  choices: ["燃費（マイル／ガロン）", "馬力（グロス）", "重量（キロポンド）", "加速性能（1/4マイルの時間）"], answer: 0,
   exp: "米国の雑誌「モータートレンド」掲載の1973〜1974年の自動車データ。燃費を目的変数、他の10変数を説明変数にしました。" },
 
 /* ================= 第9回 グラフ・尺度・アソシエーションルール ================= */
 { id: "M9-01", lec: 9, type: "choice", src: "第9回 棒グラフの印象操作",
   q: "縦軸が0から始まらない棒グラフ（縦軸に省略がある棒グラフ）がまずい理由は？",
-  choices: ["棒グラフは面積で大きさを比較できなければならないのに、印象が大きく変わってしまうから", "棒の色が表示されなくなるから", "Rではエラーになるから", "データの平均値が変わってしまうから"],
+  choices: ["面積で大きさを比較できず、印象が大きく変わるから", "縦軸を省略すると、棒の色が表示されなくなるから", "Rでは0以外から始まる縦軸はエラーになるから", "縦軸を変えると、データの平均値が変わってしまうから"],
   answer: 0, exp: "barplot(dat, ylim = c(10, max(dat)), xpd = F) のように縦軸を変えると、だいぶ印象が違って見えます。" },
 { id: "M9-02", lec: 9, type: "bins", src: "第9回 尺度",
   q: "それぞれのデータの尺度を仕分けよ。",
@@ -2271,15 +2292,15 @@ const DM_BANK = [
 { id: "M9-04", lec: 9, type: "choice", src: "第9回 尺度",
   q: "各地の気温℃を表すグラフとして、資料で適しているとされたものは？",
   tables: [T_DM_SCALE],
-  choices: ["折れ線グラフ（気温℃は間隔尺度なので）", "棒グラフ（気温℃は比例尺度なので）", "円グラフ（気温℃は名義尺度なので）", "棒グラフ（気温℃は順序尺度なので）"],
+  choices: ["折れ線グラフ（気温℃は間隔尺度なので）", "棒グラフ（気温℃は比例尺度なので）", "円グラフ（気温℃は名義尺度なので）", "積み上げ棒グラフ（気温℃は比例尺度なので）"],
   answer: 0, exp: "棒グラフは比例尺度であることが必要。気温℃は間隔尺度なので棒グラフはおかしく、折れ線グラフが適しています。" },
 { id: "M9-05", lec: 9, type: "tf", src: "第9回 尺度",
   q: "20℃は10℃の2倍の温度だと言える。",
   answer: false, exp: "温度℃は間隔尺度。間隔（10度）には意味があるが、比率（2倍）には意味がありません。" },
 { id: "M9-06", lec: 9, type: "choice", src: "第9回 棒グラフのエラーバー",
   q: "棒グラフにエラーバーを付けるときの注意点として正しいものは？",
-  choices: ["±標準偏差・±標準誤差・95%信頼区間などのどれを表しているか明記する", "エラーバーは必ず±標準偏差で描かなければならない", "エラーバーは平均値のグラフには使えない", "エラーバーの長さは常に1にそろえる"],
-  answer: 0, exp: "複数試行の実験結果や複数の被験者グループの比較で、平均値 ± 標準偏差などのバラツキを表します。" },
+  choices: ["±標準偏差か±標準誤差か、何を表すか明記する", "エラーバーは必ず±標準偏差で描かなければならない", "エラーバーは平均値の棒グラフには使えない", "エラーバーの長さは、常に1にそろえて描く"],
+  answer: 0, exp: "複数試行の実験結果や複数の被験者グループの比較で、平均値 ± 標準偏差などのバラツキを表します。±標準偏差のほか±標準誤差や95%信頼区間もあるので、どれか明記すること。" },
 { id: "M9-07", lec: 9, type: "match", src: "第9回 用語の確認",
   q: "アソシエーションルールの用語を結べ。",
   pairs: [["トランザクション", "購買履歴。1つの行が1件のデータ"], ["アイテム", "トランザクション内に出てくる要素（卵、ビールなど）"], ["バスケット解析", "何と何を同時に買っているのかを調べる"], ["アソシエーションルール", "If-Thenルールの形式（A⇒B）で知識を表現する"]],
@@ -2293,7 +2314,7 @@ const DM_BANK = [
   exp: "仕事帰りの若いお父さんをターゲットにした有益な法則性の例。" },
 { id: "M9-10", lec: 9, type: "multi", src: "第9回 相関ルールの例",
   q: "相関ルールの用途として資料で挙げられたものをすべて選べ。",
-  choices: ["店舗の買い合せ（POSデータ）", "レコメンデーション（おすすめ・推薦広告）", "故障や障害の原因究明", "母平均の区間推定"],
+  choices: ["店舗の買い合せ（POSデータ）", "レコメンデーション（推薦）", "故障や障害の原因究明", "母平均の区間推定（95%信頼区間）"],
   answers: [0, 1, 2], exp: "形式が同じなら購買データ以外にも使えます（例：工程X, 工程Y ⇒ 障害Z が発生）。" },
 { id: "M9-11", lec: 9, type: "match", src: "第9回 相関ルールで利用する指標",
   q: "指標とその定性的な意味を結べ。",
@@ -2320,7 +2341,7 @@ const DM_BANK = [
   exp: "n(A∩C) = 3、n(A) = 5、n(C) = 3、全7件。Conf = 3/5、Supp(C) = 3/7、Lift = 1.4。" },
 { id: "M9-17", lec: 9, type: "choice", src: "第9回 価値の低い相関ルールの例",
   q: "Conf(X ⇒ Z) = 0.75、Supp(Z) = 6/7 のとき Lift ≒ 0.875 となった。このルールの解釈は？",
-  choices: ["条件（商品X）をつけなくても商品Zは購入されるので、価値の低いルール", "確信度が0.5を超えているので、価値の高いルール", "リフトが1未満なのでXとZは同時に買われることがない", "支持度が高いので必ず採用するべきルール"],
+  choices: ["Xがなくても Z は買われるので、価値の低いルール", "確信度が0.5を超えているので、価値の高いルール", "リフトが1未満なので、XとZは同時に買われない", "支持度が高いので、必ず採用するべきルール"],
   answer: 0, exp: "リフトは1を超えるルールに意味があります。確信度が高くても、Zが元々よく買われているだけなら価値は低い。" },
 { id: "M9-18", lec: 9, type: "tf", src: "第9回 相関ルールで利用する指標3",
   q: "リフトの値が1を超えるルールに意味がある。",
@@ -2351,15 +2372,15 @@ const DM_BANK = [
   exp: "install.packages() はパッケージごとに一度だけ実行、library() で読み込みます。" },
 { id: "M9-24", lec: 9, type: "choice", src: "第9回 ルールに関する情報をグラフ化",
   q: "plot(rules, measure=c(\"support\", \"confidence\"), shading=\"lift\") で描かれる散布図の説明として正しいものは？",
-  choices: ["横軸が支持度、縦軸が確信度、点の色の濃さがリフト", "横軸が確信度、縦軸が支持度、点の大きさがリフト", "横軸がリフト、縦軸が支持度、点の色が確信度", "横軸がアイテム数、縦軸がリフト"],
+  choices: ["横軸が支持度、縦軸が確信度、点の色の濃さがリフト", "横軸が確信度、縦軸が支持度、点の大きさがリフト", "横軸がリフト、縦軸が支持度、点の色の濃さが確信度", "横軸がアイテム数、縦軸がリフト、点の色が支持度"],
   answer: 0, exp: "measure の引数は(横軸, 縦軸)、shading はその値の大きさに応じて点の色の濃さを変えます。" },
 { id: "M9-25", lec: 9, type: "choice", src: "第9回 お寿司選好データセット",
   q: "お寿司選好データセットの説明として正しいものは？",
-  choices: ["回答者5000人、ネタ39種類。「好き」が1、「好きではない」または無回答が0", "回答者39人、ネタ5000種類。好みを1〜5で評価", "米国のスーパーマーケットの買い物データ", "ワインの成分と等級のデータ"],
+  choices: ["回答者5000人・ネタ39種類で、好き＝1、それ以外＝0", "回答者39人・ネタ5000種類で、好みを1〜5の5段階で評価", "米国のスーパーマーケットの購買履歴（買い物かご）", "お寿司の価格と売上個数を、店舗ごとに記録したデータ"],
   answer: 0, exp: "「○○が好きな人は△△が好き」のようなルールを取り出してお寿司の好みを分析できます。米国スーパーの買い物データは Groceries。" },
 { id: "M9-26", lec: 9, type: "choice", src: "第9回 棒グラフの印象操作",
   q: "barplot(dat, ylim=c(10, max(dat)), xpd=F) の ylim=c(10, max(dat)) は何を指定しているか。",
-  choices: ["縦軸の表示範囲を10から dat の最大値にする", "棒を10本だけ表示する", "棒の幅を10にする", "dat の値をすべて10倍にする"],
+  choices: ["縦軸の範囲を10〜datの最大値にする", "棒を10本目から dat の数だけ表示する", "棒の幅を10にして、最大値の棒を強調する", "dat の値をすべて10倍してから表示する"],
   answer: 0, exp: "最小値（縦軸の値域）を変えると、0から始まるグラフとはだいぶ印象が違って見えます。" },
 
 /* ================= 第10回 片対数グラフ・不偏分散・区間推定・決定木・集団学習 ================= */
@@ -2369,7 +2390,7 @@ const DM_BANK = [
   exp: "桁違いのデータ（10〜100000など）を扱うとき、縦軸の対数をとると桁が違うデータの差がよく見えます。" },
 { id: "M10-02", lec: 10, type: "choice", src: "第10回 ムーアの法則",
   q: "ムーアの法則の内容として正しいものは？",
-  choices: ["半導体の性能と集積は、18カ月ごとに2倍になる", "半導体の価格は、10年ごとに半分になる", "データ量は、毎年10倍になる", "トランジスタ数は、18年ごとに2倍になる"],
+  choices: ["半導体の性能と集積は、18カ月ごとに2倍になる", "半導体の価格と消費電力は、10年ごとに半分になる", "データの総量は、毎年10倍のペースで増える", "トランジスタ数は、18年ごとに2倍になる"],
   answer: 0, exp: "Intel社の創設者の1人ゴードン・ムーアが経験則として提唱。指数関数的に増えるので片対数グラフで表します。" },
 { id: "M10-03", lec: 10, type: "r", src: "第10回 ムーアの法則",
   q: "ムーアの法則（18カ月ごとに2倍）に従うと、6年（72カ月）で集積は何倍になるか、Rで計算せよ。",
@@ -2410,7 +2431,7 @@ const DM_BANK = [
   exp: "8人の例題より n が大きいので、信頼区間の幅は狭くなります。" },
 { id: "M10-12", lec: 10, type: "choice", src: "第10回 標本サイズと信頼区間の関係",
   q: "母平均の95%信頼区間 x̄ ± 1.96σ/√n で、標本サイズ n を大きくするとどうなるか。",
-  choices: ["信頼幅が小さくなり、推定結果が狭い範囲に絞られる", "信頼幅が大きくなる", "信頼幅は変わらない", "信頼度が95%から99%に上がる"],
+  choices: ["信頼幅が小さくなり、推定が狭まる", "信頼幅が大きくなり、推定の範囲が広がる", "信頼幅は変わらず、点推定値だけが変わる", "信頼度が95%から99%に自動的に上がる"],
   answer: 0, exp: "信頼幅は 2 × 1.96σ/√n。データを増やすほど狭くなります。" },
 { id: "M10-13", lec: 10, type: "match", src: "第10回 用語の確認（決定木）",
   q: "決定木の用語を結べ。",
@@ -2440,7 +2461,7 @@ const DM_BANK = [
   answer: 0.375, tol: 0.0005, exp: "1 − ((3/4)² + (1/4)²) = 1 − 0.625 = 0.375。" },
 { id: "M10-19", lec: 10, type: "choice", src: "第10回 CARTアルゴリズム（定量的に確認）",
   q: "分割前のジニ不純度0.48、分割後の（重み付き）平均が0.3になった。CARTで分割に使う属性の選び方は？",
-  choices: ["分割前後の差（不純度の減少）が一番大きな属性を選ぶ", "分割後のジニ不純度が一番大きな属性を選ぶ", "ランダムに属性を選ぶ", "データ数が一番多い属性を選ぶ"],
+  choices: ["不純度の減少（前後の差）が最も大きい属性を選ぶ", "分割後のジニ不純度が、最も大きくなる属性を選ぶ", "ランダムに選んだ属性で、枝分かれさせる", "データ数が一番多い属性を、優先して選ぶ"],
   answer: 0, exp: "ジニ不純度が最も小さくなる属性を見つける。資料の例ではルートで「天候」が選ばれました。" },
 { id: "M10-20", lec: 10, type: "order", src: "第10回 CARTアルゴリズム（定性的な意味）",
   q: "CARTアルゴリズムの流れを正しい順に並べよ。",
@@ -2448,15 +2469,15 @@ const DM_BANK = [
   exp: "ルート左側では「気温」、右側では「風」が選ばれました。" },
 { id: "M10-21", lec: 10, type: "choice", src: "第10回 ジニ係数(Gini index)",
   q: "機械学習のジニ係数と、経済学のジニ係数の関係は？",
-  choices: ["経済学のジニ係数に着想を得て考えられたが、用途や数式自体はまったくの別物", "まったく同じ数式で、所得格差を測るのに使う", "経済学のジニ係数の2乗が機械学習のジニ係数", "無関係で、着想も受けていない"],
+  choices: ["着想は得ているが、用途や数式はまったくの別物", "まったく同じ数式で、所得格差を測るのにも使う", "経済学のジニ係数を2乗したものが機械学習のジニ係数", "無関係で、名前が同じなのは偶然である"],
   answer: 0, exp: "経済学のジニ係数は所得格差の指標（0〜1、1に近いほど不平等）。" },
 { id: "M10-22", lec: 10, type: "multi", src: "第10回 過学習・過適合",
   q: "過学習すると何が悪いか。資料で挙げられたものをすべて選べ。",
-  choices: ["予測モデルが複雑すぎてわかりにくい", "学習したデータに特化し、未学習のデータで正解できなくなる（汎化性能が落ちる）", "学習データで全く正解できなくなる", "学習データの件数が自動的に減る"],
+  choices: ["予測モデルが複雑すぎてわかりにくい", "学習データに特化して汎化性能が落ちる", "学習データでは全く正解できなくなる", "学習データの件数が自動的に減ってしまう"],
   answers: [0, 1], exp: "機械学習・AIの分野では、汎化性能が落ちる問題が重要です。" },
 { id: "M10-23", lec: 10, type: "choice", src: "第10回 枝刈り・剪定(pruning)",
   q: "決定木の「枝刈り（剪定）」の目的は？",
-  choices: ["余分な枝や葉を取り除いてモデルを適切なサイズにし、未知のデータにも良く正解できるようにする", "木を深くして学習データで100%正解できるようにする", "説明変数をすべて削除する", "葉に割り当てるクラスをランダムに入れ替える"],
+  choices: ["余分な枝や葉を除き、未知のデータにも正解できるようにする", "木を深くして、学習データで100%正解できるようにする", "説明変数をすべて削除して、根だけの木にする", "葉に割り当てるクラスを、ランダムに入れ替える"],
   answer: 0, exp: "庭木の剪定と同じイメージ。オッカムの剃刀（シンプル・イズ・ベスト）にも通じます。" },
 { id: "M10-24", lec: 10, type: "fill", src: "第10回 例題（枝刈り）",
   q: "Glassデータの決定木を枝刈りするコードを完成させよ。",
@@ -2470,7 +2491,7 @@ const DM_BANK = [
   exp: "別名アンサンブル学習(ensemble learning)。" },
 { id: "M10-26", lec: 10, type: "multi", src: "第10回 集団学習（アンサンブル学習）",
   q: "集団学習のアルゴリズムとして資料で挙げられたものをすべて選べ。",
-  choices: ["ハギング（バギング）", "アダブースト", "ランダムフォレスト", "k平均法"],
+  choices: ["ハギング（バギング）", "アダブースト", "ランダムフォレスト", "k平均法（クラスタリング）"],
   answers: [0, 1, 2], exp: "中でもランダムフォレストが広く利用されています。k平均法はクラスタリング。" },
 { id: "M10-27", lec: 10, type: "bins", src: "第10回 集団学習・ランダムフォレスト",
   q: "複数の木の出力から最終出力を決める方法を仕分けよ。",
@@ -2479,11 +2500,11 @@ const DM_BANK = [
   exp: "識別：決定木の出力したクラスの多数決。回帰：決定木の出力の平均値。" },
 { id: "M10-28", lec: 10, type: "choice", src: "第10回 集団学習（アンサンブル学習）",
   q: "集団学習で、学習させるデータや条件を変えて決定木に多様性を持たせる理由は？",
-  choices: ["全部が同じ木だと予測プロセスが同じで、多数決をとる意味がないから", "木の数を減らせるから", "1本の木の精度を最大にするため", "学習データを使わずに済むから"],
+  choices: ["全部が同じ木だと、多数決をとる意味がないから", "木の本数を減らして、計算を速くできるから", "1本1本の木の精度を最大にするため", "学習データを使わずに木を作れるから"],
   answer: 0, exp: "同じデータを学習させると同じ決定木がいくつもできて、一つの木の結果と変わりません。" },
 { id: "M10-29", lec: 10, type: "multi", src: "第10回 ランダムフォレスト",
   q: "ランダムフォレストで、相関の低い決定木群を作るための工夫をすべて選べ。",
-  choices: ["トレーニングデータを復元抽出（ブートストラップ）でランダムサンプリングする", "ノードごとに説明変数をランダムに選択する", "すべての木に同じデータと同じ説明変数を使う", "木を1本だけ作り、何度も多数決させる"],
+  choices: ["復元抽出（ブートストラップ）でデータを選ぶ", "ノードごとに説明変数をランダムに選ぶ", "すべての木に同じデータと同じ説明変数を使う", "木を1本だけ作り、何度も多数決させる"],
   answers: [0, 1], exp: "同じデータ・同じ説明変数で学習すると全部同じ木になってしまいます。" },
 { id: "M10-30", lec: 10, type: "match", src: "第10回 ランダムフォレストの学習アルゴリズム",
   q: "経験的なパラメータ推奨値を結べ（p は説明変数の個数）。",
@@ -2506,7 +2527,7 @@ const DM_BANK = [
 /* ================= 第11回 バブルチャート・仮説検定・変数重要度・SVM ================= */
 { id: "M11-01", lec: 11, type: "choice", src: "第11回 バブルチャート",
   q: "バブルチャートの説明として正しいものは？",
-  choices: ["横軸と縦軸に2つの変数をとり、3つ目の変数の大きさを点の大きさで表す散布図", "棒の高さで3つの変数を表すグラフ", "対数をとった折れ線グラフ", "データの分布を箱とひげで表すグラフ"],
+  choices: ["3つ目の変数を点の大きさで表す散布図", "棒の高さと色で3つの変数を表すグラフ", "縦軸の対数をとった折れ線グラフ", "データの分布を箱とひげで表すグラフ"],
   answer: 0, exp: "点の大きさが泡のようなのでバブルチャート。" },
 { id: "M11-02", lec: 11, type: "fill", src: "第11回 Rでバブルチャート",
   q: "iris の3列目を点のサイズにしたバブルチャートのコードを完成させよ。",
@@ -2535,7 +2556,7 @@ const DM_BANK = [
   exp: "A学科の平均68点、B学科の平均65点で差は3点。十分に差があると言えるかは検定で調べます。" },
 { id: "M11-08", lec: 11, type: "choice", src: "第11回 Rでt検定",
   q: "t.test(A, B) の結果 p値 = 0.6595 だった（有意水準5%）。正しい結論は？",
-  choices: ["p値 > 0.05 なので帰無仮説は採択された（有意差なし）", "p値 > 0.05 なので帰無仮説は棄却された（有意差あり）", "p値が0.5を超えたので対立仮説が採択された", "p値が1未満なので必ず有意差がある"],
+  choices: ["p値 > 0.05 なので帰無仮説は採択された（有意差なし）", "p値 > 0.05 なので帰無仮説は棄却された（有意差あり）", "p値が0.5を超えたので、対立仮説が採択された", "p値が1未満なので、必ず有意差があると言える"],
   answer: 0, exp: "この程度の差が起こることは珍しくない、ということ。" },
 { id: "M11-09", lec: 11, type: "choice", src: "第11回 Step.3 t検定",
   q: "帰無仮説（差が無い）が「採択」された場合の正しい解釈は？",
@@ -2543,7 +2564,7 @@ const DM_BANK = [
   answer: 0, exp: "棄却された場合は「十分に差が有ると言える」（正しくは「差が無いとは言えない」）。" },
 { id: "M11-10", lec: 11, type: "choice", src: "第11回 Step.2 t検定",
   q: "有意水準5%の両側検定で、帰無仮説を棄却する「棄却域」はどこか。",
-  choices: ["分布の下側2.5%と上側2.5%", "分布の上側5%だけ", "分布の中央95%", "分布の下側5%と上側5%"],
+  choices: ["分布の下側2.5%と上側2.5%", "分布の上側5%（右側だけ）", "分布の中央の95%の部分", "分布の下側5%と上側5%"],
   answer: 0, exp: "例）t = −1.4 なら採択（有意差なし）、t = 3.2 なら棄却（有意差あり）。" },
 { id: "M11-11", lec: 11, type: "multi", src: "第11回 ランダムフォレストはブラックボックス",
   q: "資料で「ブラックボックスモデル」とされたものをすべて選べ。",
@@ -2551,7 +2572,7 @@ const DM_BANK = [
   answers: [0, 1, 2, 3], exp: "予測精度は高いが、なぜそのように予測したのかがわからない。決定木は学習結果を理解しやすいモデル。" },
 { id: "M11-12", lec: 11, type: "choice", src: "第11回 ランダムフォレストの変数重要度",
   q: "ランダムフォレストの変数重要度は、何をもとに表現できるか。",
-  choices: ["決定木の分割による、ジニ不純度の減少（の平均）", "各変数の平均値の大きさ", "各変数の欠損値の数", "木の本数 ntree"],
+  choices: ["分割によるジニ不純度の減少（の平均）", "各変数の平均値の大きさ（標準化前）", "各変数に含まれる欠損値の数", "森のサイズ（木の本数 ntree）"],
   answer: 0, exp: "すべての木で高く評価される傾向が高い変数を数値化します。" },
 { id: "M11-13", lec: 11, type: "fill", src: "第11回 例題（変数重要度）",
   q: "ランダムフォレストの学習結果 wine.RF から変数重要度を算出・図示するコードを完成させよ。",
@@ -2573,8 +2594,8 @@ const DM_BANK = [
   exp: "|2 + 4 − 15 + 16 + 7| / √(4 + 4 + 25 + 16) = 14 / 7 = 2。多変数でも計算方法は同じ。" },
 { id: "M11-17", lec: 11, type: "choice", src: "第11回 サポートベクターマシン(SVM)",
   q: "SVMの説明として正しいものは？",
-  choices: ["教師あり学習によりデータを判別するモデルで、基本的に2クラス分類に用いられる", "教師なし学習で高次元データを2次元マップに配置する手法", "相関ルールを抽出するアルゴリズム", "AICが最小となるモデルを選ぶ手法"],
-  answer: 0, exp: "多クラス分類などにも拡張されています。深層学習の登場前は花形的な存在。" },
+  choices: ["教師あり学習でデータを判別する、主に2クラス分類のモデル", "教師なし学習で、高次元データを2次元マップに配置する手法", "購買データから相関ルールを抽出するアルゴリズム", "AICが最小となる変数の組合せを選ぶ手法"],
+  answer: 0, exp: "多クラス分類などにも拡張されています。深層学習の登場前は花形的な存在。基本的には2クラス分類に用いられます。" },
 { id: "M11-18", lec: 11, type: "match", src: "第11回 決定境界の決め方",
   q: "SVMの用語を結べ。",
   pairs: [["サポートベクトル", "各クラスで識別境界から最も近い点"], ["マージン", "最も近い点（サポートベクトル）への距離"], ["マージン最大化", "最も近い点への距離が最も遠い直線を決定境界とする"], ["カーネルトリック", "データを高次元空間へ写像して線形判別できるようにする"]],
@@ -2589,7 +2610,7 @@ const DM_BANK = [
   exp: "5 / √5 = √5 ≈ 2.236。もう一方の (2, 4) も同じ距離。" },
 { id: "M11-21", lec: 11, type: "choice", src: "第11回 SVMによる非線形識別（イメージ その1）",
   q: "線形判別が不可能なXOR型のデータを、カーネルトリックの考え方で線形判別できるようにするには？",
-  choices: ["新たな変数（例：x1x2）を設けて高次元空間に写像する", "決定境界を曲線にする", "データの半分を削除する", "変数を1つに減らす"],
+  choices: ["新たな変数（例：x1x2）を加え、高次元に写像する", "決定境界を曲線にして、データに合わせて曲げる", "データの半分を削除して、線形分離できる形にする", "変数を1つに減らして、数直線上で分ける"],
   answer: 0, exp: "逆転の発想。境界は単純なまま、データ側を高次元にします（各変数を二乗する例も）。" },
 { id: "M11-22", lec: 11, type: "match", src: "第11回 代表的なカーネル変換",
   q: "カーネルとその式を結べ。",
@@ -2602,7 +2623,7 @@ const DM_BANK = [
 { id: "M11-24", lec: 11, type: "choice", src: "第11回 RでSVM",
   q: "ksvm() の引数 type=\"C-svc\" は何を設定しているか。",
   tables: [T_DM_KERNEL],
-  choices: ["SVMのタイプ（判別・異常検知・回帰など）", "利用するカーネル", "木の本数", "最小支持度"],
+  choices: ["SVMのタイプ（判別・回帰など）", "利用するカーネル関数（polydot など）", "マージンの大きさ（ハード／ソフト）", "森の木の本数（ntree）"],
   answer: 0, exp: "kernel 引数がカーネル。コストなど他にも最適化するべきパラメータがあります。" },
 { id: "M11-25", lec: 11, type: "bins", src: "第11回 SVMの特徴",
   q: "SVMの特徴を仕分けよ。",
@@ -2642,7 +2663,7 @@ const DM_BANK = [
   exp: "t.test(A, B) はデフォルトで両側検定。" },
 { id: "M12-06", lec: 12, type: "choice", src: "第12回 Step.3",
   q: "お弁当の右片側検定で p値 = 0.0027（0.27%）、有意水準5%だった。結論は？",
-  choices: ["有意水準より小さいので帰無仮説は棄却され、有意差あり", "有意水準より小さいので帰無仮説は採択され、有意差なし", "p値が1%未満なので検定をやり直す", "対立仮説が棄却される"],
+  choices: ["有意水準より小さいので帰無仮説は棄却され、有意差あり", "有意水準より小さいので帰無仮説は採択され、有意差なし", "p値が1%未満なので、検定をやり直す必要がある", "p値が小さすぎるので、対立仮説が棄却される"],
   answer: 0, exp: "「差は無いとは言えない」。箱ひげ図でも、晴れと雨の分布は重なっていません。" },
 { id: "M12-07", lec: 12, type: "tf", src: "第12回 前回の課題5解説",
   q: "XOR問題のデータは、線形カーネルのSVMで適切な決定境界を構築できる。",
@@ -2676,11 +2697,11 @@ const DM_BANK = [
   answer: -1, exp: "なす角180°で cos π = −1（最も非類似）。" },
 { id: "M12-15", lec: 12, type: "choice", src: "第12回 コサイン類似度",
   q: "コサイン類似度の性質として正しいものは？",
-  choices: ["値域は −1 以上 1 以下で、値が大きいほど似ているデータ（距離とは逆の働き）", "値域は 0 以上で、値が大きいほど似ていないデータ", "値域は 0 以上 1 以下で、ユークリッド距離と同じ働き", "2点の座標の差の最大値"],
-  answer: 0, exp: "なす角が小さいほど cosθ が大きく、2点が類似。" },
+  choices: ["値域は −1〜1 で、大きいほど似ている", "値域は 0 以上で、大きいほど似ていない", "値域は 0〜1 で、ユークリッド距離と同じ働き", "2点の座標の差の絶対値の最大値"],
+  answer: 0, exp: "なす角が小さいほど cosθ が大きく、2点が類似。値域は −1 ≤ s ≤ 1。距離とは逆の働きです。" },
 { id: "M12-16", lec: 12, type: "choice", src: "第12回 直交座標系",
   q: "データサイエンスで多次元データを扱う直交座標系の条件は？",
-  choices: ["各軸が直交している（軸どうしの内積がゼロ）", "各軸の長さが等しい", "軸が3本以下である", "各軸が平行である"],
+  choices: ["各軸が直交している（内積がゼロ）", "各軸の目盛りの間隔と長さがすべて等しい", "軸の本数が3本以下である", "各軸がすべて平行である"],
   answer: 0, exp: "4次元以上は図示できませんが、データサイエンスではほぼ全ての場合、直交座標系で議論します。" },
 { id: "M12-17", lec: 12, type: "bins", src: "第12回 自己組織化マップ",
   q: "クラスタリング手法の長所・短所を仕分けよ。",
@@ -2689,7 +2710,7 @@ const DM_BANK = [
   exp: "これらに対処できる方法として、自己組織化マップ(SOM)が紹介されました。" },
 { id: "M12-18", lec: 12, type: "choice", src: "第12回 自己組織化マップ(SOM)",
   q: "自己組織化マップ(Self-organizing Map, SOM)の用途は？",
-  choices: ["高次元（多変量）のデータを低次元のマップ（一般的には2次元）上に配置して可視化する", "2クラスの決定境界のマージンを最大化する", "相関ルールの確信度を計算する", "母比率の信頼区間を求める"],
+  choices: ["高次元データを2次元マップに配置して可視化する", "2クラスの決定境界のマージンを最大化する", "相関ルールの確信度とリフトを計算する", "母比率の信頼区間をデータから求める"],
   answer: 0, exp: "類似したデータは近くに配置されるので、目で見てデータの内容を把握できます（例：動物データで鳥類・肉食・草食のクラスタ）。" },
 { id: "M12-19", lec: 12, type: "match", src: "第12回 SOMの構造",
   q: "SOMの用語を結べ。",
@@ -3014,7 +3035,7 @@ const DM_QUIZ = [
   answer: 0, exp: "ウォード法は決まった手順で統合するので通常は一意。k-平均法は初期中心しだい。" },
 { id: "MQ2-18", quiz: 2, type: "choice", src: "小テスト② 問題3(4)",
   q: "k-平均法において初期値依存性が生じる主な理由として最も適切なものは？",
-  choices: ["初期クラスタ中心の設定によって、データの割り当てや更新過程が変化し、異なる結果に収束することがあるため", "クラスタを統合する順序によって、デンドログラムの構造が変化するため", "初期クラスタ中心の設定に関係なく、同じ局所最適解に収束するため", "データ間の距離を計算せず、ランダムにクラスタを形成するため", "クラスタ中心は学習中に更新されず、初期状態のまま固定されるため", "クラスタ数を指定すると、データの特徴に関係なく分類結果が一意に決まるため"],
+  choices: ["初期クラスタ中心の設定で割り当てや更新の過程が変わり、異なる結果に収束しうるため", "クラスタを統合する順序によって、デンドログラムの構造が変化するため", "初期クラスタ中心の設定に関係なく、同じ局所最適解に収束するため", "データ間の距離を計算せず、ランダムにクラスタを形成するため", "クラスタ中心は学習中に更新されず、初期状態のまま固定されるため", "クラスタ数を最初に指定すると、データの特徴や初期値に関係なく分類結果が一意に決まるため"],
   answer: 0, exp: "初期中心が違うと割り当て・更新の過程が変わり、別の局所解に収束しうる。" },
 { id: "MQ2-19", quiz: 2, type: "choice", src: "小テスト② 問題3(5)",
   q: "ウォード法とk-平均法の違いについて、最も適切な説明は？",
@@ -3098,7 +3119,7 @@ const DM_QUIZ = [
   answer: 0, exp: "n が分母にあるので、n を増やすと √(p̂(1−p̂)/n) が小さくなり幅が狭まる。" },
 { id: "MQ3-17", quiz: 3, type: "choice", src: "小テスト③ 問3(1)",
   q: "赤池情報量規準（AIC）の説明として最も適切なものは？",
-  choices: ["モデルの当てはまりの良さと複雑さを考慮して、統計モデルを比較・選択するための指標である。", "データの分布が正規分布に従っているかを検定するための指標である。", "統計モデルのパラメータを最適化する際の学習率を決定する指標である。", "データに含まれる外れ値を検出するための指標である。", "学習データを訓練用と評価用に分割するための指標である。", "統計モデルの予測結果と実測値の相関係数を表す指標である。"],
+  choices: ["当てはまりの良さと複雑さを考慮して、統計モデルを比較・選択する指標である。", "データの分布が正規分布に従っているかを検定するための指標である。", "統計モデルのパラメータを最適化する際に、学習率の大きさを決定するための指標である。", "データに含まれる外れ値を検出するための指標である。", "学習データを訓練用と評価用に分割するための指標である。", "統計モデルの予測結果と実測値の相関係数を表す指標である。"],
   answer: 0, exp: "AIC＝当てはまりと複雑さのバランスでモデルを選ぶ指標。" },
 { id: "MQ3-18", quiz: 3, type: "choice", src: "小テスト③ 問3(2)",
   q: "AICにおいて、モデルのデータへの当てはまりの良さを評価するために利用されるものは？",
@@ -3106,7 +3127,7 @@ const DM_QUIZ = [
   answer: 0, exp: "当てはまり＝最大対数尤度（ln L）、複雑さ＝パラメータ数 k。" },
 { id: "MQ3-19", quiz: 3, type: "choice", src: "小テスト③ 問3(3)",
   q: "AICがモデルの複雑さにペナルティを設けている主な理由は？",
-  choices: ["パラメータ数を増やすことでデータへの当てはまりが良くなっても、過度に複雑なモデルを選ばないようにするため。", "モデルのパラメータ数が多いほど、予測精度が低くなるため。", "モデルのパラメータ数が多いほど、計算時間が短くなるため。", "モデルのパラメータ数が少ないモデルを、当てはまりの良さに関係なく選択するため。", "モデルのパラメータ数が多いほど、データ数が自動的に増加するため。", "モデルのパラメータ数が多いほど、尤度が小さくなるため。"],
+  choices: ["当てはまりが良くなっても、過度に複雑なモデルを選ばないようにするため。", "モデルのパラメータ数が多いほど、予測精度が低くなるため。", "モデルのパラメータ数が多いほど、計算時間が短くなるため。", "モデルのパラメータ数が少ないモデルを、当てはまりの良さに関係なく選択するため。", "モデルのパラメータ数が多いほど、データ数が自動的に増加するため。", "モデルのパラメータ数が多いほど、尤度が小さくなるため。"],
   answer: 0, exp: "パラメータを増やせば当てはまりは良くなる。それだけで選ぶと過学習するので +2k の罰則。" },
 { id: "MQ3-20", quiz: 3, type: "choice", src: "小テスト③ 問3(4)",
   q: "複数の統計モデルについてAICを計算した場合、モデル選択の基本的な考え方は？",
@@ -3173,11 +3194,11 @@ const DM_QUIZ = [
   answer: 0, exp: "説明能力が同程度 → 単純な方。" },
 { id: "MQ4-14", quiz: 4, type: "choice", src: "小テスト④ 問題4(3)",
   q: "オッカムの剃刀の考え方に基づいて、必要以上に複雑なモデルを避ける理由として最も適切なものは？",
-  choices: ["複雑なモデルは不要な仮定や構造を含む可能性があり、同程度に説明できるなら単純なモデルで十分と考えられるため。", "複雑なモデルは必ず予測精度が低くなるため。", "複雑なモデルは必ず学習に失敗するため。", "複雑なモデルは必ず計算時間が長くなるため。", "複雑なモデルは学習データに適合できないため。", "複雑なモデルは教師あり学習にしか利用できないため。"],
+  choices: ["同程度に説明できるなら、不要な仮定を含む複雑なモデルより単純なモデルで十分なため。", "複雑なモデルは、どのようなデータに対しても必ず予測精度が低くなってしまうため。", "複雑なモデルはパラメータが多すぎて、必ず学習に失敗してしまうため。", "複雑なモデルは必ず計算時間が長くなり、どれだけ精度が高くても実用には使えないため。", "複雑なモデルは、学習データに適合することがそもそもできないため。", "複雑なモデルは教師あり学習にしか利用できず、汎用性がないため。"],
   answer: 0, exp: "「必ず」系は誤り。不要な仮定を含みうるから。" },
 { id: "MQ4-15", quiz: 4, type: "choice", src: "小テスト④ 問題4(4)",
   q: "オッカムの剃刀と機械学習における過学習の関係について、最も適切なものは？",
-  choices: ["必要以上に複雑なモデルは学習データのノイズまで捉えて過学習する可能性があるため、単純なモデルを優先する考え方が過学習の抑制につながることがある。", "オッカムの剃刀は過学習とは無関係であり、モデルの汎化性能にも影響しない。", "単純なモデルであれば過学習は絶対に起こらないため、モデルの評価は不要である。", "過学習を防ぐには、モデルの複雑さに関係なく学習データを減らせばよい。", "オッカムの剃刀は学習データへの適合度を最大化することを目的としているため、過学習を積極的に利用する考え方である。", "モデルを複雑にするほど過学習が起こりにくくなるため、複雑なモデルを優先する。"],
+  choices: ["複雑すぎるモデルはノイズまで捉えて過学習しうるので、単純なモデルを優先すると過学習の抑制につながる。", "オッカムの剃刀は過学習とは無関係であり、モデルの汎化性能にもまったく影響しない。", "単純なモデルであれば過学習は絶対に起こらないため、モデルの評価そのものが不要になる。", "過学習を防ぐには、モデルの複雑さに関係なく、学習データの件数を減らせばよい。", "オッカムの剃刀は学習データへの適合度を最大化することを目的としているため、過学習を積極的に利用する考え方である。", "モデルを複雑にするほど過学習が起こりにくくなるため、できるだけ複雑なモデルを優先する。"],
   answer: 0, exp: "複雑すぎるモデルはノイズまで学習＝過学習。単純さを優先すると抑制につながる。" },
 { id: "MQ4-16", quiz: 4, type: "choice", src: "小テスト④ 問題4(5)",
   q: "あるデータに対して3つのモデルを構築した。オッカムの剃刀の考え方に基づいてモデルを選択する場合、最も適切なものは？",
@@ -4804,19 +4825,19 @@ const SUBJECTS = {
     exam: new Date(2026, 11, 16), examDay: "12/16(水)",
     examInfo: "期末試験 12/16(水)・4号館431講義室（いつもと違う会場）・60分・紙・持ち込み不可・マークシート＋記述",
     lec: {
-      8: { no: "08", name: "正規化", full: "第8回 正規化", boss: "部分従属ドラゴン", face: "🐉", rage: "🔥", c: "#ff6fae", tag: "部分従属も推移従属も、茶筅で崩せ！" },
-      9: { no: "09", name: "ビュー", full: "第9回 ビュー", boss: "仮想表ファントム", face: "👻", rage: "💀", c: "#6fe3d6", tag: "実体のない表に、本物の一服を。" },
-      10: { no: "10", name: "設計事例", full: "第10回 データベース設計事例", boss: "ERループ・ヒュドラ", face: "🐍", rage: "🐲", c: "#a6e83a", tag: "冗長な関連のループを点て直せ！" },
-      11: { no: "11", name: "Web・高次正規形", full: "第11回 Webとデータベース・高次正規形", boss: "多値従属キメラ", face: "👾", rage: "🦑", c: "#ffcf4a", tag: "MVDとJDの合成獣をもてなせ！" },
-      12: { no: "12", name: "トランザクション", full: "第12回 トランザクション・PythonとSQL", boss: "デッドロック魔王", face: "😈", rage: "👹", c: "#ff8a3d", tag: "永遠の待ち状態を一服で解け！" }
+      8: { no: "08", name: "正規化", full: "第8回 正規化", boss: "部分従属ドラゴン", face: "🐉", rage: "🔥", c: "#e7a6b8", tag: "部分従属も推移従属も、茶筅で崩せ！" },
+      9: { no: "09", name: "ビュー", full: "第9回 ビュー", boss: "仮想表ファントム", face: "👻", rage: "💀", c: "#9fd3c0", tag: "実体のない表に、本物の一服を。" },
+      10: { no: "10", name: "設計事例", full: "第10回 データベース設計事例", boss: "ERループ・ヒュドラ", face: "🐍", rage: "🐲", c: "#a9cf5b", tag: "冗長な関連のループを点て直せ！" },
+      11: { no: "11", name: "Web・高次正規形", full: "第11回 Webとデータベース・高次正規形", boss: "多値従属キメラ", face: "👾", rage: "🦑", c: "#e9c46a", tag: "MVDとJDの合成獣をもてなせ！" },
+      12: { no: "12", name: "トランザクション", full: "第12回 トランザクション・PythonとSQL", boss: "デッドロック魔王", face: "😈", rage: "👹", c: "#e39b5b", tag: "永遠の待ち状態を一服で解け！" }
     },
     quiz: {
-      1: { no: "Q1", name: "小テスト①", full: "小テスト① DBの基礎・キー・SQL", boss: "主キーの番人", face: "🔑", rage: "🗝️", c: "#5fb8ff", tag: "一意に識別できぬ者、席に入るべからず。" },
-      2: { no: "Q2", name: "小テスト②", full: "小テスト② SQL・概念設計・論理設計", boss: "ER図の亡霊", face: "🕯️", rage: "🕸️", c: "#6fe3d6", tag: "実体と関連を見極めて点てよ。" },
-      3: { no: "Q3", name: "小テスト③", full: "小テスト③ 正規形・関数従属・三層スキーマ", boss: "三層スキーマ城主", face: "🏯", rage: "🌋", c: "#a6e83a", tag: "外部・概念・内部、三重の門を越えよ。" },
-      4: { no: "Q4", name: "小テスト④", full: "小テスト④ 正規化・ビュー・設計演習", boss: "冗長の幻", face: "🪞", rage: "💥", c: "#ff8a3d", tag: "同じ事実は二度書かせぬ。" }
+      1: { no: "Q1", name: "小テスト①", full: "小テスト① DBの基礎・キー・SQL", boss: "主キーの番人", face: "🔑", rage: "🗝️", c: "#8fb8d6", tag: "一意に識別できぬ者、席に入るべからず。" },
+      2: { no: "Q2", name: "小テスト②", full: "小テスト② SQL・概念設計・論理設計", boss: "ER図の亡霊", face: "🕯️", rage: "🕸️", c: "#9fd3c0", tag: "実体と関連を見極めて点てよ。" },
+      3: { no: "Q3", name: "小テスト③", full: "小テスト③ 正規形・関数従属・三層スキーマ", boss: "三層スキーマ城主", face: "🏯", rage: "🌋", c: "#a9cf5b", tag: "外部・概念・内部、三重の門を越えよ。" },
+      4: { no: "Q4", name: "小テスト④", full: "小テスト④ 正規化・ビュー・設計演習", boss: "冗長の幻", face: "🪞", rage: "💥", c: "#e39b5b", tag: "同じ事実は二度書かせぬ。" }
     },
-    lab: { no: "SQL", name: "SQL道場", full: "SQL記述 総まとめ", boss: "クエリ番長", face: "🤖", rage: "💢", c: "#5fb8ff", tag: "SELECT文で一服点てよ！" },
+    lab: { no: "SQL", name: "SQL道場", full: "SQL記述 総まとめ", boss: "クエリ番長", face: "🤖", rage: "💢", c: "#8fb8d6", tag: "SELECT文で一服点てよ！" },
     bank: BANK, quizBank: DB_QUIZ, speed: SPEED, cards: CARDS
   },
   dm: {
@@ -4824,31 +4845,31 @@ const SUBJECTS = {
     exam: new Date(2026, 11, 17), examDay: "12/17(木)",
     examInfo: "期末試験 12/17(木)・4号館431講義室（いつもと違う会場）・座席指定・60分・紙・持ち込み不可・マークシート＋記述",
     lec: {
-      8: { no: "08", name: "ロジスティック回帰", full: "第8回 比率の区間推定・AIC・ロジスティック回帰", boss: "過学習オロチ", face: "🐲", rage: "🔥", c: "#ff6fae", tag: "オッカムの剃刀で余計な首を落とせ！" },
-      9: { no: "09", name: "アソシエーション", full: "第9回 尺度・棒グラフ・アソシエーションルール", boss: "オムツ＆ビール大明神", face: "🍺", rage: "🍻", c: "#ffcf4a", tag: "支持度・確信度・リフトで本音を見抜け！" },
-      10: { no: "10", name: "決定木・集団学習", full: "第10回 平均の区間推定・決定木・ランダムフォレスト", boss: "ランダムフォレストの主", face: "🌳", rage: "🌲", c: "#a6e83a", tag: "ジニ不純度で枝を断て！" },
-      11: { no: "11", name: "検定・SVM", full: "第11回 仮説検定・変数重要度・SVM", boss: "マージン将軍", face: "⚔️", rage: "🗡️", c: "#6fe3d6", tag: "マージン最大化で境界を引け！" },
-      12: { no: "12", name: "距離・SOM", full: "第12回 片側検定・距離・自己組織化マップ", boss: "勝者ノード", face: "🧭", rage: "🌀", c: "#9d7bff", tag: "最も近い者が勝者となる。" }
+      8: { no: "08", name: "ロジスティック回帰", full: "第8回 比率の区間推定・AIC・ロジスティック回帰", boss: "過学習オロチ", face: "🐲", rage: "🔥", c: "#e7a6b8", tag: "オッカムの剃刀で余計な首を落とせ！" },
+      9: { no: "09", name: "アソシエーション", full: "第9回 尺度・棒グラフ・アソシエーションルール", boss: "オムツ＆ビール大明神", face: "🍺", rage: "🍻", c: "#e9c46a", tag: "支持度・確信度・リフトで本音を見抜け！" },
+      10: { no: "10", name: "決定木・集団学習", full: "第10回 平均の区間推定・決定木・ランダムフォレスト", boss: "ランダムフォレストの主", face: "🌳", rage: "🌲", c: "#a9cf5b", tag: "ジニ不純度で枝を断て！" },
+      11: { no: "11", name: "検定・SVM", full: "第11回 仮説検定・変数重要度・SVM", boss: "マージン将軍", face: "⚔️", rage: "🗡️", c: "#9fd3c0", tag: "マージン最大化で境界を引け！" },
+      12: { no: "12", name: "距離・SOM", full: "第12回 片側検定・距離・自己組織化マップ", boss: "勝者ノード", face: "🧭", rage: "🌀", c: "#b4a5d6", tag: "最も近い者が勝者となる。" }
     },
     quiz: {
-      1: { no: "Q1", name: "小テスト①", full: "小テスト①（第3回）グラフ・管理図・統計量", boss: "パレート番頭", face: "📊", rage: "📈", c: "#5fb8ff", tag: "3σの外は異常値と心得よ。" },
-      2: { no: "Q2", name: "小テスト②", full: "小テスト②（第5回）クラスタリング・次元削減", boss: "デンドログラム翁", face: "🌿", rage: "🌪️", c: "#a6e83a", tag: "似た者同士をまとめて点てよ。" },
-      3: { no: "Q3", name: "小テスト③", full: "小テスト③（第9回）AIC・主成分・区間推定", boss: "赤池の守り人", face: "🏮", rage: "🔥", c: "#ffcf4a", tag: "AICは小さいほど良し。" },
-      4: { no: "Q4", name: "小テスト④", full: "小テスト④（第11回）手法総まとめ・相関ルール", boss: "オッカム和尚", face: "🧘", rage: "🪒", c: "#ff8a3d", tag: "必要以上に仮定するべからず。" }
+      1: { no: "Q1", name: "小テスト①", full: "小テスト①（第3回）グラフ・管理図・統計量", boss: "パレート番頭", face: "📊", rage: "📈", c: "#8fb8d6", tag: "3σの外は異常値と心得よ。" },
+      2: { no: "Q2", name: "小テスト②", full: "小テスト②（第5回）クラスタリング・次元削減", boss: "デンドログラム翁", face: "🌿", rage: "🌪️", c: "#a9cf5b", tag: "似た者同士をまとめて点てよ。" },
+      3: { no: "Q3", name: "小テスト③", full: "小テスト③（第9回）AIC・主成分・区間推定", boss: "赤池の守り人", face: "🏮", rage: "🔥", c: "#e9c46a", tag: "AICは小さいほど良し。" },
+      4: { no: "Q4", name: "小テスト④", full: "小テスト④（第11回）手法総まとめ・相関ルール", boss: "オッカム和尚", face: "🧘", rage: "🪒", c: "#e39b5b", tag: "必要以上に仮定するべからず。" }
     },
-    lab: { no: "R", name: "R道場", full: "Rで計算 総まとめ", boss: "アール番長", face: "🧮", rage: "💢", c: "#5fb8ff", tag: "コードを書いて数値で点てよ！" },
+    lab: { no: "R", name: "R道場", full: "Rで計算 総まとめ", boss: "アール番長", face: "🧮", rage: "💢", c: "#8fb8d6", tag: "コードを書いて数値で点てよ！" },
     bank: DM_BANK, quizBank: DM_QUIZ, speed: DM_SPEED, cards: DM_CARDS
   }
 };
 const COMMON_MODES = {
-  mix: { no: "MIX", name: "ミックスRUSH", boss: "カオス大宗匠", face: "🌀", rage: "🌪️", c: "#ff6fae", tag: "何が来るかわからない！" },
+  mix: { no: "MIX", name: "ミックスRUSH", boss: "カオス大宗匠", face: "🌀", rage: "🌪️", c: "#e7a6b8", tag: "何が来るかわからない！" },
   weak: { no: "FIX", name: "弱点FIX", full: "ミスした問題・苦手な問題", boss: "弱点の影", face: "🌑", rage: "🌚", c: "#9aa4b8", tag: "過去の自分を超えていけ！" },
-  speed: { no: "○✕", name: "千本点て", full: "○✕ 千本点て", boss: "", face: "🍵", c: "#ffcf4a" }
+  speed: { no: "○✕", name: "千本点て", full: "○✕ 千本点て", boss: "", face: "🍵", c: "#e9c46a" }
 };
 const TYPE_META = {
-  choice: ["択一", "#6fe3d6"], multi: ["すべて選べ", "#5fb8ff"], tf: ["○✕", "#ff6fae"], nf: ["正規形メーター", "#ffcf4a"],
-  match: ["ペア結び", "#a6e83a"], order: ["並べ替え", "#ff8a3d"], bins: ["仕分け", "#c98bff"], decomp: ["分解クラフト", "#ff6fae"],
-  cols: ["キーを選べ", "#ffcf4a"], fill: ["穴埋め", "#6fe3d6"], num: ["数値入力", "#a6e83a"], sql: ["SQLを書く", "#ff8a3d"], r: ["Rで計算", "#5fb8ff"]
+  choice: ["択一", "#9fd3c0"], multi: ["すべて選べ", "#8fb8d6"], tf: ["○✕", "#e7a6b8"], nf: ["正規形メーター", "#e9c46a"],
+  match: ["ペア結び", "#a9cf5b"], order: ["並べ替え", "#e39b5b"], bins: ["仕分け", "#c3a6d6"], decomp: ["分解クラフト", "#e7a6b8"],
+  cols: ["キーを選べ", "#e9c46a"], fill: ["穴埋め", "#9fd3c0"], num: ["数値入力", "#a9cf5b"], sql: ["SQLを書く", "#e39b5b"], r: ["Rで計算", "#8fb8d6"]
 };
 
 /* ---------- 保存データ ---------- */
@@ -5012,7 +5033,7 @@ const FX = (() => {
   let W = 0, H = 0, parts = [], raf = 0;
   function size() { const d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
   size(); addEventListener("resize", size);
-  const COLORS = ["#ff6fae", "#6fe3d6", "#a6e83a", "#ffcf4a", "#ff8a3d", "#ffffff", "#9d7bff"];
+  const COLORS = ["#a9cf5b", "#cfe39a", "#f3ecd2", "#e9c46a", "#8fb85a", "#ffffff", "#e7a6b8"];
   function add(p) { parts.push(p); if (!raf) raf = requestAnimationFrame(loop); }
   function burst(x, y, o = {}) {
     let n = o.n ?? 36; if (!isMax()) n = Math.ceil(n * .3);
@@ -5023,7 +5044,7 @@ const FX = (() => {
   }
   function confetti(n = 120) {
     if (!isMax()) n = Math.ceil(n * .3);
-    for (let i = 0; i < n; i++) { const petal = Math.random() < .45; add({ x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, g: .04, life: 1, decay: .004 + Math.random() * .004, size: 6 + Math.random() * 6, color: petal ? pick(["#ffc2dc", "#ff8fc0", "#ffe3ee"]) : pick(COLORS), shape: petal ? "petal" : "conf", rot: Math.random() * 6, vr: (Math.random() - .5) * .3 }); }
+    for (let i = 0; i < n; i++) { const petal = Math.random() < .45; add({ x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, g: .04, life: 1, decay: .004 + Math.random() * .004, size: 6 + Math.random() * 6, color: petal ? pick(["#f1d3dc", "#e9b9c6", "#f6e9ec"]) : pick(COLORS), shape: petal ? "petal" : "conf", rot: Math.random() * 6, vr: (Math.random() - .5) * .3 }); }
   }
   function ring(x, y, color = "#fff") { add({ x, y, r: 8, grow: 9, life: 1, decay: .045, color, shape: "ring" }); }
   function loop() {
@@ -5189,7 +5210,7 @@ function insertSql(input, text) {
 }
 
 /* ---------- 出題形式ごとのUI ---------- */
-const PAIR_COLORS = ["#ff2bd6", "#00f0ff", "#b6ff00", "#ffe600", "#ff7a1a", "#c13dff", "#3da9ff"];
+const PAIR_COLORS = ["#e7a6b8", "#9fd3c0", "#c6dd7a", "#efd27a", "#e39b5b", "#b4a5d6", "#8fb8d6"];
 const submitRow = (label = "決定！") => `<div class="submit-row"><button class="btn cyan" id="submitBtn" type="button" disabled>${label} <span class="kbd">Enter</span></button></div>`;
 const locked = () => !G || G.answered;
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
@@ -5260,7 +5281,7 @@ const RENDER = {
   },
   nf(ctx) {
     const q = ctx.q;
-    const LC = ["#ff2bd6", "#ff7a1a", "#ffe600", "#b6ff00", "#00f0ff", "#3da9ff", "#c13dff"];
+    const LC = ["#e7a6b8", "#e39b5b", "#efd27a", "#c6dd7a", "#9fd3c0", "#8fb8d6", "#b4a5d6"];
     const items = NF.map((n, i) => ({ n, i })).reverse();
     ctx.area.innerHTML = `<p class="sql-note">満たしている最も高い正規形をタップ</p><div class="ladder">${items.map((it, k) => `<button type="button" style="--lc:${LC[6 - it.i]};--w:${(it.i + 1) * 14}%" data-n="${esc(it.n)}"><span class="lvl">${k + 1}</span>${esc(it.n)}</button>`).join("")}</div>`;
     const btns = $$(".ladder button", ctx.area);
@@ -5607,7 +5628,7 @@ const EVENTS = [
   { id: "xp", icon: "🎐", name: "風鈴チャンス", desc: "次の正解で EXP +60！" },
   { id: "gold", icon: "🎴", name: "金の茶碗", desc: "正解でカード1枚追加ドロップ！" }
 ];
-const FOAM = ["#f3ffd9", "#d9f2a0", "#a6e83a", "#ffffff", "#ffcf4a"];
+const FOAM = ["#f3ffd9", "#d9f2a0", "#a9cf5b", "#ffffff", "#e9c46a"];
 const CHASEN_SVG = '<svg viewBox="0 0 40 72" width="26" height="48"><rect x="15" y="0" width="10" height="30" rx="3" fill="#e9d6a3"/><rect x="15" y="21" width="10" height="3" fill="#7a5a2a"/><path d="M14 30 Q3 50 6 70 M17 30 Q11 52 12 70 M20 30 L20 70 M23 30 Q29 52 28 70 M26 30 Q37 50 34 70" stroke="#f3e3b4" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
 function metaOf(key) {
   if (/^s\d+$/.test(key)) return SUB.lec[+key.slice(1)];
@@ -5698,7 +5719,7 @@ async function rollEvent() {
   const reel = $("#reel");
   if (reel) { reel.classList.remove("spin"); $("span", reel).textContent = ev.icon; $("#evn").textContent = ev.name; $("#evd").textContent = ev.desc; }
   Sound.play("ding");
-  FX.burst(innerWidth / 2, innerHeight / 2 - 60, { n: 44, colors: ["#ffe600", "#ff7a1a", "#fff"] });
+  FX.burst(innerWidth / 2, innerHeight / 2 - 60, { n: 44, colors: ["#efd27a", "#e39b5b", "#fff"] });
   if (ev.id === "heal") { G.hp = Math.min(G.maxHp, G.hp + 1); Sound.play("heal"); updateHud(false); G.ev = null; }
   await sleep(isMax() ? 1150 : 700);
   hideOverlay();
@@ -5723,7 +5744,7 @@ function renderQuestion() {
   updateHud(false);
 }
 const GREAT = ["見事!!", "天晴!!", "雅!!", "極上!!", "粋!!", "結構!!"];
-const MILESTONE = { 5: ["FEVER!!", "茶筅が加速！ スコア2倍・BGM加速", "#ff6fae"], 10: ["神速の茶筅!!", "10連続正解！", "#6fe3d6"], 15: ["泡の芸術!!", "15連続正解！", "#a6e83a"], 20: ["家元級!!", "20連続正解！", "#ffcf4a"], 30: ["茶聖!!", "30連続正解！？", "#ff8a3d"] };
+const MILESTONE = { 5: ["FEVER!!", "茶筅が加速！ スコア2倍・BGM加速", "#e7a6b8"], 10: ["神速の茶筅!!", "10連続正解！", "#9fd3c0"], 15: ["泡の芸術!!", "15連続正解！", "#a9cf5b"], 20: ["家元級!!", "20連続正解！", "#e9c46a"], 30: ["茶聖!!", "30連続正解！？", "#e39b5b"] };
 function finishAnswer(q, ok, info = {}) {
   if (!G || G.answered) return;
   G.answered = true;
@@ -5748,7 +5769,7 @@ function finishAnswer(q, ok, info = {}) {
     whisk(crit);
     if (face && !G.ko) { face.classList.remove("hit"); void face.offsetWidth; face.classList.add("hit"); }
     FX.burst(bx, by, { n: crit ? 70 : 40, speed: crit ? 10 : 7, colors: FOAM });
-    FX.ring(bx, by, crit ? "#ffcf4a" : "#a6e83a");
+    FX.ring(bx, by, crit ? "#e9c46a" : "#a9cf5b");
     popText(G.ko ? "おかわり!" : `泡+${Math.max(1, Math.round(((before - G.bossHp) / G.bossMax) * 100))}%`, bx + rnd(-24, 24), by - 18, crit ? "crit" : "dmg");
     if (Math.random() < .5) popText(pick(["うまい！", "結構！", "ほう…", "見事な泡！", "よき香り", "いい手前だ"]), fx, fy - 26, "heal");
     const sc = $("#score"); if (sc) { const [sx, sy] = centerOf(sc); popText(`+${fmt(gain)}`, sx, sy + 26, "pts"); }
@@ -5761,8 +5782,8 @@ function finishAnswer(q, ok, info = {}) {
     // 客の反応（フェーズ演出）
     const ratio = G.bossHp / G.bossMax;
     if (!G.ko && G.bossHp <= 0) { G.ko = true; setTimeout(koSequence, 350); }
-    else if (G.phase < 1 && ratio <= .5) { G.phase = 1; setTimeout(() => { band("二服目", `${G.meta.boss}の眼光が鋭くなった！`, "#ff4b3a"); if (face) { face.textContent = G.meta.rage; face.classList.add("rage"); } Sound.play("hurt"); }, 900); }
-    else if (G.phase < 2 && ratio <= .25) { G.phase = 2; setTimeout(() => band("仕上げ!!", "あと少しで一服完成！", "#ffcf4a"), 900); }
+    else if (G.phase < 1 && ratio <= .5) { G.phase = 1; setTimeout(() => { band("二服目", `${G.meta.boss}の眼光が鋭くなった！`, "#d9645a"); if (face) { face.textContent = G.meta.rage; face.classList.add("rage"); } Sound.play("hurt"); }, 900); }
+    else if (G.phase < 2 && ratio <= .25) { G.phase = 2; setTimeout(() => band("仕上げ!!", "あと少しで一服完成！", "#e9c46a"), 900); }
   } else {
     G.combo = 0; G.wrong++;
     const hurt = ev && ev.id === "rage" ? 2 : 1;
@@ -6100,9 +6121,8 @@ function hub() {
   const weakN = poolFor("weak").length;
   const labN = poolFor("lab").length;
   const ex = examLabel();
-  const tips = SUB.cards.map((c) => `<b>★ ${esc(c.name)}</b>${esc(c.desc)}`).join("");
   $("#app").innerHTML = `<section class="screen">
-    <div class="ticker" aria-hidden="true"><div>${ex ? `<b>📅 ${esc(SUB.name)} ${esc(ex)}</b>4号館431講義室・60分・持ち込み不可` : ""}${tips}</div></div>
+    <p class="calm-note">一服、一問。${ex ? `<small>📅 ${esc(SUB.name)} ${esc(ex)}・4号館431講義室・60分・持ち込み不可</small>` : ""}</p>
     ${subjSwitch()}
     <h2 class="sec-title">🍵 お品書き — 第8〜12回</h2>
     <div class="stages">${[8, 9, 10, 11, 12].map((l) => stageBtn(`s${l}`)).join("")}</div>
@@ -6110,10 +6130,10 @@ function hub() {
     <div class="stages">${[1, 2, 3, 4].map((n) => stageBtn(`q${n}`)).join("")}${labN ? stageBtn("lab") : ""}</div>
     <h2 class="sec-title">⚡ SPECIAL MODE</h2>
     <div class="modes">
-      <button class="mode" type="button" style="--c:#ffcf4a" data-mode="speed"><span class="ic">🍵</span><b>○✕ 千本点て</b><span>時間制限なし・ミス3回まで！ 5コンボごとにボーナス　BEST ${fmt(S.best[pk("speed")] || 0)}</span></button>
-      <button class="mode" type="button" style="--c:#ff6fae" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テストの全形式からランダム出題</span></button>
+      <button class="mode" type="button" style="--c:#e9c46a" data-mode="speed"><span class="ic">🍵</span><b>○✕ 千本点て</b><span>時間制限なし・ミス3回まで！ 5コンボごとにボーナス　BEST ${fmt(S.best[pk("speed")] || 0)}</span></button>
+      <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テストの全形式からランダム出題</span></button>
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
-      <button class="mode" type="button" style="--c:#c98bff" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
+      <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
     <div class="settings glass"><span>1席の問題数</span><div class="seg" id="lenSeg">${[10, 12, 20, 0].map((n) => `<button type="button" data-n="${n}" class="${S.set.len === n ? "on" : ""}">${n || "全部"}</button>`).join("")}</div><span class="sql-note">時間制限なし。苦手・未出題の問題ほど優先して出題されます</span><button class="linkish" type="button" id="resetBtn">記録をリセット</button></div>
     <p class="foot">進捗はこのブラウザの localStorage に保存されます。効果音・BGMはWeb Audioで生成しています。授業資料（第8〜12回）と小テスト①〜④をもとにした自習用の問題です。</p>
