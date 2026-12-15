@@ -761,6 +761,20 @@ body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none
 .modes.three .mode .ic { width: 64px; height: 64px; font-size: 2.4rem; }
 .modes.three .mode b { font-size: 1.15rem; }
 @media (max-width: 720px) { .modes.three { grid-template-columns: 1fr; } .modes.three .mode { min-height: 0; padding: 18px 16px; } }
+/* ===== 解説ムービー（タイトル画面の上部） ===== */
+.movie-dock { position: relative; max-width: 1000px; margin: 0 auto; padding: 72px max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); }
+.movie-dock[hidden] { display: none; }
+.mv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 2px 10px; }
+.mv-head b { font-weight: 900; font-size: 1rem; }
+.mv-badge { padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 900; background: linear-gradient(135deg, #8db446, #5f8a2e); }
+.mv-md { margin-left: auto; font-size: .82rem; font-weight: 900; color: var(--yellow, #e9c46a); text-decoration: none; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(233, 196, 106, .45); }
+.mv-md:hover { background: rgba(233, 196, 106, .12); }
+.mv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #070b05; border: 1px solid rgba(169, 207, 91, .35); box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 0 6px rgba(169, 207, 91, .08); }
+.mv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+body.on-title #app { padding-top: 22px; }
+.mv-open { display: flex; justify-content: center; margin: 4px 0 18px; }
+body.on-title .title-screen { min-height: 0; }
+@media (max-width: 640px) { .movie-dock { padding-top: 64px; } .mv-frame { border-radius: 12px; } .mv-head b { font-size: .9rem; } }
 </style>
 </head>
 <body>
@@ -775,6 +789,10 @@ body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none
       <button class="tbtn" id="fxBtn" type="button" aria-label="演出の強さ" title="演出 MAX / LITE"><span class="t" id="fxLbl">MAX</span></button>
     </div>
   </header>
+  <section id="movieDock" class="movie-dock" hidden aria-label="解説ムービー">
+    <div class="mv-head"><span class="mv-badge">🎬 解説ムービー</span><b>DB × DM の「芯」を約9分で</b><a class="mv-md" href="https://github.com/Kabocha13/Kabocha13.github.io/blob/main/db-dm-summary.md" target="_blank" rel="noopener">📄 まとめ（md）</a></div>
+    <div class="mv-frame"><iframe id="movieFrame" src="testsite-movie.html" title="解説ムービー：データベースとデータマイニングの要点" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  </section>
   <main id="app" aria-live="polite"></main>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="pops" aria-hidden="true"></div>
@@ -5779,6 +5797,29 @@ function bindSubj(rerender) {
     go(rerender, `${SUB.short} 抹茶RUSH!!`);
   }; });
 }
+/* ---------- 解説ムービー（タイトル画面の上部に表示） ---------- */
+const MovieDock = {
+  el: null, frame: null, shown: false,
+  init() {
+    this.el = document.getElementById("movieDock"); this.frame = document.getElementById("movieFrame");
+    if (!this.el) return;
+    new MutationObserver(() => this.sync()).observe($("#app"), { childList: true });
+    window.addEventListener("message", (ev) => {
+      if (!this.frame || ev.source !== this.frame.contentWindow) return;
+      const d = ev.data || {};
+      if (d.type !== "matcha-movie") return;
+      if (d.action === "quiz") { Sound.init(); Sound.music(true); startBattle("mix"); }
+      if (d.action === "play" && S.set.bgm) Sound.music(false); // ムービーの音とBGMが重ならないように
+    });
+  },
+  sync() {
+    if (!this.el) return;
+    const on = !!$("#app .title-screen");
+    if (on === this.shown) return;
+    this.shown = on; this.el.hidden = !on; document.body.classList.toggle("on-title", on);
+    if (!on && this.frame && this.frame.contentWindow) this.frame.contentWindow.postMessage({ type: "matcha-movie-cmd", cmd: "pause" }, "*");
+  },
+};
 function titleScreen() {
   G = null;
   const ex = examLabel();
@@ -5810,6 +5851,7 @@ function hub() {
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
+    <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーで要点を見る（約9分）</button></div>
     <div class="settings glass"><span>1席の問題数</span><div class="seg" id="lenSeg">${[10, 12, 20, 0].map((n) => `<button type="button" data-n="${n}" class="${S.set.len === n ? "on" : ""}">${n || "全部"}</button>`).join("")}</div><span class="sql-note">時間制限なし。苦手・未出題の問題ほど優先して出題されます</span><button class="linkish" type="button" id="resetBtn">記録をリセット</button></div>
     <p class="foot">進捗はこのブラウザの localStorage に保存されます。効果音・BGMはWeb Audioで生成しています。授業資料（第8〜12回）と小テスト③④をもとにした自習用の問題です。</p>
   </section>`;
@@ -5818,6 +5860,7 @@ function hub() {
     const md = b.dataset.mode;
     if (md === "dex") go(() => dex("all"), "CARDS"); else startBattle(md);
   }; });
+  $("#movieBtn").onclick = () => { Sound.play("click"); go(titleScreen, "MOVIE"); };
   $$("#lenSeg button").forEach((b) => { b.onclick = () => { S.set.len = +b.dataset.n; save(); $$("#lenSeg button").forEach((x) => x.classList.toggle("on", x === b)); Sound.play("click"); }; });
   $("#resetBtn").onclick = () => { if (confirm("レベル・カード・習熟度などの記録をすべて消去します。よろしいですか？")) { localStorage.removeItem(KEY); location.reload(); } };
   bindSubj(hub);
@@ -5876,7 +5919,9 @@ window.__dbrush = { SUBJECTS, get SUB() { return SUB; }, setSubject, poolFor, tf
 
 setSubject(SUB.id);
 updateTop();
+MovieDock.init();
 titleScreen();
+MovieDock.sync();
 })();
 
 </script>
