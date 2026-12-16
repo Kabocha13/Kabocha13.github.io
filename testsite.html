@@ -3612,12 +3612,13 @@ function setSubject(id) {
   try { if (MovieDock.el && MOVIES.some((m) => m.id === id)) MovieDock.pick(id); } catch (e) { /* 初期化前 */ }
 }
 /* ---------- 本番予想点 ----------
-   ・各問の正答確率＝回答履歴の重み付き平均。重み＝0.5^(経過日数/2) × 0.6^(新しい順の何番目か)
+   ・各問の正答確率＝回答履歴の重み付き平均。重み＝(0.1 + 0.9×0.5^(経過時間/3時間)) × 0.6^(新しい順の何番目か)
      → 直近の結果ほど重く、古いほど影響が小さい
    ・配点：小テスト③④型 40%、第8〜12回 各12%（小テストのレベル感を本番の基準とみなす）
-   ・未回答の問題は「その回の実力」→「科目全体の実力（6割だけ持ち越し）」→ 0.3 の順に縮約して推定（○✕は50%、択一は25%が下限）
-   ・動画視聴は、視聴した割合ぶん少しだけ加点（3日で効果半分）            */
-const PRED = { half: 2, rank: .6, prior: .3, k: .6, vidHalf: 3, bucket: 15, quiz: .4, lec: .12 };
+   ・未回答の問題は「その回の実力」→「科目全体の実力（6割だけ持ち越し）」→ 0 の順に縮約して推定（解いた問題だけ、○✕は50%、択一は25%が下限）。1問も解いていなければ0点
+   ・動画視聴は、視聴した割合ぶん少しだけ加点（6時間で効果半分）            */
+const HOUR = 36e5, decay = (ms, h) => PRED.floor + (1 - PRED.floor) * Math.pow(.5, Math.max(0, ms) / HOUR / h); // 半減期は時間単位。古い結果も1割だけ残す
+const PRED = { half: 3, floor: .1, rank: .6, prior: 0, k: .6, vidHalf: 6, bucket: 15, quiz: .4, lec: .12 };
 const TYPE_W = { tf: .6, choice: 1, multi: 1.1, match: 1.1, order: 1.1, bins: 1.1, fill: 1.1, nf: 1.2, cols: 1.2, num: 1.2, decomp: 1.2, sql: 1.2, r: 1.2 };
 const GUESS = { tf: .5, choice: .25 };
 function legacyHist(r) {
@@ -3629,13 +3630,13 @@ function legacyHist(r) {
 const histOf = (q) => (S.hist[q.id] && S.hist[q.id].length ? S.hist[q.id] : legacyHist(S.rec[q.id]));
 function watchedFrac(id, now) {
   const w = S.mvw[id]; if (!w || !w.b) return 0;
-  return ((w.b.match(/1/g) || []).length / w.b.length) * Math.pow(.5, Math.max(0, now - w.t) / 864e5 / PRED.vidHalf);
+  return ((w.b.match(/1/g) || []).length / w.b.length) * decay(now - w.t, PRED.vidHalf);
 }
 function predict(sub = SUB) {
   const now = Date.now(), day = 864e5, secs = {}, order = ["quiz", "L8", "L9", "L10", "L11", "L12"];
   const add = (q, key) => {
     let num = 0, den = 0;
-    histOf(q).forEach(([t, ok], i) => { const w = Math.pow(.5, Math.max(0, now - t) / day / PRED.half) * Math.pow(PRED.rank, i); num += w * ok; den += w; });
+    histOf(q).forEach(([t, ok], i) => { const w = decay(now - t, PRED.half) * Math.pow(PRED.rank, i); num += w * ok; den += w; });
     (secs[key] || (secs[key] = [])).push({ q, num, den, tw: TYPE_W[q.type] || 1 });
   };
   sub.quizBank.forEach((q) => add(q, "quiz"));
@@ -3643,10 +3644,12 @@ function predict(sub = SUB) {
   const all = Object.values(secs).flat(), sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
   // 他の回の出来は6割だけ持ち越す（解いていない回を楽観しすぎない）
   const p0 = PRED.prior + ((sum(all, (x) => x.num) + 3 * PRED.prior) / (sum(all, (x) => x.den) + 3) - PRED.prior) * .6;
+  // 解いた問題が少ないうちは、未回答ぶんの見込みを割り引く（√(解いた割合)）
+  const trust = Math.sqrt(all.filter((x) => x.den > 0).length / Math.max(1, all.length));
   const out = order.filter((k) => secs[k]).map((key) => {
     const it = secs[key], ps = (sum(it, (x) => x.num) + 2 * p0) / (sum(it, (x) => x.den) + 2);
     const tw = sum(it, (x) => x.tw);
-    const acc = sum(it, (x) => x.tw * Math.max(GUESS[x.q.type] || 0, (x.num + PRED.k * ps) / (x.den + PRED.k))) / tw;
+    const acc = sum(it, (x) => x.tw * Math.max(x.den > 0 ? GUESS[x.q.type] || 0 : 0, (x.num + PRED.k * ps * trust) / (x.den + PRED.k))) / tw;
     const cov = sum(it, (x) => x.tw * Math.min(1, x.den)) / tw;
     return { key, name: key === "quiz" ? (sub.solo ? "問題候補" : "小テスト③④型") : `第${key.slice(1)}回`, share: sub.solo ? 1 : key === "quiz" ? PRED.quiz : PRED.lec, acc, cov, n: it.length, seen: it.filter((x) => x.den > 0).length };
   });
@@ -3665,7 +3668,7 @@ function predPanel() {
     <div class="pred-top"><div class="pred-lbl">📈 本番予想 <small>${esc(SUB.name)}</small></div><div class="pred-num"><b>${P.score}</b><small>点</small></div><div class="pred-range">${P.lo}〜${P.hi}点<small>（解いた問題 ${P.seen}/${P.n}）</small></div></div>
     <div class="pred-bar" aria-hidden="true"><i style="width:${P.score}%;background:${col(P.score / 100)}"></i><span class="pass" style="left:60%"><em>60</em></span></div>
     <div class="pred-secs">${P.secs.map((x) => `<div class="ps"><span class="nm">${esc(x.name)}<small>${Math.round(x.share * 100)}%</small></span><span class="mini"><i style="width:${Math.round(x.acc * 100)}%;background:${col(x.acc)}"></i></span><b>${Math.round(x.acc * 100)}%</b></div>`).join("")}</div>
-    <p class="pred-note">直近の結果ほど重く（2日で影響半分）${SUB.solo ? "" : "・小テスト型を配点40%で重視"}・動画視聴 <b>+${P.bonus.toFixed(1)}点</b>。伸びしろ最大：<b>${esc(P.weak.name)}</b>（予想正答率${Math.round(P.weak.acc * 100)}%）</p>
+    <p class="pred-note">直近の結果ほど重く（3時間で影響半分）${SUB.solo ? "" : "・小テスト型を配点40%で重視"}・動画視聴 <b>+${P.bonus.toFixed(1)}点</b>。伸びしろ最大：<b>${esc(P.weak.name)}</b>（予想正答率${Math.round(P.weak.acc * 100)}%）</p>
   </div>`;
 }
 
