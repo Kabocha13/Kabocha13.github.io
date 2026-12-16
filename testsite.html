@@ -3581,7 +3581,9 @@ const S = (() => {
   return Object.assign({ rec: {}, hist: {}, mvw: {}, xp: 0, cards: {}, best: {}, rank: {}, set: {}, plays: 0, subj: "dm" }, s);
 })();
 const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-S.set = Object.assign({ sfx: true, bgm: true, fx: reduced ? "lite" : "max", len: 12 }, S.set);
+S.set = Object.assign({ sfx: true, bgm: false, fx: reduced ? "lite" : "max", len: 12 }, S.set);
+// 自分の音楽を聴きながら使えるよう、BGMは既定でOFF（以前の設定も一度だけOFFに戻す）
+if (!S.set.mix1) { S.set.bgm = false; S.set.mix1 = 1; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 保存できない環境 */ } };
 const isMax = () => S.set.fx === "max";
 
@@ -3769,9 +3771,12 @@ const Sound = (() => {
   let ac = null, sfxBus, bgmBus, timer = null, step = 0, nextT = 0, fever = false, noiseBuf = null;
   const N = (n) => 440 * Math.pow(2, (n - 69) / 12);
   function init() {
-    if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+    if (!S.set.sfx && !S.set.bgm) return; // 音を全部OFFなら音声を確保しない（他のアプリの音楽を止めない）
+    if (ac) { if (ac.state === "suspended" && !document.hidden) ac.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
+    // iPhone/iPad：効果音を「環境音」扱いにして、他のアプリの音楽と混ぜて鳴らす（止めない）
+    try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) { /* 非対応 */ }
     ac = new AC();
     const comp = ac.createDynamicsCompressor();
     comp.connect(ac.destination);
@@ -3826,7 +3831,15 @@ const Sound = (() => {
     rare: () => [0, 4, 7, 11, 14, 19, 23].forEach((s, i) => tone(N(84 + s), .45, { at: i * .05, type: "sine", vol: .09 })),
     over: () => [12, 7, 3, 0].forEach((s, i) => tone(N(60 + s), .35, { at: i * .22, type: "triangle", vol: .15 }))
   };
-  function play(name, ...a) { if (!ac || !S.set.sfx) return; try { FX[name](...a); } catch (e) { /* noop */ } }
+  // BGMが鳴っていない間は、効果音のあと少しで音声を休ませる（音声を握りっぱなしにしない）
+  let idle = 0;
+  function rest() { clearTimeout(idle); idle = setTimeout(() => { if (ac && !timer && ac.state === "running") ac.suspend(); }, 2500); }
+  function play(name, ...a) {
+    if (!S.set.sfx) return; if (!ac) init(); if (!ac) return;
+    if (ac.state === "suspended" && !document.hidden) ac.resume();
+    try { FX[name](...a); } catch (e) { /* noop */ }
+    if (!timer) rest();
+  }
   const PROG = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
   function schedule() {
     while (nextT < ac.currentTime + .15) {
@@ -3846,11 +3859,12 @@ const Sound = (() => {
     const want = on && S.set.bgm;
     bgmBus.gain.cancelScheduledValues(ac.currentTime);
     bgmBus.gain.setTargetAtTime(want ? .5 : 0, ac.currentTime, .25);
+    if (want && ac.state === "suspended") ac.resume();
     if (want && !timer) { nextT = ac.currentTime + .06; timer = setInterval(schedule, 40); }
-    if (!want && timer) { const t = timer; setTimeout(() => { if (!S.set.bgm && timer === t) { clearInterval(timer); timer = null; } }, 800); }
+    if (!want && timer) { const t = timer; setTimeout(() => { if (!S.set.bgm && timer === t) { clearInterval(timer); timer = null; rest(); } }, 800); }
   }
   function setFever(on) { fever = !!on; }
-  function suspend(hidden) { if (!ac) return; if (hidden) ac.suspend(); else ac.resume(); }
+  function suspend(hidden) { if (!ac) return; if (hidden) ac.suspend(); else if (timer) ac.resume(); }
   return { init, play, music, setFever, suspend, get ready() { return !!ac; } };
 })();
 

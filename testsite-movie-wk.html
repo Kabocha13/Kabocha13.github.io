@@ -1419,6 +1419,7 @@ const AU = {
   init() {
     if (this.ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) { /* 非対応 */ }
     const c = (this.ctx = new AC());
     this.master = c.createGain(); this.master.gain.value = .8;
     const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;

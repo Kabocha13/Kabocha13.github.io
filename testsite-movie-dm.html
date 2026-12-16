@@ -1148,7 +1148,7 @@ function opening(d) {
       const up = P(t, a(1) - .3, .9, E.ioC);
       X.translate(0, -up * 70); const k = lerp(1, .62, up); X.translate(W / 2, 250); X.scale(k, k); X.translate(-W / 2, -250);
       enso(W / 2, 250, 170, P(t, .2, 1.3), { color: col, lw: 28, alpha: .8 });
-      kin("完全版", W / 2, 230, t - .1, { size: 130, font: F.brush, color: C.cream, st: .12, mode: "drop" });
+      kin(d.kicker || "完全版", W / 2, 230, t - .1, { size: 130, font: F.brush, color: C.cream, st: .12, mode: "drop" });
       kin(d.title, W / 2, 372, t - .7, { size: 60, font: F.pop, color: col, st: .05, mode: "zoom", ease: E.outE, glow: col, blur: 24 });
       X.restore();
       // 講義マップ
@@ -1166,7 +1166,7 @@ function opening(d) {
         });
       }
       if (t > a(2)) {
-        const st = [["STAGE 1-5", "芯 → 深掘り"], ["QUIZ", "各回の確認クイズ"], ["FINAL", "小テスト＆総仕上げ"]];
+        const st = d.flow || [["STAGE 1-5", "芯 → 深掘り"], ["QUIZ", "各回の確認クイズ"], ["FINAL", "小テスト＆総仕上げ"]];
         st.forEach(([h, b], i) => {
           const q = P(t, a(2) + i * .35, .45, E.outB); if (q <= 0) return;
           const x = 250 + i * 390;
@@ -2613,6 +2613,7 @@ const AU = {
   init() {
     if (this.ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) { /* 非対応 */ }
     const c = (this.ctx = new AC());
     this.master = c.createGain(); this.master.gain.value = .8;
     const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
