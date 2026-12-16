@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10170c">
-  <title>DM 抹茶RUSH!! データマイニング 期末ブースト</title>
+  <title>抹茶RUSH!! データマイニング・国際社会論 期末ブースト</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Syuku&family=M+PLUS+1+Code:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -818,6 +818,7 @@ body.lite #bg .leaf, body.lite #bg .steam, body.lite #bg .blob { animation: none
 .choice.hinted, .ladder button.hinted, .tf button.hinted, th.pick.hinted { outline: 2px dashed #e9c46a; outline-offset: 3px; }
 .chip.hint-chip { border-color: #8fb8d6; color: #8fb8d6; margin-left: 6px; }
 @keyframes hintIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.qplain { white-space: pre-wrap; line-height: 1.75; margin: 4px 0 2px; padding: 10px 14px; border-radius: 12px; background: rgba(0, 0, 0, .28); border: 1px solid var(--line); font-size: .95rem; }
 .base-res { padding: 12px 14px; border-radius: 16px; margin-bottom: 12px; }
 .base-res b { font-family: var(--font-ui); }
 @media (max-width: 720px) { .modes.three { grid-template-columns: 1fr; } .modes.three .mode { min-height: 0; padding: 18px 16px; } }
@@ -1807,6 +1808,108 @@ const DM_QUIZ = [
   tables: [T_DMQ_MODEL],
   choices: ["モデルAを選択する。モデルBと同程度の説明能力を持ちながら、より単純だからである。", "モデルCを選択する。モデルの説明能力よりも単純さを優先すべきだからである。", "モデルBを選択する。複雑なモデルほど、多くの情報を表現できるからである。", "モデルAとモデルBのどちらを選択してもよい。説明能力が同程度であれば、複雑さは考慮する必要がないからである。", "モデルBを選択する。モデルの複雑さが高いほど、未知のデータに対する予測精度も必ず高くなるからである。", "いずれも選択できない。オッカムの剃刀はモデルの比較や選択には利用できないからである。"],
   answer: 0, exp: "説明能力が同程度のAとBなら単純なA。Cは説明能力が低いので不可。" }
+];
+
+</script>
+<script>
+/* ===== 国際社会論：問題候補（本人が正誤を確認できたものだけ） ===== */
+const KS_TYPES = [
+  "年に数回の多文化フェスティバルなどの機会に、各国料理のブースを設けたり、民族衣装を着て踊りや歌などの伝統芸能を披露したりする機会を設けることには積極的だが、それ以上には文化・言語の多様性を認めない。",
+  "主流社会の文化・言語・生活様式等を拒否し、独自の生き方を追求する。",
+  "国家内での各集団間が住み分けし、地域間で連合することで経済的効率をあげ、対外脅威へ対抗する。",
+  "私的領域での文化の多様性を認めるが、公的領域では認めない。",
+  "異文化・異言語を尊重し、分離・独立することによって集団間の関係の安定を図る。",
+  "社会参加のための機会の平等を確保すれば、時間とともに差別、不平等構造はなくなると考える。",
+  "言語・文化的なハンディをもつ人が、必然的に社会参加面で不利なことが理解され、政府による積極的な援助をすることで結果の平等を目指す。"
+];
+const KS_AUS_PRE = "[1]すべてのオーストラリア人は、国益を優先し、国益についての責務をもつべきである。\n[2]すべてのオーストラリア人は、憲法と法の支配、寛容と平等、議会制民主主義、言論と宗教の自由、国語としての英語、男女平等を受け入れること。\n[3]自分自身の文化と信条を表明する権利は、相互責任をともない、他の人々がその見解と価値を表明する権利を、自らも受け入れなければならない。\n[4]多文化主義とは枠や制限を設定することなく、すべての文化的多様性を認めることである。";
+const KS_PLAN = "[1]政府は全国の都道府県と政令都市毎に多文化共生プランを策定することを促し、行政単位でのプランの策定が進んだ。\n[2]プランでは、コミュニケーション支援、生活支援、多文化共生の地域づくり、多文化共生施策の推進体制の整備が目標として掲げられた。\n[3]プランにもとづくプログラムの対象は、「外国人」を対象としており、住民の異文化理解の向上については全く触れられていない。\n[4]コミュニケーション支援には、地域での行政・生活情報の多言語化や、日本語・日本社会についての学習支援が含まれる。";
+const KS_FILL = "空欄に入る適切な語句を選択しなさい。";
+const KS_QUIZ = [
+  { id: "KS-01", quiz: 1, type: "fill", src: "国際社会論 多文化共生の定義", q: "以下は、総務省の「多文化共生の推進に関する研究会報告書: 地域における多文化共生の推進に向けて」(2006)での「多文化共生」についての定義について触れられた箇所です。空欄に入る適切な語句を選択しなさい。",
+    tpl: "本研究会においては、地域における多文化共生を「[[0]]や民族などの異なる人々が、互いの文化的[[1]]を認め合い、対等な関係を築こうとしながら、 地域社会の構成員として共に生きていくこと」と定義し、その推進について検討を行った(総務省2006『多文化共生の推進に関する研究会報告書: 地域における多文化共生の推進に向けて』p.5)。",
+    answers: ["国籍", "ちがい"], tokens: ["同一性", "共通性", "人種", "宗教"], exp: "「国籍や民族などの異なる人々が、互いの文化的ちがいを認め合い、対等な関係を築こうとしながら」が定義の言い回し。" },
+  { id: "KS-02", quiz: 1, type: "choice", src: "国際社会論 オーストラリアの多文化主義", q: "オーストラリアの多文化主義の基本理念とされる3つの要素とはどれか答えなさい。",
+    choices: ["文化的独自性　社会正義　経済的効率", "政教分離　信条の自由　私的空間・公的空間の分離", "自由　平等　博愛", "平等　伝統　寛容", "文化的共通性　社会正義　経済成長"], answer: 0, exp: "文化的独自性・社会正義・経済的効率の3つ。「共通性」「経済成長」はひっかけ。" },
+  { id: "KS-03", quiz: 1, type: "fill", src: "国際社会論 カナダの公用語法", q: KS_FILL,
+    tpl: "カナダは19世紀から移民誘致政策をとり、ヨーロッパ各国から多くの移民を受け入れてきたが実質的にはイギリス系優位の国であった。[[0]]の分離独立を防ぐために、1969年「公用語法」によって、英語とフランス語の二言語を公用語とした。しかしこれに対して、フランス系以外の[[1]]出身移民の不満の高まった。",
+    answers: ["ケベック州", "ヨーロッパ"], tokens: ["先住民族", "アフリカ", "アジア", "ブリティッシュコロンビア州", "中東"], exp: "フランス系の多いケベック州の分離独立を防ぐための二言語化。英仏以外のヨーロッパ出身移民が不満をもった。" },
+  { id: "KS-04", quiz: 1, type: "choice", src: "国際社会論 在留外国人統計", q: "日本の『在留外国人統計』について、正しい文章はどれか。1つ選びなさい。",
+    choices: ["日本国籍の有無に関わらず、海外にルーツをもつ人のことを「外国人」としている。", "国際結婚による日本人配偶者も「外国人」に含める。", "日本での居住年数が3年未満の人のことを「外国人」とする。", "日本での居住年数にかかわりなく日本国籍をもたない人のことを「外国人」とする。"], answer: 3, exp: "基準は日本国籍の有無。居住年数やルーツは関係ない。" },
+  { id: "KS-05", quiz: 1, type: "multi", src: "国際社会論 フランスのライシテ", q: "フランスにおけるライシテに関する説明として適切なものををすべて選択しなさい。\n（複数選択・完全一致）", plain: true,
+    choices: ["私的空間における自由な礼拝の実践を保護するものである。", "国家に対する宗教の中立を定めたものである。", "公的空間から宗教を排除することを意味する。", "フランスの共和国の統合原理である。", "もともとはカトリック教会の影響からの解放を意味した。"], answers: [0, 2, 3, 4], exp: "外すのは「国家に対する宗教の中立」だけ。残りの4つ（私的空間の礼拝の保護・公的空間からの排除・統合原理・カトリック教会からの解放）が適切。" },
+  { id: "KS-06", quiz: 1, type: "fill", src: "国際社会論 近代国民国家と文化", q: KS_FILL,
+    tpl: "産業革命以降の近代国民国家においては、文化や言語を[[0]]平等な国民が、新しく誕生した国民国家に対する主権をもつとされてきた。国を単位として文化を語る場合には[[1]]社会の文化が想定されがちであり、得てして国内の少数民族(ethic)や少数派コミュニティの抑圧を伴う傾向がある。",
+    answers: ["共有する", "マジョリティ"], tokens: ["専有する", "マイノリティ", "異にする"], exp: "文化や言語を「共有する」国民が主権をもつ。国単位の文化はマジョリティ社会の文化が想定されがち。" },
+  { id: "KS-07", quiz: 1, type: "fill", src: "国際社会論 「多文化共生」の広まり", q: KS_FILL,
+    tpl: "1990年代後半には、[[0]]の指針として「多文化共生」が使われるようになる。「多文化共生」ということばが日本社会に広まった、その大きなきっかけは[[1]]後の復興過程での外国人支援および日本在住外国人による復興活動といわれる。",
+    answers: ["行政", "阪神淡路大震災"], tokens: ["観光開発", "東日本大震災", "ナホトカ号重油流出事故", "企業", "中越大地震"], exp: "行政の指針として使われるようになった。きっかけは阪神淡路大震災（1995年）。" },
+  { id: "KS-08", quiz: 1, type: "fill", src: "国際社会論 白豪主義の撤廃", q: "空欄に入る適切な語句を選択しなさい。尚、同じ番号には、同じ語句が入ります。",
+    tpl: "オーストラリアは[[0]]の元でも建国に、経済的に役立つ移民・難民の受入を優先してきたが、市民権の付与について白人と非白人とで申請資格、要件は異なっていた。[[0]]が制度上一掃されるのは、1975年の「[[1]]」以後のことである。",
+    answers: ["白豪主義", "連邦人種差別禁止法"], tokens: ["多文化主義", "多文化共生", "多文化主義宣言"], exp: "白豪主義が制度上なくなるのは、1975年の連邦人種差別禁止法から。" },
+  { id: "KS-09", quiz: 1, type: "choice", src: "国際社会論 オーストラリア多文化主義の前提", q: "以下は、オーストラリアの多文化主義の前提についての述べたものである。\n[1]〜[4]の記述のうち、オーストラリアの多文化主義の前提として適切な文章がいくつあるか答えなさい。\n\n" + KS_AUS_PRE, plain: true,
+    choices: ["1つ", "2つ", "3つ", "4つ"], answer: 2, exp: "[1][2][3]が適切。[4]は誤りで、多文化主義には枠や制限がある。" },
+  { id: "KS-10", quiz: 1, type: "choice", src: "国際社会論 多文化主義の型", q: "連邦制・地域分権多文化主義の説明として適切な文章はどれか。\n該当する説明ををひとつ選びなさい。", plain: true,
+    choices: KS_TYPES, answer: 2, exp: "連邦制・地域分権＝住み分け＋地域間の連合。" },
+  { id: "KS-11", quiz: 1, type: "fill", src: "国際社会論 カナダの多文化主義宣言", q: KS_FILL,
+    tpl: "1971年のカナダの「[[0]]」は、国家政策レベルでの世界で初めて多文化主義をうたったものである。「[[0]]」において「すべてのカナダ人は、自らの文化的背景がいかなるものであれ、カナダでは平等な機会」をもつことを保障するとともに、「カナダには公式の言語は二つあるが、公式の[[1]]は存在しない」ことを提示した。",
+    answers: ["多文化主義宣言", "文化"], tokens: ["民族", "歴史", "連邦差別禁止宣言", "多文化共生宣言", "連邦差別禁止法", "宗教"], exp: "1971年の多文化主義宣言。「公式の言語は二つあるが、公式の文化は存在しない」。" },
+  { id: "KS-12", quiz: 1, type: "choice", src: "国際社会論 多文化主義の型", q: "分断的多文化主義の説明として適切な文章はどれか。\n該当する説明をひとつ選びなさい。", plain: true,
+    choices: KS_TYPES, answer: 1, exp: "分断的＝主流社会の文化・言語・生活様式を拒否して、独自の生き方を追求する。" },
+  { id: "KS-13", quiz: 1, type: "choice", src: "国際社会論 多文化主義の型", q: "分離・独立主義的多文化主義の説明として適切な文章はどれか。\n適切な説明をひとつ選びなさい。", plain: true,
+    choices: KS_TYPES, answer: 4, exp: "分離・独立主義＝分離・独立することで集団間の関係の安定を図る。" },
+  { id: "KS-14", quiz: 1, type: "multi", src: "国際社会論 ケベック州のBill9", q: "カナダ・ケベック州のBill9の説明として適切なものをすべて選択しなさい。",
+    choices: ["州政府によれば、この法案は全ての市民の平等という原則を徹底するための措置である。", "Bill9の正式名称は、「An Act respecting the reinforcement of equality in Quebec」である。", "宗教的シンボルの着用の禁止対象には、警察や公立学校などの公共機関の従事者は含まれるが、デイケアや私学は含まれない。", "大学を含む公共機関や公園などの公共空間での礼拝を禁止する。", "病院など公的機関において、特定の宗教伝統にもとづく食事の提供を禁止する。"], answers: [0, 3, 4], exp: "適切なのは「平等の原則の徹底」「公共空間での礼拝の禁止」「宗教にもとづく食事の提供の禁止」の3つ。正式名称と、デイケア・私学は含まれないという文は外す。" },
+  { id: "KS-15", quiz: 1, type: "multi", src: "国際社会論 文化相対主義", q: "文化相対主義的な文化の見方の説明として適切なものをすべて選択しなさい。\n（複数選択・完全一致）", plain: true,
+    choices: ["異文化について自分たちの文化や価値観の尺度で理解する。", "自分にとっての当たり前が、正しいと常に考える。", "異文化のことはその文化の脈絡で理解されるべきである。", "自文化は優れて先進的で科学的である一方、異文化は遅れていて非科学的であると考える。", "文化に優劣はない。"], answers: [2, 4], exp: "文化相対主義＝その文化の脈絡で理解する・文化に優劣はない。残りの3つは自分の文化を基準にする見方。" },
+  { id: "KS-16", quiz: 1, type: "fill", src: "国際社会論 近代日本の移民", q: KS_FILL,
+    tpl: "近代日本は移民の[[0]]であった。[[1]]年のハワイ、グアムへの「元年移民」を皮切りに、ハワイ、アメリカ、カナダの西海岸、ブラジル、ペルーなど南アメリカ諸国へと日本から多くの人びとが海を渡った。",
+    answers: ["送り出し国", "1868"], tokens: ["1912", "受け入れ国", "1926"], exp: "近代日本は移民の送り出し国。「元年移民」は明治元年＝1868年。" },
+  { id: "KS-17", quiz: 1, type: "multi", src: "国際社会論 イギリスの移民政策", q: "以下の文章のうち、イギリスの移民政策に関する記述として適切でないものを\nすべて選択しなさい。\n（複数回答・完全一致）", plain: true,
+    choices: ["1948年国籍法においてはイギリス臣民として、植民地諸国に本国と同じ権利を保障した。", "1968年の英国連邦移民法において「パトリアリティ」という概念を導入した背景にはアフリカ諸国の独立によるインド系アフリカ人のイギリスへの大量移民を規制するねらいがあった。", "1971年国籍法は1962年および1968年の移民法を統合した者で、本国に由来をもつ者に対して入国を制限した。", "1962年英国連邦移民法において労働バウチャーによる移民数の統制を行ったが、非白人の連邦諸国からの移民はその対象とならなかった。", "1981年国籍法で初めて本国独自の「イギリス市民」というカテゴリーとしてが作られた。"], answers: [2, 3], exp: "適切でないのは2つ。「本国に由来をもつ者に対して入国を制限した」と「非白人の連邦諸国からの移民は対象とならなかった」。" },
+  { id: "KS-18", quiz: 1, type: "fill", src: "国際社会論 外国人集住都市会議", q: KS_FILL,
+    tpl: "1990年以降、それまで「外国人」居住者の少なかった地域において[[0]]を始めとする「外国人」が増加し、言葉の壁や文化の違いによる様々な問題が地域で生じた。この問題について検討するため、静岡県浜松市や群馬県太田市泉町、大泉町などの行政が連携して[[1]](2001)を設立し、さまざまな政策提言を行った。",
+    answers: ["南米日系人", "外国人集住都市会議"], tokens: ["平和市長会議", "男女共同参画全国都市会議", "在日中国人", "在日朝鮮韓国人"], exp: "南米日系人が増えた地域の行政が連携して、2001年に外国人集住都市会議を設立。" },
+  { id: "KS-19", quiz: 1, type: "fill", src: "国際社会論 妥当なる調整", q: KS_FILL,
+    tpl: "[[0]]の多文化主義を特徴付けるひとつが「妥当なる調整」である。「妥当なる調整」は、1980年代半ば頃から主として労使関係において用いられ、後に教育、医療、レストランなどでのルールなどにおいて、必要に応じて図られる便宜や調整を意味するようになった。日本では「[[1]]」と訳され、もっぱら障碍者の機会の平等を保障するための用語として用いられている。[[0]]においては、より広く、マイノリティの平等のために図られる便宜や調整も含む。",
+    answers: ["カナダ", "合理的配慮"], tokens: ["イギリス", "教育的配慮", "オランダ", "政治的配慮", "人道的配慮", "フランス"], exp: "「妥当なる調整」はカナダの多文化主義の特徴。日本語では「合理的配慮」。" },
+  { id: "KS-20", quiz: 1, type: "fill", src: "国際社会論 入管法改正と技能実習", q: KS_FILL,
+    tpl: "1990年代前後の[[0]]の改正によって、日本人の海外移民を祖父母の代にもつ日系人が滞在中の活動制限がなく日本に滞在できるようになった。「研修」制度拡充(1990)や[[1]]制度創設(1993)により、「外国人」の受入可能な産業領域が拡大し、「外国人」は製造業や農業など欠かせない「労働力」となっている。",
+    answers: ["入管法", "技能実習"], tokens: ["特定技能", "移民法", "外国人登録", "戸籍法"], exp: "入管法の改正で日系人が活動制限なく滞在可能に。1993年に技能実習制度を創設。" },
+  { id: "KS-21", quiz: 1, type: "choice", src: "国際社会論 多文化主義の型", q: "コーポレイト多文化主義の説明として適切な文章はどれか、1つ選びなさい。",
+    choices: KS_TYPES, answer: 6, exp: "コーポレイト＝政府の積極的な援助で「結果の平等」を目指す。" },
+  { id: "KS-22", quiz: 1, type: "choice", src: "国際社会論 多文化主義の型", q: "シンボリック多文化主義の説明として適切な文章はどれか。\n適切な文章をひとつ選びなさい。", plain: true,
+    choices: KS_TYPES, answer: 0, exp: "シンボリック＝フェスティバル・料理・伝統芸能まで。それ以上の多様性は認めない。" },
+  { id: "KS-23", quiz: 1, type: "fill", src: "国際社会論 当初の「多文化共生」", q: KS_FILL,
+    tpl: "1990年代の「多文化共生」とうことばが使われるようになった当初の「多文化共生」は、「外国人」と「日本人」の「共生」を目指したものであり、[[0]]が差別や偏見を克服していくという明確な目標があり、同時に「[[1]]」にならないようにという問題意識があった。",
+    answers: ["日本人", "同化"], tokens: ["外国人", "差別", "共存"], exp: "差別や偏見を克服するのは日本人の側。「同化」にならないようにという問題意識。" },
+  { id: "KS-24", quiz: 1, type: "choice", src: "国際社会論 多文化共生推進プラン", q: "以下は総務省の「地域における多文化共生推進プラン」(2006)について述べた文章です。\n[1〜[4]]のうち、適切な文章はいくつあるか答えなさい。\n\n" + KS_PLAN, plain: true,
+    choices: ["1つ", "2つ", "3つ", "4つ"], answer: 2, exp: "[1][2][4]が適切。[3]は誤りで、住民の異文化理解にも触れている。" }
+];
+const KS_CARDS = [
+  { id: "K01", lec: 1, rar: "R", name: "多文化共生（総務省2006）", desc: "国籍や民族などの異なる人々が、互いの文化的ちがいを認め合い、対等な関係を築こうとしながら、地域社会の構成員として共に生きていくこと。" },
+  { id: "K02", lec: 1, rar: "SR", name: "阪神淡路大震災", desc: "復興過程での外国人支援と在住外国人による復興活動が、「多文化共生」ということばが広まるきっかけ。1990年代後半には行政の指針に。" },
+  { id: "K03", lec: 1, rar: "N", name: "当初の多文化共生", desc: "日本人が差別や偏見を克服していくという目標と、「同化」にならないようにという問題意識があった。" },
+  { id: "K04", lec: 1, rar: "R", name: "外国人集住都市会議", desc: "2001年設立。南米日系人が増えた浜松市・太田市・大泉町などの行政が連携して政策提言。" },
+  { id: "K05", lec: 1, rar: "R", name: "入管法改正と技能実習", desc: "1990年前後の入管法改正で日系人が活動制限なく滞在可能に。1993年に技能実習制度を創設。" },
+  { id: "K06", lec: 1, rar: "N", name: "多文化共生推進プラン", desc: "総務省2006。コミュニケーション支援・生活支援・多文化共生の地域づくり・推進体制の整備。住民の異文化理解にも触れる。" },
+  { id: "K07", lec: 1, rar: "N", name: "在留外国人統計", desc: "居住年数にかかわりなく、日本国籍をもたない人を「外国人」とする。" },
+  { id: "K08", lec: 1, rar: "N", name: "元年移民", desc: "1868年、ハワイ・グアムへ。近代日本は移民の送り出し国だった。" },
+  { id: "K09", lec: 1, rar: "SR", name: "文化相対主義", desc: "異文化はその文化の脈絡で理解されるべき。文化に優劣はない。" },
+  { id: "K10", lec: 1, rar: "N", name: "国民国家とマジョリティ", desc: "文化や言語を共有する国民が主権をもつとされた。国単位の文化はマジョリティ社会の文化が想定されがち。" },
+  { id: "K11", lec: 1, rar: "SR", name: "カナダ多文化主義宣言", desc: "1971年。国家政策レベルで世界初。「公式の言語は二つあるが、公式の文化は存在しない」。" },
+  { id: "K12", lec: 1, rar: "R", name: "公用語法（1969）", desc: "ケベック州の分離独立を防ぐため英語とフランス語を公用語に。英仏以外のヨーロッパ出身移民に不満。" },
+  { id: "K13", lec: 1, rar: "SSR", name: "妥当なる調整", desc: "カナダの多文化主義の特徴。必要に応じて図られる便宜や調整。日本語では「合理的配慮」。" },
+  { id: "K14", lec: 1, rar: "SSR", name: "ケベック州 Bill9", desc: "州政府によれば市民の平等を徹底する措置。公共空間での礼拝や、公的機関での宗教にもとづく食事の提供を禁止。" },
+  { id: "K15", lec: 1, rar: "R", name: "白豪主義", desc: "オーストラリア。制度上一掃されるのは1975年の連邦人種差別禁止法以後。" },
+  { id: "K16", lec: 1, rar: "SR", name: "豪 多文化主義の3要素", desc: "文化的独自性・社会正義・経済的効率。前提は国益への責務、基本的な制度の受け入れ、相互責任。枠や制限はある。" },
+  { id: "K17", lec: 1, rar: "UR", name: "ライシテ", desc: "フランス共和国の統合原理。公的空間から宗教を排除し、私的空間の礼拝を保護。もとはカトリック教会の影響からの解放。" },
+  { id: "K18", lec: 1, rar: "SR", name: "イギリスの移民政策", desc: "1948国籍法は植民地にも同じ権利。1962で労働バウチャー、1968でパトリアリティ、1981国籍法で「イギリス市民」。" },
+  { id: "K19", lec: 1, rar: "N", name: "シンボリック多文化主義", desc: "フェスティバル・料理・伝統芸能には積極的だが、それ以上の多様性は認めない。" },
+  { id: "K20", lec: 1, rar: "R", name: "コーポレイト多文化主義", desc: "政府の積極的な援助で結果の平等を目指す。" },
+  { id: "K21", lec: 1, rar: "R", name: "連邦制・地域分権多文化主義", desc: "各集団が住み分けし、地域間で連合して経済的効率をあげ対外脅威に対抗する。" },
+  { id: "K22", lec: 1, rar: "N", name: "分断的多文化主義", desc: "主流社会の文化・言語・生活様式を拒否し、独自の生き方を追求する。" },
+  { id: "K23", lec: 1, rar: "N", name: "分離・独立主義的多文化主義", desc: "分離・独立することで集団間の関係の安定を図る。" }
 ];
 
 </script>
@@ -3439,6 +3542,12 @@ const SUBJECTS = {
     },
     lab: { no: "R", name: "R道場", full: "Rで計算 総まとめ", boss: "アール番長", face: "🧮", rage: "💢", c: "#8fb8d6", tag: "コードを書いて数値で点てよ！" },
     bank: DM_BANK, quizBank: DM_QUIZ, speed: DM_SPEED, cards: DM_CARDS
+  },
+  ks: {
+    id: "ks", short: "国際", name: "国際社会論", icon: "🌏", labType: "none", solo: true,
+    exam: null, examDay: "", examInfo: "問題候補のうち、正解を確認できた問題だけを収録しています。",
+    lec: {}, quiz: {}, lab: null,
+    bank: [], quizBank: KS_QUIZ, speed: [], cards: KS_CARDS
   }
 };
 const COMMON_MODES = {
@@ -3479,7 +3588,8 @@ const pk = (k) => `${SUB.id}:${k}`;
 const allQ = () => [...SUB.bank, ...SUB.quizBank];
 const tfPool = () => [...allQ().filter((q) => q.type === "tf"), ...SUB.speed];
 const ownedCards = () => SUB.cards.filter((c) => S.cards[c.id]).length;
-const qLabel = (q) => (q.lec ? `第${q.lec}回` : q.quiz ? `小テスト${QN[q.quiz - 1]}` : "");
+const qLabel = (q) => (SUB.solo ? "問題候補" : q.lec ? `第${q.lec}回` : q.quiz ? `小テスト${QN[q.quiz - 1]}` : "");
+const lecTxt = (n) => (SUB.solo ? SUB.name : `第${n}回`);
 function poolFor(key) {
   if (/^s\d+$/.test(key)) return SUB.bank.filter((q) => q.lec === +key.slice(1));
   if (/^q\d$/.test(key)) return SUB.quizBank.filter((q) => q.quiz === +key.slice(1));
@@ -3534,7 +3644,7 @@ function predict(sub = SUB) {
     const tw = sum(it, (x) => x.tw);
     const acc = sum(it, (x) => x.tw * Math.max(GUESS[x.q.type] || 0, (x.num + PRED.k * ps) / (x.den + PRED.k))) / tw;
     const cov = sum(it, (x) => x.tw * Math.min(1, x.den)) / tw;
-    return { key, name: key === "quiz" ? "小テスト③④型" : `第${key.slice(1)}回`, share: key === "quiz" ? PRED.quiz : PRED.lec, acc, cov, n: it.length, seen: it.filter((x) => x.den > 0).length };
+    return { key, name: key === "quiz" ? (sub.solo ? "問題候補" : "小テスト③④型") : `第${key.slice(1)}回`, share: sub.solo ? 1 : key === "quiz" ? PRED.quiz : PRED.lec, acc, cov, n: it.length, seen: it.filter((x) => x.den > 0).length };
   });
   const shareSum = sum(out, (x) => x.share);
   const base = 100 * sum(out, (x) => x.share * x.acc) / shareSum;
@@ -3551,7 +3661,7 @@ function predPanel() {
     <div class="pred-top"><div class="pred-lbl">📈 本番予想 <small>${esc(SUB.name)}</small></div><div class="pred-num"><b>${P.score}</b><small>点</small></div><div class="pred-range">${P.lo}〜${P.hi}点<small>（解いた問題 ${P.seen}/${P.n}）</small></div></div>
     <div class="pred-bar" aria-hidden="true"><i style="width:${P.score}%;background:${col(P.score / 100)}"></i><span class="pass" style="left:60%"><em>60</em></span></div>
     <div class="pred-secs">${P.secs.map((x) => `<div class="ps"><span class="nm">${esc(x.name)}<small>${Math.round(x.share * 100)}%</small></span><span class="mini"><i style="width:${Math.round(x.acc * 100)}%;background:${col(x.acc)}"></i></span><b>${Math.round(x.acc * 100)}%</b></div>`).join("")}</div>
-    <p class="pred-note">直近の結果ほど重く（2日で影響半分）・小テスト型を配点40%で重視・動画視聴 <b>+${P.bonus.toFixed(1)}点</b>。伸びしろ最大：<b>${esc(P.weak.name)}</b>（予想正答率${Math.round(P.weak.acc * 100)}%）</p>
+    <p class="pred-note">直近の結果ほど重く（2日で影響半分）${SUB.solo ? "" : "・小テスト型を配点40%で重視"}・動画視聴 <b>+${P.bonus.toFixed(1)}点</b>。伸びしろ最大：<b>${esc(P.weak.name)}</b>（予想正答率${Math.round(P.weak.acc * 100)}%）</p>
   </div>`;
 }
 
@@ -3789,6 +3899,7 @@ function updateTop() {
 function examLabel() {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!SUB.exam) return null;
   const d = Math.round((SUB.exam - today) / 864e5);
   if (d > 1) return `期末試験まで あと${d}日`;
   if (d === 1) return "期末試験 明日!!";
@@ -4261,10 +4372,11 @@ function answerText(q) {
 }
 function questionBody(q) {
   let text = q.q, code = typeof q.code === "string" ? q.code : "";
-  if (!q.code && text.includes("\n")) { const [lead, ...rest] = text.split("\n"); text = lead; code = rest.join("\n"); }
+  if (q.plain) { const k = text.indexOf("\n\n"); if (k >= 0) { code = text.slice(k + 2); text = text.slice(0, k); } }
+  else if (!q.code && text.includes("\n")) { const [lead, ...rest] = text.split("\n"); text = lead; code = rest.join("\n"); }
   const tables = q.type === "cols" ? [] : (q.tables || []);
   const views = (q.views || []).map((v) => `<div class="view-def"><b>VIEW</b> ${esc(v.name)} ＝ <code>${esc(v.sql)}</code></div>`).join("");
-  return `<p class="qtext">${esc(text)}</p>${code ? `<pre class="code">${esc(code)}</pre>` : ""}${tables.length ? `<div class="tables">${tables.map((t) => tableHtml(t)).join("")}</div>` : ""}${views}${q.fig ? `<div class="fig">${q.fig}</div>` : ""}`;
+  return `<p class="qtext">${esc(text)}</p>${code ? (q.plain ? `<div class="qplain">${esc(code)}</div>` : `<pre class="code">${esc(code)}</pre>`) : ""}${tables.length ? `<div class="tables">${tables.map((t) => tableHtml(t)).join("")}</div>` : ""}${views}${q.fig ? `<div class="fig">${q.fig}</div>` : ""}`;
 }
 
 /* ---------- バトル ---------- */
@@ -4286,7 +4398,7 @@ function metaOf(key) {
   if (key === "mix") return { ...COMMON_MODES.mix, full: `${SUB.name} 全範囲ランダム` };
   return COMMON_MODES[key];
 }
-const stageLabel = (key) => (/^s\d+$/.test(key) ? `STAGE ${key.slice(1).padStart(2, "0")}` : /^q\d$/.test(key) || key === "base" ? "小テスト③④" : key === "hint" ? "練習" : "EXTRA");
+const stageLabel = (key) => (/^s\d+$/.test(key) ? `STAGE ${key.slice(1).padStart(2, "0")}` : /^q\d$/.test(key) || key === "base" ? (SUB.solo ? "問題候補" : "小テスト③④") : key === "hint" ? "練習" : "EXTRA");
 function startBattle(key, forced) {
   if (busy) return;
   const pool = forced || poolFor(key);
@@ -4600,7 +4712,7 @@ function answerMark(q) {
   if (q.type === "tf") return hintMark(byAttr(".tf button", "v", q.answer ? 1 : 0), "hinted");
   return null;
 }
-const cardHint = (c, tag) => ({ tag, tail: true, html: `<b>${esc(c.name)}</b>（第${c.lec}回）<br>${esc(c.desc)}` });
+const cardHint = (c, tag) => ({ tag, tail: true, html: `<b>${esc(c.name)}</b>（${lecTxt(c.lec)}）<br>${esc(c.desc)}` });
 const qHint = (x, tag) => ({ tag, tail: true, html: `<span class="hq">Q. ${esc(shortQ(x))}</span><div class="ha">答え：${answerText(x)}</div>${x.exp ? `<span class="hx">${esc(x.exp)}</span>` : ""}` });
 function* hintGen(q) {
   const lbl = qLabel(q), shown = new Set();
@@ -4854,7 +4966,7 @@ function resultScreen(r) {
     ${(() => { const p1 = predict().score, d = p1 - (G.pred0 ?? p1); return `<div class="pred-res glass"><span>📈 本番予想</span><b>${G.pred0 ?? p1} → ${p1}点</b><em class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${d > 0 ? "+" : ""}${d}</em></div>`; })()}
     ${G.key === "base" ? `<div class="base-res glass"><b>🎯 最低ライン</b>${baseBar()}</div>` : ""}
     <div class="xpline glass" style="padding:12px 14px"><div class="txt"><span>EXP +${fmt(r.xpGain)}</span><span id="rLv">Lv.${r.before.lv}</span></div><div class="bar"><i id="rXp" style="width:${(r.before.cur / r.before.need) * 100}%"></i></div></div>
-    ${r.drops.length ? `<div class="sec-title">🎴 CARD DROP ×${r.drops.length}</div><p class="sql-note" style="text-align:center;margin:-4px 0 0">カードをタップしてめくろう！</p><div class="drops">${r.drops.map((d, k) => `<div class="gcard rar-${d.c.rar}" data-k="${k}" role="button" tabindex="0" aria-label="カードをめくる"><div class="in"><div class="back">?</div><div class="face">${d.isNew ? '<span class="newmark">NEW</span>' : ""}<span class="rar">${d.c.rar}</span><span class="cname">${esc(d.c.name)}</span><span class="cdesc">${esc(d.c.desc)}</span><span class="clec">${esc(SUB.short)} 第${d.c.lec}回${d.isNew ? "" : "・ダブり +25EXP"}</span></div></div></div>`).join("")}</div>` : ""}
+    ${r.drops.length ? `<div class="sec-title">🎴 CARD DROP ×${r.drops.length}</div><p class="sql-note" style="text-align:center;margin:-4px 0 0">カードをタップしてめくろう！</p><div class="drops">${r.drops.map((d, k) => `<div class="gcard rar-${d.c.rar}" data-k="${k}" role="button" tabindex="0" aria-label="カードをめくる"><div class="in"><div class="back">?</div><div class="face">${d.isNew ? '<span class="newmark">NEW</span>' : ""}<span class="rar">${d.c.rar}</span><span class="cname">${esc(d.c.name)}</span><span class="cdesc">${esc(d.c.desc)}</span><span class="clec">${SUB.solo ? esc(SUB.name) : `${esc(SUB.short)} 第${d.c.lec}回`}${d.isNew ? "" : "・ダブり +25EXP"}</span></div></div></div>`).join("")}</div>` : ""}
     <div class="actions"><button class="btn pulse" id="againBtn" type="button">もう一服！</button>${nextKey ? `<button class="btn cyan" id="nextStageBtn" type="button">次の席へ ▶</button>` : ""}<button class="btn ghost" id="hubBtn" type="button">お品書きへ</button></div>
     <div class="sec-title">📝 REVIEW（ミスした問題が上）</div>
     <div class="review">${review || '<p class="sql-note">回答した問題はありません。</p>'}</div>
@@ -4902,7 +5014,7 @@ function levelUp(from, to) {
 /* ---------- タイトル・ステージ選択・図鑑 ---------- */
 function subjSwitch() {
   if (Object.keys(SUBJECTS).length < 2) return "";
-  return `<div class="subj-switch" role="group" aria-label="科目の切り替え">${Object.values(SUBJECTS).map((s) => `<button type="button" class="${s.id === SUB.id ? "on" : ""}" data-subj="${s.id}" aria-pressed="${s.id === SUB.id}"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><small>期末 ${esc(s.examDay)}</small></button>`).join("")}</div>`;
+  return `<div class="subj-switch" role="group" aria-label="科目の切り替え">${Object.values(SUBJECTS).map((s) => `<button type="button" class="${s.id === SUB.id ? "on" : ""}" data-subj="${s.id}" aria-pressed="${s.id === SUB.id}"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><small>${s.examDay ? `期末 ${esc(s.examDay)}` : `${s.quizBank.length + s.bank.length}問`}</small></button>`).join("")}</div>`;
 }
 function bindSubj(rerender) {
   $$(".subj-switch [data-subj]").forEach((b) => { b.onclick = () => {
@@ -4976,7 +5088,7 @@ function titleScreen() {
     ${ex ? `<div class="exam-badge">📅 ${esc(SUB.name)}の${esc(ex)}</div>` : ""}
     <div class="title-bowl" aria-hidden="true"><div class="chasen">${CHASEN_SVG}</div><div class="bowl"><div class="matcha"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <h1 class="mega"><span class="l1 glitch" data-text="${esc(SUB.short)}">${esc(SUB.short)}</span><span class="l2">抹茶RUSH!!</span></h1>
-    <div class="subtitle">${esc(SUB.name)} 期末ブースト<small>第8〜12回 ${SUB.bank.length}問 ＋ 小テスト③④ ${SUB.quizBank.length}問 ＋ ○✕ ${SUB.speed.length}問</small></div>
+    <div class="subtitle">${esc(SUB.name)} 期末ブースト<small>${SUB.solo ? `問題候補 ${SUB.quizBank.length}問（正解を確認できたもの）` : `第8〜12回 ${SUB.bank.length}問 ＋ 小テスト③④ ${SUB.quizBank.length}問 ＋ ○✕ ${SUB.speed.length}問`}</small></div>
     ${subjSwitch()}
     <button class="btn press pulse" id="startBtn" type="button">いざ、一服</button>
     <div class="title-stats"><span class="chip">Lv.${li.lv} ${esc(titleOf(li.lv))}</span><span class="chip">🃏 ${ownedCards()}/${SUB.cards.length}</span><span class="chip">📈 本番予想 ${predict().score}点</span></div>
@@ -4996,15 +5108,15 @@ function hub() {
     ${predPanel()}
     <h2 class="sec-title">🍵 お品書き</h2>
     <div class="modes three quad">
-      <button class="mode base-mode" type="button" style="--c:#e9c46a" data-mode="base"><span class="ic">🎯</span><b>最低ラインMODE<small>まずはここ</small></b><span>小テスト③④の問題（${SUB.quizBank.length}問）だけを出題。未習得・ミスした問題から優先して出ます。${baseBar()}</span></button>
-      <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>第8〜12回＋小テスト＋○✕の全問からランダム出題</span></button>
+      ${SUB.solo ? "" : `<button class="mode base-mode" type="button" style="--c:#e9c46a" data-mode="base"><span class="ic">🎯</span><b>最低ラインMODE<small>まずはここ</small></b><span>小テスト③④の問題（${SUB.quizBank.length}問）だけを出題。未習得・ミスした問題から優先して出ます。${baseBar()}</span></button>`}
+      <button class="mode" type="button" style="--c:#e7a6b8" data-mode="mix"><span class="ic">🎲</span><b>ミックスRUSH</b><span>${SUB.solo ? `問題候補 ${SUB.quizBank.length}問からランダム出題。未出題・ミスした問題を優先` : "第8〜12回＋小テスト＋○✕の全問からランダム出題"}</span></button>
       <button class="mode" type="button" style="--c:#9aa4b8" data-mode="weak"><span class="ic">💀</span><b>弱点FIX</b><span>${weakN ? `苦手・ミスした問題 ${weakN}問を集中攻撃` : "ミスした問題がここに溜まる"}</span></button>
       <button class="mode" type="button" style="--c:#8fb8d6" data-mode="hint"><span class="ic">💡</span><b>ヒント練習</b><span>押すたびにヒントが無限に増える。ノーダメージ。ヒントを使った問題は予想点に入らない</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
     <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーを見る（完全版・約38分）</button></div>
     <div class="settings glass"><span>1席の問題数</span><div class="seg" id="lenSeg">${[10, 12, 20, 0].map((n) => `<button type="button" data-n="${n}" class="${S.set.len === n ? "on" : ""}">${n || "全部"}</button>`).join("")}</div><span class="sql-note">時間制限なし。苦手・未出題の問題ほど優先して出題されます</span><button class="linkish" type="button" id="resetBtn">記録をリセット</button></div>
-    <p class="foot">進捗はこのブラウザの localStorage に保存されます。効果音・BGMはWeb Audioで生成しています。授業資料（第8〜12回）と小テスト③④をもとにした自習用の問題です。</p>
+    <p class="foot">進捗はこのブラウザの localStorage に保存されます。効果音・BGMはWeb Audioで生成しています。${SUB.solo ? "問題候補のうち正解を確認できたものだけを収録した自習用の問題です。" : "授業資料（第8〜12回）と小テスト③④をもとにした自習用の問題です。"}</p>
   </section>`;
   $$("[data-mode]").forEach((b) => { b.onclick = () => {
     Sound.play("click");
@@ -5021,12 +5133,12 @@ function dex(filter) {
   $("#app").innerHTML = `<section class="screen">
     <div class="dex-head"><h2 class="sec-title" style="margin:0;flex:1">🃏 ${esc(SUB.name)} 用語カード ${ownedCards()}/${SUB.cards.length}</h2><button class="btn ghost small" id="backBtn" type="button">◀ 戻る</button></div>
     <p class="sql-note">ミックスRUSH・弱点FIXの結果でカードがドロップ。レア度：N → R → SR → SSR → UR</p>
-    <div class="dex-filter">${["all", 8, 9, 10, 11, 12].map((f) => `<button type="button" class="chip${String(f) === String(filter) ? " on" : ""}" data-f="${f}">${f === "all" ? "すべて" : `第${f}回`}</button>`).join("")}</div>
+    <div class="dex-filter"${SUB.solo ? " hidden" : ""}>${["all", 8, 9, 10, 11, 12].map((f) => `<button type="button" class="chip${String(f) === String(filter) ? " on" : ""}" data-f="${f}">${f === "all" ? "すべて" : `第${f}回`}</button>`).join("")}</div>
     <div class="dex">${list.map((c) => {
       const n = S.cards[c.id];
       return n
-        ? `<div class="card rar-${c.rar}"><span class="rar">${c.rar}</span><span class="cname">${esc(c.name)}</span><span class="cdesc">${esc(c.desc)}</span><span class="clec">第${c.lec}回</span><span class="cnt">×${n}</span></div>`
-        : `<div class="card locked rar-${c.rar}"><span class="rar">${c.rar}</span><span class="cname">？？？</span><span class="cdesc">第${c.lec}回の席でドロップ</span><span class="clec">第${c.lec}回</span></div>`;
+        ? `<div class="card rar-${c.rar}"><span class="rar">${c.rar}</span><span class="cname">${esc(c.name)}</span><span class="cdesc">${esc(c.desc)}</span><span class="clec">${lecTxt(c.lec)}</span><span class="cnt">×${n}</span></div>`
+        : `<div class="card locked rar-${c.rar}"><span class="rar">${c.rar}</span><span class="cname">？？？</span><span class="cdesc">${lecTxt(c.lec)}の席でドロップ</span><span class="clec">${lecTxt(c.lec)}</span></div>`;
     }).join("")}</div>
   </section>`;
   $("#backBtn").onclick = () => go(hub, "MENU");
