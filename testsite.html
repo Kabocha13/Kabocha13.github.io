@@ -212,6 +212,7 @@ body.fever #bg .floor { animation-duration: .5s; opacity: .85; }
 .seg { display: inline-flex; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
 .seg button { padding: 6px 12px; font-weight: 900; font-size: .8rem; background: rgba(255, 255, 255, .05); }
 .seg button.on { background: linear-gradient(135deg, #8db446, #5f8a2e); }
+.mv-credit { margin: 6px 2px 0; font-size: .72rem; color: var(--muted); text-align: right; }
 .linkish { color: var(--muted); text-decoration: underline; font-size: .78rem; }
 .sync { margin-top: 12px; padding: 12px 14px; border-radius: 16px; font-size: .85rem; }
 .sync summary { cursor: pointer; font-weight: 800; }
@@ -866,6 +867,7 @@ body.on-title .title-screen { min-height: 0; }
     <div class="mv-head"><span class="mv-badge">🎬 解説ムービー</span><b id="mvHead">データマイニング 第8〜12回＋小テスト③④を網羅（たとえ話つき）</b><a class="mv-md" href="https://github.com/Kabocha13/Kabocha13.github.io/blob/main/db-dm-summary.md" target="_blank" rel="noopener">📄 まとめ（md）</a></div>
     <div class="mv-tabs" id="mvTabs" role="tablist" aria-label="ムービーの種類"></div>
     <div class="mv-frame"><iframe id="movieFrame" src="testsite-movie-dm.html" title="完全版ムービー：データマイニング" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+    <p class="mv-credit">ナレーション音声：VOICEVOX:No.7</p>
   </section>
   <main id="app" aria-live="polite"></main>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -5092,7 +5094,7 @@ function bindSubj(rerender) {
 }
 /* ---------- 解説ムービー（タイトル画面の上部に表示） ---------- */
 const MOVIES = [
-  { id: "dm", src: "testsite-movie-dm.html", tab: "DM完全版", len: "約38分", head: "データマイニング 第8〜12回＋小テスト③④を網羅（たとえ話つき）", title: "完全版ムービー：データマイニング", subj: "dm" },
+  { id: "dm", src: "testsite-movie-dm.html", tab: "DM完全版", len: "約39分", head: "データマイニング 第8〜12回＋小テスト③④を網羅（たとえ話つき）", title: "完全版ムービー：データマイニング", subj: "dm" },
   { id: "ks", src: "testsite-movie-ks.html", tab: "国際社会論", len: "約16分", head: "国際社会論 問題候補25問の内容を網羅（たとえ話つき）", title: "解説ムービー：国際社会論", subj: "ks" },
 ];
 const MovieDock = {
@@ -5181,7 +5183,7 @@ function hub() {
       <button class="mode" type="button" style="--c:#8fb8d6" data-mode="hint"><span class="ic">💡</span><b>ヒント練習</b><span>押すたびにヒントが無限に増える。ノーダメージ。ヒントを使った問題は予想点に入らない</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
-    <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーを見る（${SUB.id === "ks" ? "国際社会論・約16分" : "完全版・約38分"}）</button></div>
+    <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーを見る（${SUB.id === "ks" ? "国際社会論・約16分" : "完全版・約39分"}）</button></div>
     <div class="settings glass"><span>1席の問題数</span><div class="seg" id="lenSeg">${[10, 12, 20, 0].map((n) => `<button type="button" data-n="${n}" class="${S.set.len === n ? "on" : ""}">${n || "全部"}</button>`).join("")}</div><span class="sql-note">時間制限なし。苦手・未出題の問題ほど優先して出題されます</span><button class="linkish" type="button" id="resetBtn">記録をリセット</button></div>
     <details class="sync glass" id="syncBox"><summary>🔄 他の端末と同期（同期コード）</summary>
       <p class="sql-note">サーバーは使いません。この端末でコードを作ってコピーし、もう一方の端末で貼り付けて「受け取る」。記録は上書きされず合体します（両方向に行えば両端末が同じ状態に）。</p>
