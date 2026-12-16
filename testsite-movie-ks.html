@@ -1,0 +1,1799 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f07">
+<title>抹茶RUSH!! 解説ムービー｜国際社会論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Syuku&family=M+PLUS+1+Code:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; height: 100%; background: #050804; }
+body { display: grid; place-items: center; overflow: hidden; font-family: "Zen Maru Gothic", "Hiragino Sans", system-ui, sans-serif; color: #f6f1df; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; touch-action: manipulation; }
+.mv { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; background: #0a0f07; overflow: hidden; user-select: none; -webkit-user-select: none; container-type: inline-size; }
+.mv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mv:fullscreen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; background: #000; }
+.mv:fullscreen canvas { object-fit: contain; }
+
+.cap { position: absolute; left: 50%; bottom: 6.5%; transform: translateX(-50%); width: max-content; max-width: 88%; padding: .28em .75em .32em; border-radius: .45em;
+  background: rgba(6, 10, 4, .72); font-weight: 700; font-size: clamp(11px, 2.45cqw, 30px); line-height: 1.5; text-align: center; letter-spacing: .02em;
+  box-shadow: 0 0 0 1px rgba(243, 236, 210, .08); transition: bottom .25s, opacity .2s; pointer-events: none; }
+.cap:empty, .mv.nocap .cap { opacity: 0; }
+.mv.ui .cap { bottom: 17%; }
+
+.ctrl { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 clamp(8px, 2cqw, 22px) clamp(6px, 1.4cqw, 14px); background: linear-gradient(transparent, rgba(0, 0, 0, .78)); opacity: 0; transition: opacity .25s; }
+.mv.ui .ctrl { opacity: 1; }
+.seek { position: relative; height: clamp(18px, 3cqw, 28px); cursor: pointer; touch-action: none; }
+.rail { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; background: rgba(255, 255, 255, .22); overflow: hidden; transition: height .15s, margin .15s; }
+.seek:hover .rail, .seek.drag .rail { height: 7px; margin-top: -3.5px; }
+.fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #8db446, #e9c46a); }
+.tick { position: absolute; top: 50%; width: 3px; height: 9px; margin: -4.5px 0 0 -1.5px; background: rgba(6, 10, 4, .9); border-radius: 1px; }
+.knob { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #f3ecd2; box-shadow: 0 0 0 3px rgba(169, 207, 91, .5); }
+.tip { position: absolute; bottom: 100%; transform: translateX(-50%); padding: 3px 8px; border-radius: 6px; background: rgba(0, 0, 0, .85); font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; }
+.seek:hover .tip, .seek.drag .tip { opacity: 1; }
+.row { display: flex; align-items: center; gap: clamp(4px, 1.2cqw, 14px); font-size: clamp(11px, 1.6cqw, 15px); }
+.row .b { min-width: clamp(28px, 4.4cqw, 42px); height: clamp(28px, 4.4cqw, 42px); display: grid; place-items: center; border-radius: 10px; font-weight: 900; }
+.row .b:hover { background: rgba(255, 255, 255, .12); }
+.row .b.off { opacity: .45; }
+.row .b svg { width: 60%; height: 60%; fill: currentColor; }
+.row .time { font-variant-numeric: tabular-nums; opacity: .9; white-space: nowrap; }
+.row .chap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; }
+.row .spd { font-size: .9em; padding: 0 6px; }
+.menu { position: absolute; right: clamp(8px, 2cqw, 22px); bottom: clamp(52px, 9cqw, 86px); width: min(320px, 70%); max-height: 70%; overflow: auto; padding: 6px; border-radius: 12px; background: rgba(10, 16, 8, .94); border: 1px solid rgba(243, 236, 210, .14); display: none; }
+.menu.on { display: block; }
+.menu button { display: flex; width: 100%; gap: 10px; padding: 8px 10px; border-radius: 8px; text-align: left; font-size: clamp(12px, 1.7cqw, 15px); }
+.menu button:hover, .menu button.cur { background: rgba(169, 207, 91, .16); }
+.menu button span:first-child { font-variant-numeric: tabular-nums; opacity: .6; min-width: 3.2em; }
+
+.poster { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 50%, rgba(6, 10, 4, .15), rgba(6, 10, 4, .6)); transition: opacity .35s; }
+.poster.hide { opacity: 0; pointer-events: none; }
+.poster .pp { display: grid; justify-items: center; gap: clamp(6px, 1.4cqw, 14px); }
+.poster .disc { width: clamp(64px, 13cqw, 132px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #8db446, #5f8a2e); box-shadow: 0 0 0 6px rgba(169, 207, 91, .18), 0 10px 40px rgba(0, 0, 0, .5); transition: transform .2s; }
+.poster .disc:hover { transform: scale(1.06); }
+.poster .disc svg { width: 42%; height: 42%; margin-left: 8%; fill: #fbf7ea; }
+.poster .lbl { font-weight: 900; font-size: clamp(12px, 2cqw, 20px); text-shadow: 0 2px 8px #000; padding: .45em 1.1em; border-radius: 14px; background: rgba(6, 10, 4, .78); box-shadow: 0 0 0 1px rgba(169, 207, 91, .25); }
+.poster .lbl small { display: block; text-align: center; font-weight: 700; opacity: .75; font-size: .78em; }
+.toast { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgba(0, 0, 0, .7); font-size: clamp(11px, 1.6cqw, 15px); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.toast.on { opacity: 1; }
+.endcard { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); display: none; gap: 10px; }
+.mv.ended .endcard { display: flex; }
+.endcard button { padding: .6em 1.1em; border-radius: 12px; font-weight: 900; font-size: clamp(12px, 1.9cqw, 18px); background: rgba(255, 255, 255, .12); border: 1px solid rgba(243, 236, 210, .25); }
+.endcard button.go { background: linear-gradient(135deg, #8db446, #5f8a2e); border-color: transparent; }
+.credit { position: absolute; right: clamp(6px, 1.2cqw, 14px); top: clamp(4px, 1cqw, 10px); font-size: clamp(8px, 1.05cqw, 11px); opacity: 0; transition: opacity .25s; color: #f3ecd2; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.mv.ui .credit { opacity: .55; pointer-events: auto; }
+.credit a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="mv ui" id="mv" tabindex="0" aria-label="解説ムービー">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="cap" id="cap" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
+  <div class="credit">ナレーション：Open JTalk ＋ HTS Voice “Mei”（© Nagoya Institute of Technology, <a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</div>
+  <div class="endcard"><button type="button" id="again">↺ もう一度</button><button type="button" class="go" id="goQuiz">🍵 問題で確かめる</button></div>
+  <div class="poster" id="poster"><div class="pp"><button class="disc" id="bigPlay" type="button" aria-label="再生"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><div class="lbl" id="posterLbl"></div></div></div>
+  <div class="menu" id="menu" role="menu"></div>
+  <div class="ctrl" id="ctrl">
+    <div class="seek" id="seek" role="slider" aria-label="再生位置" tabindex="0"><div class="rail"><div class="fill" id="fill"></div></div><div class="knob" id="knob"></div><div class="tip" id="tip"></div></div>
+    <div class="row">
+      <button class="b" id="play" type="button" aria-label="再生/一時停止"></button>
+      <button class="b" id="back" type="button" aria-label="10秒戻る"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+      <span class="time" id="time">0:00 / 0:00</span>
+      <span class="chap" id="chapLbl"></span>
+      <button class="b" id="voice" type="button" title="ナレーション（読み上げ）" aria-label="ナレーション">🗣</button>
+      <button class="b" id="snd" type="button" title="BGM・効果音" aria-label="BGM・効果音">🎵</button>
+      <button class="b" id="cc" type="button" title="字幕" aria-label="字幕">字</button>
+      <button class="b spd" id="spd" type="button" title="再生速度">1×</button>
+      <button class="b" id="chaps" type="button" title="チャプター" aria-label="チャプター"><svg viewBox="0 0 24 24"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h14v2H7z"/></svg></button>
+      <button class="b" id="fs" type="button" title="全画面" aria-label="全画面"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+const NARR = {"国際社会論。問題候補のまとめ。":2.576,"正解を確認できた25問の内容だけを、順番に見ていく。":4.163,"答えになる言葉は、金色で出す。そこを覚えれば、そのまま点になる。":5.163,"ステージ1。日本の多文化共生。":2.492,"定義と年号、そして空欄に入る言葉を押さえる。":3.356,"総務省の2006年の報告書の定義。空欄は2つで、国籍と、ちがい、が入る。":6.66,"選択肢には、人種、宗教、同一性、共通性も並ぶが、どれも選ばない。認め合うのは、同じところではなく、ちがい。":10.128,"たとえるなら、全員を同じ味にそろえる鍋ではなく、それぞれの料理を持ち寄る食卓。ちがいをそのまま認め合う、というのが定義のポイントだ。":9.331,"多文化共生ということばが日本社会に広まった大きなきっかけは、はんしんあわじ大震災。復興の過程での外国人支援と、日本に住む外国人による復興活動だ。":11.348,"そして1990年代後半には、行政の指針として使われるようになる。企業でも、観光開発でもない。":7.799,"当初の多文化共生には、明確な目標があった。差別や偏見を克服していくのは、日本人の側。そして同時に、同化にならないように、という問題意識があった。":11.794,"1990年代前後の、にゅうかん法の改正によって、祖父母の代に日本からの移民をもつ日系人が、活動制限なく日本に滞在できるようになった。":10.508,"さらに、1990年に研修制度が拡充され、1993年には技能実習制度が創設された。受け入れられる産業が広がり、外国人は、製造業や農業に欠かせない労働力になっている。":14.722,"その結果、がいこくじんの少なかった地域で、南米日系人を始めとする外国人が増え、言葉の壁や文化の違いによる問題が地域で生じた。":10.147,"そこで、静岡県浜松市や、群馬県の太田市、大泉町などの行政が連携して、2001年に、外国人しゅうじゅう都市会議を設立し、政策提言を行った。":12.421,"総務省の、地域における多文化共生推進プラン。政府は、全国の都道府県と政令都市ごとに、プランの策定を促し、行政単位での策定が進んだ。これは正しい文。":12.719,"プランの目標は4つ。コミュニケーション支援、生活支援、多文化共生の地域づくり、そして推進体制の整備。これも正しい。":9.499,"コミュニケーション支援には、行政や生活の情報の多言語化と、日本語や日本社会についての学習支援が含まれる。これも正しい。":8.844,"誤りは1つだけ。対象は、がいこくじんだけで、住民の異文化理解の向上には全く触れられていない、という文。これが間違い。だから、適切な文は3つ。":11.719,"在留外国人統計での外国人とは、日本での居住年数にかかわりなく、日本国籍をもたない人のこと。基準は国籍だけだ。":9.146,"海外にルーツをもつ人、国際結婚の日本人配偶者、居住3年未満の人、という選択肢は、どれも誤り。":8.363,"そして、近代日本は、移民の送り出し国だった。1868年、ハワイとグアムへの、がんねん移民を皮切りに、アメリカ、カナダ、ブラジル、ペルーなどへ、多くの人が海を渡った。":14.101,"ここで確認クイズ。":1.231,"確認クイズ。多文化共生ということばが日本社会に広まった、大きなきっかけはどれ？ ア、東日本大震災。イ、はんしんあわじ大震災。ウ、ちゅうえつ大地震。エ、ナホトカ号重油流出事故。":15.129,"さあ、どれだろう。":1.249,"正解は、イ、はんしんあわじ大震災。復興過程での外国人支援と、在住外国人による復興活動がきっかけだ。":8.684,"ステージ2。文化の見方。":1.891,"自分の物差しで測るか、相手の文脈で理解するか。":3.732,"たとえるなら、センチの物差しで、重さを測ろうとしないこと。相手の文化は、その文化の中の意味で理解する。それが文化相対主義だ。":9.9,"文化相対主義の問題で選ぶのは2つ。異文化のことは、その文化の脈絡で理解されるべきである。そして、文化に優劣はない。":9.251,"残りの3つは選ばない。自分たちの尺度で理解する。自分の当たり前が常に正しい。自文化は先進的で、異文化は遅れている。どれも、自分の文化を基準にする見方だ。":12.644,"産業革命以降の近代国民国家では、文化や言語を共有する平等な国民が、国民国家に対する主権をもつとされてきた。":8.794,"だから、国を単位として文化を語ると、マジョリティ社会の文化が想定されがちになる。それは、国内の少数民族や少数派コミュニティの抑圧を伴いやすい。":10.932,"ステージ3。カナダ。":1.414,"世界で初めて、国の政策として多文化主義をうたった国だ。":4.101,"カナダは19世紀から移民を誘致し、ヨーロッパ各国から多くの移民を受け入れてきたが、実質的にはイギリス系優位の国だった。":8.3,"そこで、ケベック州の分離独立を防ぐために、1969年の公用語法で、英語とフランス語の2つを公用語にした。":8.845,"ところがこれに対して、フランス系以外の、ヨーロッパ出身の移民の不満が高まった。アジアでも、アフリカでも、先住民族でもなく、ヨーロッパ。":10.242,"そして1971年、多文化主義宣言。国家政策のレベルで、世界で初めて多文化主義をうたった。すべてのカナダ人に、文化的背景にかかわらず、平等な機会を保障する。":13.38,"決めゼリフはこれ。カナダには公式の言語は2つあるが、公式の文化は存在しない。":5.844,"カナダの多文化主義を特徴づけるひとつが、妥当なる調整。1980年代半ばから、主に労使関係で使われ、のちに教育、医療、レストランのルールなどで、必要に応じて図られる便宜や調整を意味するようになった。":16.112,"日本では、合理的配慮と訳され、もっぱら障碍者の機会の平等を保障する用語として使われている。カナダでは、もっと広く、マイノリティの平等のための便宜や調整も含む。":12.247,"たとえるなら、全員に同じサイズの靴を配るのではなく、足に合う靴を用意すること。ルールは同じでも、必要に応じて便宜を図る。それが妥当なる調整だ。":10.967,"ケベック州の、ビル・ナイン。適切な説明は3つ。1つ目。州政府によれば、この法案は、全ての市民の平等という原則を徹底するための措置である。":11.773,"2つ目。大学を含む公共機関や、公園などの公共空間での礼拝を禁止する。":5.912,"3つ目。病院などの公的機関で、特定の宗教伝統にもとづく食事の提供を禁止する。":6.392,"選ばないのは2つ。正式名称に、イクオリティーの強化、とある文。そして、宗教的シンボルの着用禁止の対象に、デイケアや私学は含まれない、という文だ。":11.991,"確認クイズ。カナダには公式の言語は2つあるが、公式の何は存在しない？ ア、民族。イ、歴史。ウ、文化。エ、宗教。":11.216,"正解は、ウ、文化。1971年の多文化主義宣言のことばだ。":5.713,"ステージ4。オーストラリア。":1.686,"はくごう主義から、多文化主義へ。":2.2,"オーストラリアは、はくごう主義のもとでも、建国と経済に役立つ移民や難民の受け入れを優先してきた。ただし、市民権の付与では、白人と非白人とで、申請資格や要件が異なっていた。":13.55,"はくごう主義が制度上一掃されるのは、1975年の、連邦人種差別禁止法、以後のことだ。多文化主義宣言は、カナダのほうなので注意。":10.685,"オーストラリアの多文化主義の、基本理念の3つの要素。文化的独自性、社会せいぎ、経済的効率。":7.895,"ひっかけは、文化的共通性、社会せいぎ、経済成長、という並び。共通性ではなく独自性。経済成長ではなく経済的効率だ。":10.995,"前提の文は4つ出る。1つ目。すべてのオーストラリア人は、国益を優先し、国益についての責務をもつべきである。これは正しい。":9.806,"2つ目。憲法と法の支配、寛容と平等、議会制民主主義、言論と宗教の自由、国語としての英語、男女平等を受け入れること。これも正しい。":11.701,"3つ目。自分の文化と信条を表明する権利は、相互責任をともなう。他の人が表明する権利も、受け入れなければならない。これも正しい。":10.384,"誤りは4つ目。多文化主義とは、枠や制限を設定することなく、すべての文化的多様性を認めることである。これが間違い。枠はある。だから、適切な文は3つ。":12.682,"たとえるなら、誰でも入れて好きに遊べるが、共通のルールは守る公園。何でもありではない。国益、法と制度、相互責任、という枠の中での多様性だ。":11.532,"ステージ5。フランスとイギリス。":1.963,"どちらも複数選択の問題。選ぶ文と、外す文を、決めておこう。":5.29,"フランスの、ライシテ。5つの文のうち、選ぶのは4つ。":4.179,"フランスの共和国の統合原理である。もともとは、カトリック教会の影響からの解放を意味した。":6.34,"公的空間から宗教を排除することを意味する。私的空間における自由な礼拝の実践を保護する。":6.598,"外すのは1つだけ。国家に対する宗教の中立を定めたものである、という文。これだけ選ばない。":6.887,"たとえるなら、玄関で靴を脱ぐようなもの。公の場には宗教を持ち込まない。そのかわり、自分の部屋、つまり私的な空間では、自由に礼拝できる。":10.785,"イギリスの移民政策は、適切でないものを選ぶ問題。答えは2つある。まず、正しい流れを年号順に確認しよう。":8.512,"1948年の国籍法。イギリス臣民として、植民地諸国に、本国と同じ権利を保障した。正しい。":8.764,"1968年の英国連邦移民法。パトリアリティという概念を導入した。背景には、アフリカ諸国の独立による、インド系アフリカ人の大量移民を規制するねらいがあった。正しい。":13.06,"1981年の国籍法。初めて、本国独自の、イギリス市民というカテゴリーが作られた。これも正しい。":8.668,"ここからが誤りの文。1つ目。1962年の英国連邦移民法は、労働バウチャーで移民の数を統制したが、非白人の連邦諸国からの移民は対象とならなかった、という文。これは適切でない。":14.369,"2つ目。1971年の法律は、1962年と1968年の移民法を統合したもので、本国に由来をもつ者に対して入国を制限した、という文。これも適切でない。":14.098,"確認クイズ。ライシテの説明のうち、選ばないものはどれ？ ア、共和国の統合原理である。イ、公的空間から宗教を排除する。ウ、国家に対する宗教の中立を定めたものである。エ、私的空間での自由な礼拝を保護する。":17.135,"正解は、ウ。国家に対する宗教の中立を定めたもの。外すのはこの1つだけで、残りの4つを選ぶ。":7.839,"ステージ6。多文化主義の型。":2.212,"同じ7つの文の中から、名前に合う文を選ぶ問題だ。":3.702,"シンボリック多文化主義。年に数回の多文化フェスティバルで、各国料理のブースや、民族衣装での踊りや歌には積極的。でも、それ以上には、文化や言語の多様性を認めない。":12.796,"コーポレイト多文化主義。言語や文化のハンディをもつ人は、社会参加で不利になる。だから、政府が積極的に援助して、結果の平等を目指す。":10.368,"連邦制・地域分権多文化主義。国家の中で各集団が住み分けし、地域間で連合することで、経済的効率をあげ、対外脅威に対抗する。":11.084,"分断的多文化主義。主流社会の文化、言語、生活様式などを拒否し、独自の生き方を追求する。":7.825,"分離・独立主義的多文化主義。異文化、異言語を尊重し、分離、独立することによって、集団間の関係の安定を図る。":10.012,"選択肢には、機会の平等を確保すれば、時間とともに差別はなくなる、という文もある。これはコーポレイトではなく、リベラル多文化主義。政府の援助で、結果の平等、がコーポレイトだ。":13.825,"もう1組。主流社会を拒否して独自の生き方、は分断的。分離、独立して関係の安定、は分離・独立主義。名前のことばが、そのまま文に入っているほうを選ぶ。":13.165,"リベラル多文化主義だけは、複数選択で、2つ選ぶ。1つめは、機会の平等を確保すれば、時間とともに差別や不平等はなくなる、という文。2つめは、私的領域では文化の多様性を認めるが、公的領域では認めない、という文だ。":17.878,"確認クイズ。政府による積極的な援助で、結果の平等を目指すのは、どの型？ ア、シンボリック。イ、コーポレイト。ウ、分断的。エ、連邦制・地域分権。":13.85,"正解は、イ、コーポレイト多文化主義。結果の平等、ときたら、コーポレイトだ。":6.286,"最後に、年号を古い順に一気に確認しよう。1868年、がんねん移民。1969年、カナダの公用語法。1971年、多文化主義宣言。1975年、オーストラリアの連邦人種差別禁止法。1993年、技能実習制度。2001年、外国人しゅうじゅう都市会議。2006年、総務省の定義と推進プラン。":27.398,"いくつあるか、を答える問題は、オーストラリアの前提も、推進プランも、どちらも3つ。":6.349,"複数選択の数も覚えておこう。ライシテは4つ。ビル・ナインは3つ。文化相対主義は2つ。リベラルも2つ。イギリスは、適切でないものが2つ。":11.401,"25問ぶんの内容は、これで全部だ。":2.639,"あとは、サイトの問題で、空欄と選択肢を確かめよう。":4.15,"一服、どうぞ。":1.243};
+const MOVIE_PAD = 0.5;
+const NARR_SRC = "testsite-movie-ks.mp3";
+const MOVIE_LABEL = "国際社会論";
+/* ---- engine.js ---- */
+"use strict";
+/* ============================================================
+   抹茶RUSH!! 解説ムービー — 決定論的タイムライン・エンジン
+   フレーム = f(時刻)。シーク自在・解像度非依存。
+   ============================================================ */
+const W = 1280, H = 720, TAU = Math.PI * 2;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const E = {
+  lin: (t) => t,
+  outQ: (t) => 1 - (1 - t) * (1 - t),
+  inC: (t) => t * t * t,
+  outC: (t) => 1 - Math.pow(1 - t, 3),
+  ioC: (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  outE: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+  ioE: (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2),
+  outB: (t) => { if (t <= 0) return 0; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  outEl: (t) => (t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (TAU / 3)) + 1),
+};
+/** 時刻 t が a から d 秒かけて 0→1 */
+const P = (t, a, d = .6, e = E.outC) => e(clamp((t - a) / d));
+/** a で入り b で抜ける（in/out） */
+const IO = (t, a, b, d = .5) => Math.min(P(t, a, d), 1 - P(t, b - d, d, E.inC));
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const C = {
+  ink: "#f6f1df", cream: "#f3ecd2", muted: "#b9c4a0", dim: "#7f8b6a",
+  matcha: "#a9cf5b", matchaL: "#cfe39a", matchaD: "#5f8a2e", moss: "#34501a",
+  gold: "#e9c46a", sakura: "#e7a6b8", red: "#e0675c", seiji: "#9fd3c0",
+  ai: "#24365e", aiD: "#0b1226", fuji: "#b4a5d6", sky: "#8fb8d6", white: "#ffffff", black: "#050804",
+};
+const F = {
+  pop: '"Dela Gothic One", "Zen Maru Gothic", "Hiragino Sans", sans-serif',
+  body: '"Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif',
+  brush: '"Yuji Syuku", "Hiragino Mincho ProN", serif',
+  code: '"M PLUS 1 Code", ui-monospace, monospace',
+};
+
+/* ---------- 描画ヘルパー（X = 2D context） ---------- */
+let X = null;
+function font(size, fam = F.body, weight = 700) { X.font = `${weight} ${size}px ${fam}`; }
+function text(s, x, y, o = {}) {
+  if (!s) return 0;
+  X.save();
+  font(o.size || 32, o.font || F.body, o.weight || (o.font === F.pop || o.font === F.brush ? 400 : 700));
+  X.textAlign = o.align || "center";
+  X.textBaseline = o.base || "middle";
+  if (o.alpha != null) X.globalAlpha *= o.alpha;
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = o.blur ?? 24; }
+  if (o.stroke) { X.lineJoin = "round"; X.lineWidth = o.sw || 6; X.strokeStyle = o.stroke; X.strokeText(s, x, y); }
+  X.fillStyle = o.color || C.ink;
+  X.fillText(s, x, y);
+  const w = X.measureText(s).width;
+  X.restore();
+  return w;
+}
+function tw(s, size, fam = F.body, weight = 700) { X.save(); font(size, fam, weight); const w = X.measureText(s).width; X.restore(); return w; }
+const NOSTART = "、。，．）」』】〉》・ー！？!?)]%";
+function wrap(s, maxW) {
+  const out = [];
+  for (const para of String(s).split("\n")) {
+    const toks = para.match(/[A-Za-z0-9.,'’^_+\-*/=()<>{}[\]|:;̂]+|\s+|./gu) || [""];
+    let line = "";
+    for (const tk of toks) {
+      const test = line + tk;
+      if (line && X.measureText(test).width > maxW) {
+        if (NOSTART.includes(tk[0]) && line.length > 1) { out.push(line.slice(0, -1)); line = line.slice(-1) + tk; }
+        else { out.push(line.trimEnd()); line = tk.trimStart(); }
+      } else line = test;
+    }
+    out.push(line);
+  }
+  return out;
+}
+function para(s, x, y, o = {}) {
+  X.save(); font(o.size || 28, o.font || F.body, o.weight || 700);
+  const lines = wrap(s, o.maxW || 900); X.restore();
+  const lh = o.lh || (o.size || 28) * 1.5;
+  const y0 = o.vc ? y - ((lines.length - 1) * lh) / 2 : y;
+  lines.forEach((l, i) => text(l, x, y0 + i * lh, o));
+  return lines.length * lh;
+}
+/** 文字ごとに飛び込むキネティック文字 */
+function kin(s, x, y, t, o = {}) {
+  const size = o.size || 60, fam = o.font || F.pop;
+  X.save(); font(size, fam, o.weight || (fam === F.pop || fam === F.brush ? 400 : 900));
+  const chars = [...s], ws = chars.map((ch) => X.measureText(ch).width); X.restore();
+  const total = ws.reduce((a, b) => a + b, 0) + (o.track || 0) * (chars.length - 1);
+  let cx = o.align === "left" ? x : o.align === "right" ? x - total : x - total / 2;
+  const st = o.st ?? .04, dur = o.dur ?? .55, mode = o.mode || "up";
+  const outT = o.out != null ? t - o.out : -1;
+  chars.forEach((ch, i) => {
+    const w = ws[i];
+    const p = clamp((t - i * st) / dur);
+    if (p <= 0 || ch === " ") { cx += w + (o.track || 0); return; }
+    const e = (o.ease || E.outB)(p);
+    const q = outT > 0 ? E.inC(clamp((outT - i * st * .5) / .35)) : 0;
+    X.save(); X.translate(cx + w / 2, y);
+    if (mode === "up") X.translate(0, (1 - e) * size * .7);
+    else if (mode === "drop") { X.translate(0, -(1 - e) * size * 2); X.rotate((1 - e) * (rnd(i) - .5) * 1.2); }
+    else if (mode === "zoom") { const k = lerp(3, 1, e); X.scale(k, k); }
+    else if (mode === "spin") { X.rotate((1 - e) * Math.PI * (rnd(i) > .5 ? 1 : -1)); X.scale(Math.max(.01, e), Math.max(.01, e)); }
+    else if (mode === "slide") X.translate((1 - e) * 80, 0);
+    if (q > 0) { X.translate(0, -q * size); X.rotate(q * (rnd(i + 9) - .5)); }
+    X.globalAlpha *= clamp(p * 2) * (1 - q) * (o.alpha ?? 1);
+    text(ch, 0, 0, { ...o, size, font: fam, align: "center", alpha: 1 });
+    X.restore();
+    cx += w + (o.track || 0);
+  });
+  return total;
+}
+function rrect(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  X.beginPath();
+  X.moveTo(x + r, y); X.arcTo(x + w, y, x + w, y + h, r); X.arcTo(x + w, y + h, x, y + h, r);
+  X.arcTo(x, y + h, x, y, r); X.arcTo(x, y, x + w, y, r); X.closePath();
+}
+function panel(x, y, w, h, o = {}) {
+  X.save();
+  if (o.alpha != null) X.globalAlpha *= o.alpha;
+  rrect(x, y, w, h, o.r ?? 18);
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = o.gb || 30; }
+  X.fillStyle = o.fill || "rgba(14, 22, 10, .86)"; X.fill();
+  X.shadowBlur = 0;
+  if (o.stroke !== false) { X.lineWidth = o.lw || 2; X.strokeStyle = o.stroke || "rgba(243, 236, 210, .16)"; X.stroke(); }
+  X.restore();
+}
+function pill(s, x, y, o = {}) {
+  const size = o.size || 22, padX = o.px ?? size * .7, h = o.h || size * 1.75;
+  const w = tw(s, size, o.font || F.body, 900) + padX * 2;
+  const x0 = o.align === "left" ? x : x - w / 2;
+  panel(x0, y - h / 2, w, h, { r: h / 2, fill: o.fill || C.matchaD, stroke: o.stroke ?? false, alpha: o.alpha, glow: o.glow });
+  text(s, x0 + w / 2, y + 1, { size, color: o.color || C.ink, weight: 900, alpha: o.alpha, font: o.font });
+  return w;
+}
+function line(x1, y1, x2, y2, o = {}) {
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.strokeStyle = o.color || C.cream; X.lineWidth = o.lw || 2; X.lineCap = "round";
+  if (o.dash) X.setLineDash(o.dash);
+  X.beginPath(); X.moveTo(x1, y1); X.lineTo(x1 + (x2 - x1) * (o.p ?? 1), y1 + (y2 - y1) * (o.p ?? 1)); X.stroke(); X.restore();
+}
+function circle(x, y, r, o = {}) {
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.beginPath(); X.arc(x, y, Math.max(0, r), o.a0 ?? 0, o.a1 ?? TAU);
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = o.gb || 24; }
+  if (o.fill) { X.fillStyle = o.fill; X.fill(); }
+  X.shadowBlur = 0;
+  if (o.stroke) { X.lineWidth = o.lw || 2; X.strokeStyle = o.stroke; if (o.dash) X.setLineDash(o.dash); X.stroke(); }
+  X.restore();
+}
+/** 曲がる矢印（p で描画進行） */
+function arrow(x1, y1, x2, y2, p, o = {}) {
+  if (p <= 0) return;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  const b = o.bend || 0, cx = mx - (dy / L) * b, cy = my + (dx / L) * b;
+  const q = (t) => [(1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * cx + t * t * x2, (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * cy + t * t * y2];
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.strokeStyle = X.fillStyle = o.color || C.gold; X.lineWidth = o.lw || 4; X.lineCap = "round"; X.lineJoin = "round";
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = 16; }
+  if (o.dash) X.setLineDash(o.dash);
+  X.beginPath(); const N = 48;
+  for (let k = 0; k <= N; k++) { const tt = (k / N) * p; const [px, py] = q(tt); k ? X.lineTo(px, py) : X.moveTo(px, py); }
+  X.stroke(); X.setLineDash([]);
+  if (o.head !== false && p > .08) {
+    const [ex, ey] = q(p), [bx, by] = q(Math.max(0, p - .04)), a = Math.atan2(ey - by, ex - bx), hs = o.hs || 16;
+    X.beginPath(); X.moveTo(ex + Math.cos(a) * 2, ey + Math.sin(a) * 2);
+    X.lineTo(ex - hs * Math.cos(a - .42), ey - hs * Math.sin(a - .42)); X.lineTo(ex - hs * Math.cos(a + .42), ey - hs * Math.sin(a + .42)); X.closePath(); X.fill();
+  }
+  X.restore();
+}
+/** 表。cell(i,j) → {bg,color,strike,alpha,glow}。rowP(i) → 0..1 */
+function table(x, y, cols, rows, o = {}) {
+  const rh = o.rh || 44, hh = o.hh || 46, size = o.size || 21;
+  const tot = cols.reduce((a, c) => a + c.w, 0);
+  const totH = hh + rh * rows.length;
+  const xs = []; cols.reduce((a, c, j) => ((xs[j] = a), a + c.w), x);
+  const g = { w: tot, h: totH, x, y, cx: (j) => xs[j] + cols[j].w / 2, cy: (i) => y + hh + i * rh + rh / 2, hy: y + hh / 2, xs, rh, hh };
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  panel(x, y, tot, totH, { r: 12, fill: o.bg || "rgba(10, 16, 8, .9)", stroke: o.border || "rgba(243, 236, 210, .2)", glow: o.glow });
+  X.save(); rrect(x, y, tot, totH, 12); X.clip();
+  cols.forEach((c, j) => {
+    X.fillStyle = c.hbg || (c.key ? "rgba(233, 196, 106, .22)" : "rgba(169, 207, 91, .16)");
+    X.fillRect(xs[j], y, c.w, hh);
+    text(c.h, xs[j] + c.w / 2, y + hh / 2 + 1, { size: size * .92, color: c.key ? C.gold : C.matchaL, weight: 900 });
+    if (c.key) line(xs[j] + 14, y + hh - 8, xs[j] + c.w - 14, y + hh - 8, { color: C.gold, lw: 2 });
+  });
+  rows.forEach((r, i) => {
+    const rp = o.rowP ? o.rowP(i) : 1;
+    if (rp <= 0) return;
+    X.save(); X.globalAlpha *= clamp(rp);
+    X.translate((1 - E.outC(clamp(rp))) * 30, 0);
+    r.forEach((v, j) => {
+      const st = (o.cell && o.cell(i, j)) || {};
+      const cx = xs[j], cy = y + hh + i * rh;
+      if (st.bg) { X.fillStyle = st.bg; X.fillRect(cx, cy, cols[j].w, rh); }
+      X.save(); if (st.alpha != null) X.globalAlpha *= st.alpha;
+      text(String(v), cx + cols[j].w / 2, cy + rh / 2 + 1, { size: st.size || size, color: st.color || C.ink, weight: st.weight || 700, glow: st.glow, font: st.font });
+      X.restore();
+      if (st.strike) line(cx + 10, cy + rh / 2, cx + cols[j].w - 10, cy + rh / 2, { color: C.red, lw: 3, p: st.strike });
+    });
+    X.restore();
+  });
+  X.strokeStyle = "rgba(243, 236, 210, .1)"; X.lineWidth = 1;
+  for (let j = 1; j < cols.length; j++) { X.beginPath(); X.moveTo(xs[j], y); X.lineTo(xs[j], y + totH); X.stroke(); }
+  for (let i = 0; i <= rows.length; i++) { X.beginPath(); X.moveTo(x, y + hh + i * rh); X.lineTo(x + tot, y + hh + i * rh); X.stroke(); }
+  X.restore(); X.restore();
+  return g;
+}
+/** カメラ：中心 (cx,cy) を画面中心に、ズーム z、回転 r */
+function cam(cx, cy, z = 1, r = 0) { X.translate(W / 2, H / 2); X.rotate(r); X.scale(z, z); X.translate(-cx, -cy); }
+/** 画面のシェイク（決定論的） */
+function shake(t, t0, amp = 10, dur = .5) {
+  const k = clamp((t - t0) / dur); if (k <= 0 || k >= 1) return;
+  const a = amp * (1 - k) * (1 - k);
+  X.translate(Math.sin(t * 91) * a, Math.cos(t * 77) * a * .7);
+}
+function flash(t, t0, color = "255,255,255", dur = .45, max = .8) {
+  const k = clamp((t - t0) / dur); if (k <= 0 || k >= 1) return;
+  X.save(); X.globalAlpha = max * (1 - k) * (1 - k); X.fillStyle = `rgb(${color})`; X.fillRect(0, 0, W, H); X.restore();
+}
+/** 放射状の集中線 */
+function speedLines(t, cx, cy, alpha = .35, n = 46, color = "243,236,210") {
+  X.save(); X.globalAlpha *= alpha;
+  for (let i = 0; i < n; i++) {
+    const a = rnd(i) * TAU + t * .05, r0 = 220 + rnd(i + 50) * 160 + ((t * 600 + rnd(i + 7) * 800) % 500);
+    const r1 = r0 + 120 + rnd(i + 3) * 220;
+    X.strokeStyle = `rgba(${color},${.25 + rnd(i + 11) * .5})`; X.lineWidth = 1 + rnd(i + 5) * 3;
+    X.beginPath(); X.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); X.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); X.stroke();
+  }
+  X.restore();
+}
+/** 筆の円相 */
+function enso(x, y, r, p, o = {}) {
+  if (p <= 0) return;
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.lineCap = "round";
+  const a0 = o.a0 ?? -2.2, sweep = TAU * .92 * p, N = 90;
+  for (let k = 0; k < N; k++) {
+    const t0 = k / N, t1 = (k + 1) / N; if (t0 > 1) break;
+    const w = (o.lw || 26) * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t1 * 1.05))) * (0.85 + .3 * rnd(k));
+    X.strokeStyle = o.color || C.matcha; X.lineWidth = w;
+    X.beginPath(); X.arc(x, y, r + Math.sin(k * .7) * 2, a0 + sweep * t0, a0 + sweep * t1); X.stroke();
+  }
+  X.restore();
+}
+/** 背景（テーマ別） */
+function bg(t, theme = "db", o = {}) {
+  const th = THEMES[theme] || THEMES.db;
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th.top); g.addColorStop(1, th.bot);
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // ゆらぐ光
+  for (let i = 0; i < 3; i++) {
+    const bx = W * (.2 + .3 * i) + Math.sin(t * .13 + i * 2) * 140, by = H * (.35 + .2 * Math.sin(t * .09 + i)) ;
+    const rg = X.createRadialGradient(bx, by, 0, bx, by, 520);
+    rg.addColorStop(0, th.glow[i % th.glow.length]); rg.addColorStop(1, "rgba(0,0,0,0)");
+    X.fillStyle = rg; X.fillRect(0, 0, W, H);
+  }
+  if (th.grid) {
+    X.save(); X.globalAlpha = .07; X.strokeStyle = th.grid; X.lineWidth = 1;
+    const off = (t * 14) % 64;
+    for (let x = -64 + off; x < W + 64; x += 64) { X.beginPath(); X.moveTo(x, 0); X.lineTo(x, H); X.stroke(); }
+    for (let y = -64 + off * .5; y < H + 64; y += 64) { X.beginPath(); X.moveTo(0, y); X.lineTo(W, y); X.stroke(); }
+    X.restore();
+  }
+  // 粒子（抹茶の粉 / 星）
+  const n = o.n ?? 70;
+  for (let i = 0; i < n; i++) {
+    const sp = 8 + rnd(i + 3) * 26, x = (rnd(i) * W + t * sp * (rnd(i + 1) > .5 ? 1 : -.6)) % (W + 40) - 20;
+    const y = (rnd(i + 2) * H - t * sp * .4 + H * 4) % (H + 40) - 20;
+    const r = .8 + rnd(i + 4) * 2.4, a = (.25 + .5 * rnd(i + 5)) * (.6 + .4 * Math.sin(t * (1 + rnd(i + 6) * 2) + i));
+    X.globalAlpha = a; X.fillStyle = th.dust[i % th.dust.length];
+    X.beginPath(); X.arc(x < -20 ? x + W + 40 : x, y, r, 0, TAU); X.fill();
+  }
+  X.globalAlpha = 1;
+  const vg = X.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.62)");
+  X.fillStyle = vg; X.fillRect(0, 0, W, H);
+}
+const THEMES = {
+  db: { top: "#18240f", bot: "#070b05", glow: ["rgba(141,180,70,.22)", "rgba(233,196,106,.10)", "rgba(95,138,46,.18)"], dust: ["#cfe39a", "#a9cf5b", "#f3ecd2"], grid: "#cfe39a" },
+  dm: { top: "#141d3a", bot: "#05070f", glow: ["rgba(143,184,214,.18)", "rgba(180,165,214,.14)", "rgba(233,196,106,.08)"], dust: ["#cfe2f3", "#b4a5d6", "#e9c46a"], grid: "#8fb8d6" },
+  ink: { top: "#0b0f08", bot: "#000000", glow: ["rgba(169,207,91,.12)", "rgba(233,196,106,.08)"], dust: ["#f3ecd2", "#a9cf5b"] },
+  gold: { top: "#2a220d", bot: "#0b0904", glow: ["rgba(233,196,106,.25)", "rgba(169,207,91,.12)"], dust: ["#f3e3b4", "#e9c46a"], grid: "#e9c46a" },
+  red: { top: "#2a0f0c", bot: "#0a0403", glow: ["rgba(224,103,92,.25)", "rgba(233,196,106,.08)"], dust: ["#f3b4ac", "#e0675c"], grid: "#e0675c" },
+};
+/** 章タイトルの小見出し（左上） */
+function chapterTag(s, t, theme = "db") {
+  const a = P(t, .2, .5);
+  X.save(); X.globalAlpha *= a; X.translate((1 - a) * -30, 0);
+  const col = theme === "dm" ? C.sky : C.matcha;
+  X.fillStyle = col; X.fillRect(40, 38, 6, 30);
+  text(s, 58, 54, { size: 22, align: "left", color: C.cream, weight: 900 });
+  X.restore();
+}
+/** 点群・グラフ用の座標系 */
+function axes(x, y, w, h, o = {}) {
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  const p = o.p ?? 1;
+  line(x, y + h, x + w * p, y + h, { color: C.cream, lw: 2 });
+  line(x, y + h, x, y + h - h * p, { color: C.cream, lw: 2 });
+  if (o.xl) text(o.xl, x + w, y + h + 28, { size: 18, align: "right", color: C.muted });
+  if (o.yl) text(o.yl, x - 10, y - 14, { size: 18, align: "left", color: C.muted });
+  X.restore();
+}
+
+/* ---------- 遷移 ---------- */
+function blobPath(cx, cy, r, seed = 1) {
+  X.beginPath();
+  const N = 48;
+  for (let k = 0; k <= N; k++) {
+    const a = (k / N) * TAU, rr = r * (1 + .08 * Math.sin(a * 5 + seed) + .05 * Math.sin(a * 11 + seed * 3));
+    const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+    k ? X.lineTo(px, py) : X.moveTo(px, py);
+  }
+  X.closePath();
+}
+const TRANS = {
+  ink(p, prev, next, seed) {
+    prev();
+    const e = E.ioC(p), cx = W * (.3 + .4 * rnd(seed)), cy = H * (.35 + .3 * rnd(seed + 1));
+    X.save(); blobPath(cx, cy, e * 1500, seed); X.clip(); next(); X.restore();
+    X.save(); blobPath(cx, cy, e * 1500, seed); X.lineWidth = 30 * (1 - e) + 2; X.strokeStyle = `rgba(169,207,91,${.8 * (1 - e)})`; X.stroke(); X.restore();
+  },
+  shoji(p, prev, next) {
+    const close = E.ioC(clamp(p * 2)), open = E.ioC(clamp(p * 2 - 1));
+    if (p < .5) prev(); else next();
+    const k = p < .5 ? close : 1 - open;
+    for (const side of [0, 1]) {
+      const w = W / 2 * k, x = side ? W - w : 0;
+      X.save(); X.fillStyle = "#e9e1c6"; X.fillRect(x, 0, w, H);
+      X.strokeStyle = "#6b5a3a"; X.lineWidth = 6; X.strokeRect(x, 0, w, H);
+      X.lineWidth = 2; X.globalAlpha = .6;
+      for (let gx = 0; gx < W / 2; gx += 92) { const xx = side ? x + gx : x + w - gx; if (xx > x && xx < x + w) { X.beginPath(); X.moveTo(xx, 0); X.lineTo(xx, H); X.stroke(); } }
+      for (let gy = 0; gy < H; gy += 120) { X.beginPath(); X.moveTo(x, gy); X.lineTo(x + w, gy); X.stroke(); }
+      X.restore();
+    }
+  },
+  zoom(p, prev, next) {
+    const e = E.ioE(p);
+    X.save(); X.globalAlpha = 1; X.translate(W / 2, H / 2); X.scale(1 + e * 1.8, 1 + e * 1.8); X.translate(-W / 2, -H / 2); prev(); X.restore();
+    X.save(); X.globalAlpha = clamp(e * 1.3); X.translate(W / 2, H / 2); const s = lerp(.6, 1, e); X.scale(s, s); X.rotate((1 - e) * -.08); X.translate(-W / 2, -H / 2); next(); X.restore();
+  },
+  slice(p, prev, next) {
+    prev();
+    const N = 7;
+    for (let i = 0; i < N; i++) {
+      const k = E.ioC(clamp(p * 1.6 - i * .08));
+      X.save(); X.beginPath();
+      const x0 = (i / N) * (W + 300) - 150, w = (W + 300) / N + 2;
+      X.moveTo(x0 + 150, -10); X.lineTo(x0 + 150 + w, -10); X.lineTo(x0 + w - 150, H + 10); X.lineTo(x0 - 150, H + 10); X.closePath(); X.clip();
+      X.translate(0, (1 - k) * (i % 2 ? H : -H)); next(); X.restore();
+    }
+  },
+  whip(p, prev, next) {
+    const e = E.ioE(p);
+    X.save(); X.translate(-e * W, 0); prev(); X.restore();
+    X.save(); X.translate((1 - e) * W, 0); next(); X.restore();
+    const k = Math.sin(p * Math.PI);
+    X.save(); X.globalAlpha = .35 * k;
+    for (let i = 0; i < 30; i++) { X.fillStyle = i % 2 ? "rgba(243,236,210,.5)" : "rgba(169,207,91,.5)"; X.fillRect(0, rnd(i) * H, W, 1 + rnd(i + 3) * 4); }
+    X.restore();
+  },
+  flash(p, prev, next) {
+    if (p < .5) prev(); else next();
+    X.save(); X.globalAlpha = 1 - Math.abs(p - .5) * 2; X.fillStyle = "#fff"; X.fillRect(0, 0, W, H); X.restore();
+  },
+  drop(p, prev, next) { // 抹茶のしずくが落ちて波紋で切り替わる
+    prev();
+    const fall = E.inC(clamp(p / .35)), ripple = E.outC(clamp((p - .35) / .65));
+    if (p < .35) circle(W / 2, lerp(-40, H / 2, fall), 18, { fill: C.matcha, glow: C.matcha });
+    else {
+      X.save(); X.beginPath(); X.arc(W / 2, H / 2, ripple * 900, 0, TAU); X.clip(); next(); X.restore();
+      for (let k = 0; k < 3; k++) circle(W / 2, H / 2, ripple * 900 - k * 40, { stroke: `rgba(207,227,154,${.7 * (1 - ripple)})`, lw: 6 - k * 2 });
+    }
+  },
+};
+
+/* ---------- タイムライン ---------- */
+const SCENES = [];
+function scene(def) { SCENES.push(def); }
+let TOTAL = 0, CUES = [], CHAPTERS = [];
+const TR = .9; // 遷移時間
+function buildTimeline() {
+  let t = 0; CUES = []; CHAPTERS = [];
+  SCENES.forEach((s, i) => {
+    s.i = i; s.start = t;
+    s.cueT = []; let ct = s.lead || 0;
+    s.cues.forEach((c, k) => {
+      const [cap, d, say] = c;
+      s.cueT[k] = ct;
+      if (cap) CUES.push({ start: t + ct, end: t + ct + d, text: cap.replace(/\*\*|`/g, ""), say: say || cap, scene: i });
+      ct += d;
+    });
+    s.cueT[s.cues.length] = ct;
+    s.dur = ct + (s.tail || 0);
+    if (s.ch) CHAPTERS.push({ t, title: s.ch });
+    t += s.dur;
+  });
+  TOTAL = t;
+}
+function sceneAt(T) {
+  let lo = 0, hi = SCENES.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (SCENES[m].start <= T) lo = m; else hi = m - 1; }
+  return lo;
+}
+function drawScene(s, lt) {
+  X.save(); X.globalAlpha = 1;
+  const st = { t: lt, d: s.dur, at: (k) => s.cueT[Math.max(0, Math.min(k, s.cueT.length - 1))] };
+  try { s.draw(st); } catch (e) { console.error(e); }
+  X.restore();
+}
+function render(T) {
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.clearRect(0, 0, X.canvas.width, X.canvas.height);
+  const k = X.canvas.width / W; X.setTransform(k, 0, 0, k, 0, 0);
+  const i = sceneAt(T), s = SCENES[i], lt = T - s.start;
+  if (i > 0 && s.tr && lt < TR) {
+    const pv = SCENES[i - 1];
+    TRANS[s.tr](lt / TR, () => drawScene(pv, pv.dur + lt), () => drawScene(s, lt), i * 7 + 1);
+  } else drawScene(s, lt);
+}
+
+/* ---- icons.js ---- */
+/* ---------- アイコン・小道具 ---------- */
+/* cue の長さ：事前生成した音声の長さ（NARR）があればそれに合わせる */
+const NARR_PAD = typeof MOVIE_PAD === "number" ? MOVIE_PAD : .55;
+const cue = (cap, say, add = 0) => {
+  const key = say || cap, n = cap && typeof NARR !== "undefined" ? NARR[key] : undefined;
+  return [cap, (n != null ? Math.max(1.8, n + NARR_PAD) : Math.max(2.2, [...key].length / 6.8 + .65)) + add, say];
+};
+/** はんこ風スタンプ */
+function stamp(s, x, y, p, o = {}) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p)), k = lerp(2.4, 1, e), col = o.color || C.red, size = o.size || 40;
+  X.save(); X.translate(x, y); X.rotate(o.rot ?? -.12); X.scale(k, k); X.globalAlpha *= clamp(p * 3) * (o.alpha ?? 1);
+  const w = tw(s, size, F.pop, 400) + size * .9, h = size * 1.7;
+  rrect(-w / 2, -h / 2, w, h, 10); X.lineWidth = 5; X.strokeStyle = col; X.stroke();
+  rrect(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 6); X.lineWidth = 1.5; X.stroke();
+  X.fillStyle = o.fill || "rgba(10,6,4,.55)"; X.fill();
+  text(s, 0, 2, { size, font: F.pop, color: col });
+  X.restore();
+}
+/** データベースの円柱 */
+function dbIcon(x, y, s, p = 1, col = C.matcha) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p)), w = 120 * s, h = 34 * s, gap = 46 * s;
+  X.save(); X.translate(x, y); X.scale(e, e); X.globalAlpha *= clamp(p * 2);
+  for (let i = 2; i >= 0; i--) {
+    const yy = (i - 1) * gap;
+    X.beginPath(); X.ellipse(0, yy + gap / 2, w / 2, h / 2, 0, 0, Math.PI); X.lineTo(-w / 2, yy - 0); X.ellipse(0, yy, w / 2, h / 2, 0, Math.PI, 0, true); X.closePath();
+    X.fillStyle = i === 0 ? "rgba(169,207,91,.28)" : "rgba(169,207,91,.16)"; X.fill(); X.lineWidth = 3 * s; X.strokeStyle = col; X.stroke();
+    X.beginPath(); X.ellipse(0, yy, w / 2, h / 2, 0, 0, TAU); X.fillStyle = "rgba(14,22,10,.9)"; X.fill(); X.stroke();
+  }
+  X.restore();
+}
+/** 宝石 */
+function gem(x, y, s, p = 1, col = C.sky, rot = 0) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p));
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(e * s, e * s); X.globalAlpha *= clamp(p * 2);
+  const pts = [[-50, -18], [-26, -44], [26, -44], [50, -18], [0, 52]];
+  X.beginPath(); pts.forEach(([a, b], i) => (i ? X.lineTo(a, b) : X.moveTo(a, b))); X.closePath();
+  const g = X.createLinearGradient(-50, -44, 50, 52); g.addColorStop(0, "#e7f3ff"); g.addColorStop(.5, col); g.addColorStop(1, "#3c5a8c");
+  X.fillStyle = g; X.shadowColor = col; X.shadowBlur = 30; X.fill(); X.shadowBlur = 0;
+  X.strokeStyle = "rgba(255,255,255,.7)"; X.lineWidth = 2;
+  [[-50, -18, 50, -18], [-26, -44, -14, -18], [26, -44, 14, -18], [-14, -18, 0, 52], [14, -18, 0, 52], [-50, -18, 0, 52], [50, -18, 0, 52]].forEach(([a, b, c, d]) => { X.beginPath(); X.moveTo(a, b); X.lineTo(c, d); X.stroke(); });
+  X.restore();
+}
+function sparkle(x, y, r, t, seed = 0, col = C.cream) {
+  for (let i = 0; i < 6; i++) {
+    const a = rnd(seed + i) * TAU + t * .6, d = r * (.6 + .5 * rnd(seed + i + 9)), k = .5 + .5 * Math.sin(t * 4 + i * 2);
+    const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d, s = 6 * k + 2;
+    X.save(); X.globalAlpha *= k; X.fillStyle = col; X.beginPath();
+    X.moveTo(px, py - s); X.lineTo(px + s * .25, py - s * .25); X.lineTo(px + s, py); X.lineTo(px + s * .25, py + s * .25); X.lineTo(px, py + s); X.lineTo(px - s * .25, py + s * .25); X.lineTo(px - s, py); X.lineTo(px - s * .25, py - s * .25); X.closePath(); X.fill(); X.restore();
+  }
+}
+/** 鍵 */
+function keyIcon(x, y, s = 1, col = C.gold, rot = 0) {
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s); X.strokeStyle = col; X.fillStyle = col; X.lineWidth = 5; X.lineCap = "round";
+  X.beginPath(); X.arc(-14, 0, 11, 0, TAU); X.stroke();
+  X.beginPath(); X.moveTo(-3, 0); X.lineTo(26, 0); X.moveTo(16, 0); X.lineTo(16, 9); X.moveTo(24, 0); X.lineTo(24, 7); X.stroke();
+  X.restore();
+}
+/** 錠前（closed 0..1） */
+function lockIcon(x, y, s = 1, closed = 1, col = C.gold, label = "") {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  X.strokeStyle = col; X.lineWidth = 6; X.lineCap = "round";
+  X.beginPath(); const lift = (1 - closed) * 14; X.arc(0, -16 - lift, 15, Math.PI, 0); X.lineTo(15, -10 - lift); X.moveTo(-15, -16 - lift); X.lineTo(-15, -10 - lift * (1 - closed)); X.stroke();
+  rrect(-24, -10, 48, 38, 8); X.fillStyle = col; X.fill();
+  if (label) text(label, 0, 9, { size: 20, font: F.pop, color: "#1c160a" });
+  X.restore();
+}
+/** 人（トランザクション/客） */
+function person(x, y, s = 1, col = C.cream, o = {}) {
+  X.save(); X.translate(x, y); X.scale(s, s); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.fillStyle = col; X.beginPath(); X.arc(0, -26, 15, 0, TAU); X.fill();
+  X.beginPath(); X.moveTo(-24, 22); X.quadraticCurveTo(-24, -6, 0, -6); X.quadraticCurveTo(24, -6, 24, 22); X.closePath(); X.fill();
+  if (o.label) text(o.label, 0, 44, { size: 18, color: col, weight: 900 });
+  X.restore();
+}
+/** 抹茶の茶碗 */
+function bowl(x, y, s = 1, foam = 1) {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  X.beginPath(); X.moveTo(-70, -10); X.quadraticCurveTo(-66, 52, 0, 56); X.quadraticCurveTo(66, 52, 70, -10); X.closePath();
+  const g = X.createRadialGradient(-20, 0, 10, 0, 20, 90); g.addColorStop(0, "#6b4b34"); g.addColorStop(1, "#22150c"); X.fillStyle = g; X.fill();
+  X.beginPath(); X.ellipse(0, -10, 70, 16, 0, 0, TAU); X.fillStyle = "#2b1a10"; X.fill();
+  X.beginPath(); X.ellipse(0, -9, 62, 12, 0, 0, TAU); const m = X.createRadialGradient(0, -10, 2, 0, -9, 62); m.addColorStop(0, `hsl(78,60%,${48 + foam * 22}%)`); m.addColorStop(1, "hsl(86,55%,30%)"); X.fillStyle = m; X.fill();
+  for (let i = 0; i < 9 * foam; i++) { X.globalAlpha = .8; X.fillStyle = "#fbffe6"; X.beginPath(); X.arc(-44 + rnd(i) * 88, -14 + rnd(i + 4) * 9, 1.5 + rnd(i + 2) * 2.5, 0, TAU); X.fill(); }
+  X.globalAlpha = 1; X.fillStyle = "#1a0f08"; X.fillRect(-20, 54, 40, 7);
+  X.restore();
+}
+/** 茶筅 */
+function chasen(x, y, s = 1, rot = 0) {
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s);
+  X.fillStyle = "#d8c49a"; rrect(-9, -110, 18, 60, 6); X.fill();
+  X.strokeStyle = "#e9d6a3"; X.lineWidth = 2;
+  for (let i = -6; i <= 6; i++) { X.beginPath(); X.moveTo(i * 1.2, -52); X.quadraticCurveTo(i * 3.2, -20, i * 2.6, 0); X.stroke(); }
+  X.restore();
+}
+/** 吹き出しラベル */
+function tag(s, x, y, o = {}) { return pill(s, x, y, { size: o.size || 20, fill: o.fill || "rgba(0,0,0,.6)", color: o.color || C.cream, alpha: o.alpha, align: o.align, stroke: o.stroke || "rgba(243,236,210,.25)" }); }
+/** 数値を数え上げる */
+const countUp = (a, b, p, dec = 0) => (lerp(a, b, clamp(p))).toFixed(dec);
+/** コード表示（タイプライター） */
+function codeBlock(lines, x, y, p, o = {}) {
+  const size = o.size || 22, lh = size * 1.55;
+  const total = lines.reduce((a, l) => a + l.length, 0);
+  let left = Math.floor(total * clamp(p));
+  const w = o.w || 640, h = lines.length * lh + 30;
+  panel(x, y, w, h, { r: 12, fill: "rgba(4,8,3,.92)", stroke: "rgba(169,207,91,.35)", alpha: o.alpha });
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  lines.forEach((l, i) => {
+    const shown = l.slice(0, Math.max(0, left)); left -= l.length;
+    const kw = /^(CREATE|VIEW|AS|SELECT|FROM|WHERE|t\.test|alternative)/;
+    text(shown, x + 22, y + 15 + lh / 2 + i * lh, { size, align: "left", font: F.code, weight: 700, color: kw.test(l.trim()) ? C.matchaL : C.cream });
+    if (left < 0 && shown.length < l.length && Math.sin(performance.now() / 120) > 0) { /* caret handled below */ }
+  });
+  X.restore();
+  return h;
+}
+/** 正規分布の曲線 */
+const npdf = (z) => Math.exp(-z * z / 2) / Math.sqrt(TAU);
+
+/* ---- common.js ---- */
+/* 両科目で共有する描画ヘルパー */
+function crown(x, y, k = 1) {
+  if (k <= 0) return;
+  X.save(); X.translate(x, y); X.scale(k, k);
+  X.beginPath(); X.moveTo(-34, 18); X.lineTo(-38, -14); X.lineTo(-18, 2); X.lineTo(0, -24); X.lineTo(18, 2); X.lineTo(38, -14); X.lineTo(34, 18); X.closePath();
+  X.fillStyle = C.gold; X.shadowColor = C.gold; X.shadowBlur = 20; X.fill(); X.shadowBlur = 0;
+  [[-38, -14], [0, -24], [38, -14]].forEach(([a, b]) => circle(a, b, 5, { fill: C.cream }));
+  X.restore();
+}
+const plotter = (x0, y0, w, h, xa, xb, ya, yb) => ({ X: (v) => x0 + ((v - xa) / (xb - xa)) * w, Y: (v) => y0 + h - ((v - ya) / (yb - ya)) * h, x0, y0, w, h });
+function curve(fn, pl, a, b, p, o = {}) {
+  if (p <= 0) return;
+  X.save(); if (o.alpha != null) X.globalAlpha *= o.alpha;
+  X.strokeStyle = o.color || C.gold; X.lineWidth = o.lw || 4; X.lineJoin = "round"; X.lineCap = "round";
+  if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = 14; }
+  X.beginPath(); const N = 120;
+  for (let k = 0; k <= N * p; k++) { const v = a + ((b - a) * k) / N, y = fn(v); const px = pl.X(v), py = pl.Y(y); k ? X.lineTo(px, py) : X.moveTo(px, py); }
+  X.stroke(); X.restore();
+}
+const mulberry = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function headline(s, t, t0, o = {}) {
+  const y = o.y ?? 112;
+  kin(s, o.x ?? W / 2, y, t - t0, { size: o.size || 46, font: o.font || F.pop, color: o.color || C.cream, st: .03, dur: .45, mode: o.mode || "up", out: o.out != null ? o.out - t0 : undefined, glow: o.glow });
+}
+function formula(s, x, y, p, o = {}) {
+  if (p <= 0) return;
+  const e = E.outB(clamp(p));
+  X.save(); X.translate(x, y); X.scale(lerp(.7, 1, e), lerp(.7, 1, e)); X.globalAlpha *= clamp(p * 2) * (o.alpha ?? 1);
+  const size = o.size || 38, w = tw(s, size, F.code, 700) + 60;
+  panel(-w / 2, -size * .95, w, size * 1.9, { r: 14, fill: o.fill || "rgba(5,9,22,.88)", stroke: o.stroke || "rgba(143,184,214,.45)", glow: o.glow });
+  text(s, 0, 2, { size, font: F.code, weight: 700, color: o.color || C.cream });
+  X.restore();
+}
+function recap(s, theme, title, items) {
+  const t = s.t, a = s.at;
+  bg(t, theme);
+  const col = theme === "dm" ? C.sky : C.matcha;
+  kin(title, W / 2, 120, t - .1, { size: 54, font: F.brush, color: C.cream, st: .07, mode: "drop" });
+  const tw0 = tw(title, 54, F.brush, 400);
+  enso(W / 2 - tw0 / 2 - 58, 122, 30, P(t, .2, 1), { color: col, lw: 9, alpha: .8 });
+  enso(W / 2 + tw0 / 2 + 58, 122, 30, P(t, .4, 1), { color: col, lw: 9, alpha: .8, a0: 1 });
+  items.forEach(([h, d], i) => {
+    const q = P(t, a(i + 1), .7, E.outB); if (q <= 0) return;
+    const x = 230 + i * 410, y = 420;
+    X.save(); X.translate(x, y - (1 - q) * 80); X.globalAlpha *= clamp(q * 2);
+    panel(-180, -200, 360, 400, { r: 8, fill: "#ece4c9", stroke: "#6b5a3a", lw: 3 });
+    X.fillStyle = "#3a2c1a"; X.fillRect(-196, -212, 392, 16); X.fillRect(-196, 196, 392, 16);
+    text(["一", "二", "三"][i], 0, -140, { size: 64, font: F.brush, color: theme === "dm" ? "#24365e" : "#34501a" });
+    text(h, 0, -50, { size: 38, font: F.pop, color: "#22180c" });
+    X.save(); font(22, F.body, 900); const lines = d.split(" ／ "); X.restore();
+    lines.forEach((l, k) => para(l, 0, 20 + k * 80, { size: 22, color: "#3b2f1c", maxW: 300, lh: 32, weight: 900 }));
+    X.restore();
+  });
+}
+
+/* ---- kit.js ---- */
+/* ============================================================
+   完全版キット：宣言的スライド
+   ビート（＝字幕1つ）ごとに要素が現れ、あふれたら自動でスクロール
+   ============================================================ */
+let PART1 = "全体像", PART2 = "全体像", PART1_SUB = "", PART2_SUB = "";
+const K = { theme: "db", tri: 0 };
+K.TRS = ["whip", "slice", "zoom", "ink", "shoji", "drop", "slice", "whip", "zoom", "flash"];
+K.nextTr = () => K.TRS[K.tri++ % K.TRS.length];
+K.acc = () => (K.theme === "dm" ? C.sky : C.matcha);
+K.accL = () => (K.theme === "dm" ? "#cfe2f3" : C.matchaL);
+K.COLS = { F: [80, 1120], L: [80, 548], R: [652, 548], W: [150, 980], N: [260, 760] };
+K.Y1 = 588;
+
+/* ---------- リッチテキスト：**強調**（金） / `コード`（緑） ---------- */
+K.FONT = [[F.body, 700], [F.body, 900], [F.code, 700]];
+K.tok = (s) => {
+  const segs = []; let st = 0, buf = "";
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "*" && s[i + 1] === "*") { if (buf) segs.push({ t: buf, st }); buf = ""; st = st === 1 ? 0 : 1; i++; continue; }
+    if (s[i] === "`") { if (buf) segs.push({ t: buf, st }); buf = ""; st = st === 2 ? 0 : 2; continue; }
+    buf += s[i];
+  }
+  if (buf) segs.push({ t: buf, st });
+  const out = [];
+  segs.forEach((g) => (g.t.match(/\n|[A-Za-z0-9.,'’^_+\-*/=<>{}[\]|:;#$%&!?"~√̂]+|[ \t]+|./gu) || []).forEach((tk) => out.push({ t: tk, st: g.st })));
+  return out;
+};
+K.lay = (s, maxW, size) => {
+  const lines = [[]]; let w = 0;
+  for (const tk of K.tok(s)) {
+    if (tk.t === "\n") { lines.push([]); w = 0; continue; }
+    const [fam, wt] = K.FONT[tk.st]; font(size * (tk.st === 2 ? .92 : 1), fam, wt);
+    const tw0 = X.measureText(tk.t).width, sp = /^\s+$/.test(tk.t);
+    let cur = lines[lines.length - 1];
+    if (cur.length && w + tw0 > maxW && !sp) {
+      if (NOSTART.includes(tk.t[0]) && cur.length > 1) { const pv = cur.pop(); lines.push([pv]); w = pv.w; }
+      else { lines.push([]); w = 0; }
+      cur = lines[lines.length - 1];
+    }
+    if (sp && !cur.length) continue;
+    cur.push({ t: tk.t, st: tk.st, w: tw0 }); w += tw0;
+  }
+  return lines;
+};
+K.rich = (s, x, y, maxW, o = {}) => {
+  const size = o.size || 26, lh = size * (o.lh || 1.5), lines = K.lay(s, maxW, size);
+  lines.forEach((ln, i) => {
+    const tot = ln.reduce((a, b) => a + b.w, 0);
+    let cx = o.align === "center" ? x + (maxW - tot) / 2 : o.align === "right" ? x + maxW - tot : x;
+    ln.forEach((tk) => {
+      const [fam, wt] = K.FONT[tk.st];
+      text(tk.t, cx, y + i * lh + lh / 2, { size: size * (tk.st === 2 ? .92 : 1), font: fam, weight: wt, align: "left", color: tk.st === 1 ? (o.em || C.gold) : tk.st === 2 ? K.accL() : (o.color || C.ink), glow: tk.st === 1 ? "rgba(233,196,106,.35)" : undefined, blur: 10 });
+      cx += tk.w;
+    });
+  });
+  return lines.length * lh;
+};
+K.richH = (s, maxW, o = {}) => { const size = o.size || 26; return K.lay(s, maxW, size).length * size * (o.lh || 1.5); };
+
+/* ---------- 要素（アイテム） ---------- */
+K.it = (kind, o, h, draw) => ({ kind, o: o || {}, h, draw });
+/** 箇条書き */
+K.b = (s, o = {}) => K.it("b", o, (w) => K.richH(s, w - 34, o) + 2, (x, y, w) => {
+  const sz = o.size || 26;
+  X.save(); X.translate(x + 11, y + sz * .76); X.rotate(Math.PI / 4); X.fillStyle = o.mc || K.acc(); X.fillRect(-5, -5, 10, 10); X.restore();
+  K.rich(s, x + 34, y, w - 34, o);
+});
+/** チェック付き（まとめ用） */
+K.chk = (s, o = {}) => K.it("chk", o, (w) => Math.max(44, K.richH(s, w - 58, o)) + 2, (x, y, w, p, e) => {
+  const sz = o.size || 26, cy = y + sz * .76, k = clamp(e / .45);
+  circle(x + 18, cy, 16, { stroke: K.acc(), lw: 3, fill: "rgba(169,207,91,.12)" });
+  X.save(); X.strokeStyle = C.gold; X.lineWidth = 4; X.lineCap = "round"; X.lineJoin = "round"; X.beginPath();
+  const pts = [[x + 10, cy], [x + 16, cy + 7], [x + 28, cy - 9]];
+  X.moveTo(pts[0][0], pts[0][1]);
+  if (k > 0) { const a = Math.min(1, k * 2); X.lineTo(lerp(pts[0][0], pts[1][0], a), lerp(pts[0][1], pts[1][1], a)); }
+  if (k > .5) { const b = (k - .5) * 2; X.lineTo(lerp(pts[1][0], pts[2][0], b), lerp(pts[1][1], pts[2][1], b)); }
+  X.stroke(); X.restore();
+  K.rich(s, x + 50, y, w - 58, o);
+});
+/** 番号付き */
+K.n = (num, s, o = {}) => K.it("n", o, (w) => Math.max(46, K.richH(s, w - 60, o)) + 2, (x, y, w) => {
+  const sz = o.size || 26;
+  circle(x + 20, y + sz * .76, 19, { fill: o.color || K.acc() });
+  text(String(num), x + 20, y + sz * .76 + 1, { size: 22, font: F.pop, color: "#0b1206" });
+  K.rich(s, x + 54, y, w - 60, o);
+});
+/** カード（見出し＋本文） */
+K.card = (title, body, o = {}) => {
+  const ts = o.ts || 26, bs = o.size || 23;
+  const hh = (w) => 26 + (title ? ts * 1.45 : 0) + (body ? K.richH(body, w - 48, { size: bs }) : 0) + 14;
+  return K.it("card", o, (w) => o.h || hh(w), (x, y, w, p, e, s, h) => {
+    const col = o.color || K.acc();
+    panel(x, y, w, h, { r: 16, fill: o.fill || "rgba(10,16,8,.88)", stroke: col, lw: 2.5, glow: o.glow ? col : undefined, gb: 26 });
+    X.save(); X.fillStyle = col; X.fillRect(x, y + 16, 5, h - 32); X.restore();
+    let yy = y + 15;
+    if (title) { K.rich(title, x + 24, yy, w - 44, { size: ts, color: col, em: C.gold, lh: 1.3 }); yy += ts * 1.45; }
+    if (body) K.rich(body, x + 24, yy + 2, w - 48, { size: bs, align: o.align });
+  });
+};
+/** 定義（用語＋説明） */
+K.def = (term, s, o = {}) => {
+  const tws = o.tw || 230, sz = o.size || 24;
+  return K.it("def", o, (w) => Math.max(sz * 1.6, K.richH(s, w - tws - 30, { size: sz })) + 18, (x, y, w, p, e, s2, h) => {
+    panel(x, y, w, h, { r: 12, fill: "rgba(10,16,8,.7)", stroke: "rgba(243,236,210,.14)" });
+    panel(x, y, tws, h, { r: 12, fill: o.color ? o.color + "33" : "rgba(169,207,91,.16)", stroke: false });
+    text(term, x + tws / 2, y + h / 2 + 1, { size: o.ts || 24, font: F.pop, color: o.color || K.accL() });
+    K.rich(s, x + tws + 18, y + 9, w - tws - 30, { size: sz });
+  });
+};
+/** 数式カード */
+K.fx = (s, o = {}) => {
+  const sz = o.size || 34;
+  return K.it("fx", o, (w) => K.richH(s, (o.w || w) - 60, { size: sz, lh: 1.35 }) + 34, (x, y, w, p, e, s2, h) => {
+    const cw = Math.min(w, o.w || w), x0 = x + (w - cw) / 2, g = .5 + .5 * Math.sin((s2.t - e) * 0 + e * 3);
+    panel(x0, y, cw, h, { r: 16, fill: "rgba(20,16,6,.9)", stroke: o.color || C.gold, lw: 2.5, glow: `rgba(233,196,106,${.25 + .2 * g * clamp(1 - e / 3)})`, gb: 30 });
+    K.rich(s, x0 + 30, y + 17, cw - 60, { size: sz, align: "center", lh: 1.35, color: o.tc || C.cream, em: o.em });
+  });
+};
+/** ひっかけ注意 */
+K.warn = (s, o = {}) => {
+  const sz = o.size || 23;
+  return K.it("warn", o, (w) => K.richH(s, w - 190, { size: sz }) + 24, (x, y, w, p, e, s2, h) => {
+    panel(x, y, w, h, { r: 14, fill: "rgba(42,12,10,.88)", stroke: C.red, lw: 2.5 });
+    X.save(); X.translate(x + 30, y + h / 2); X.beginPath(); X.moveTo(0, -15); X.lineTo(15, 12); X.lineTo(-15, 12); X.closePath(); X.fillStyle = C.red; X.fill(); X.restore();
+    text("!", x + 30, y + h / 2 + 4, { size: 18, font: F.pop, color: "#2a0c0a" });
+    text(o.label || "ひっかけ", x + 98, y + h / 2 + 1, { size: 22, font: F.pop, color: C.red });
+    K.rich(s, x + 160, y + 12, w - 180, { size: sz });
+  });
+};
+/** 大きな言葉 */
+K.big = (s, o = {}) => K.it("big", o, () => (o.size || 64) * 1.45, (x, y, w, p, e) => {
+  kin(s, x + w / 2, y + (o.size || 64) * .72, e, { size: o.size || 64, font: o.font || F.pop, color: o.color || C.gold, st: .04, mode: o.mode || "zoom", ease: E.outE, glow: o.glow || "rgba(233,196,106,.45)", blur: 24 });
+});
+/** 中央寄せの一文 */
+K.c = (s, o = {}) => K.it("c", o, (w) => K.richH(s, w, o) + 4, (x, y, w) => K.rich(s, x, y, w, { ...o, align: "center" }));
+/** ピル（タグの列） */
+K.pills = (list, o = {}) => {
+  const sz = o.size || 22, rowH = sz * 1.75 + 12;
+  const rows = (w) => { const out = [[]]; let cw = 0; list.forEach((it) => { const s = Array.isArray(it) ? it[0] : it, pw = tw(s, sz, F.body, 900) + sz * 1.4 + 12; if (cw + pw > w && out[out.length - 1].length) { out.push([]); cw = 0; } out[out.length - 1].push({ s, c: Array.isArray(it) ? it[1] : null, pw }); cw += pw; }); return out; };
+  return K.it("pills", o, (w) => rows(w).length * rowH, (x, y, w, p, e) => {
+    let n = 0;
+    rows(w).forEach((r, i) => {
+      const tot = r.reduce((a, b) => a + b.pw, 0); let cx = o.left ? x : x + (w - tot) / 2;
+      r.forEach((it) => { const k = clamp((e - n * .08) / .3); n++; if (k > 0) pill(it.s, cx, y + i * rowH + rowH / 2, { size: sz, align: "left", fill: it.c || (K.theme === "dm" ? "#2c4466" : C.matchaD), alpha: k }); cx += it.pw; });
+    });
+  });
+};
+/** フロー図（箱 → 箱 → …） */
+K.flow = (nodes, o = {}) => {
+  const sz = o.size || 22, h = o.h || 78;
+  return K.it("flow", o, () => h + (o.labels ? 26 : 0), (x, y, w, p, e) => {
+    const ws = nodes.map((s) => Math.max(...String(s).split("\n").map((l) => tw(l, sz, F.body, 900))) + 40);
+    const gap = o.gap || 64, tot = ws.reduce((a, b) => a + b, 0) + gap * (nodes.length - 1), k = Math.min(1, w / tot);
+    X.save(); X.translate(x + (w - tot * k) / 2, y); X.scale(k, k);
+    let cx = 0;
+    nodes.forEach((s, i) => {
+      const a = clamp((e - i * .32) / .35), col = (o.colors && o.colors[i]) || K.acc();
+      if (i > 0) { arrow(cx - gap + 6, h / 2, cx - 8, h / 2, clamp((e - i * .32 + .2) / .3), { color: C.gold, lw: 3, hs: 12 }); if (o.labels && o.labels[i - 1]) text(o.labels[i - 1], cx - gap / 2, h / 2 - 22, { size: 15, color: C.muted, alpha: a }); }
+      if (a > 0) {
+        X.save(); X.globalAlpha *= a; X.translate(cx + ws[i] / 2, h / 2); X.scale(lerp(.7, 1, E.outB(a)), lerp(.7, 1, E.outB(a)));
+        panel(-ws[i] / 2, -h / 2, ws[i], h, { r: 14, fill: "rgba(10,16,8,.92)", stroke: col, lw: 2.5 });
+        const ls = String(s).split("\n"); ls.forEach((l, j) => text(l, 0, (j - (ls.length - 1) / 2) * sz * 1.25 + 1, { size: j ? sz * .72 : sz, weight: 900, color: j ? C.muted : C.cream }));
+        X.restore();
+      }
+      cx += ws[i] + gap;
+    });
+    X.restore();
+  });
+};
+/** 表：cols は "見出し" または "見出し*"（*＝キー）。hl/st は [ビート, "r1"|"c2"|"1,2", 色] */
+K.tbl = (cols, rows, o = {}) => {
+  const rh = o.rh || 46, hh = o.hh || 48;
+  return K.it("tbl", o, () => hh + rh * rows.length, (x, y, w, p, e, s) => {
+    let sz = o.size || 24;
+    const hs = cols.map((c) => c.replace(/\*$/, ""));
+    const meas = (z) => hs.map((h, j) => Math.max(tw(h, z * .92, F.body, 900), ...rows.map((r) => tw(String(r[j]), z, F.body, 700))) + (o.pad || 30));
+    let ws = meas(sz), tot = ws.reduce((a, b) => a + b, 0);
+    if (o.full || tot > w) { const k = w / tot; if (tot > w) { sz *= k; ws = meas(sz); tot = ws.reduce((a, b) => a + b, 0); } if (o.full) ws = ws.map((v) => (v * w) / tot); }
+    tot = ws.reduce((a, b) => a + b, 0);
+    const x0 = o.left ? x : x + (w - tot) / 2;
+    const act = (arr) => (arr || []).filter(([k]) => s.t >= s.at(k));
+    const hit = (spec, i, j) => spec === "r" + i || spec === "c" + j || spec === i + "," + j;
+    const hl = act(o.hl), stk = act(o.st), dim = act(o.dim);
+    table(x0, y, cols.map((c, j) => ({ h: hs[j], w: ws[j], key: /\*$/.test(c) })), rows, {
+      rh, hh, size: sz, rowP: (i) => clamp((e - .1 - i * .09) / .35),
+      cell: (i, j) => {
+        const st = {};
+        hl.forEach(([k, spec, col]) => { if (hit(spec, i, j)) { const q = P(s.t, s.at(k), .4); st.bg = col === "red" ? `rgba(224,103,92,${.34 * q})` : col === "sky" ? `rgba(143,184,214,${.3 * q})` : `rgba(233,196,106,${.28 * q})`; st.color = col === "red" ? "#ffd9d4" : C.cream; st.weight = 900; } });
+        stk.forEach(([k, spec]) => { if (hit(spec, i, j)) st.strike = P(s.t, s.at(k), .5); });
+        dim.forEach(([k, spec]) => { if (hit(spec, i, j)) st.alpha = 1 - .7 * P(s.t, s.at(k), .4); });
+        return st;
+      },
+    });
+  });
+};
+/** コード（タイプライター＋簡易ハイライト） */
+K.KW = new Set("SELECT FROM WHERE JOIN ON CREATE VIEW AS AND OR GROUP BY ORDER INSERT INTO VALUES UPDATE SET DELETE DROP TABLE LEFT OUTER INNER SUM COUNT MAX MIN AVG IS NULL NOT DISTINCT NATURAL BEGIN COMMIT ROLLBACK import def return for in if".split(" "));
+K.code = (lines, o = {}) => {
+  const fit = (w) => { let z = o.size || 20; const mx = Math.max(...lines.map((l) => tw(l, z, F.code, 700))); if (mx > w - 44) z *= (w - 44) / mx; return z; };
+  return K.it("code", o, (w) => lines.length * fit(Math.min(w, o.w || w)) * 1.62 + 28, (x, y, w, p, e, s, h) => {
+    const cw = Math.min(w, o.w || w), x0 = x + (w - cw) / 2, z = fit(cw), lh = z * 1.62;
+    panel(x0, y, cw, h, { r: 12, fill: "rgba(3,6,3,.95)", stroke: K.acc(), lw: 1.5 });
+    [C.red, C.gold, C.matcha].forEach((c, i) => circle(x0 + cw - 20 - i * 16, y + 13, 4, { fill: c, alpha: .7 }));
+    let left = Math.floor(e * (o.cps || 60)), caret = null;
+    lines.forEach((l, i) => {
+      let cx = x0 + 22; const cy = y + 14 + lh * i + lh / 2;
+      const toks = l.match(/--.*|#.*|"[^"]*"|'[^']*'|[A-Za-z_][\w.]*|\d+(?:\.\d+)?|\s+|./gu) || [];
+      toks.forEach((tk, ti) => {
+        if (left <= 0) return;
+        const sh = tk.slice(0, left); left -= tk.length;
+        let col = C.cream;
+        if (/^(--|#)/.test(tk)) col = C.dim; else if (/^["']/.test(tk)) col = C.sakura; else if (/^\d/.test(tk)) col = C.sky;
+        else if (K.KW.has(tk)) col = K.accL(); else if (/^[A-Za-z_]/.test(tk) && (toks[ti + 1] || "")[0] === "(") col = C.gold;
+        cx += text(sh, cx, cy, { size: z, font: F.code, weight: 700, align: "left", color: col }) || tw(sh, z, F.code, 700);
+        if (left <= 0) caret = [cx, cy];
+      });
+    });
+    if (caret && Math.floor(e * 3) % 2 === 0) { X.save(); X.fillStyle = K.accL(); X.fillRect(caret[0] + 2, caret[1] - z * .55, z * .5, z * 1.1); X.restore(); }
+  });
+};
+/** 余白 */
+K.sp = (h) => K.it("sp", {}, () => h, () => {});
+/** 自由描画 fn(x, y, w, p, e, s) */
+K.cus = (h, fn, o = {}) => K.it("cus", o, () => h, (x, y, w, p, e, s) => fn(x, y, w, p, e, s));
+/** はんこ（座標指定） */
+K.stamp = (s, x, y, o = {}) => K.it("stamp", { ...o, at: [x, y] }, () => 0, (xx, yy, w, p, e) => stamp(s, xx, yy, clamp(e / .35), { color: o.color || C.red, size: o.size || 36, rot: o.rot }));
+/** 矢印（座標指定） */
+K.arr = (x1, y1, x2, y2, o = {}) => K.it("arr", { ...o, at: [0, 0] }, () => 0, (xx, yy, w, p, e) => arrow(x1, y1 + yy, x2, y2 + yy, clamp(e / .5), { color: o.color || C.gold, bend: o.bend || 0, lw: o.lw || 4, dash: o.dash }));
+/** 枠で囲む（座標指定） */
+K.box = (x, y, w, h, o = {}) => K.it("box", { ...o, at: [0, 0] }, () => 0, (xx, yy, ww, p, e, s) => {
+  const k = clamp(e / .4), g = .5 + .5 * Math.sin(s.t * 5);
+  X.save(); X.globalAlpha *= k; rrect(x - 6, y - 6 + yy, w + 12, h + 12, 12); X.setLineDash([10, 7]); X.lineDashOffset = -s.t * 30; X.lineWidth = 3; X.strokeStyle = o.color || C.gold; X.shadowColor = o.color || C.gold; X.shadowBlur = 10 + 10 * g; X.stroke(); X.restore();
+  if (o.label) tag(o.label, x + w / 2, y - 22 + yy, { color: o.color || C.gold, alpha: k });
+});
+
+/* ---------- スライド ---------- */
+/** beats: [字幕, 読み上げ|null, [要素…], {add, clear, shake, flash}] */
+function slide(d) {
+  const B = d.beats.map((b) => ({ cap: b[0], say: b[1] || undefined, items: b[2] || [], ...(b[3] || {}) }));
+  let g = 0; B.forEach((b, k) => { if (b.clear && k) g++; b.g = g; });
+  const items = []; B.forEach((b, k) => b.items.forEach((it, j) => items.push({ ...it, k, j, g: b.g })));
+  const sfx = [];
+  B.forEach((b, k) => {
+    if (b.items.some((it) => it.kind === "stamp")) sfx.push([(s) => s.cueT[k] + .12 + b.items.findIndex((it) => it.kind === "stamp") * .12, "hit"]);
+    else if (b.items.some((it) => it.kind === "tbl" || it.kind === "flow")) sfx.push([(s) => s.cueT[k] + .1, "whoosh"]);
+    else if (b.items.some((it) => it.kind === "code")) sfx.push([(s) => s.cueT[k] + .1, "type"]);
+    else if (b.items.some((it) => it.kind === "big" || it.kind === "fx")) sfx.push([(s) => s.cueT[k] + .1, "chime"]);
+    else if (b.items.length) sfx.push([(s) => s.cueT[k] + .1, "pop"]);
+  });
+  scene({
+    ch: d.ch, tr: d.tr || K.nextTr(), mood: d.mood ?? .45, lead: d.lead ?? .3, tail: d.tail ?? .35, trSfx: d.trSfx,
+    cues: B.map((b) => cue(b.cap, b.say, b.add || 0)), sfx,
+    draw(s) { K.drawSlide(s, d, B, items); },
+  });
+}
+K.place = (items, y0) => {
+  const pos = new Map(), bottom = {};
+  const gs = [...new Set(items.map((it) => it.g))];
+  gs.forEach((g) => {
+    const placed = []; // 横範囲が重なる既存要素の下に積む（左右2段組の下に全幅要素が来ても重ならない）
+    items.filter((it) => it.g === g && !it.o.at).forEach((it) => {
+      const col = it.o.col || "F", [cx, cw] = K.COLS[col], gap = it.o.gap ?? 14;
+      let top = y0; placed.forEach((r) => { if (r.x < cx + cw && cx < r.x + r.w) top = Math.max(top, r.b); });
+      const y = top + (it.o.dy || 0), h = it.h(cw);
+      pos.set(it, { x: cx, y, w: cw, h }); placed.push({ x: cx, w: cw, b: y + h + gap });
+      bottom[g + ":" + it.k] = Math.max(bottom[g + ":" + it.k] || 0, y + h);
+    });
+  });
+  return { pos, bottom };
+};
+K.drawSlide = (s, d, B, items) => {
+  const t = s.t, th = d.theme || K.theme;
+  bg(t, th, { n: 40 });
+  if (d.tag) chapterTag(d.tag, t, th);
+  if (d.title) {
+    kin(d.title, W / 2, 96, t - .05, { size: d.ts || 42, font: F.pop, color: C.cream, st: .022, mode: "up", glow: "rgba(0,0,0,.6)", blur: 12 });
+    const lw = P(t, .35, .6) * Math.min(520, tw(d.title, d.ts || 42, F.pop, 400) + 40);
+    line(W / 2 - lw / 2, 126, W / 2 + lw / 2, 126, { color: K.acc(), lw: 3, alpha: .8 });
+    if (d.sub) text(d.sub, W / 2, 150, { size: 19, color: C.muted, alpha: P(t, .5, .5) });
+  }
+  const y0 = d.y0 || (d.title ? (d.sub ? 176 : 150) : 100);
+  let kNow = 0; for (let k = 0; k < B.length; k++) if (t >= s.at(k)) kNow = k;
+  const { pos, bottom } = K.place(items, y0);
+  // スクロール量：各ビートで現れた要素の下端が Y1 を越えた分
+  const offAt = (k) => { const g = B[k].g; let m = 0; for (let j = 0; j <= k; j++) if (B[j].g === g && bottom[g + ":" + j]) m = Math.max(m, bottom[g + ":" + j]); return Math.max(0, m - K.Y1); };
+  const kPrev = Math.max(0, kNow - 1), sameG = B[kPrev].g === B[kNow].g;
+  const off = lerp(sameG ? offAt(kPrev) : 0, offAt(kNow), E.ioC(P(t, s.at(kNow), .8, E.lin)));
+  const gNow = B[kNow].g, tg = s.at(B.findIndex((b) => b.g === gNow));
+  X.save(); X.beginPath(); X.rect(0, y0 - 12, W, H); X.clip();
+  items.forEach((it) => {
+    const t0 = s.at(it.k) + it.j * .14 + (it.o.delay || 0), e = t - t0;
+    if (e <= 0) return;
+    let alpha = 1, oy = 0;
+    if (it.g !== gNow) { if (it.g > gNow) return; const q = P(t, tg - .05, .4, E.inC); if (q >= 1) return; alpha = 1 - q; oy = -30 * q; }
+    if (it.o.out != null && t >= s.at(it.o.out)) { const q = P(t, s.at(it.o.out), .35, E.inC); if (q >= 1) return; alpha *= 1 - q; }
+    const p = E.outC(clamp(e / .5));
+    X.save(); X.globalAlpha *= clamp(p * 1.4) * alpha;
+    if (it.o.at) {
+      const yy = it.o.fixed ? 0 : -off + oy;
+      it.draw(it.o.at[0], it.o.at[1] + yy, 0, p, e, s, 0);
+    } else {
+      const q = pos.get(it); if (!q) { X.restore(); return; }
+      const yy = q.y - (it.g === gNow ? off : offAt(B.findIndex((b) => b.g === it.g) + B.filter((b) => b.g === it.g).length - 1)) + oy;
+      if (it.o.fx === "pop") { const k = lerp(.86, 1, E.outB(clamp(e / .45))); X.translate(q.x + q.w / 2, yy + q.h / 2); X.scale(k, k); X.translate(-q.x - q.w / 2, -yy - q.h / 2); }
+      else X.translate(0, (1 - p) * 22);
+      it.draw(q.x, yy, q.w, p, e, s, q.h);
+    }
+    X.restore();
+  });
+  X.restore();
+  const b = B[kNow];
+  if (b.shake) { /* 画面全体の揺れは描画後には掛けられないのでフラッシュで代替 */ }
+  if (b.flash) flash(t, s.at(kNow), b.flash === true ? "255,255,255" : b.flash, .4, .5);
+};
+
+/* ---------- 章カード ---------- */
+function chapCard(d) {
+  const cues = d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0));
+  scene({
+    ch: d.ch, tr: d.tr || "ink", mood: d.mood ?? .7, lead: .2, tail: .4,
+    cues, sfx: [[.05, "boom"], [.5, "riser"], [(s) => s.cueT[1] ?? 2, "chime"]],
+    draw(s) {
+      const t = s.t, a = s.at, th = d.theme || K.theme;
+      bg(t, "ink", { n: 60 });
+      X.save(); shake(t, .05, 12, .6);
+      speedLines(t, 360, 330, .32 * (1 - P(t, 1, 1.4)), 60, K.theme === "dm" ? "143,184,214" : "169,207,91");
+      enso(360, 330, 190, P(t, .15, 1.2, E.outC), { color: K.acc(), lw: 30, alpha: .85 });
+      kin(d.no, 360, 300, t - .1, { size: 120, font: F.brush, color: C.cream, st: .08, mode: "drop" });
+      kin(d.title, 360, 430, t - .5, { size: d.ts || 46, font: F.pop, color: C.gold, st: .04, mode: "zoom", ease: E.outE, glow: "rgba(233,196,106,.5)", blur: 20 });
+      X.restore();
+      // 目次
+      const k1 = a(Math.min(1, cues.length - 1));
+      text("この章で覚えること", 900, 150, { size: 22, color: C.muted, alpha: P(t, k1 - .2, .5) });
+      d.items.forEach((s2, i) => {
+        const q = P(t, k1 + i * .22, .45, E.outB);
+        if (q <= 0) return;
+        X.save(); X.globalAlpha *= clamp(q * 2); X.translate((1 - q) * 80, 0);
+        panel(700, 182 + i * 62, 420, 50, { r: 25, fill: "rgba(10,16,8,.9)", stroke: K.acc(), lw: 2 });
+        text(String(i + 1), 728, 207 + i * 62, { size: 22, font: F.pop, color: K.acc() });
+        text(s2, 752, 207 + i * 62, { size: 22, align: "left", color: C.cream, weight: 900 });
+        X.restore();
+      });
+    },
+  });
+}
+
+/* ---------- 確認クイズ ---------- */
+/** d: {q, opts:[...], ans, sayQ, why, sayWhy, ch, tag} */
+function quiz(d) {
+  const L = d.labels || ["ア", "イ", "ウ", "エ", "オ"];
+  const cues = [
+    cue("確認クイズ！", d.intro || "ここで確認クイズ。", .2),
+    cue(d.q, d.sayQ),
+    cue("考えてみよう", "さあ、どれだろう。", 2.6),
+    cue(d.whyCap || `正解は「${L[d.ans]}」。${d.why}`, d.sayWhy || `正解は、${L[d.ans]}。${d.why}`),
+  ];
+  scene({
+    ch: d.ch, tr: d.tr || "flash", mood: .75, lead: .1, tail: .5, cues,
+    sfx: [[.05, "hit"], [(s) => s.cueT[2] + .5, "tick"], [(s) => s.cueT[2] + 1.5, "tick"], [(s) => s.cueT[2] + 2.5, "tick"], [(s) => s.cueT[3] + .05, "ding"]],
+    draw(s) {
+      const t = s.t, a = s.at, th = K.theme;
+      bg(t, "gold", { n: 50 });
+      if (d.tag) chapterTag(d.tag, t, th);
+      // スティンガー
+      const tq = a(1);
+      if (t < tq + .5) {
+        X.save(); X.globalAlpha *= 1 - P(t, tq - .2, .5);
+        speedLines(t, W / 2, H / 2, .4, 60, "233,196,106");
+        kin("QUIZ", W / 2, 320, t, { size: 150, font: F.pop, color: C.gold, st: .07, mode: "zoom", ease: E.outE, glow: "rgba(233,196,106,.7)", blur: 30 });
+        text("確認クイズ", W / 2, 440, { size: 34, font: F.brush, color: C.cream, alpha: P(t, .4, .4) });
+        X.restore();
+      }
+      if (t < tq - .1) return;
+      const e1 = t - tq, rv = t >= a(3), er = t - a(3);
+      // 問題
+      const qh = K.richH(d.q, 1020, { size: 28 }) + 34;
+      X.save(); X.globalAlpha *= P(t, tq, .4); X.translate(0, (1 - P(t, tq, .5)) * -20);
+      panel(110, 84, 1060, qh, { r: 18, fill: "rgba(20,16,6,.92)", stroke: C.gold, lw: 2.5 });
+      pill("Q", 110, 84, { size: 20, fill: C.gold, color: "#1c160a" });
+      K.rich(d.q, 140, 101, 1000, { size: 28 });
+      X.restore();
+      // 選択肢
+      const n = d.opts.length, two = n === 4 && d.opts.every((o) => tw(o, 25) < 440);
+      const oy = 84 + qh + 22, oh = 62;
+      d.opts.forEach((o, i) => {
+        const q = P(t, tq + .5 + i * .18, .4, E.outB); if (q <= 0) return;
+        const cx = two ? (i % 2 ? 650 : 110) : 110, cy = two ? oy + Math.floor(i / 2) * (oh + 14) : oy + i * (oh + 10), w = two ? 520 : 1060;
+        const ok = i === d.ans, glow = rv && ok ? .5 + .5 * Math.sin(t * 6) : 0;
+        X.save(); X.globalAlpha *= clamp(q * 2) * (rv && !ok ? 1 - .6 * P(t, a(3), .4) : 1); X.translate((1 - q) * 40, 0);
+        panel(cx, cy, w, oh, { r: 14, fill: rv && ok ? "rgba(95,138,46,.55)" : "rgba(10,16,8,.92)", stroke: rv && ok ? C.matchaL : "rgba(243,236,210,.25)", lw: rv && ok ? 3 : 2, glow: rv && ok ? `rgba(207,227,154,${.4 + .3 * glow})` : undefined });
+        circle(cx + 30, cy + oh / 2, 18, { fill: rv && ok ? C.gold : "rgba(233,196,106,.2)" });
+        text(L[i], cx + 30, cy + oh / 2 + 1, { size: 20, font: F.pop, color: rv && ok ? "#1c160a" : C.gold });
+        K.rich(o, cx + 60, cy + oh / 2 - 25 * .75, w - 76, { size: 24, lh: 1.25 });
+        X.restore();
+        if (rv && ok) stamp("正解", cx + w - 70, cy + oh / 2, clamp(er / .35), { color: C.red, size: 30, rot: -.15 });
+      });
+      // 解説パネル（正解発表と同時に下から）
+      if (rv) {
+        const rows = two ? Math.ceil(n / 2) : n, by = oy + rows * (oh + (two ? 14 : 10)) + 18;
+        const body = d.whyCard || d.why, bh = K.richH(body, 980, { size: 25 }) + 30, q = P(t, a(3) + .5, .5, E.outC);
+        X.save(); X.globalAlpha *= q; X.translate(0, (1 - q) * 24);
+        panel(110, by, 1060, bh, { r: 16, fill: "rgba(28,40,14,.9)", stroke: K.accL(), lw: 2 });
+        tag("解説", 160, by, { color: K.accL() });
+        K.rich(body, 150, by + 16, 980, { size: 25, color: C.cream });
+        X.restore();
+      }
+      // カウントダウン
+      if (t >= a(2) && !rv) {
+        const k = clamp((t - a(2) - .3) / 2.7), r = 46, cx = 1180, cy = 640 - 40;
+        circle(cx, cy, r, { stroke: "rgba(243,236,210,.2)", lw: 8 });
+        X.save(); X.beginPath(); X.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - k)); X.strokeStyle = C.gold; X.lineWidth = 8; X.lineCap = "round"; X.stroke(); X.restore();
+        text(String(Math.max(1, 3 - Math.floor(k * 3))), cx, cy + 2, { size: 40, font: F.pop, color: C.cream });
+      }
+    },
+  });
+}
+
+/* ---------- 大見出しの間奏（ドラマ用） ---------- */
+function bang(d) {
+  scene({
+    ch: d.ch, tr: d.tr || "flash", mood: d.mood ?? .85, lead: .1, tail: .3,
+    cues: d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0)),
+    sfx: [[.05, "hit"], [.06, "boom"]],
+    draw(s) {
+      const t = s.t;
+      bg(t, d.theme || "red", { n: 60 });
+      X.save(); shake(t, .05, 18, .7);
+      speedLines(t, W / 2, H / 2, .45, 70, d.lc || "224,103,92");
+      kin(d.word, W / 2, 300, t, { size: d.size || 130, font: F.pop, color: d.color || C.red, st: .06, mode: "zoom", ease: E.outE, glow: "rgba(224,103,92,.6)", blur: 30 });
+      if (d.sub) kin(d.sub, W / 2, 440, t - .5, { size: 40, font: F.brush, color: C.cream, st: .04, mode: "up" });
+      X.restore();
+      flash(t, .02, "255,240,220", .35, .7);
+    },
+  });
+}
+
+/* ---------- 完全版のオープニング ---------- */
+/** d: {title, nodes:[[番号, 名前]…], beats:[[字幕, 読み]…]} */
+function opening(d) {
+  const cues = d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0));
+  scene({
+    ch: "オープニング", tr: null, mood: .5, lead: .4, tail: .5,
+    poster: (s) => s.cueT[3] + 1.2, cues,
+    sfx: [[.05, "boom"], [.3, "riser"], [(s) => s.cueT[1] + .1, "whoosh"], [(s) => s.cueT[2] + .1, "pop"], [(s) => s.cueT[3] + .1, "chime"]],
+    draw(s) {
+      const t = s.t, a = s.at, col = K.acc();
+      bg(t, "ink", { n: 70 });
+      X.save(); shake(t, .05, 14, .8);
+      speedLines(t, W / 2, 230, .35 * (1 - P(t, 1.2, 1.5)), 70, K.theme === "dm" ? "143,184,214" : "169,207,91");
+      const up = P(t, a(1) - .3, .9, E.ioC);
+      X.translate(0, -up * 70); const k = lerp(1, .62, up); X.translate(W / 2, 250); X.scale(k, k); X.translate(-W / 2, -250);
+      enso(W / 2, 250, 170, P(t, .2, 1.3), { color: col, lw: 28, alpha: .8 });
+      kin("完全版", W / 2, 230, t - .1, { size: 130, font: F.brush, color: C.cream, st: .12, mode: "drop" });
+      kin(d.title, W / 2, 372, t - .7, { size: 60, font: F.pop, color: col, st: .05, mode: "zoom", ease: E.outE, glow: col, blur: 24 });
+      X.restore();
+      // 講義マップ
+      if (t > a(1) - .1) {
+        const n = d.nodes.length, x0 = 170, x1 = 1110, y = 420, lp = P(t, a(1), 2.2, E.ioC);
+        line(x0, y, x0 + (x1 - x0) * lp, y, { color: col, lw: 4, alpha: .7 });
+        d.nodes.forEach(([no, nm], i) => {
+          const x = x0 + ((x1 - x0) * i) / (n - 1), q = P(t, a(1) + .15 + i * .3, .45, E.outB); if (q <= 0) return;
+          const hot = t > a(2) ? .5 + .5 * Math.sin(t * 3 - i * .8) : 0;
+          X.save(); X.translate(x, y); X.scale(q, q);
+          circle(0, 0, 40, { fill: "rgba(8,12,6,.95)", stroke: i === n - 1 ? C.gold : col, lw: 4, glow: hot ? col : undefined, gb: 10 + 20 * hot });
+          text(no, 0, 2, { size: no.length > 2 ? 22 : 30, font: F.pop, color: i === n - 1 ? C.gold : C.cream });
+          X.restore();
+          text(nm, x, y + 70, { size: 21, color: C.cream, weight: 900, alpha: clamp(q) });
+        });
+      }
+      if (t > a(2)) {
+        const st = [["STAGE 1-5", "芯 → 深掘り"], ["QUIZ", "各回の確認クイズ"], ["FINAL", "小テスト＆総仕上げ"]];
+        st.forEach(([h, b], i) => {
+          const q = P(t, a(2) + i * .35, .45, E.outB); if (q <= 0) return;
+          const x = 250 + i * 390;
+          X.save(); X.globalAlpha *= clamp(q * 2); X.translate(x, 570); X.scale(lerp(.8, 1, q), lerp(.8, 1, q));
+          panel(-170, -34, 340, 68, { r: 34, fill: "rgba(10,16,8,.92)", stroke: i === 2 ? C.gold : col, lw: 2.5 });
+          text(h, -150, 0, { size: 20, font: F.pop, color: i === 2 ? C.gold : col, align: "left" });
+          text(b, 160, 1, { size: 22, color: C.cream, weight: 900, align: "right" });
+          X.restore();
+          if (i < 2) arrow(x + 176, 570, x + 212, 570, q, { color: C.gold, lw: 3, hs: 10 });
+        });
+      }
+    },
+  });
+}
+/* ---------- 完全版のエンディング ---------- */
+function ending(d) {
+  scene({
+    ch: d.ch || "エンディング", tr: "drop", mood: .35, tail: 2.6,
+    cues: d.beats.map((b) => cue(b[0], b[1] || undefined, b[2] || 0)),
+    sfx: [[(s) => s.cueT[1] + .4, "chime"], [(s) => s.cueT[s.cues.length - 1] + .2, "chime"]],
+    draw(s) {
+      const t = s.t, a = s.at, last = d.beats.length - 1;
+      bg(t, "ink", { n: 60 });
+      const bx = W / 2, by = 380, settle = P(t, a(1), 2.2, E.ioC);
+      d.words.forEach((w, i) => {
+        const q = P(t, .2 + i * .07, .6); if (q <= 0) return;
+        const ang = (i / d.words.length) * TAU + t * .1, R = lerp(300 + rnd(i) * 60, 222, settle);
+        X.save(); X.globalAlpha *= q * (1 - P(t, a(last), .8) * .6);
+        tag(w, bx + Math.cos(ang) * R * 1.5, by + Math.sin(ang) * R * .62, { size: 18, fill: K.theme === "dm" ? "rgba(36,54,94,.75)" : "rgba(52,80,26,.75)", stroke: K.theme === "dm" ? "rgba(143,184,214,.5)" : "rgba(169,207,91,.5)" });
+        X.restore();
+      });
+      for (let i = 0; i < 3; i++) {
+        X.save(); X.globalAlpha *= .25 * P(t, .6, 1); X.strokeStyle = C.cream; X.lineWidth = 3; X.lineCap = "round"; X.beginPath();
+        for (let k = 0; k <= 30; k++) { const yy = by - 64 - k * 4, xx = bx - 30 + i * 30 + Math.sin(k * .35 + t * 2 + i) * 9; k ? X.lineTo(xx, yy) : X.moveTo(xx, yy); }
+        X.stroke(); X.restore();
+      }
+      X.save(); X.translate(bx, by); const bk = P(t, .1, .8, E.outB) * 1.9; X.scale(bk, bk); bowl(0, 0, 1, 1); X.restore();
+      enso(bx, by + 20, 190, P(t, a(last), 1.4), { color: K.acc(), lw: 16, alpha: .6 });
+      kin(d.head, W / 2, 110, t - .3, { size: 50, font: F.brush, color: C.cream, st: .05, out: a(last) - .6 });
+      if (t > a(last)) { kin("一服、どうぞ。", W / 2, 110, t - a(last), { size: 70, font: F.brush, color: K.accL(), st: .09, mode: "drop" }); sparkle(bx, by - 10, 150, t, 13, C.gold); }
+    },
+  });
+}
+
+/* ---- full_ks.js ---- */
+/* ============================================================
+   国際社会論：正解を確認できた問題候補25問の内容だけで構成
+   ============================================================ */
+K.theme = "db";
+const TJ = "日本の多文化共生", TB = "文化の見方", TC = "カナダ", TA = "オーストラリア", TE = "フランス・イギリス", TT = "多文化主義の型";
+function tatoe(d) {
+  slide({
+    ch: d.ch, tag: d.tag, title: d.title, sub: "まずはイメージでつかむ", mood: .4,
+    beats: d.beats.map(([cap, say, body], i) => [cap, say, [K.card(d.beats.length > 1 ? "たとえ " + "①②③④"[i] : "たとえ", body, { color: C.gold, size: 28, ts: 22, fx: "pop" })]]),
+  });
+}
+
+opening({
+  title: "国際社会論",
+  nodes: [["1", "日本の多文化共生"], ["2", "文化の見方"], ["3", "カナダ"], ["4", "オーストラリア"], ["5", "フランス・イギリス"], ["6", "多文化主義の型"]],
+  beats: [
+    ["国際社会論　問題候補まとめ", "国際社会論。問題候補のまとめ。", .6],
+    ["正解を確認できた25問の内容だけを、順番に。", "正解を確認できた25問の内容だけを、順番に見ていく。"],
+    ["答えになる言葉は、金色。そこを覚えれば点になる。", "答えになる言葉は、金色で出す。そこを覚えれば、そのまま点になる。", .6],
+  ],
+});
+
+/* ============================================================
+   1 日本の多文化共生
+   ============================================================ */
+chapCard({
+  ch: "1 日本の多文化共生", no: "1", title: "日本の多文化共生",
+  items: ["総務省の定義", "ことばが広まったきっかけ", "入管法の改正と技能実習", "外国人集住都市会議", "多文化共生推進プラン", "統計と元年移民"],
+  beats: [["STAGE 1　日本の多文化共生", "ステージ1。日本の多文化共生。", .3], ["定義と年号、そして空欄に入る言葉を押さえる。", "定義と年号、そして空欄に入る言葉を押さえる。"]],
+});
+slide({
+  ch: "1-1 総務省の定義", tag: TJ, title: "総務省（2006）の「多文化共生」の定義",
+  beats: [
+    ["空欄は2つ。『国籍』と『ちがい』。", "総務省の2006年の報告書の定義。空欄は2つで、国籍と、ちがい、が入る。", [K.fx("**国籍**や民族などの異なる人々が、\n互いの文化的**ちがい**を認め合い、\n対等な関係を築こうとしながら、\n地域社会の構成員として共に生きていくこと", { size: 27 })]],
+    ["『人種』『宗教』『同一性』『共通性』は、選ばない。", "選択肢には、人種、宗教、同一性、共通性も並ぶが、どれも選ばない。認め合うのは、同じところではなく、ちがい。", [K.warn("人種・宗教・同一性・共通性 は入らない。認め合うのは**ちがい**")]],
+  ],
+});
+tatoe({
+  ch: "1-1a たとえ：ちがい", tag: TJ, title: "たとえるなら：『同じ鍋』より『持ち寄りの食卓』",
+  beats: [["同じにそろえるのではなく、ちがいを持ち寄る。", "たとえるなら、全員を同じ味にそろえる鍋ではなく、それぞれの料理を持ち寄る食卓。ちがいをそのまま認め合う、というのが定義のポイントだ。", "全員を同じ味にする鍋 ✕\nそれぞれの料理を**持ち寄る食卓** ○\n→ 文化的**ちがい**を認め合う"]],
+});
+slide({
+  ch: "1-2 ことばの広まり", tag: TJ, title: "「多文化共生」が広まったきっかけ",
+  beats: [
+    ["きっかけは、阪神淡路大震災。", "多文化共生ということばが日本社会に広まった大きなきっかけは、はんしんあわじ大震災。復興の過程での外国人支援と、日本に住む外国人による復興活動だ。", [K.big("阪神淡路大震災", { size: 58 }), K.c("復興過程での外国人支援 ＋ 在住外国人による復興活動", { size: 24 })]],
+    ["1990年代後半には、『行政』の指針として使われる。", "そして1990年代後半には、行政の指針として使われるようになる。企業でも、観光開発でもない。", [K.def("1990年代後半", "**行政**の指針として「多文化共生」が使われる", { tw: 200 }), K.warn("東日本大震災・中越大地震・企業・観光開発 は選ばない")]],
+    ["当初の目標：『日本人』が差別や偏見を克服する。『同化』にならないように。", "当初の多文化共生には、明確な目標があった。差別や偏見を克服していくのは、日本人の側。そして同時に、同化にならないように、という問題意識があった。", [K.fx("**日本人**が差別や偏見を克服していく\n「**同化**」にならないように", { size: 30 })]],
+  ],
+});
+slide({
+  ch: "1-3 1990年以降の変化", tag: TJ, title: "1990年以降：日系人の増加と行政の動き",
+  beats: [
+    ["『入管法』の改正で、日系人が活動制限なく滞在できるように。", "1990年代前後の、にゅうかん法の改正によって、祖父母の代に日本からの移民をもつ日系人が、活動制限なく日本に滞在できるようになった。", [K.def("入管法の改正", "日系人が**活動制限なく**滞在できるようになった", { tw: 200 })]],
+    ["「研修」制度の拡充（1990）と、『技能実習』制度の創設（1993）。", "さらに、1990年に研修制度が拡充され、1993年には技能実習制度が創設された。受け入れられる産業が広がり、外国人は、製造業や農業に欠かせない労働力になっている。", [K.def("1993年", "**技能実習**制度の創設（1990年は「研修」制度の拡充）", { tw: 200 }), K.warn("特定技能・移民法・戸籍法・外国人登録 は選ばない")]],
+    ["増えたのは『南米日系人』。言葉の壁や文化の違いで、地域に問題が生じた。", "その結果、がいこくじんの少なかった地域で、南米日系人を始めとする外国人が増え、言葉の壁や文化の違いによる問題が地域で生じた。", [K.big("南米日系人", { size: 54 })], { clear: true }],
+    ["浜松市・太田市・大泉町などが連携して、2001年に『外国人集住都市会議』を設立。", "そこで、静岡県浜松市や、群馬県の太田市、大泉町などの行政が連携して、2001年に、外国人しゅうじゅう都市会議を設立し、政策提言を行った。", [K.fx("2001年　**外国人集住都市会議**", { size: 34 }), K.c("浜松市・太田市・大泉町などの行政が連携して政策提言", { size: 23 })]],
+  ],
+});
+slide({
+  ch: "1-4 多文化共生推進プラン", tag: TJ, title: "地域における多文化共生推進プラン（総務省2006）",
+  beats: [
+    ["都道府県と政令都市ごとに、プランの策定を促した。", "総務省の、地域における多文化共生推進プラン。政府は、全国の都道府県と政令都市ごとに、プランの策定を促し、行政単位での策定が進んだ。これは正しい文。", [K.chk("都道府県と政令都市ごとにプラン策定を促した", { size: 25 })]],
+    ["目標は4つ。コミュニケーション支援・生活支援・地域づくり・推進体制の整備。", "プランの目標は4つ。コミュニケーション支援、生活支援、多文化共生の地域づくり、そして推進体制の整備。これも正しい。", [K.chk("目標：**コミュニケーション支援**・**生活支援**・**多文化共生の地域づくり**・**推進体制の整備**", { size: 25 })]],
+    ["コミュニケーション支援＝情報の多言語化と、日本語・日本社会の学習支援。", "コミュニケーション支援には、行政や生活の情報の多言語化と、日本語や日本社会についての学習支援が含まれる。これも正しい。", [K.chk("コミュニケーション支援：情報の**多言語化**、日本語・日本社会の**学習支援**", { size: 25 })]],
+    ["誤りは1つだけ。『住民の異文化理解には全く触れられていない』。", "誤りは1つだけ。対象は、がいこくじんだけで、住民の異文化理解の向上には全く触れられていない、という文。これが間違い。だから、適切な文は3つ。", [K.warn("「住民の異文化理解には**全く触れられていない**」は誤り → 適切な文は**3つ**", { label: "誤り" })]],
+  ],
+});
+slide({
+  ch: "1-5 統計と移民の歴史", tag: TJ, title: "在留外国人統計と、移民の歴史",
+  beats: [
+    ["在留外国人統計の「外国人」＝日本国籍をもたない人。居住年数は関係ない。", "在留外国人統計での外国人とは、日本での居住年数にかかわりなく、日本国籍をもたない人のこと。基準は国籍だけだ。", [K.fx("居住年数にかかわりなく\n**日本国籍をもたない人**", { size: 32 })]],
+    ["ルーツ・日本人配偶者・居住3年未満、という選択肢は誤り。", "海外にルーツをもつ人、国際結婚の日本人配偶者、居住3年未満の人、という選択肢は、どれも誤り。", [K.warn("海外にルーツ／日本人配偶者も含む／居住3年未満 は誤り")]],
+    ["近代日本は、移民の『送り出し国』。1868年の「元年移民」から。", "そして、近代日本は、移民の送り出し国だった。1868年、ハワイとグアムへの、がんねん移民を皮切りに、アメリカ、カナダ、ブラジル、ペルーなどへ、多くの人が海を渡った。", [K.fx("近代日本は移民の**送り出し国**\n**1868**年　ハワイ・グアムへの「元年移民」", { size: 30 })], { clear: true }],
+  ],
+});
+quiz({
+  ch: "1-Q 確認クイズ", tag: TJ,
+  q: "「多文化共生」ということばが日本社会に広まった、大きなきっかけは？",
+  sayQ: "確認クイズ。多文化共生ということばが日本社会に広まった、大きなきっかけはどれ？ ア、東日本大震災。イ、はんしんあわじ大震災。ウ、ちゅうえつ大地震。エ、ナホトカ号重油流出事故。",
+  opts: ["東日本大震災", "阪神淡路大震災", "中越大地震", "ナホトカ号重油流出事故"], ans: 1,
+  why: "復興過程での外国人支援と、在住外国人による復興活動。",
+  sayWhy: "正解は、イ、はんしんあわじ大震災。復興過程での外国人支援と、在住外国人による復興活動がきっかけだ。",
+});
+
+/* ============================================================
+   2 文化の見方
+   ============================================================ */
+chapCard({
+  ch: "2 文化の見方", no: "2", title: "文化の見方",
+  items: ["文化相対主義", "国民国家とマジョリティ"],
+  beats: [["STAGE 2　文化の見方", "ステージ2。文化の見方。", .3], ["自分の物差しで測るか、相手の文脈で理解するか。", "自分の物差しで測るか、相手の文脈で理解するか。"]],
+});
+tatoe({
+  ch: "2-1a たとえ：物差し", tag: TB, title: "たとえるなら：『自分の物差し』を置く",
+  beats: [["相手の文化を、自分の物差しで測らない。", "たとえるなら、センチの物差しで、重さを測ろうとしないこと。相手の文化は、その文化の中の意味で理解する。それが文化相対主義だ。", "自分の物差しで測る ✕\n**その文化の脈絡**で理解する ○"]],
+});
+slide({
+  ch: "2-1 文化相対主義", tag: TB, title: "文化相対主義的な見方（複数選択）",
+  beats: [
+    ["選ぶのは2つ。『その文化の脈絡で理解』『文化に優劣はない』。", "文化相対主義の問題で選ぶのは2つ。異文化のことは、その文化の脈絡で理解されるべきである。そして、文化に優劣はない。", [K.chk("異文化のことは**その文化の脈絡**で理解されるべきである", { size: 26 }), K.chk("**文化に優劣はない**", { size: 26 })]],
+    ["残りの3つは、自分の文化を基準にする見方。選ばない。", "残りの3つは選ばない。自分たちの尺度で理解する。自分の当たり前が常に正しい。自文化は先進的で、異文化は遅れている。どれも、自分の文化を基準にする見方だ。", [K.warn("自分たちの尺度で理解／自分の当たり前が常に正しい／自文化は先進的・異文化は遅れている", { label: "選ばない" })]],
+  ],
+});
+slide({
+  ch: "2-2 国民国家とマジョリティ", tag: TB, title: "近代国民国家と文化",
+  beats: [
+    ["文化や言語を『共有する』平等な国民が、主権をもつとされた。", "産業革命以降の近代国民国家では、文化や言語を共有する平等な国民が、国民国家に対する主権をもつとされてきた。", [K.fx("文化や言語を**共有する**平等な国民", { size: 32 })]],
+    ["国単位で文化を語ると、『マジョリティ』社会の文化が想定されがち。", "だから、国を単位として文化を語ると、マジョリティ社会の文化が想定されがちになる。それは、国内の少数民族や少数派コミュニティの抑圧を伴いやすい。", [K.fx("想定されがちなのは**マジョリティ**社会の文化", { size: 30 }), K.b("少数民族・少数派コミュニティの**抑圧**を伴う傾向", { size: 24 })]],
+  ],
+});
+
+/* ============================================================
+   3 カナダ
+   ============================================================ */
+chapCard({
+  ch: "3 カナダ", no: "3", title: "カナダ",
+  items: ["公用語法（1969）", "多文化主義宣言（1971）", "妥当なる調整", "ケベック州のBill9"],
+  beats: [["STAGE 3　カナダ", "ステージ3。カナダ。", .3], ["世界で初めて、国の政策として多文化主義をうたった国。", "世界で初めて、国の政策として多文化主義をうたった国だ。"]],
+});
+slide({
+  ch: "3-1 公用語法と多文化主義宣言", tag: TC, title: "1969年 公用語法 → 1971年 多文化主義宣言",
+  beats: [
+    ["もともとは、実質的にイギリス系優位の国。", "カナダは19世紀から移民を誘致し、ヨーロッパ各国から多くの移民を受け入れてきたが、実質的にはイギリス系優位の国だった。", [K.b("ヨーロッパ各国から移民を受け入れたが、実質は**イギリス系優位**", { size: 25 })]],
+    ["『ケベック州』の分離独立を防ぐため、1969年に英語とフランス語を公用語に。", "そこで、ケベック州の分離独立を防ぐために、1969年の公用語法で、英語とフランス語の2つを公用語にした。", [K.fx("1969年 公用語法：**ケベック州**の分離独立を防ぐ", { size: 29 })]],
+    ["すると、フランス系以外の『ヨーロッパ』出身移民の不満が高まった。", "ところがこれに対して、フランス系以外の、ヨーロッパ出身の移民の不満が高まった。アジアでも、アフリカでも、先住民族でもなく、ヨーロッパ。", [K.fx("フランス系以外の**ヨーロッパ**出身移民の不満", { size: 29 }), K.warn("アジア・アフリカ・中東・先住民族 は選ばない")]],
+    ["1971年『多文化主義宣言』。国家政策レベルで世界初。", "そして1971年、多文化主義宣言。国家政策のレベルで、世界で初めて多文化主義をうたった。すべてのカナダ人に、文化的背景にかかわらず、平等な機会を保障する。", [K.big("1971年　多文化主義宣言", { size: 50 })], { clear: true }],
+    ["「公式の言語は二つあるが、公式の『文化』は存在しない」。", "決めゼリフはこれ。カナダには公式の言語は2つあるが、公式の文化は存在しない。", [K.fx("公式の言語は二つあるが、\n公式の**文化**は存在しない", { size: 32 })]],
+  ],
+});
+slide({
+  ch: "3-2 妥当なる調整", tag: TC, title: "「妥当なる調整」＝合理的配慮",
+  beats: [
+    ["『カナダ』の多文化主義を特徴づけるのが、妥当なる調整。", "カナダの多文化主義を特徴づけるひとつが、妥当なる調整。1980年代半ばから、主に労使関係で使われ、のちに教育、医療、レストランのルールなどで、必要に応じて図られる便宜や調整を意味するようになった。", [K.def("妥当なる調整", "**カナダ**の多文化主義の特徴。必要に応じて図られる便宜や調整", { tw: 220 })]],
+    ["日本語では『合理的配慮』。日本では、もっぱら障碍者の機会の平等の用語。", "日本では、合理的配慮と訳され、もっぱら障碍者の機会の平等を保障する用語として使われている。カナダでは、もっと広く、マイノリティの平等のための便宜や調整も含む。", [K.fx("日本語では「**合理的配慮**」", { size: 34 }), K.warn("教育的配慮・政治的配慮・人道的配慮 ではない")]],
+  ],
+});
+tatoe({
+  ch: "3-2a たとえ：調整", tag: TC, title: "たとえるなら：『全員に同じ靴』ではなく『足に合う靴』",
+  beats: [["同じルールを押しつけるのではなく、必要に応じて調整する。", "たとえるなら、全員に同じサイズの靴を配るのではなく、足に合う靴を用意すること。ルールは同じでも、必要に応じて便宜を図る。それが妥当なる調整だ。", "全員に同じサイズの靴 ✕\n**足に合う靴**を用意する ○\n→ 必要に応じた便宜や調整"]],
+});
+slide({
+  ch: "3-3 ケベック州のBill9", tag: TC, title: "ケベック州の Bill9（複数選択）",
+  beats: [
+    ["選ぶのは3つ。まず『全ての市民の平等を徹底する措置』。", "ケベック州の、ビル・ナイン。適切な説明は3つ。1つ目。州政府によれば、この法案は、全ての市民の平等という原則を徹底するための措置である。", [K.chk("州政府によれば、**全ての市民の平等**を徹底するための措置", { size: 25 })]],
+    ["2つ目『大学を含む公共機関や、公園など公共空間での礼拝を禁止』。", "2つ目。大学を含む公共機関や、公園などの公共空間での礼拝を禁止する。", [K.chk("大学を含む公共機関や公園など、**公共空間での礼拝**を禁止", { size: 25 })]],
+    ["3つ目『病院など公的機関で、特定の宗教伝統にもとづく食事の提供を禁止』。", "3つ目。病院などの公的機関で、特定の宗教伝統にもとづく食事の提供を禁止する。", [K.chk("病院など公的機関で、**宗教伝統にもとづく食事の提供**を禁止", { size: 25 })]],
+    ["選ばないのは2つ。『正式名称が equality』『デイケアや私学は含まれない』。", "選ばないのは2つ。正式名称に、イクオリティーの強化、とある文。そして、宗教的シンボルの着用禁止の対象に、デイケアや私学は含まれない、という文だ。", [K.warn("正式名称が「reinforcement of **equality**」／「デイケアや私学は**含まれない**」", { label: "選ばない" })]],
+  ],
+});
+quiz({
+  ch: "3-Q 確認クイズ", tag: TC,
+  q: "「カナダには公式の言語は二つあるが、公式の【　】は存在しない」",
+  sayQ: "確認クイズ。カナダには公式の言語は2つあるが、公式の何は存在しない？ ア、民族。イ、歴史。ウ、文化。エ、宗教。",
+  opts: ["民族", "歴史", "文化", "宗教"], ans: 2,
+  why: "1971年の多文化主義宣言のことば。",
+  sayWhy: "正解は、ウ、文化。1971年の多文化主義宣言のことばだ。",
+});
+
+/* ============================================================
+   4 オーストラリア
+   ============================================================ */
+chapCard({
+  ch: "4 オーストラリア", no: "4", title: "オーストラリア",
+  items: ["白豪主義と1975年", "基本理念の3要素", "多文化主義の前提"],
+  beats: [["STAGE 4　オーストラリア", "ステージ4。オーストラリア。", .3], ["白豪主義から、多文化主義へ。", "はくごう主義から、多文化主義へ。"]],
+});
+slide({
+  ch: "4-1 白豪主義と3要素", tag: TA, title: "白豪主義の撤廃と、基本理念の3要素",
+  beats: [
+    ["『白豪主義』のもとでも、経済的に役立つ移民・難民の受け入れを優先してきた。", "オーストラリアは、はくごう主義のもとでも、建国と経済に役立つ移民や難民の受け入れを優先してきた。ただし、市民権の付与では、白人と非白人とで、申請資格や要件が異なっていた。", [K.def("白豪主義", "市民権の付与で、白人と非白人の資格・要件が異なっていた", { tw: 180 })]],
+    ["制度上一掃されるのは、1975年の『連邦人種差別禁止法』以後。", "はくごう主義が制度上一掃されるのは、1975年の、連邦人種差別禁止法、以後のことだ。多文化主義宣言は、カナダのほうなので注意。", [K.fx("1975年　**連邦人種差別禁止法**", { size: 34 }), K.warn("「多文化主義宣言」はカナダ（1971年）")]],
+    ["基本理念の3要素：文化的独自性・社会正義・経済的効率。", "オーストラリアの多文化主義の、基本理念の3つの要素。文化的独自性、社会せいぎ、経済的効率。", [K.pills(["文化的独自性", "社会正義", "経済的効率"], { size: 30 })], { clear: true }],
+    ["ひっかけは『文化的共通性』『経済成長』。", "ひっかけは、文化的共通性、社会せいぎ、経済成長、という並び。共通性ではなく独自性。経済成長ではなく経済的効率だ。", [K.warn("文化的**共通性**・経済**成長** の並びは誤り。正しくは 独自性・効率")]],
+  ],
+});
+slide({
+  ch: "4-2 多文化主義の前提", tag: TA, title: "オーストラリアの多文化主義の前提",
+  beats: [
+    ["前提①：国益を優先し、国益についての責務をもつ。", "前提の文は4つ出る。1つ目。すべてのオーストラリア人は、国益を優先し、国益についての責務をもつべきである。これは正しい。", [K.chk("**国益**を優先し、国益についての責務をもつ", { size: 25 })]],
+    ["前提②：憲法と法の支配、議会制民主主義、国語としての英語、男女平等などを受け入れる。", "2つ目。憲法と法の支配、寛容と平等、議会制民主主義、言論と宗教の自由、国語としての英語、男女平等を受け入れること。これも正しい。", [K.chk("憲法と法の支配・議会制民主主義・**国語としての英語**・男女平等などを受け入れる", { size: 25 })]],
+    ["前提③：自分の文化を表明する権利は、相互責任をともなう。", "3つ目。自分の文化と信条を表明する権利は、相互責任をともなう。他の人が表明する権利も、受け入れなければならない。これも正しい。", [K.chk("文化と信条を表明する権利は**相互責任**をともなう", { size: 25 })]],
+    ["誤りは④。『枠や制限を設定することなく、すべての多様性を認める』。", "誤りは4つ目。多文化主義とは、枠や制限を設定することなく、すべての文化的多様性を認めることである。これが間違い。枠はある。だから、適切な文は3つ。", [K.warn("「**枠や制限を設定することなく**」は誤り → 適切な文は**3つ**", { label: "誤り" })]],
+  ],
+});
+tatoe({
+  ch: "4-2a たとえ：枠", tag: TA, title: "たとえるなら：『ルールのある公園』",
+  beats: [["誰でも入れる。ただし、共通のルールは守る。", "たとえるなら、誰でも入れて好きに遊べるが、共通のルールは守る公園。何でもありではない。国益、法と制度、相互責任、という枠の中での多様性だ。", "誰でも入れて、好きに遊べる\nただし**共通のルール**は守る\n→ 多文化主義には**枠**がある"]],
+});
+
+/* ============================================================
+   5 フランス・イギリス
+   ============================================================ */
+chapCard({
+  ch: "5 フランス・イギリス", no: "5", title: "フランス・イギリス",
+  items: ["フランスのライシテ", "イギリスの移民政策"],
+  beats: [["STAGE 5　フランス・イギリス", "ステージ5。フランスとイギリス。", .3], ["どちらも複数選択。選ぶ文と、外す文を決めておく。", "どちらも複数選択の問題。選ぶ文と、外す文を、決めておこう。"]],
+});
+slide({
+  ch: "5-1 ライシテ", tag: TE, title: "フランスのライシテ（複数選択）",
+  beats: [
+    ["5つのうち、選ぶのは4つ。", "フランスの、ライシテ。5つの文のうち、選ぶのは4つ。", [K.big("4つ選ぶ", { size: 50 })]],
+    ["『共和国の統合原理』『もともとはカトリック教会の影響からの解放』。", "フランスの共和国の統合原理である。もともとは、カトリック教会の影響からの解放を意味した。", [K.chk("フランスの共和国の**統合原理**", { size: 25 }), K.chk("もともとは**カトリック教会の影響からの解放**", { size: 25 })], { clear: true }],
+    ["『公的空間から宗教を排除』『私的空間での自由な礼拝を保護』。", "公的空間から宗教を排除することを意味する。私的空間における自由な礼拝の実践を保護する。", [K.chk("**公的空間**から宗教を排除する", { size: 25 }), K.chk("**私的空間**での自由な礼拝の実践を保護する", { size: 25 })]],
+    ["外すのは1つだけ。『国家に対する宗教の中立を定めたもの』。", "外すのは1つだけ。国家に対する宗教の中立を定めたものである、という文。これだけ選ばない。", [K.warn("「**国家に対する宗教の中立**を定めたもの」", { label: "選ばない" })]],
+  ],
+});
+tatoe({
+  ch: "5-1a たとえ：ライシテ", tag: TE, title: "たとえるなら：『玄関で靴を脱ぐ』",
+  beats: [["公の場には持ち込まない。自分の部屋では自由。", "たとえるなら、玄関で靴を脱ぐようなもの。公の場には宗教を持ち込まない。そのかわり、自分の部屋、つまり私的な空間では、自由に礼拝できる。", "**公的空間**：宗教は持ち込まない\n**私的空間**：礼拝は自由（保護される）"]],
+});
+slide({
+  ch: "5-2 イギリスの移民政策", tag: TE, title: "イギリスの移民政策（適切でないものを選ぶ）",
+  beats: [
+    ["この問題は『適切でないもの』を選ぶ。答えは2つ。", "イギリスの移民政策は、適切でないものを選ぶ問題。答えは2つある。まず、正しい流れを年号順に確認しよう。", [K.big("適切でないものを 2つ", { size: 46 })]],
+    ["1948年国籍法：植民地諸国にも、本国と同じ権利を保障。", "1948年の国籍法。イギリス臣民として、植民地諸国に、本国と同じ権利を保障した。正しい。", [K.def("1948", "国籍法：植民地諸国にも本国と**同じ権利**を保障", { tw: 110 })], { clear: true }],
+    ["1968年：「パトリアリティ」導入。インド系アフリカ人の大量移民を規制するねらい。", "1968年の英国連邦移民法。パトリアリティという概念を導入した。背景には、アフリカ諸国の独立による、インド系アフリカ人の大量移民を規制するねらいがあった。正しい。", [K.def("1968", "**パトリアリティ**を導入。インド系アフリカ人の大量移民を規制", { tw: 110 })]],
+    ["1981年国籍法：初めて本国独自の「イギリス市民」というカテゴリー。", "1981年の国籍法。初めて、本国独自の、イギリス市民というカテゴリーが作られた。これも正しい。", [K.def("1981", "国籍法：初めて「**イギリス市民**」というカテゴリー", { tw: 110 })]],
+    ["誤り①：1962年の労働バウチャーで『非白人の連邦諸国からの移民は対象とならなかった』。", "ここからが誤りの文。1つ目。1962年の英国連邦移民法は、労働バウチャーで移民の数を統制したが、非白人の連邦諸国からの移民は対象とならなかった、という文。これは適切でない。", [K.warn("1962年：「非白人の連邦諸国からの移民は**対象とならなかった**」", { label: "誤り①" })], { clear: true }],
+    ["誤り②：1971年『本国に由来をもつ者に対して入国を制限した』。", "2つ目。1971年の法律は、1962年と1968年の移民法を統合したもので、本国に由来をもつ者に対して入国を制限した、という文。これも適切でない。", [K.warn("1971年：「**本国に由来をもつ者に対して**入国を制限した」", { label: "誤り②" })]],
+  ],
+});
+quiz({
+  ch: "5-Q 確認クイズ", tag: TE,
+  q: "ライシテの説明のうち、選ばないものは？",
+  sayQ: "確認クイズ。ライシテの説明のうち、選ばないものはどれ？ ア、共和国の統合原理である。イ、公的空間から宗教を排除する。ウ、国家に対する宗教の中立を定めたものである。エ、私的空間での自由な礼拝を保護する。",
+  opts: ["共和国の統合原理である", "公的空間から宗教を排除する", "国家に対する宗教の中立を定めたもの", "私的空間での自由な礼拝を保護する"], ans: 2,
+  why: "外すのはこの1つだけ。残りの4つを選ぶ。",
+  sayWhy: "正解は、ウ。国家に対する宗教の中立を定めたもの。外すのはこの1つだけで、残りの4つを選ぶ。",
+});
+
+/* ============================================================
+   6 多文化主義の型
+   ============================================================ */
+chapCard({
+  ch: "6 多文化主義の型", no: "6", title: "多文化主義の型",
+  items: ["シンボリック", "コーポレイト", "リベラル", "連邦制・地域分権", "分断的", "分離・独立主義"],
+  beats: [["STAGE 6　多文化主義の型", "ステージ6。多文化主義の型。", .3], ["同じ7つの文から、名前に合う文を選ぶ問題。", "同じ7つの文の中から、名前に合う文を選ぶ問題だ。"]],
+});
+slide({
+  ch: "6-1 1つ選ぶ5つの型", tag: TT, title: "名前と説明を、キーワードで結ぶ",
+  beats: [
+    ["シンボリック＝フェスティバル・料理・伝統芸能まで。", "シンボリック多文化主義。年に数回の多文化フェスティバルで、各国料理のブースや、民族衣装での踊りや歌には積極的。でも、それ以上には、文化や言語の多様性を認めない。", [K.def("シンボリック", "**フェスティバル**・料理・伝統芸能まで。それ以上は認めない", { tw: 250, size: 23 })]],
+    ["コーポレイト＝政府の積極的な援助で『結果の平等』。", "コーポレイト多文化主義。言語や文化のハンディをもつ人は、社会参加で不利になる。だから、政府が積極的に援助して、結果の平等を目指す。", [K.def("コーポレイト", "政府の積極的な援助で**結果の平等**を目指す", { tw: 250, size: 23 })]],
+    ["連邦制・地域分権＝住み分けて、地域間で連合。", "連邦制・地域分権多文化主義。国家の中で各集団が住み分けし、地域間で連合することで、経済的効率をあげ、対外脅威に対抗する。", [K.def("連邦制・地域分権", "**住み分け**＋地域間の**連合**", { tw: 250, size: 23 })]],
+    ["分断的＝主流社会を拒否して、独自の生き方。", "分断的多文化主義。主流社会の文化、言語、生活様式などを拒否し、独自の生き方を追求する。", [K.def("分断的", "主流社会を**拒否**し、独自の生き方を追求", { tw: 250, size: 23 })]],
+    ["分離・独立主義＝分離・独立で、関係の安定を図る。", "分離・独立主義的多文化主義。異文化、異言語を尊重し、分離、独立することによって、集団間の関係の安定を図る。", [K.def("分離・独立主義", "**分離・独立**で集団間の関係の安定を図る", { tw: 250, size: 23 })]],
+  ],
+});
+slide({
+  ch: "6-2 リベラルと見分け", tag: TT, title: "まぎらわしい組と、リベラル",
+  beats: [
+    ["『結果の平等』はコーポレイト。『機会の平等』はリベラル。", "選択肢には、機会の平等を確保すれば、時間とともに差別はなくなる、という文もある。これはコーポレイトではなく、リベラル多文化主義。政府の援助で、結果の平等、がコーポレイトだ。", [K.tbl(["文のキーワード", "型"], [["政府の積極的な援助・結果の平等", "コーポレイト"], ["機会の平等を確保すれば差別はなくなる", "リベラル"]], { size: 23 })]],
+    ["『拒否して独自の生き方』は分断的。『分離・独立で安定』は分離・独立主義。", "もう1組。主流社会を拒否して独自の生き方、は分断的。分離、独立して関係の安定、は分離・独立主義。名前のことばが、そのまま文に入っているほうを選ぶ。", [K.tbl(["文のキーワード", "型"], [["主流社会を拒否・独自の生き方", "分断的"], ["分離・独立で関係の安定", "分離・独立主義"], ["住み分け・地域間で連合", "連邦制・地域分権"]], { size: 23 })], { clear: true }],
+    ["リベラルは2つ選ぶ。『機会の平等』と『私的領域では認め、公的領域では認めない』。", "リベラル多文化主義だけは、複数選択で、2つ選ぶ。1つめは、機会の平等を確保すれば、時間とともに差別や不平等はなくなる、という文。2つめは、私的領域では文化の多様性を認めるが、公的領域では認めない、という文だ。", [K.def("リベラル", "①**機会の平等**を確保すれば差別はなくなる　②**私的領域**では認め、**公的領域**では認めない", { tw: 250, size: 23 }), K.chk("リベラルだけ **2つ** 選ぶ（完全一致）")], { clear: true }],
+  ],
+});
+quiz({
+  ch: "6-Q 確認クイズ", tag: TT,
+  q: "「政府による積極的な援助で、結果の平等を目指す」のは？",
+  sayQ: "確認クイズ。政府による積極的な援助で、結果の平等を目指すのは、どの型？ ア、シンボリック。イ、コーポレイト。ウ、分断的。エ、連邦制・地域分権。",
+  opts: ["シンボリック", "コーポレイト", "分断的", "連邦制・地域分権"], ans: 1,
+  why: "結果の平等＝コーポレイト。",
+  sayWhy: "正解は、イ、コーポレイト多文化主義。結果の平等、ときたら、コーポレイトだ。",
+});
+
+/* ============================================================
+   まとめ
+   ============================================================ */
+slide({
+  ch: "まとめ 年号と言葉", tag: "まとめ", title: "最後に：年号と言葉を一気に",
+  beats: [
+    ["年号を、古い順に。", "最後に、年号を古い順に一気に確認しよう。1868年、がんねん移民。1969年、カナダの公用語法。1971年、多文化主義宣言。1975年、オーストラリアの連邦人種差別禁止法。1993年、技能実習制度。2001年、外国人しゅうじゅう都市会議。2006年、総務省の定義と推進プラン。", [K.tbl(["年", "できごと"], [["1868", "元年移民（日本は送り出し国）"], ["1969", "カナダ 公用語法"], ["1971", "カナダ 多文化主義宣言"], ["1975", "豪 連邦人種差別禁止法"], ["1993", "技能実習制度の創設"], ["2001", "外国人集住都市会議"], ["2006", "総務省の定義・推進プラン"]], { size: 22 })]],
+    ["「いくつあるか」の問題は、どちらも3つ。", "いくつあるか、を答える問題は、オーストラリアの前提も、推進プランも、どちらも3つ。", [K.fx("「適切な文はいくつ？」→ どちらも **3つ**", { size: 30 })], { clear: true }],
+    ["複数選択は、ライシテ4つ・Bill9は3つ・文化相対主義2つ・リベラル2つ・イギリスは誤り2つ。", "複数選択の数も覚えておこう。ライシテは4つ。ビル・ナインは3つ。文化相対主義は2つ。リベラルも2つ。イギリスは、適切でないものが2つ。", [K.pills(["ライシテ 4つ", "Bill9 3つ", "文化相対主義 2つ", "リベラル 2つ", "イギリス 誤り2つ"], { size: 26 })]],
+  ],
+});
+ending({
+  head: "ちがいを認め合い、共に生きる。",
+  words: ["国籍", "ちがい", "阪神淡路大震災", "入管法", "技能実習", "外国人集住都市会議", "文化相対主義", "ケベック州", "多文化主義宣言", "合理的配慮", "白豪主義", "ライシテ", "コーポレイト", "シンボリック", "リベラル"],
+  beats: [
+    ["25問ぶんの内容は、これで全部。", "25問ぶんの内容は、これで全部だ。"],
+    ["あとはサイトの問題で、空欄と選択肢を確かめよう。", "あとは、サイトの問題で、空欄と選択肢を確かめよう。"],
+    ["一服、どうぞ。", "一服、どうぞ。", .6],
+  ],
+});
+
+/* ---- player.js ---- */
+/* ============================================================
+   プレイヤー：時計・UI・字幕・読み上げ・BGM/効果音
+   ============================================================ */
+buildTimeline();
+const $id = (s) => document.getElementById(s);
+const mv = $id("mv"), cv = $id("cv"), capEl = $id("cap");
+X = cv.getContext("2d");
+const PREF_KEY = "matcha-movie-v1";
+const pref = Object.assign({ voice: true, snd: true, cc: true, rate: 1 }, (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); } catch (e) { return {}; } })());
+const savePref = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(pref)); } catch (e) { /* noop */ } };
+let T = 0, playing = false, last = 0, dirty = true, ended = false, uiTimer = 0, posterMode = false;
+const fmtT = (s) => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const ICON = { play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>' };
+
+/* ---------- 解像度 ---------- */
+function resize() {
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(320, Math.round(Math.min(1920, r.width * dpr)));
+  if (cv.width !== w) { cv.width = w; cv.height = Math.round((w * 9) / 16); }
+  dirty = true;
+}
+new ResizeObserver(resize).observe(mv);
+
+/* ---------- 音（Web Audio で生成） ---------- */
+const AU = {
+  ctx: null, on: false, step: 0, next: 0, timer: 0, level: 0, chord: -1,
+  init() {
+    if (this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = (this.ctx = new AC());
+    this.master = c.createGain(); this.master.gain.value = .8;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+    this.master.connect(comp); comp.connect(c.destination);
+    this.bgm = c.createGain(); this.bgm.gain.value = .3; this.bgm.connect(this.master);
+    this.sfxG = c.createGain(); this.sfxG.gain.value = .55; this.sfxG.connect(this.master);
+    // 簡易リバーブ
+    const len = c.sampleRate * 2.4, buf = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    this.rev = c.createConvolver(); this.rev.buffer = buf;
+    this.revG = c.createGain(); this.revG.gain.value = .38; this.rev.connect(this.revG); this.revG.connect(this.master);
+    this.lp = c.createBiquadFilter(); this.lp.type = "lowpass"; this.lp.frequency.value = 1400; this.lp.connect(this.bgm); this.lp.connect(this.rev);
+    this.noise = c.createBuffer(1, c.sampleRate, c.sampleRate); const nd = this.noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  },
+  start() {
+    if (!pref.snd) return;
+    this.init(); if (!this.ctx) return;
+    this.ctx.resume(); this.on = true;
+    this.next = Math.max(this.next, this.ctx.currentTime + .05);
+    clearInterval(this.timer); this.timer = setInterval(() => this.sched(), 30);
+  },
+  stop() { this.on = false; clearInterval(this.timer); if (this.ctx) this.ctx.suspend(); },
+  duck(on) { if (!this.ctx) return; this.bgm.gain.setTargetAtTime(on ? .16 : .3, this.ctx.currentTime, .25); },
+  // D ドリアン寄りのコード進行
+  CH: [[50, 57, 62, 65, 69, 72], [46, 53, 58, 62, 65, 69], [48, 55, 60, 64, 67, 71], [45, 52, 57, 60, 64, 67]],
+  PENTA: [62, 64, 65, 69, 72, 74, 76, 77, 81],
+  hz: (m) => 440 * Math.pow(2, (m - 69) / 12),
+  env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); },
+  tone(type, f, t, a, peak, d, dest, detune = 0) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = f; o.detune.value = detune; this.env(g, t, a, peak, d);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + a + d + .05);
+  },
+  noiseHit(t, dur, peak, type, f0, f1, dest) {
+    const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise; fl.type = type; fl.Q.value = 1.2; fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    this.env(g, t, .01, peak, dur); s.connect(fl); fl.connect(g); g.connect(dest); s.start(t); s.stop(t + dur + .05);
+  },
+  sched() {
+    if (!this.on || !this.ctx) return;
+    const c = this.ctx, spb = 60 / 88 / 4; // 16分
+    const lvTarget = moodAt(T);
+    this.level += (lvTarget - this.level) * .05;
+    this.lp.frequency.setTargetAtTime(700 + this.level * 2600, c.currentTime, .4);
+    while (this.next < c.currentTime + .14) {
+      const t = this.next, st = this.step % 16, bar = Math.floor(this.step / 16), ci = Math.floor(bar / 2) % 4, chord = this.CH[ci];
+      if (st === 0 && bar % 2 === 0) {
+        chord.slice(1).forEach((m, k) => { this.tone("triangle", this.hz(m), t, 1.1, .035, 4.6, this.lp, (k - 2) * 6); this.tone("sine", this.hz(m), t, 1.4, .03, 4.4, this.lp, 7); });
+        this.tone("sine", this.hz(chord[0] - 12), t, .05, .16, 2.6, this.bgm);
+      }
+      const L = this.level;
+      if (L > .25 && (st === 0 || st === 8 || (L > .75 && st === 11))) { // キック
+        const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + .18);
+        this.env(g, t, .005, .55 * L, .28); o.connect(g); g.connect(this.bgm); o.start(t); o.stop(t + .4);
+      }
+      if (L > .45 && st % 2 === 0) this.noiseHit(t, .05, (st % 4 === 2 ? .07 : .035) * L, "highpass", 7000, 9000, this.bgm);
+      if (L > .65 && (st === 4 || st === 12)) this.noiseHit(t, .16, .12 * L, "bandpass", 1800, 1200, this.bgm);
+      if (st % 2 === 0 && rnd(this.step * 1.7 + 3) < .18 + L * .3) { // 琴っぽい分散音
+        const m = this.PENTA[Math.floor(rnd(this.step * 3.1) * this.PENTA.length)] + (rnd(this.step) > .8 ? 12 : 0);
+        this.tone("triangle", this.hz(m), t, .004, .05, .9, this.lp); this.tone("sine", this.hz(m * 1 + 12), t, .004, .015, .5, this.rev);
+      }
+      this.next += spb; this.step++;
+    }
+  },
+  sfx(name) {
+    if (!pref.snd || !this.ctx || !this.on) return;
+    const c = this.ctx, t = c.currentTime + .01, d = this.sfxG;
+    switch (name) {
+      case "whoosh": this.noiseHit(t, .45, .5, "bandpass", 300, 3800, d); break;
+      case "hit": { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(36, t + .5); this.env(g, t, .005, .9, .6); o.connect(g); g.connect(d); o.start(t); o.stop(t + .7); this.noiseHit(t, .25, .35, "lowpass", 3000, 300, d); break; }
+      case "chime": [1318, 1976, 2637].forEach((f, k) => this.tone("sine", f, t + k * .07, .005, .16 / (k + 1), 1.6, this.rev)); [1318, 1976].forEach((f, k) => this.tone("sine", f, t + k * .07, .005, .08, .9, d)); break;
+      case "pop": this.tone("sine", 880, t, .005, .25, .12, d); this.tone("sine", 1320, t + .05, .005, .18, .12, d); break;
+      case "tick": this.tone("square", 2200, t, .002, .05, .04, d); break;
+      case "error": this.tone("square", 330, t, .005, .14, .16, d); this.tone("square", 247, t + .16, .005, .14, .3, d); break;
+      case "ding": [784, 988, 1175, 1568].forEach((f, k) => this.tone("triangle", f, t + k * .06, .005, .18, .5, d)); break;
+      case "riser": this.noiseHit(t, 1.2, .25, "bandpass", 200, 6000, d); this.tone("sawtooth", 110, t, 1.1, .05, .2, d, 1200); break;
+      case "boom": this.tone("sine", 55, t, .01, 1, 1.4, d); this.noiseHit(t, .8, .5, "lowpass", 1200, 80, d); break;
+      case "type": this.noiseHit(t, .03, .12, "highpass", 3000, 5000, d); break;
+    }
+  },
+};
+function moodAt(t) { const s = SCENES[sceneAt(t)]; return s.mood ?? .4; }
+
+/* ---------- ナレーション（事前生成した音声トラックを映像と同期） ---------- */
+const NA = {
+  el: null, ok: false, waiting: false, waitT: 0, duck: null, badT: 0, fixes: 0,
+  init() {
+    if (typeof NARR_SRC === "undefined" || !NARR_SRC) return;
+    const a = (this.el = new Audio()); a.preload = "metadata"; a.src = NARR_SRC; this.ok = true;
+    a.muted = !pref.voice;
+    const wait = (v) => { this.waiting = v; this.waitT = performance.now(); };
+    a.addEventListener("waiting", () => wait(true));
+    a.addEventListener("seeking", () => { if (!a.paused) wait(true); });
+    a.addEventListener("playing", () => wait(false));
+    a.addEventListener("seeked", () => { if (a.readyState >= 3) wait(false); });
+    a.addEventListener("canplay", () => { if (!a.paused) wait(false); });
+    a.addEventListener("loadedmetadata", () => { try { a.currentTime = T; } catch (e) { /* noop */ } });
+    a.addEventListener("error", () => this.fail());
+  },
+  fail() { if (!this.ok) return; this.ok = false; this.waiting = false; if (this.el) this.el.pause(); toast("ナレーション音声を読み込めませんでした（字幕で視聴できます）"); updUI(); },
+  master() { return this.ok && this.el && !this.el.paused && !this.el.ended; },
+  play() {
+    if (!this.ok) return;
+    const a = this.el; a.playbackRate = pref.rate;
+    try { if (a.readyState >= 1 && Math.abs(a.currentTime - T) > .04) a.currentTime = T; } catch (e) { /* noop */ }
+    this.waiting = true; this.waitT = performance.now();
+    const p = a.play(); if (p && p.catch) p.catch(() => { this.waiting = false; });
+  },
+  pause() { if (this.el) this.el.pause(); this.waiting = false; },
+  seek(t) { if (this.ok && this.el.readyState >= 1) { try { this.el.currentTime = t; } catch (e) { /* noop */ } } },
+  /** 再生中の時計：音声が主、映像が従。音声の読み込み待ちでは映像も待つ */
+  advance(dt) {
+    if (!this.master()) return T + dt;
+    if (this.waiting) { if (performance.now() - this.waitT > 8000) this.fail(); return T; }
+    const a = this.el.currentTime, n = T + dt, d = a - n, now = performance.now();
+    if (Math.abs(d) > 1) { // シークできない配信など：合わせ直し、だめなら映像だけで進む
+      if (!this.badT) this.badT = now;
+      else if (now - this.badT > 1500) { this.badT = 0; if (++this.fixes > 2) { this.fail(); return n; } try { this.el.currentTime = T; } catch (e) { /* noop */ } }
+      return n;
+    }
+    this.badT = 0; if (Math.abs(d) < .3) this.fixes = 0;
+    return Math.abs(d) > .3 ? a : n + d * .08;
+  },
+  tickDuck() { const on = pref.voice && this.ok && playing && cueAt(T) >= 0; if (on !== this.duck) { this.duck = on; AU.duck(on); } },
+};
+let cueIdx = 0;
+function cueAt(t) {
+  if (!CUES.length) return -1;
+  if (cueIdx >= CUES.length || CUES[cueIdx].start > t) cueIdx = 0;
+  while (cueIdx + 1 < CUES.length && CUES[cueIdx + 1].start <= t) cueIdx++;
+  const c = CUES[cueIdx];
+  return t >= c.start && t < c.end ? cueIdx : -1;
+}
+
+/* ---------- 再生制御 ---------- */
+function play() {
+  if (posterMode) { posterMode = false; T = 0; dirty = true; lastCap = null; }
+  if (ended || T >= TOTAL - .05) { T = 0; ended = false; mv.classList.remove("ended"); }
+  playing = true; last = performance.now();
+  $id("poster").classList.add("hide");
+  AU.start(); NA.play();
+  updUI(); poke();
+  if (window.top !== window.self) window.parent.postMessage({ type: "matcha-movie", action: "play" }, "*");
+}
+function pause() { playing = false; NA.pause(); AU.stop(); updUI(); mv.classList.add("ui"); }
+function toggle() { playing ? pause() : play(); }
+function seek(t) {
+  posterMode = false; T = clamp(t, 0, TOTAL - .01); dirty = true; NA.seek(T);
+  if (ended && T < TOTAL - .1) { ended = false; mv.classList.remove("ended"); }
+  updUI();
+}
+function loop(now) {
+  if (playing) {
+    const dt = Math.min(.1, (now - last) / 1000) * pref.rate, prev = T;
+    T = Math.max(prev, NA.advance(dt));
+    if (T >= TOTAL) { T = TOTAL - .001; playing = false; ended = true; NA.pause(); AU.stop(); mv.classList.add("ended", "ui"); updUI(); }
+    fireSfx(prev, T);
+    NA.tickDuck();
+    dirty = true;
+  }
+  last = now;
+  if (dirty) { render(T); dirty = false; updCap(); updBar(); }
+  requestAnimationFrame(loop);
+}
+function fireSfx(a, b) {
+  if (b - a > .5) return;
+  for (let i = sceneAt(a); i <= sceneAt(b); i++) {
+    const s = SCENES[i];
+    if (s.start > a && s.start <= b && s.tr) AU.sfx(s.trSfx || ({ ink: "chime", drop: "chime", shoji: "whoosh", flash: "hit" })[s.tr] || "whoosh");
+    (s.sfx || []).forEach(([lt, name]) => { const g = s.start + (typeof lt === "function" ? lt(s) : lt); if (g > a && g <= b) AU.sfx(name); });
+  }
+}
+
+/* ---------- UI ---------- */
+const seekEl = $id("seek"), fillEl = $id("fill"), knobEl = $id("knob"), tipEl = $id("tip");
+CHAPTERS.forEach((c, i) => { if (!i) return; const d = document.createElement("i"); d.className = "tick"; d.style.left = `${(c.t / TOTAL) * 100}%`; seekEl.querySelector(".rail").appendChild(d); });
+function chapAt(t) { let k = 0; CHAPTERS.forEach((c, i) => { if (c.t <= t + .01) k = i; }); return k; }
+function updBar() {
+  const r = (T / TOTAL) * 100; fillEl.style.width = r + "%"; knobEl.style.left = r + "%";
+  $id("time").textContent = `${fmtT(T)} / ${fmtT(TOTAL)}`;
+  const k = chapAt(T); $id("chapLbl").textContent = CHAPTERS[k] ? CHAPTERS[k].title : "";
+}
+let lastCap = null;
+function updCap() { const i = cueAt(T), s = i >= 0 && !posterMode ? CUES[i].text : ""; if (s !== lastCap) { capEl.textContent = s; lastCap = s; } }
+function updUI() {
+  $id("play").innerHTML = playing ? ICON.pause : ICON.play;
+  $id("voice").classList.toggle("off", !pref.voice || !NA.ok);
+  $id("snd").classList.toggle("off", !pref.snd);
+  $id("cc").classList.toggle("off", !pref.cc); mv.classList.toggle("nocap", !pref.cc);
+  $id("spd").textContent = `${pref.rate}×`;
+  updBar();
+}
+function poke() { mv.classList.add("ui"); clearTimeout(uiTimer); uiTimer = setTimeout(() => { if (playing && !$id("menu").classList.contains("on") && !seekEl.classList.contains("drag")) mv.classList.remove("ui"); }, 2600); }
+function toast(s) { const el = $id("toast"); el.textContent = s; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600); }
+function posFrom(ev) { const r = seekEl.getBoundingClientRect(); return clamp((ev.clientX - r.left) / r.width) * TOTAL; }
+seekEl.addEventListener("pointerdown", (ev) => { seekEl.setPointerCapture(ev.pointerId); seekEl.classList.add("drag"); seek(posFrom(ev)); poke(); });
+seekEl.addEventListener("pointermove", (ev) => {
+  const t = posFrom(ev), r = seekEl.getBoundingClientRect();
+  tipEl.style.left = `${clamp((ev.clientX - r.left) / r.width, .06, .94) * 100}%`;
+  tipEl.textContent = `${fmtT(t)}　${CHAPTERS[chapAt(t)].title}`;
+  if (seekEl.classList.contains("drag")) seek(t);
+});
+seekEl.addEventListener("pointerup", () => seekEl.classList.remove("drag"));
+seekEl.addEventListener("keydown", (ev) => { if (ev.key === "ArrowLeft") { seek(T - 5); ev.preventDefault(); } if (ev.key === "ArrowRight") { seek(T + 5); ev.preventDefault(); } });
+$id("play").onclick = toggle;
+$id("bigPlay").onclick = play;
+$id("back").onclick = () => { seek(T - 10); poke(); };
+$id("voice").onclick = () => { if (!NA.ok) { toast("ナレーション音声がありません（字幕で視聴できます）"); return; } pref.voice = !pref.voice; savePref(); NA.el.muted = !pref.voice; NA.duck = null; toast(pref.voice ? "ナレーション ON" : "ナレーション OFF"); updUI(); };
+$id("snd").onclick = () => { pref.snd = !pref.snd; savePref(); if (pref.snd && playing) AU.start(); else if (!pref.snd) AU.stop(); toast(pref.snd ? "BGM・効果音 ON" : "BGM・効果音 OFF"); updUI(); };
+$id("cc").onclick = () => { pref.cc = !pref.cc; savePref(); updUI(); };
+$id("spd").onclick = () => { const L = [1, 1.25, 1.5, .85]; pref.rate = L[(L.indexOf(pref.rate) + 1) % L.length]; savePref(); if (NA.el) NA.el.playbackRate = pref.rate; toast(`再生速度 ${pref.rate}×`); updUI(); };
+const menuEl = $id("menu");
+menuEl.innerHTML = CHAPTERS.map((c, i) => `<button type="button" data-i="${i}"><span>${fmtT(c.t)}</span><span>${c.title}</span></button>`).join("");
+menuEl.querySelectorAll("button").forEach((b) => { b.onclick = () => { seek(CHAPTERS[+b.dataset.i].t + .01); menuEl.classList.remove("on"); if (!playing) play(); }; });
+$id("chaps").onclick = () => { menuEl.classList.toggle("on"); menuEl.querySelectorAll("button").forEach((b, i) => b.classList.toggle("cur", i === chapAt(T))); poke(); };
+$id("fs").onclick = () => {
+  const d = document;
+  if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+  const req = mv.requestFullscreen || mv.webkitRequestFullscreen;
+  if (req && (d.fullscreenEnabled || d.webkitFullscreenEnabled)) req.call(mv);
+  else if (window.top !== window.self) window.open(location.href, "_blank");
+  else toast("この端末は全画面に対応していません");
+};
+$id("again").onclick = () => { seek(0); play(); };
+$id("goQuiz").onclick = () => {
+  if (window.top !== window.self) window.parent.postMessage({ type: "matcha-movie", action: "quiz" }, "*");
+  else location.href = "testsite.html";
+};
+cv.addEventListener("click", () => {
+  if (menuEl.classList.contains("on")) { menuEl.classList.remove("on"); return; }
+  if (matchMedia("(hover: none)").matches && !mv.classList.contains("ui") && playing) { poke(); return; }
+  toggle(); poke();
+});
+mv.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") poke(); });
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.closest && ev.target.closest("input,textarea")) return;
+  const k = ev.key;
+  if (k === " " || k === "k" || k === "K") { toggle(); ev.preventDefault(); }
+  else if (k === "ArrowLeft" && ev.target !== seekEl) seek(T - 5);
+  else if (k === "ArrowRight" && ev.target !== seekEl) seek(T + 5);
+  else if (k === "j" || k === "J") seek(T - 10);
+  else if (k === "l" || k === "L") seek(T + 10);
+  else if (k === "c" || k === "C") $id("cc").click();
+  else if (k === "f" || k === "F") $id("fs").click();
+  else if (k === "m" || k === "M") $id("snd").click();
+  else if (k === "v" || k === "V") $id("voice").click();
+  else if (/^[0-9]$/.test(k)) seek((TOTAL * +k) / 10);
+  else return;
+  poke();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); });
+window.addEventListener("message", (ev) => { const d = ev.data || {}; if (d.type === "matcha-movie-cmd") { if (d.cmd === "pause" && playing) pause(); if (d.cmd === "chapter" && CHAPTERS[d.i]) seek(CHAPTERS[d.i].t + .01); } });
+
+$id("posterLbl").innerHTML = `${typeof MOVIE_LABEL === "string" ? MOVIE_LABEL : "解説ムービー"}（${fmtT(TOTAL)}）<small>ナレーション・字幕付き ／ チャプター移動可</small>`;
+const PS = SCENES.find((s) => s.poster), POSTER_T = PS ? PS.start + PS.poster(PS) : 8;
+const qs = new URLSearchParams(location.search);
+if (qs.has("t")) T = clamp(+qs.get("t") || 0, 0, TOTAL - .01); else { T = POSTER_T; posterMode = true; }
+// 日本語フォントは文字範囲ごとに分割配信されるため、台本で使う全文字を先に読み込む
+const SRC_CHARS = [...new Set([...((document.currentScript && document.currentScript.textContent) || "")].filter((c) => c.charCodeAt(0) > 127))].join("") + "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const fontsReady = document.fonts ? Promise.race([Promise.all(["400 40px \"Dela Gothic One\"", "400 40px \"Yuji Syuku\"", "700 40px \"Zen Maru Gothic\"", "900 40px \"Zen Maru Gothic\"", "700 20px \"M PLUS 1 Code\""].map((f) => document.fonts.load(f, SRC_CHARS).catch(() => null))), new Promise((r) => setTimeout(r, 4000))]) : Promise.resolve();
+if (document.fonts) document.fonts.addEventListener("loadingdone", () => { dirty = true; });
+NA.init(); resize(); updUI();
+fontsReady.then(() => { dirty = true; requestAnimationFrame(loop); });
+window.__mv = { fonts: fontsReady, get T() { return T; }, set T(v) { seek(v); }, render: (t) => { T = t; render(t); }, TOTAL: () => TOTAL, CUES: () => CUES, CHAPTERS: () => CHAPTERS, SCENES, play, pause, narr: () => NA };
+
+</script>
+</body>
+</html>

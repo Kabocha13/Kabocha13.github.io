@@ -1884,7 +1884,9 @@ const KS_QUIZ = [
     tpl: "1990年代の「多文化共生」とうことばが使われるようになった当初の「多文化共生」は、「外国人」と「日本人」の「共生」を目指したものであり、[[0]]が差別や偏見を克服していくという明確な目標があり、同時に「[[1]]」にならないようにという問題意識があった。",
     answers: ["日本人", "同化"], tokens: ["外国人", "差別", "共存"], exp: "差別や偏見を克服するのは日本人の側。「同化」にならないようにという問題意識。" },
   { id: "KS-24", quiz: 1, type: "choice", src: "国際社会論 多文化共生推進プラン", q: "以下は総務省の「地域における多文化共生推進プラン」(2006)について述べた文章です。\n[1〜[4]]のうち、適切な文章はいくつあるか答えなさい。\n\n" + KS_PLAN, plain: true,
-    choices: ["1つ", "2つ", "3つ", "4つ"], answer: 2, exp: "[1][2][4]が適切。[3]は誤りで、住民の異文化理解にも触れている。" }
+    choices: ["1つ", "2つ", "3つ", "4つ"], answer: 2, exp: "[1][2][4]が適切。[3]は誤りで、住民の異文化理解にも触れている。" },
+  { id: "KS-25", quiz: 1, type: "multi", src: "国際社会論 多文化主義の型", q: "リベラル多文化主義の説明として適切な文章はどれか。\n該当するものをすべて選びなさい。\n(複数回答・完全一致)", plain: true,
+    choices: KS_TYPES, answers: [3, 5], exp: "リベラル＝「機会の平等を確保すれば差別はなくなる」＋「私的領域では多様性を認めるが、公的領域では認めない」の2つ。" }
 ];
 const KS_CARDS = [
   { id: "K01", lec: 1, rar: "R", name: "多文化共生（総務省2006）", desc: "国籍や民族などの異なる人々が、互いの文化的ちがいを認め合い、対等な関係を築こうとしながら、地域社会の構成員として共に生きていくこと。" },
@@ -1909,7 +1911,8 @@ const KS_CARDS = [
   { id: "K20", lec: 1, rar: "R", name: "コーポレイト多文化主義", desc: "政府の積極的な援助で結果の平等を目指す。" },
   { id: "K21", lec: 1, rar: "R", name: "連邦制・地域分権多文化主義", desc: "各集団が住み分けし、地域間で連合して経済的効率をあげ対外脅威に対抗する。" },
   { id: "K22", lec: 1, rar: "N", name: "分断的多文化主義", desc: "主流社会の文化・言語・生活様式を拒否し、独自の生き方を追求する。" },
-  { id: "K23", lec: 1, rar: "N", name: "分離・独立主義的多文化主義", desc: "分離・独立することで集団間の関係の安定を図る。" }
+  { id: "K23", lec: 1, rar: "N", name: "分離・独立主義的多文化主義", desc: "分離・独立することで集団間の関係の安定を図る。" },
+  { id: "K24", lec: 1, rar: "R", name: "リベラル多文化主義", desc: "機会の平等を確保すれば差別・不平等はなくなると考える。私的領域では文化の多様性を認めるが、公的領域では認めない。" }
 ];
 
 </script>
@@ -3606,6 +3609,7 @@ function setSubject(id) {
   document.body.dataset.subj = id;
   const hb = document.getElementById("homeBtn"); if (hb) hb.textContent = `${SUB.short} 抹茶RUSH!!`;
   document.title = `${SUB.short} 抹茶RUSH!! ${SUB.name} 期末ブースト`;
+  try { if (MovieDock.el && MOVIES.some((m) => m.id === id)) MovieDock.pick(id); } catch (e) { /* 初期化前 */ }
 }
 /* ---------- 本番予想点 ----------
    ・各問の正答確率＝回答履歴の重み付き平均。重み＝0.5^(経過日数/2) × 0.6^(新しい順の何番目か)
@@ -5027,6 +5031,7 @@ function bindSubj(rerender) {
 /* ---------- 解説ムービー（タイトル画面の上部に表示） ---------- */
 const MOVIES = [
   { id: "dm", src: "testsite-movie-dm.html", tab: "DM完全版", len: "約38分", head: "データマイニング 第8〜12回＋小テスト③④を網羅（たとえ話つき）", title: "完全版ムービー：データマイニング", subj: "dm" },
+  { id: "ks", src: "testsite-movie-ks.html", tab: "国際社会論", len: "約16分", head: "国際社会論 問題候補25問の内容を網羅（たとえ話つき）", title: "解説ムービー：国際社会論", subj: "ks" },
 ];
 const MovieDock = {
   el: null, frame: null, shown: false, cur: null,
@@ -5114,7 +5119,7 @@ function hub() {
       <button class="mode" type="button" style="--c:#8fb8d6" data-mode="hint"><span class="ic">💡</span><b>ヒント練習</b><span>押すたびにヒントが無限に増える。ノーダメージ。ヒントを使った問題は予想点に入らない</span></button>
       <button class="mode" type="button" style="--c:#c3a6d6" data-mode="dex"><span class="ic">🃏</span><b>用語カード図鑑</b><span>${ownedCards()}/${SUB.cards.length} 収集 — そのまま暗記カードに</span></button>
     </div>
-    <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーを見る（完全版・約38分）</button></div>
+    <div class="mv-open"><button class="btn ghost small" id="movieBtn" type="button">🎬 解説ムービーを見る（${SUB.id === "ks" ? "国際社会論・約16分" : "完全版・約38分"}）</button></div>
     <div class="settings glass"><span>1席の問題数</span><div class="seg" id="lenSeg">${[10, 12, 20, 0].map((n) => `<button type="button" data-n="${n}" class="${S.set.len === n ? "on" : ""}">${n || "全部"}</button>`).join("")}</div><span class="sql-note">時間制限なし。苦手・未出題の問題ほど優先して出題されます</span><button class="linkish" type="button" id="resetBtn">記録をリセット</button></div>
     <p class="foot">進捗はこのブラウザの localStorage に保存されます。効果音・BGMはWeb Audioで生成しています。${SUB.solo ? "問題候補のうち正解を確認できたものだけを収録した自習用の問題です。" : "授業資料（第8〜12回）と小テスト③④をもとにした自習用の問題です。"}</p>
   </section>`;
