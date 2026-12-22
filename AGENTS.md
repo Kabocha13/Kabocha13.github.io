@@ -5,7 +5,7 @@
 This repository is a **static website** (a Japanese portfolio plus standalone HTML games/quizzes). There is no build system, package manager, backend, or dependency manifest — every page is a single self-contained `.html` file with inline CSS/JS. External libraries (Tailwind CDN, AOS, Google Fonts) are loaded from CDNs at runtime, so an internet connection is needed for full styling.
 
 ### Pages
-- `index.html` — portfolio homepage (`下田一颯 - Portfolio`); links out to the other pages/projects.
+- `index.html` — portfolio homepage (`Issa Shimoda - Portfolio`); links out to the other pages/projects.
 - `testsite.html` — adaptive quiz platform (知識工学; progress stored in localStorage).
 - `play.html`, `3045.html` — standalone games/tools.
 - `AI-NATIONAL-LAB.md` — legal text (privacy policy / terms) for a separate app; not part of the site.

@@ -4,7 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Issa Shimoda - Portfolio</title>
-    <meta name="description" content="Issa Shimoda のポートフォリオ。iOSアプリ開発、ハッカソン、研究・企画の作品集。">
+    <meta name="description" content="Issa Shimoda のポートフォリオ。iPhoneアプリの企画・開発・配信、ハッカソン、研究の作品集。">
+    <link rel="canonical" href="https://kabocha13.github.io/">
+
+    <!-- SNSで共有したときの表示 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Issa Shimoda - Portfolio">
+    <meta property="og:title" content="Issa Shimoda - Portfolio">
+    <meta property="og:description" content="iPhoneアプリの企画・開発・配信、ハッカソン、研究の作品集。">
+    <meta property="og:url" content="https://kabocha13.github.io/">
+    <meta property="og:image" content="https://kabocha13.github.io/images/ogp.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="夜の街並みと Issa Shimoda の名前">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="images/icons/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
     <meta name="theme-color" content="#07041a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,6 +207,7 @@
             font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
             transition: color 0.3s, background-color 0.3s;
         }
+        .nav ul a small { display: block; font-family: var(--f-body); font-size: 10.5px; line-height: 1.3; letter-spacing: 0.08em; text-align: center; }
         .nav ul a:hover, .nav ul a.on { color: #fff; background: rgba(255, 79, 180, 0.22); }
         .chip {
             display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
@@ -198,11 +217,21 @@
         }
         .chip:hover { border-color: var(--pink); background: rgba(255, 79, 180, 0.18); }
         .chip:active { transform: scale(0.95); }
-        @media (max-width: 860px) { .nav ul { display: none; } }
+        /* スマホ: 親指で届く画面下に固定する */
+        @media (max-width: 860px) {
+            .nav { top: auto; bottom: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .nav nav { width: min(100%, 460px); }
+            .nav ul { gap: 2px; border-radius: 20px; background: rgba(10, 5, 30, 0.9); border-color: var(--line-2); }
+            .nav ul li { flex: 1 1 0; }
+            .nav ul a { display: flex; flex-direction: column-reverse; justify-content: center; min-height: 46px; padding: 4px 2px; border-radius: 15px; text-align: center; font-size: 9px; line-height: 1.4; letter-spacing: 0.04em; white-space: nowrap; }
+            .nav ul a small { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+        }
 
 
         /* ============ 開演 (ヒーロー) ============ */
         main, .finale { position: relative; z-index: 2; }
+        /* 傾けた電飾の帯がページ幅を広げ、スマホで画面下のナビが切れるのを防ぐ */
+        main { overflow-x: clip; }
         .hero {
             min-height: 100vh; min-height: 100svh;
             display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -280,7 +309,21 @@
         .credits .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink); }
         .credits .v { font-size: 15px; line-height: 1.6; }
         .credits small { display: block; color: var(--faint); font-size: 12.5px; }
-        @media (max-width: 480px) { .credits li { grid-template-columns: 1fr; gap: 2px; } }
+        .credits .k i, .p-cred dt i, .roll dt i { display: inline-block; font-style: normal; font-family: var(--f-body); letter-spacing: 0.06em; }
+        .credits .k i { display: block; font-size: 11.5px; color: var(--dim); }
+        @media (max-width: 480px) { .credits li { grid-template-columns: 1fr; gap: 2px; } .credits .k i { display: inline; margin-left: 0.6em; } }
+        .star-body:has(+ .gear) { padding-bottom: clamp(28px, 4vw, 48px); }
+        .gear { margin-bottom: 140px; }
+        .gear h3 { margin: 2px 0 4px; font-size: 24px; line-height: 1.4; }
+        .gear-note { color: var(--dim); font-size: 14px; margin-bottom: 22px; }
+        .gear-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+        .gear-grid > div { padding-top: 14px; border-top: 1px dashed var(--line-2); }
+        .gear-grid dt { font-weight: 700; font-size: 15px; }
+        .gear-grid dt small { display: block; font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.06em; color: var(--dim); }
+        .gear-grid dd { margin-top: 10px; }
+        .gear .tags span { font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--ivory); }
+        @media (max-width: 1000px) { .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 520px) { .gear-grid { grid-template-columns: 1fr; gap: 18px; } }
 
         /* ============ 第二幕: 年ごとの記録 (横スクロール) ============ */
         .reels { position: relative; }
@@ -299,7 +342,7 @@
         .year p { color: var(--dim); font-size: 14px; max-width: 26em; white-space: normal; margin-top: 14px; }
         .y23 { --yc: #62e6ff; } .y24 { --yc: #ffd27a; } .y25 { --yc: #ff6cc4; } .y26 { --yc: #b39bff; }
         .card {
-            position: relative; flex: 0 0 auto; width: min(80vw, 370px);
+            position: relative; flex: 0 0 auto; width: min(80vw, 400px);
             display: flex; flex-direction: column; gap: 12px; padding: 30px 24px 22px; border-radius: 18px;
             background: linear-gradient(165deg, rgba(34, 14, 80, 0.9), rgba(10, 5, 30, 0.94));
             border: 1px solid var(--line);
@@ -313,8 +356,11 @@
         .card-date { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--dim); }
         .card h3 { font-size: 18.5px; font-weight: 700; line-height: 1.55; }
         .card p { font-size: 14px; color: var(--dim); }
+        .facts { display: grid; gap: 5px; padding: 10px 0; border-block: 1px dashed var(--line-2); }
+        .facts div { display: grid; grid-template-columns: 2.6em 1fr; gap: 10px; font-size: 13px; line-height: 1.65; }
+        .facts dt { font-weight: 700; color: var(--yc); }
         .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tags span { padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+        .tags span { padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.02em; color: var(--dim); }
         .links { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
         .tk {
             display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
@@ -327,6 +373,16 @@
         .card.next { justify-content: center; align-items: flex-start; --yc: var(--gold); background: transparent; border-style: dashed; }
         .card.next b { font-family: var(--f-display); font-weight: 400; font-size: 40px; line-height: 1.1; }
         .card.next a { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+        /* 背の低いノートPCでも、固定表示の中にカードを収める */
+        @media (min-width: 900px) and (max-height: 720px) {
+            .card { width: 460px; gap: 8px; padding: 18px 22px 16px; }
+            .card-no { font-size: 32px; }
+            .card h3 { font-size: 17px; line-height: 1.45; }
+            .card p { font-size: 13px; line-height: 1.65; }
+            .facts { padding: 7px 0; gap: 3px; }
+            .facts div { font-size: 12.5px; line-height: 1.55; }
+            .tk { padding: 5px 12px; }
+        }
         @media (max-width: 899px) {
             html .reels-pin, html.gs .reels-pin { height: auto; display: block; overflow: visible; padding: 0; }
             .reels-track { flex-direction: column; width: auto; padding: 0 16px 80px; gap: 18px; }
@@ -352,6 +408,9 @@
         .letterboard { display: inline-block; margin-top: 14px; padding: 8px 18px; background: #f6efda; color: #1a0a14; border-radius: 4px; font-family: var(--f-display); font-size: clamp(14px, 2vw, 20px); letter-spacing: 0.14em; box-shadow: inset 0 0 0 2px #d9cfb4; }
         .posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 34px); }
         @media (max-width: 900px) { .posters { grid-template-columns: 1fr; } }
+        .poster.lead { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); }
+        .phones { display: flex; gap: 16px; }
+        .poster.lead .phone { width: clamp(130px, 17vw, 200px); }
         .poster {
             --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
             position: relative; overflow: hidden;
@@ -390,6 +449,9 @@
         @media (max-width: 520px) {
             .poster { grid-template-columns: 1fr; }
             .phone { width: 150px; justify-self: center; }
+            .poster.lead { grid-template-columns: 1fr; }
+            .phones { justify-content: center; }
+            .poster.lead .phone { width: min(150px, 44%); }
         }
 
         /* ============ 終演 ============ */
@@ -406,8 +468,10 @@
         .roll dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
         .roll dd { font-size: 17px; }
         .roll a { text-decoration-color: var(--pink); text-underline-offset: 4px; }
+        .mail { align-self: center; margin: 0; font-size: 15px; }
         .encore, .finale-btn { font-size: 13px; padding: 12px 22px; border-color: var(--gold); margin: 4px; }
         .foot { position: relative; z-index: 2; padding: 0 16px 18px; text-align: center; color: var(--faint); font-size: 10.5px; }
+        @media (max-width: 860px) { .foot { padding-bottom: calc(92px + env(safe-area-inset-bottom)); } }
 
         /* ============ 絞り緞帳 (WebGL で布のひだと照明を描く) ============ */
         .drape { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80; cursor: pointer; background: #000; }
@@ -448,13 +512,13 @@
 <body>
     <!-- 開幕の絞り緞帳 -->
     <canvas class="drape" id="drapeIntro" aria-hidden="true"></canvas>
-    <p class="drape-skip mono hide" aria-hidden="true">Click to skip</p>
+    <p class="drape-skip mono hide" aria-hidden="true">Click to skip · 押すと飛ばせます</p>
     <div class="gate" role="dialog" aria-label="開演の方法を選ぶ">
         <p class="mono">Urayasu, Chiba</p>
         <p class="gate-title">Tonight's Show</p>
         <div class="gate-btns">
-            <button type="button" class="chip gate-on">♪ Sound On</button>
-            <button type="button" class="chip gate-off">Sound Off</button>
+            <button type="button" class="chip gate-on">♪ Sound On · 音あり</button>
+            <button type="button" class="chip gate-off">Sound Off · 音なし</button>
         </div>
         <p class="gate-note">音楽とともに幕が上がります</p>
     </div>
@@ -650,10 +714,10 @@
     <header class="nav">
         <nav aria-label="セクション">
             <ul>
-                <li><a href="#star">The Star</a></li>
-                <li><a href="#reels">The Reels</a></li>
-                <li><a href="#showing">Now Showing</a></li>
-                <li><a href="#finale">Finale</a></li>
+                <li><a href="#star">The Star<small>経歴・技術</small></a></li>
+                <li><a href="#reels">The Reels<small>制作記録</small></a></li>
+                <li><a href="#showing">Now Showing<small>公開アプリ</small></a></li>
+                <li><a href="#finale">Finale<small>連絡先</small></a></li>
             </ul>
         </nav>
     </header>
@@ -677,6 +741,7 @@
                 <div class="act-card-inner">
                     <p class="act-no">Act I</p>
                     <h2 class="act-title" data-split>The Star</h2>
+                    <p class="act-jp">経歴と使用技術</p>
                 </div>
             </div>
             <div class="wrap star-body">
@@ -708,13 +773,24 @@
                     <p class="sheet-name">Issa Shimoda</p>
                     <p class="sheet-note">企画から設計、開発、App Store での配信まで。ひとりで、ときにはチームで、遊べるものを舞台に上げています。</p>
                     <ul class="credits">
-                        <li><span class="k">Born</span><span class="v">2005</span></li>
-                        <li><span class="k">High School</span><span class="v">東京工業大学附属科学技術高等学校<small>電気電子分野　2024年 卒業</small></span></li>
-                        <li><span class="k">University</span><span class="v">千葉工業大学 先進工学部<small>知能メディア工学科　2024年 入学・在学中 3学年</small></span></li>
-                        <li><span class="k">Certified</span><span class="v">基本情報技術者試験 合格</span></li>
-                        <li><span class="k">Back Stage</span><span class="v">音楽・テーマパーク巡り・野球観戦</span></li>
+                        <li><span class="k">Born <i>生年</i></span><span class="v">2005</span></li>
+                        <li><span class="k">High School <i>高校</i></span><span class="v">東京工業大学附属科学技術高等学校<small>電気電子分野　2024年 卒業</small></span></li>
+                        <li><span class="k">University <i>大学</i></span><span class="v">千葉工業大学 先進工学部<small>知能メディア工学科　2024年 入学・在学中 3学年</small></span></li>
+                        <li><span class="k">Certified <i>資格</i></span><span class="v">基本情報技術者試験 合格</span></li>
+                        <li><span class="k">Back Stage <i>趣味</i></span><span class="v">音楽・テーマパーク巡り・野球観戦</span></li>
                     </ul>
                 </div>
+            </div>
+            <div class="wrap gear sheet" data-rv>
+                <p class="mono">Equipment</p>
+                <h3>使用技術</h3>
+                <p class="gear-note">作品の中で実際に使ったものです。数字は作品番号を表します。</p>
+                <dl class="gear-grid">
+                    <div><dt>iPhoneアプリ<small>No. 12 – 16</small></dt><dd><div class="tags"><span>Swift</span><span>SwiftUI</span><span>SpriteKit</span><span>StoreKit</span><span>Game Center</span><span>Multipeer Connectivity</span></div></dd></div>
+                    <div><dt>Web<small>No. 05 · 08 · 09 · 10 · 16</small></dt><dd><div class="tags"><span>TypeScript</span><span>React</span><span>JavaScript</span><span>HTML / CSS</span><span>Tailwind CSS</span></div></dd></div>
+                    <div><dt>サーバー・データ<small>No. 05 · 10 · 11 · 12</small></dt><dd><div class="tags"><span>Firebase</span><span>Supabase</span><span>Node.js</span><span>Go</span></div></dd></div>
+                    <div><dt>その他<small>No. 02 · 04 · 06 · 11</small></dt><dd><div class="tags"><span>React Native</span><span>Unity 6</span><span>Python</span><span>Raspberry Pi</span><span>GitHub</span></div></dd></div>
+                </dl>
             </div>
         </section>
 
@@ -724,7 +800,7 @@
                 <div class="act-card-inner">
                     <p class="act-no">Act II</p>
                     <h2 class="act-title" data-split>The Reels</h2>
-                    <p class="act-jp">上演の記録 2023 — 2026</p>
+                    <p class="act-jp">制作の記録 2023 — 2026</p>
                 </div>
             </div>
             <div class="reels">
@@ -738,15 +814,23 @@
                         <article class="card y23">
                             <div class="card-top"><span class="card-no">01</span><span class="card-date">2023.08</span></div>
                             <h3>SFプロトタイピング</h3>
-                            <p>名古屋テレビ主催のSFプロトタイピングハッカソンに参加し、未来の職業「伝灯士」についてのプロダクトを構想した。</p>
-                            <div class="tags"><span>Hackathon</span><span>Concept</span></div>
+                            <p>名古屋テレビ主催のSFプロトタイピングハッカソンに参加し、未来の職業「伝灯士」を構想した。</p>
+                            <dl class="facts">
+                                <div><dt>課題</dt><dd>移住先で生まれにくい人とのつながりと、地域の伝統の衰退</dd></div>
+                                <div><dt>提案</dt><dd>「夢」で伝統を疑似体験してもらい、人と人をつなぐ職業</dd></div>
+                            </dl>
+                            <div class="tags"><span>ハッカソン</span><span>構想</span></div>
                             <div class="links"><a class="tk" href="https://canva.link/chj5qmu94cbbdhy" target="_blank" rel="noopener">発表資料</a></div>
                         </article>
                         <article class="card y23">
                             <div class="card-top"><span class="card-no">02</span><span class="card-date">2023.10</span></div>
                             <h3>高校の研究：食品管理システムによる食品ロス軽減</h3>
-                            <p>高校の授業内で行った研究テーマ。家庭での食品管理と食品ロス削減を目指しました。</p>
-                            <div class="tags"><span>Research</span><span>High School</span></div>
+                            <p>高校の課題研究。家庭の食品ロスと、献立を考える負担の両方を減らすことを目指した。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>6人チーム</dd></div>
+                                <div><dt>工夫</dt><dd>レシートを撮影して食材を読み取り、手持ちの食材に合うレシピを提案</dd></div>
+                            </dl>
+                            <div class="tags"><span>研究</span><span>Python</span><span>Raspberry Pi</span><span>文字認識</span></div>
                             <div class="links">
                                 <a class="tk" href="https://drive.google.com/file/d/19I_3FptFzlplw-ecyzcC_4gqtdNU89s8/view?usp=sharing" target="_blank" rel="noopener">研究資料</a>
                                 <a class="tk" href="https://drive.google.com/file/d/1ieoP-O_X2uXchBL9C7pVGP9dNYT1mcdi/view?usp=sharing" target="_blank" rel="noopener">研究要旨</a>
@@ -761,8 +845,13 @@
                         <article class="card y24">
                             <div class="card-top"><span class="card-no">03</span><span class="card-date">2024.01</span></div>
                             <h3>ビジネスコンテストの企画書</h3>
-                            <p>第10回マイナビキャリア甲子園において提出した企画書。書類選考通過。</p>
-                            <div class="tags"><span>Planning</span><span>Contest</span></div>
+                            <p>第10回マイナビキャリア甲子園に提出した、ミツカンのテーマに答える企画書。</p>
+                            <dl class="facts">
+                                <div><dt>課題</dt><dd>10年後の食の変化を見すえた「味ぽん」の新ビジネス</dd></div>
+                                <div><dt>提案</dt><dd>マヨネーズと合わせてパンに塗る味ぽん。忙しい朝の食事を手軽に</dd></div>
+                                <div><dt>結果</dt><dd>書類選考通過</dd></div>
+                            </dl>
+                            <div class="tags"><span>ビジネスコンテスト</span><span>企画</span></div>
                             <div class="links"><a class="tk" href="https://canva.link/iio2a8ts8a6qyx0" target="_blank" rel="noopener">企画書</a></div>
                         </article>
 
@@ -774,22 +863,36 @@
                         <article class="card y25">
                             <div class="card-top"><span class="card-no">04</span><span class="card-date">2025.02</span></div>
                             <h3>ハッカソン制作のゲーム</h3>
-                            <p>ハッカソンにて3人のチームで制作したゲーム。</p>
-                            <div class="tags"><span>Hackathon</span><span>Ensemble · 3</span></div>
+                            <p>「カオスなゲームを作る」をテーマに、ハッカソンで制作した3Dゲーム。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>3人チーム</dd></div>
+                                <div><dt>舞台</dt><dd>においが原因で38年間立ち入れなかった、2063年のラーメン工場</dd></div>
+                            </dl>
+                            <div class="tags"><span>ハッカソン</span><span>Unity 6</span><span>PlayFab</span><span>GitHub</span></div>
                             <div class="links"><a class="tk" href="https://canva.link/4zbf1mp1b3434v0" target="_blank" rel="noopener">発表資料</a></div>
                         </article>
                         <article class="card y25">
                             <div class="card-top"><span class="card-no">05</span><span class="card-date">2025.04</span></div>
                             <h3>ゲーム得点管理システム</h3>
-                            <p>大学の友人との娯楽用に制作。空き時間に行なっていた麻雀やレースゲームの得点を管理するツールです。</p>
-                            <div class="tags"><span>Web App</span><span>Solo</span></div>
+                            <p>大学の友人との娯楽用に制作。空き時間に行なっていた麻雀やレースゲームの得点を管理するツール。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>個人開発</dd></div>
+                                <div><dt>工夫</dt><dd>三人麻雀やテキサスホールデムにも対応し、iPhoneアプリ化</dd></div>
+                                <div><dt>継続</dt><dd>制作後も改良を重ね、Ver.64 まで更新</dd></div>
+                            </dl>
+                            <div class="tags"><span>Webアプリ</span><span>JavaScript</span><span>Firebase</span><span>Capacitor</span></div>
                             <div class="links"><a class="tk" href="https://q-jong.web.app/" target="_blank" rel="noopener">サービスを見る</a></div>
                         </article>
                         <article class="card y25">
                             <div class="card-top"><span class="card-no">06</span><span class="card-date">2025.04</span></div>
                             <h3>ウェブアナログ時計</h3>
-                            <p>大学の授業内で、PDCAサイクルを意識してチーム開発を行なった。その際に制作した2種類の時計。</p>
-                            <div class="tags"><span>Team Dev</span><span>Ensemble</span></div>
+                            <p>大学の授業で、PDCAサイクルを意識して制作した2種類の時計。3か国の時刻がわかる時計と、惑星の位置がわかる天体観測向けの時計。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>5人チーム</dd></div>
+                                <div><dt>担当</dt><dd>プログラミング、星や数字のデザイン</dd></div>
+                                <div><dt>工夫</dt><dd>進捗を30分ごとに共有し、2作目では使う人の像を明確にした</dd></div>
+                            </dl>
+                            <div class="tags"><span>授業</span><span>チーム開発</span><span>Python</span></div>
                             <div class="links">
                                 <a class="tk" href="https://canva.link/4ffublk1vgd4rft" target="_blank" rel="noopener">発表資料①</a>
                                 <a class="tk" href="https://canva.link/p9y4c03fdi68g49" target="_blank" rel="noopener">発表資料②</a>
@@ -799,22 +902,34 @@
                         <article class="card y25">
                             <div class="card-top"><span class="card-no">07</span><span class="card-date">2025.06</span></div>
                             <h3>プロダクトデザイン演習</h3>
-                            <p>大学の授業内で、簡単なおもちゃについてのプロダクト企画書を作成した。</p>
-                            <div class="tags"><span>Planning</span><span>Class Work</span></div>
+                            <p>大学の授業で作成した、子ども向け玩具のプロダクト企画書。</p>
+                            <dl class="facts">
+                                <div><dt>提案</dt><dd>2人対戦型の知育玩具「ピコピコバトル（仮称）」</dd></div>
+                                <div><dt>工夫</dt><dd>遊びの効果から販売方法、発売までの日程まで一冊に整理</dd></div>
+                            </dl>
+                            <div class="tags"><span>授業</span><span>企画</span></div>
                             <div class="links"><a class="tk" href="https://canva.link/qys7oza1leyujrw" target="_blank" rel="noopener">発表資料</a></div>
                         </article>
                         <article class="card y25">
                             <div class="card-top"><span class="card-no">08</span><span class="card-date">2025.09</span></div>
                             <h3>AIを活用したゲーム</h3>
-                            <p>大学の授業内で、バイブコーディングの体験として作成した、AIの要素を取り入れたゲームです。</p>
-                            <div class="tags"><span>Web App</span><span>Class Work</span></div>
+                            <p>大学の授業で、バイブコーディングの体験として作成した、AIの要素を取り入れたゲーム「UX王子」。</p>
+                            <dl class="facts">
+                                <div><dt>内容</dt><dd>落ちてくる文字から「U・X・王・子」を集める、60秒の2人対戦</dd></div>
+                            </dl>
+                            <div class="tags"><span>授業</span><span>JavaScript</span><span>Tailwind CSS</span></div>
                             <div class="links"><a class="tk" href="https://kabocha13.github.io/play.html" target="_blank" rel="noopener">サービスを見る</a></div>
                         </article>
                         <article class="card y25">
                             <div class="card-top"><span class="card-no">09</span><span class="card-date">2025.10</span></div>
                             <h3>カレンダー予定管理アプリ</h3>
-                            <p>大学の授業内で、PDCAのサイクルを体験するために制作したカレンダーアプリ。</p>
-                            <div class="tags"><span>Team Dev</span><span>Ensemble</span></div>
+                            <p>大学の授業で、PDCAサイクルを体験するために制作したカレンダーアプリ「Meaplanny」。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>個人開発</dd></div>
+                                <div><dt>工夫</dt><dd>予定の場所と時間に合わせた天気予報と、ドラッグでの予定の複製・移動</dd></div>
+                                <div><dt>学び</dt><dd>経路検索は無料のAPIがなく断念。計画段階での調査の大切さを知った</dd></div>
+                            </dl>
+                            <div class="tags"><span>授業</span><span>JavaScript</span><span>OpenWeatherMap API</span></div>
                             <div class="links">
                                 <a class="tk" href="https://github.com/Kabocha13/Meaplanny" target="_blank" rel="noopener">GitHub</a>
                                 <a class="tk" href="https://canva.link/742gtt2ewbmx5sq" target="_blank" rel="noopener">発表資料</a>
@@ -829,35 +944,53 @@
                         <article class="card y26">
                             <div class="card-top"><span class="card-no">10</span><span class="card-date">2026.03</span></div>
                             <h3>PR TIMES ハッカソン：チーム開発アプリケーション</h3>
-                            <p>株式会社PR TIMESのハッカソンに4人チームで参加し、共同開発したアプリケーションです。</p>
-                            <div class="tags"><span>Hackathon</span><span>Ensemble · 4</span></div>
+                            <p>株式会社PR TIMESのハッカソンで共同開発した、プレスリリースの編集アプリ。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>4人チーム</dd></div>
+                                <div><dt>担当</dt><dd>自動保存、タグ、リンクカード、参考記事の検索</dd></div>
+                                <div><dt>工夫</dt><dd>書き慣れない人を、キーワード選びからタイトル作成まで順に案内</dd></div>
+                            </dl>
+                            <div class="tags"><span>ハッカソン</span><span>React</span><span>TypeScript</span><span>Go</span></div>
                             <div class="links"><a class="tk" href="https://github.com/liofval/team_nuts" target="_blank" rel="noopener">GitHub</a></div>
                         </article>
                         <article class="card y26">
                             <div class="card-top"><span class="card-no">11</span><span class="card-date">2026.04</span></div>
                             <h3>就活うつ管理・改善モバイルアプリ</h3>
-                            <p>就職活動中のメンタル管理・改善を目的としたモバイルアプリ。2週間のハッカソンにて4人チームでリーダーとして開発。</p>
-                            <div class="tags"><span>Hackathon</span><span>Ensemble · 4 · Lead</span></div>
+                            <p>就職活動中のメンタル管理・改善を目的に、2週間のハッカソンで開発したモバイルアプリ。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>4人チームのリーダー</dd></div>
+                                <div><dt>課題</dt><dd>就活生300人への調査で、46.3%が「就活うつ」を感じたと回答</dd></div>
+                                <div><dt>工夫</dt><dd>選択式にして、毎日の体調を平均約8秒で記録（チームで計測）</dd></div>
+                            </dl>
+                            <div class="tags"><span>ハッカソン</span><span>React Native</span><span>TypeScript</span><span>Firebase</span></div>
                             <div class="links"><a class="tk" href="https://canva.link/c3ljkolr7qu5sj0" target="_blank" rel="noopener">発表資料</a></div>
                         </article>
                         <article class="card y26">
                             <div class="card-top"><span class="card-no">12</span><span class="card-date">2026.07</span></div>
                             <h3>こっからぼ：国家シミュレーションゲームアプリ</h3>
-                            <p>個人で作成した理想の国家をシミュレーションできるゲーム。現在は配信を終了しています。</p>
-                            <div class="tags"><span>iOS App</span><span>Simulation</span><span>配信終了</span></div>
+                            <p>理想の国家をシミュレーションできるゲーム。現在は配信を終了しています。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>個人開発</dd></div>
+                                <div><dt>工夫</dt><dd>政策を入力すると、AIが国の歩みを新聞記事として生成</dd></div>
+                            </dl>
+                            <div class="tags"><span>iPhoneアプリ</span><span>SwiftUI</span><span>Supabase</span><span>OpenAI API</span><span>配信終了</span></div>
                         </article>
                         <article class="card y26">
                             <div class="card-top"><span class="card-no">13</span><span class="card-date">2026.08</span></div>
                             <h3>SelfLanding：操縦シミュレーションゲームアプリ</h3>
-                            <p>飛行機の操縦をシミュレーションできるゲーム。2人プレイにも対応。現在は配信を終了しています。</p>
-                            <div class="tags"><span>iOS App</span><span>Players 1 – 2</span><span>配信終了</span></div>
+                            <p>飛行機の操縦をシミュレーションできるゲーム。現在は配信を終了しています。</p>
+                            <dl class="facts">
+                                <div><dt>体制</dt><dd>個人開発</dd></div>
+                                <div><dt>工夫</dt><dd>パイロットと管制官に分かれる2人プレイ。2台を直接つなぎ、ネット回線なしで遊べる</dd></div>
+                            </dl>
+                            <div class="tags"><span>iPhoneアプリ</span><span>SwiftUI</span><span>Multipeer Connectivity</span><span>配信終了</span></div>
                             <div class="links"><a class="tk" href="https://github.com/Kabocha13/SelfLanding" target="_blank" rel="noopener">GitHub</a></div>
                         </article>
                         <div class="card next">
                             <p class="mono">Coming up next</p>
-                            <b>No. 14 · 15</b>
-                            <p>公開中のiPhoneアプリ2作品は、第三幕でご覧ください。</p>
-                            <a href="#showing">Now Showing ↓</a>
+                            <b>No. 14 – 16</b>
+                            <p>公開中のiPhoneアプリ3作品は、第三幕でご覧ください。</p>
+                            <a href="#showing">Now Showing · 公開アプリ ↓</a>
                         </div>
                     </div>
                 </div>
@@ -866,8 +999,8 @@
 
         <div class="ticker rev" aria-hidden="true">
             <div class="ticker-inner"><div class="ticker-track">
-                <span>Premiere ✦ <em>マリエッジ</em> ✦ スタパ！ ✦ On the App Store ✦ </span>
-                <span>Premiere ✦ <em>マリエッジ</em> ✦ スタパ！ ✦ On the App Store ✦ </span>
+                <span>Premiere ✦ <em>かぼちゃ箱</em> ✦ マリエッジ ✦ スタパ！ ✦ On the App Store ✦ </span>
+                <span>Premiere ✦ <em>かぼちゃ箱</em> ✦ マリエッジ ✦ スタパ！ ✦ On the App Store ✦ </span>
             </div></div>
         </div>
 
@@ -877,18 +1010,33 @@
                 <div class="act-card-inner">
                     <p class="act-no">Act III</p>
                     <h2 class="act-title long" data-split>Now Showing</h2>
-                    <p class="act-jp">公開中の作品</p>
+                    <p class="act-jp">公開中のアプリ</p>
                 </div>
             </div>
             <div class="wrap showing">
                 <div class="marquee" data-rv>
                     <p class="mq-title" aria-hidden="true">Now Showing</p>
-                    <p class="letterboard">ISSA SHIMODA PRESENTS · 2 FEATURES</p>
+                    <p class="letterboard">ISSA SHIMODA PRESENTS · 3 FEATURES</p>
                 </div>
 
                 <div class="posters">
-                    <article class="poster" style="--pc: rgba(255, 120, 190, 0.38)" data-rv>
+                    <article class="poster lead" style="--pc: rgba(255, 190, 60, 0.34)" data-rv>
                         <span class="ribbon">PREMIERE</span>
+                        <div class="phones">
+                            <div class="phone"><div class="scr"><img src="images/works/kabochabox.jpg" alt="かぼちゃ箱 のゲームを選ぶ画面" width="480" height="1044" loading="lazy" onerror="this.remove()"></div></div>
+                            <div class="phone"><div class="scr"><img src="images/works/kabochabox-play.jpg" alt="ドッチポン で4つの手から勝者を判定する画面" width="480" height="1044" loading="lazy" onerror="this.remove()"></div></div>
+                        </div>
+                        <div class="poster-text">
+                            <p class="mono p-no">No. 16 · 2026.12</p>
+                            <p class="p-en">Kabocha Box</p>
+                            <h3 class="p-title">かぼちゃ箱</h3>
+                            <p class="p-sub">みんなで遊べるミニゲーム集アプリ</p>
+                            <p class="p-desc">じゃんけんの勝者を1タップで当てる早押しゲーム「ドッチポン」と、ほかの人の言葉が最初と最後の文字しか見えない「かくれしりとり」を収録。ひとりでも、1台を囲んでも、同じWi-Fiの端末どうしでも遊べて、「ドッチポン」は最大100人のオンライン対戦にも対応。</p>
+                            <dl class="p-cred"><div><dt>Platform <i>対応</i></dt><dd>iPhone</dd></div><div><dt>Cast <i>体制</i></dt><dd>個人開発</dd></div><div><dt>Released <i>公開</i></dt><dd>2026</dd></div><div><dt>Tech <i>技術</i></dt><dd>React / TypeScript / SwiftUI / PeerJS</dd></div></dl>
+                            <a class="cta" href="https://apps.apple.com/jp/app/%E3%81%8B%E3%81%BC%E3%81%A1%E3%82%83%E7%AE%B1/id6845046784" target="_blank" rel="noopener">App Store <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="poster" style="--pc: rgba(255, 120, 190, 0.38)" data-rv>
                         <div class="phone"><div class="scr"><span>Mariedge</span><img src="images/works/mariedge.jpg" alt="マリエッジ のゲーム画面" loading="lazy" onerror="this.remove()"></div></div>
                         <div class="poster-text">
                             <p class="mono p-no">No. 15 · 2026.11</p>
@@ -896,7 +1044,7 @@
                             <h3 class="p-title">マリエッジ</h3>
                             <p class="p-sub">ウェディングプランナーゲームアプリ</p>
                             <p class="p-desc">新郎新婦からの依頼を受け、予算・招待人数・準備期間・要望に合わせて結婚式をつくり上げるウェディングプランナーゲーム。全48話。</p>
-                            <dl class="p-cred"><div><dt>Platform</dt><dd>iPhone</dd></div><div><dt>Cast</dt><dd>Solo</dd></div><div><dt>Released</dt><dd>2026</dd></div></dl>
+                            <dl class="p-cred"><div><dt>Platform <i>対応</i></dt><dd>iPhone</dd></div><div><dt>Cast <i>体制</i></dt><dd>個人開発</dd></div><div><dt>Released <i>公開</i></dt><dd>2026</dd></div><div><dt>Tech <i>技術</i></dt><dd>SwiftUI / SpriteKit / Firebase</dd></div></dl>
                             <a class="cta" href="https://apps.apple.com/jp/app/%E3%83%9E%E3%83%AA%E3%82%A8%E3%83%83%E3%82%B8/id6821362527" target="_blank" rel="noopener">App Store <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
@@ -908,7 +1056,7 @@
                             <h3 class="p-title">スタパ！</h3>
                             <p class="p-sub">球場経営シミュレーションゲームアプリ</p>
                             <p class="p-desc">小さな市民球場をドーム球場へ育てる球場経営シミュレーション。全13種類のイベントで年間の興行スケジュールを組み、19種類の設備を建てて満員御礼を目指す。</p>
-                            <dl class="p-cred"><div><dt>Platform</dt><dd>iPhone</dd></div><div><dt>Cast</dt><dd>Solo</dd></div><div><dt>Released</dt><dd>2026</dd></div></dl>
+                            <dl class="p-cred"><div><dt>Platform <i>対応</i></dt><dd>iPhone</dd></div><div><dt>Cast <i>体制</i></dt><dd>個人開発</dd></div><div><dt>Released <i>公開</i></dt><dd>2026</dd></div><div><dt>Tech <i>技術</i></dt><dd>SwiftUI / SpriteKit / Game Center</dd></div></dl>
                             <a class="cta" href="https://apps.apple.com/jp/app/%E3%82%B9%E3%82%BF%E3%83%91-%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AF%E5%BB%BA%E8%A8%AD/id6812613812" target="_blank" rel="noopener">App Store <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
@@ -922,12 +1070,13 @@
         <p class="mono" style="color: var(--gold)">Thank you for watching</p>
         <p class="the-end">The End</p>
         <dl class="roll">
-            <div><dt>Directed, Designed &amp; Programmed by</dt><dd>Issa Shimoda</dd></div>
-            <div><dt>Music</dt><dd>Before the Velvet Rises</dd></div>
-            <div><dt>Backstage</dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+            <div><dt>Contact <i>連絡先</i></dt><dd><a class="cta mail" href="mailto:ishimoda.issa@gmail.com">ishimoda.issa@gmail.com</a></dd></div>
+            <div><dt>Directed, Designed &amp; Programmed by <i>企画・制作</i></dt><dd>Issa Shimoda</dd></div>
+            <div><dt>Music <i>音楽</i></dt><dd>Before the Velvet Rises</dd></div>
+            <div><dt>Backstage <i>制作の裏側</i></dt><dd><a href="https://github.com/Kabocha13" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
         </dl>
         <button type="button" class="chip encore">↑ ページの先頭へ</button>
-        <button type="button" class="chip finale-btn">✺ Finale</button>
+        <button type="button" class="chip finale-btn">✺ Finale · 花火</button>
     </footer>
     <p class="foot mono">&copy; 2026 Issa Shimoda</p>
 
