@@ -1,0 +1,15 @@
+:root { --pink: #e8117f; --ink: #1c0f17; --cream: #fff7ee; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.8; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.6em; line-height: 1.4; }
+h2 { font-size: 1.15em; margin-top: 2.2em; padding-left: 10px; border-left: 5px solid var(--pink); }
+a { color: #b8005f; overflow-wrap: anywhere; }
+nav, footer { font-size: 0.9em; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 24px; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #e6d5c8; }
+.hero { text-align: center; padding: 24px 0 8px; }
+.hero img { width: 140px; height: 140px; border-radius: 31px; }
+.store { display: inline-block; margin: 8px 0; padding: 12px 28px; border-radius: 14px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; }
+.shot { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 14px; }
+.box { padding: 4px 18px; border-radius: 12px; background: #fff; border: 1px solid #ead9cc; }
