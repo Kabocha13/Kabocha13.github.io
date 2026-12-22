@@ -458,7 +458,7 @@
         .finale {
             min-height: 100vh; min-height: 100svh;
             display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-            padding: 120px 16px calc(var(--sky-h) * 0.85);
+            padding: max(120px, 22vh) 16px calc(var(--sky-h) * 0.85);
         }
         .the-end {
             font-family: var(--f-script); font-weight: 400; font-size: clamp(84px, 17vw, 230px); line-height: 1;
@@ -1524,100 +1524,127 @@
         const DRAPE_FS = `
 precision highp float;
 uniform vec2 uRes;
-uniform float uTime, uSwags, uLift, uGather, uAlpha, uBands, uRainbow, uSpotW, uValance;
+uniform float uTime, uSwags, uBase, uArch, uAlpha, uBands, uRainbow, uSpotW, uValance;
 uniform vec3 uWash, uSpot;
-vec3 hsv(float h, float s, float v) { vec3 k = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); return v * mix(vec3(1.0), k, s); }
-float pleat(float x) { float p = x / 54.0; return sin(p * 6.2832 + 0.7 * sin(p * 1.37)) * 0.72 + 0.28 * sin(p * 13.7 + 1.3); }
-float archF(float u) { return pow(sin(3.14159 * u), 0.9); }
-// stage colors: amber center, red/pink, green at the edges; soft-edged pools of light
-vec3 stagePalette(float xn, float t) {
-    float h = abs(xn - 0.5) * 2.0 + 0.04 * sin(t * 0.4);
-    vec3 c = mix(vec3(1.0, 0.56, 0.12), vec3(1.0, 0.24, 0.28), smoothstep(0.08, 0.38, h));
-    c = mix(c, vec3(1.0, 0.22, 0.75), smoothstep(0.32, 0.6, h));
-    c = mix(c, vec3(0.38, 1.0, 0.32), smoothstep(0.58, 0.88, h));
-    return c * (0.8 + 0.2 * sin(xn * 9.0 + t * 0.5));
+const float PI = 3.14159265;
+const float FLOOR = 1.03;
+float hash(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
 }
-const int K = 4;
+vec3 hsv(float h, float s, float v) { vec3 k = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); return v * mix(vec3(1.0), k, s); }
+float pool(float x, float c, float w) { float d = (x - c) / w; return exp(-d * d); }
+// stage lights add up like real lamps: amber center, red and pink beside it, green at the edges
+vec3 stagePalette(float xn, float t) {
+    float h = abs(xn - 0.5) * 2.0 + 0.03 * sin(t * 0.4);
+    vec3 c = vec3(1.0, 0.54, 0.12) * pool(h, 0.0, 0.27)
+           + vec3(1.0, 0.2, 0.22) * pool(h, 0.36, 0.17)
+           + vec3(0.95, 0.16, 0.7) * pool(h, 0.6, 0.15)
+           + vec3(0.24, 0.9, 0.34) * pool(h, 1.02, 0.17);
+    return c * (0.88 + 0.12 * sin(xn * 9.0 + t * 0.5));
+}
+// height of one lifting cord; the middle goes first and no two are quite level
+float cordY(float i) {
+    float c = abs(i / uSwags - 0.5) * 2.0;
+    float k = smoothstep(0.0, 0.3, FLOOR - uBase);
+    return uBase + k * (c * c * uArch + (hash(i + 3.0) - 0.5) * 0.022);
+}
+// shape of the bay under x: b = cord height, s = sag at the top and hem of the gather, g = gather height, n = number of folds
+void bay(float xs, float val, out float u, out float id, out float A, out float b, out vec2 s, out float g, out float n) {
+    id = floor(xs); u = xs - id;
+    float d = 2.0 * u - 1.0;
+    A = 1.0 - d * d;
+    if (val > 0.5) {
+        b = 0.012 - 0.17 * (1.0 - uValance);
+        s = vec2(0.012, 0.074 + 0.008 * hash(id + 21.0)); g = 0.05; n = 3.4;
+        return;
+    }
+    b = mix(cordY(id), cordY(id + 1.0), u);
+    float up = max(FLOOR - b, 0.0);
+    float sag = 0.15 * (1.0 - exp(-up * 4.0)) * (0.92 + 0.16 * hash(id + 11.0) + 0.035 * sin(uTime * 1.9 + id * 2.1));
+    s = vec2(sag * 0.12, sag);
+    g = 0.15 * (1.0 - exp(-up * 2.2)) + 0.0005;
+    n = 5.6 * (1.0 - exp(-up * 2.0));
+}
+// cloth as one continuous height field: vertical pleats that melt into the folds gathered up from the hem
+// m = (cavity 0..1, how gathered 0..1, distance to the hem)
+float cloth(vec2 p, float val, out vec3 m) {
+    float xs = p.x * uRes.y / uRes.x * uSwags, u, id, A, b, g, n; vec2 s;
+    bay(xs, val, u, id, A, b, s, g, n);
+    float span = g + (s.y - s.x) * A;
+    float f = (b + s.y * A - p.y) / span;
+    m.z = b + s.y * A - p.y;
+    float seed = id * 7.3 + val * 31.0;
+    // pleats: uneven widths, a slow sway that grows toward the hem
+    float sway = (noise(vec2(xs * 0.6, uTime * 0.35)) - 0.5) * 0.5 * smoothstep(0.1, 1.0, p.y);
+    float pl = xs * 4.0 + 0.26 * sin(xs * 2.3) + 0.13 * sin(xs * 5.3 + 1.0) + 0.3 * noise(vec2(xs * 1.9, p.y * 1.3 + 4.0)) + sway;
+    float pw = uRes.x / uRes.y / (uSwags * 4.0);
+    float r = abs(sin(PI * pl));
+    float amp = pw * (0.34 + 0.22 * noise(vec2(floor(pl) * 3.7, 2.0)));
+    float hp = amp * pow(r + 0.004, 0.85) + pw * 0.05 * sin(pl * 13.0 + 3.0 * noise(vec2(pl, p.y * 2.0)));
+    // gathered folds: counted from the hem, so new ones grow in softly at the top
+    // (anything random per bay fades out at the tie points, where neighbours must meet)
+    float inner = smoothstep(0.0, 0.5, A), top = 1.0 - smoothstep(0.4, 0.9, f);
+    float ph = n * pow(max(f, 0.0), 0.86) + 0.32 * (noise(vec2(u * 2.2 + seed, f * 2.4)) - 0.5) * smoothstep(0.0, 0.25, f) * inner;
+    float fr = fract(max(ph, 0.0));
+    float belly = pow(max(sin(PI * pow(fr + 0.004, 0.78)), 0.0) + 0.01, 0.85);
+    float gap = span / max(n, 0.6);
+    float hf = gap * (0.52 + 0.16 * noise(vec2(floor(ph) + seed, 1.0)) * inner) * belly * top
+             + gap * 0.2 * noise(vec2(u * 6.0 + seed, ph * 1.7)) * inner * top
+             + 0.05 * A;
+    // fine creases that run out from the tie points
+    float tie = 1.0 - A;
+    hf += gap * 0.07 * tie * tie * top * sin(ph * 15.0);
+    float w = (1.0 - smoothstep(0.3, 1.15, f)) * smoothstep(0.02, 0.3, n / 5.6);
+    w = max(w, val);
+    // cloth above the gather already leans into the swag
+    float pull = (1.0 - smoothstep(0.8, 2.6, f)) * smoothstep(0.05, 0.5, n / 5.6) * (1.0 - val);
+    m.x = mix(mix(0.36, 1.0, smoothstep(0.0, 0.7, r)), mix(1.0, mix(0.26, 1.0, smoothstep(0.0, 0.7, belly)), top) * (0.6 + 0.4 * sqrt(max(A, 0.0))), w);
+    m.y = w;
+    return mix(hp * (1.0 - 0.45 * pull) + 0.03 * A * A * (3.0 - 2.0 * A) * pull, hf, w);
+}
 void main() {
     float W = uRes.x, H = uRes.y;
     vec2 q = vec2(gl_FragCoord.x, H - gl_FragCoord.y);
-    float xn = q.x / W;
-    float sx = xn * uSwags;
-    float u = fract(sx);
-    float ar = archF(u);
-    float g = uGather;
-    float base0 = mix(H * 1.02, -H * 0.45, uLift);
-    float stepH = H * 0.046;
-    float rowsF = clamp(g * 1.5 + uLift * 2.6, 0.0, float(K)) * step(0.001, g);
-    // swag rows: lower rows are in front and overlap the rows above
-    int layer = -1;
-    float U = 0.0, L = 0.0;
-    float bottomEdge = base0;
-    float u0 = base0;
-    for (int j = 0; j < K; j++) {
-        float a = clamp(rowsF - float(j), 0.0, 1.0);
-        float bj = base0 - float(j) * stepH * g;
-        float Uj = bj + H * 0.026 * a * ar * g;
-        float Lj = bj + H * 0.088 * a * ar * g;
-        if (j == 0) { bottomEdge = max(Lj, base0); u0 = Uj; }
-        if (layer < 0 && a > 0.0 && q.y > Uj && q.y < Lj) { layer = j; U = Uj; L = Lj; }
-    }
-    // shadow cast upward by rows in front (light comes from below)
-    float shade = 1.0;
-    for (int j = 0; j < K; j++) {
-        if (layer >= 0 && j >= layer) break;
-        float a = clamp(rowsF - float(j), 0.0, 1.0);
-        if (a <= 0.0) break;
-        float bj = base0 - float(j) * stepH * g;
-        float Uj = bj + H * 0.026 * a * ar * g;
-        if (q.y < Uj) shade *= 1.0 - 0.55 * exp(-(Uj - q.y) / (H * 0.016)) * a;
-    }
-    float vert = pow(smoothstep(-0.15 * H, 1.05 * H, q.y), 1.4);
-    vec3 alb = vec3(0.86, 0.84, 0.9);
-    vec3 col;
-    if (layer >= 0) {
-        // inside a swag: lower belly catches the footlights, top and tie points fall into shade
-        float v = (q.y - U) / max(L - U, 1.0);
-        float body = (0.3 + 0.7 * smoothstep(0.0, 0.72, v)) * (1.0 - 0.6 * smoothstep(0.86, 1.0, v));
-        float folds = 0.72 + 0.28 * cos(v * 6.2832 * 2.6 + 1.2 * sin(u * 6.2832) + float(layer));
-        float tie = 0.4 + 0.6 * pow(ar, 0.4);
-        float sheen = exp(-pow((v - 0.68) / 0.1, 2.0)) * 0.45 * ar;
-        float fine = 0.9 + 0.1 * pleat(q.x * 1.6 + float(layer) * 17.0);
-        float lum = body * folds * tie * fine + sheen;
-        vert = max(vert, 0.35) * 1.2;
-        col = alb * lum;
-    } else {
-        // flat curtain above: vertical pleats that converge into the tie points
-        float near = g > 0.001 ? 1.0 - clamp((u0 - q.y) / (H * 0.2), 0.0, 1.0) : 0.0;
-        float h0 = pleat(q.x), hx = pleat(q.x + 1.0);
-        vec3 n = normalize(vec3(-(hx - h0) * 7.0, 0.0, 1.0));
-        float diff = pow(max(dot(n, normalize(vec3(0.0, 0.5, 1.0))), 0.0), 2.2);
-        float bunch = mix(1.0, 0.55 + 0.45 * pow(ar, 0.5), near * g);
-        col = (alb * (0.16 + 1.05 * diff) + vec3(pow(diff, 22.0) * 0.4)) * bunch;
-    }
-    // lighting: soft pools only
+    vec2 p = q / H;
+    float xn = q.x / W, xs = xn * uSwags, u, id, A, b, g, n; vec2 s;
+    float vEdge = -1.0;
+    if (uValance > 0.0) { bay(xs + 0.5, 1.0, u, id, A, b, s, g, n); vEdge = b + s.y * A; }
+    float val = step(p.y, vEdge);
+    // nothing hangs here: leave early
+    bay(xs, 0.0, u, id, A, b, s, g, n);
+    if (p.y > max(b + s.y * A, vEdge) + 0.14) { gl_FragColor = vec4(0.0); return; }
+    vec2 o = vec2(val * 0.5 * W / H / uSwags, 0.0);
+    vec3 m, m2;
+    float e = 1.4 / H;
+    float h0 = cloth(p + o, val, m);
+    float hx = cloth(p + o + vec2(e, 0.0), val, m2) - h0;
+    float hy = cloth(p + o + vec2(0.0, e), val, m2) - h0;
+    vec3 nrm = normalize(vec3(-hx / e, -hy / e, 1.0));
+    // footlights from below, a weak wash from above
+    vec3 L1 = normalize(vec3((0.5 - xn) * 0.5, 0.7, 0.85)), L2 = normalize(vec3(0.25, -0.6, 0.75));
+    float diff = max(dot(nrm, L1), 0.0) + 0.22 * max(dot(nrm, L2), 0.0);
+    float spec = pow(max(dot(nrm, normalize(L1 + vec3(0.0, 0.0, 1.0))), 0.0), 26.0);
+    float lum = (0.1 + 0.95 * diff) * m.x + 0.34 * spec * m.x;
+    float vert = pow(smoothstep(-0.15, 1.05, p.y), 1.4);
+    vert = max(vert, m.y * 0.58);
+    if (val > 0.5) vert = 0.2;
     vec3 Lc = uWash * (0.06 + 1.15 * vert);
-    float sp = (q.x - 0.5 * W) / (uSpotW * W);
+    float sp = (xn - 0.5) / uSpotW;
     Lc += uSpot * exp(-sp * sp) * (0.15 + vert);
     Lc += uBands * hsv(fract(xn * 1.1 - uTime * 0.05), 0.8, 1.0) * (0.1 + 0.9 * vert) * (0.6 + 0.4 * sin(xn * 10.0 + uTime));
-    Lc += uRainbow * stagePalette(xn, uTime) * (0.2 + vert);
-    col *= Lc * shade;
-    col *= 0.6 + 0.4 * smoothstep(0.0, 0.14 * W, min(q.x, W - q.x));
-    float a = smoothstep(-1.2, 1.2, bottomEdge - q.y);
-    float dEdge = bottomEdge - q.y;
-    float shadow = (1.0 - a) * 0.5 * exp(min(dEdge, 0.0) / 26.0) * step(0.001, uLift);
-    vec4 outc = vec4(col * a, a + shadow);
-    // top valance
-    float vu = fract(xn * uSwags * 1.6);
-    float vb = H * 0.055 + H * 0.026 * pow(sin(3.14159 * vu), 0.8);
-    if (uValance > 0.0 && q.y < vb) {
-        float vd = vb - q.y;
-        float vs = (0.3 + 0.7 * pow(sin(3.14159 * vu), 0.6)) * (0.62 + 0.38 * cos(6.2832 * vd / (H * 0.02)));
-        vec3 vc = alb * (uWash * 0.22 + uRainbow * stagePalette(xn, uTime) * 0.12 + vec3(0.035)) * vs;
-        float va = smoothstep(0.0, 1.5, vd) * uValance;
-        outc = vec4(mix(outc.rgb, vc, va), max(outc.a, va));
-    }
-    gl_FragColor = outc * uAlpha;
+    Lc += uRainbow * stagePalette(xn, uTime) * (0.16 + vert);
+    vec3 col = vec3(0.86, 0.84, 0.9) * lum * Lc;
+    // the valance shades the cloth just below it
+    if (val < 0.5 && vEdge > 0.0) col *= 1.0 - 0.6 * exp(-(p.y - vEdge) / 0.035);
+    col *= 0.6 + 0.4 * smoothstep(0.0, 0.14, min(xn, 1.0 - xn));
+    col = col / (1.0 + 0.22 * col);
+    float a = val > 0.5 ? 1.0 : smoothstep(-1.2, 1.2, m.z * H);
+    float shadow = (1.0 - a) * 0.5 * exp(min(m.z, 0.0) / 0.03) * step(uBase, FLOOR - 0.01);
+    gl_FragColor = vec4(col * a, a + shadow) * uAlpha;
 }`;
         const makeDrape = canvas => {
             const gl = canvas && canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
@@ -1636,21 +1663,31 @@ void main() {
             const loc = gl.getAttribLocation(prog, 'p');
             gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
             const U = {};
-            ['uRes', 'uTime', 'uSwags', 'uLift', 'uGather', 'uAlpha', 'uBands', 'uRainbow', 'uSpotW', 'uValance', 'uWash', 'uSpot'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+            ['uRes', 'uTime', 'uSwags', 'uBase', 'uArch', 'uAlpha', 'uBands', 'uRainbow', 'uSpotW', 'uValance', 'uWash', 'uSpot'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+            // コマ落ちが続く端末では、描く解像度を段階的に下げる
+            let quality = 1, avg = 16, count = 0, prev = 0;
+            const adapt = () => {
+                const now = performance.now(), dt = now - prev;
+                prev = now;
+                if (dt > 1000) return;
+                avg += (Math.min(dt, 100) - avg) * 0.1;
+                if (++count > 20 && avg > 26 && quality > 0.5) { quality *= 0.8; avg = 16; count = 0; }
+            };
             const size = () => {
-                const D = Math.min(devicePixelRatio || 1, LITE ? 1 : 1.5);
+                const D = Math.min(devicePixelRatio || 1, 1.5) * quality;
                 const w = Math.round(canvas.clientWidth * D), h = Math.round(canvas.clientHeight * D);
                 if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
                 gl.viewport(0, 0, w, h);
-                return [w, h, D];
+                return [w, h];
             };
             return {
                 draw(o) {
-                    const [w, h, D] = size();
+                    adapt();
+                    const [w, h] = size();
                     gl.uniform2f(U.uRes, w, h);
                     gl.uniform1f(U.uTime, o.time);
-                    gl.uniform1f(U.uSwags, Math.max(3, Math.round(w / D / 175)));
-                    ['Lift', 'Gather', 'Alpha', 'Bands', 'Rainbow', 'SpotW', 'Valance'].forEach(k => gl.uniform1f(U['u' + k], o[k.toLowerCase()]));
+                    gl.uniform1f(U.uSwags, Math.max(3, Math.round(canvas.clientWidth / 175)));
+                    ['Base', 'Arch', 'Alpha', 'Bands', 'Rainbow', 'SpotW', 'Valance'].forEach(k => gl.uniform1f(U['u' + k], o[k.toLowerCase()]));
                     gl.uniform3fv(U.uWash, o.wash); gl.uniform3fv(U.uSpot, o.spot);
                     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
                     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -1683,6 +1720,18 @@ void main() {
             const a = CUES[i], b = CUES[i + 1], k = ease(clamp((t - a.t) / (b.t - a.t)));
             return { wash: mixA(a.wash, b.wash, k), spot: mixA(a.spot, b.spot, k), spotw: a.spotw + (b.spotw - a.spotw) * k, bands: a.bands + (b.bands - a.bands) * k, rainbow: a.rainbow + (b.rainbow - a.rainbow) * k };
         };
+        // 幕の姿勢。base は吊り紐の高さ (1.03 = 床, 負 = 画面の上)、valance は上飾りの下り具合
+        // 巻き上げ機のように、ゆっくり動き出してからほぼ一定の速さで上がる
+        const riseEase = t => (t < 0.35 ? t * t / 0.7 : t - 0.175) / 0.825;
+        const introPose = st => ({
+            base: 1.03 - 1.36 * riseEase(clamp((st - 6.9) / 3.1)), arch: 0.06,
+            valance: 1 - ease(clamp((st - 9.3) / 0.95)), alpha: 1
+        });
+        const finalePose = (k, t) => ({
+            time: t, base: -0.33 + 0.33 * k, arch: 0.07, valance: k, alpha: 1,
+            wash: mixA([1.3, 0.34, 0.76], [1.3, 0.78, 0.3], 0.5 + 0.5 * Math.sin(t * 0.35)), spot: [0, 0, 0], spotw: 0.3,
+            bands: 0, rainbow: 1.25
+        });
 
         /* ---------- 音楽: Before the Velvet Rises ---------- */
         const music = new Audio('sounds/before-the-velvet-rises.mp3');
@@ -1749,14 +1798,11 @@ void main() {
                 }
                 const st = scene();
                 const c = cueAt(st);
-                const gather = ease(clamp((st - 6.2) / 1.5));
-                const lift = ease(clamp((st - 7.1) / 2.8));
-                const alpha = 1 - clamp((st - 9.6) / 0.7);
-                introDrape.draw(Object.assign(c, { time: st, gather, lift, alpha, valance: 1 }));
+                introDrape.draw(Object.assign(c, { time: st }, introPose(st)));
                 introCv.classList.add('ready');
                 if (st > 6.4) skipEl.classList.add('hide');
                 if (!cityShown && st > 7.6) { cityShown = true; showCity(); }
-                if (alpha <= 0) { introCv.remove(); skipEl.remove(); gate.remove(); return; }
+                if (st > 10.3) { introCv.remove(); skipEl.remove(); gate.remove(); return; }
                 requestAnimationFrame(tick);
             };
             requestAnimationFrame(tick);
@@ -1788,13 +1834,7 @@ void main() {
             addEventListener('scroll', track, { passive: true }); addEventListener('resize', track); track();
             const loop = now => {
                 if (fp > 0.002) {
-                    const t = now / 1000, k = ease(fp);
-                    const hue = 0.5 + 0.5 * Math.sin(t * 0.35);
-                    finaleDrape.draw({
-                        time: t, gather: 1, lift: 1 - 0.43 * k, alpha: 1, valance: k,
-                        wash: mixA([2.2, 0.6, 1.3], [2.2, 1.35, 0.55], hue), spot: [0, 0, 0], spotw: 0.3,
-                        bands: 0, rainbow: 1.6
-                    });
+                    finaleDrape.draw(finalePose(ease(fp), now / 1000));
                     drawn = true;
                 } else if (drawn) { finaleDrape.clear(); drawn = false; }
                 requestAnimationFrame(loop);
