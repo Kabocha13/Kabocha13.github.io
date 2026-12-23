@@ -2,10 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Wobbly Lips Privacy Policy</title>
-<!-- 前の英語のページ。日本語と同じページにまとめたので、そこへ送る -->
-<meta http-equiv="refresh" content="0; url=privacy.html?lang=en">
-<link rel="canonical" href="privacy.html?lang=en">
+<title>Wobbly Lips</title>
+<!-- 前の URL。/kuchibiru.html へ送る -->
+<link rel="canonical" href="../kuchibiru.html">
+<script>
+var l = (location.search.match(/[?&]lang=(ja|en)/) || [])[1] || "en";
+location.replace("../kuchibiru.html#" + l + (/^#report/.test(location.hash) ? "-report" : "-privacy"));
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../kuchibiru.html#en-privacy"></noscript>
 </head>
-<body><p><a href="privacy.html?lang=en">Wobbly Lips Privacy Policy</a></p></body>
+<body><p><a href="../kuchibiru.html#en-privacy">Wobbly Lips</a></p></body>
 </html>
