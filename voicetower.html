@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VOICE TOWER プライバシーポリシー / Privacy policy</title>
-<meta name="description" content="iPhone 用ゲーム VOICE TOWER のプライバシーポリシー。 Privacy policy for the iPhone game VOICE TOWER.">
+<title>VOICE TOWER プライバシーポリシーとサポート / Privacy policy and support</title>
+<meta name="description" content="iPhone 用ゲーム VOICE TOWER のプライバシーポリシーとサポート。 Privacy policy and support for the iPhone game VOICE TOWER.">
 <style>
 :root { --blue: #00529e; --ink: #14171f; --paper: #f8f7f2; }
 * { box-sizing: border-box; }
@@ -14,27 +14,34 @@ h1 { font-size: 1.6em; line-height: 1.4; }
 h2 { font-size: 1.15em; margin-top: 2.2em; padding-left: 10px; border-left: 5px solid var(--blue); }
 a { color: var(--blue); overflow-wrap: anywhere; }
 nav, footer { font-size: 0.9em; }
-nav { margin-bottom: 24px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 24px; }
 footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #cfd2d8; }
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { padding: 8px 12px; border: 1px solid #cfd2d8; text-align: left; vertical-align: top; }
 th { width: 32%; }
+.part { margin-top: 3em; padding-top: 1em; border-top: 4px solid var(--blue); }
+.box { padding: 4px 18px; background: #fff; border: 1px solid #cfd2d8; }
+h3 { margin-bottom: 0; font-size: 1em; }
+h3 + p { margin-top: 4px; }
 .text + .text { margin-top: 64px; }
 .one[lang="ja"] #en, .one[lang="en"] #ja { display: none; }
 </style>
 <script>
-// 日本語と英語の片方だけを見せる。#ja / #en が先で、なければブラウザの言葉（日本語のほかは英語）。動かないときは両方が見える
+// 日本語と英語の片方だけを見せる。#ja… / #en… が先で、なければブラウザの言葉（日本語のほかは英語）。動かないときは両方が見える
+// #support は、見る人の言葉のお問い合わせへ送る（App Store のサポート URL 用）
 (function () {
   var root = document.documentElement;
   function pick(first) {
-    var asked = (location.hash.match(/^#(ja|en)$/) || [])[1];
-    if (!asked && !first) return;
+    var hash = location.hash.slice(1), asked = (hash.match(/^(ja|en)(-|$)/) || [])[1];
+    if (!asked && !first && hash !== "support") return;
     root.lang = asked || (/^ja/i.test(navigator.language || "") ? "ja" : "en");
     root.className = "one";
-    document.title = root.lang === "ja" ? "VOICE TOWER プライバシーポリシー" : "VOICE TOWER Privacy policy";
-    if (!first) scrollTo(0, 0);
+    document.title = root.lang === "ja" ? "VOICE TOWER プライバシーポリシーとサポート" : "VOICE TOWER Privacy policy and support";
+    var to = !first && document.getElementById(hash === "support" ? root.lang + "-support" : hash);
+    if (to) to.scrollIntoView();
   }
   pick(true);
+  addEventListener("DOMContentLoaded", function () { if (location.hash) pick(false); });
   addEventListener("hashchange", function () { pick(false); });
 })();
 </script>
@@ -42,7 +49,7 @@ th { width: 32%; }
 <body>
 <main>
 <section class="text" id="ja" lang="ja">
-<nav><a href="#en" lang="en">English</a></nav>
+<nav><a href="#ja">プライバシーポリシー</a><a href="#ja-support">お問い合わせ</a><a href="#en" lang="en">English</a></nav>
 <h1>VOICE TOWER プライバシーポリシー</h1>
 <p>制定日: 2026年12月23日</p>
 <p>Issa Shimoda（以下「提供者」）は、iPhone 用ゲーム「VOICE TOWER」（以下「本アプリ」）での情報の扱いを、次のとおり定めます。</p>
@@ -91,11 +98,28 @@ th { width: 32%; }
 
 <h2>8. 問い合わせ</h2>
 <p>Issa Shimoda<br><a href="mailto:ishimoda.issa@gmail.com">ishimoda.issa@gmail.com</a></p>
+<h1 class="part" id="ja-support">お問い合わせ</h1>
+<div class="box"><p>連絡先: <a href="mailto:ishimoda.issa@gmail.com">ishimoda.issa@gmail.com</a></p></div>
+<p>使っている iPhone の機種・iOS のバージョン・困っていることを書いてください。</p>
+
+<h2>よくある質問</h2>
+<h3>話しかけても反応しない</h3>
+<p>iPhone の「設定」アプリの VOICE TOWER で、「マイク」と「音声認識」を許可しているか見てください。まわりがうるさいときは、一時停止の画面の「マイク」で「押して話す」を選ぶと、ボタンを押している間だけ聞き取ります。声を使わず、画面のボタンだけでも遊べます。</p>
+<h3>音量を 0 にしても音が鳴る</h3>
+<p>マイクを使うため、本体の音量を 0 にしても鳴ります。アプリを開いたときの「音を出しますか？」で「音なし」を選ぶか、一時停止の画面の「読み上げ」のつまみを左端にしてください。</p>
+<h3>「広告を出せません」「圏外です」と出て進めない</h3>
+<p>「続きから」と「衝突の前へ」は、広告を見ると使えます。勤務の終わりにも、ときどき広告が出ます。ネットにつながっているか確かめて、もう一度押してください。</p>
+<h3>買った「広告削除」が消えた</h3>
+<p>空港の一覧のいちばん下にある「広告削除」の「復元」を押してください。買ったときと同じ Apple アカウントで使えます。</p>
+<h3>機種を替えたら★が消えた</h3>
+<p>★と最高得点を引き継げるのは、「広告削除」を買った方だけです。新しい iPhone でも同じ Apple アカウントで iCloud を使い、「復元」を押してください。届くまで少しかかることがあります。</p>
+<h3>お金を返してほしい</h3>
+<p>返金は Apple が受け付けています: <a href="https://reportaproblem.apple.com/">https://reportaproblem.apple.com/</a></p>
 <footer>© 2026 Kabocha13</footer>
 </section>
 
 <section class="text" id="en" lang="en">
-<nav><a href="#ja" lang="ja">日本語</a></nav>
+<nav><a href="#en">Privacy policy</a><a href="#en-support">Support</a><a href="#ja" lang="ja">日本語</a></nav>
 <h1>VOICE TOWER Privacy policy</h1>
 <p>Effective: December 23, 2026. If the English and Japanese texts differ, the Japanese text applies.</p>
 <p>This policy explains how Issa Shimoda (“we”) handles information in the iPhone game VOICE TOWER (“the app”).</p>
@@ -144,6 +168,23 @@ th { width: 32%; }
 
 <h2>8. Contact</h2>
 <p>Issa Shimoda<br><a href="mailto:ishimoda.issa@gmail.com">ishimoda.issa@gmail.com</a></p>
+<h1 class="part" id="en-support">Support</h1>
+<div class="box"><p>Contact: <a href="mailto:ishimoda.issa@gmail.com">ishimoda.issa@gmail.com</a></p></div>
+<p>Please tell us your iPhone model, iOS version and what went wrong. The app itself is in Japanese, so the button names below are shown as they appear in the app.</p>
+
+<h2>Common questions</h2>
+<h3>The app doesn't react to my voice</h3>
+<p>In the Settings app &gt; VOICE TOWER, check that Microphone and Speech Recognition are allowed. The game listens for instructions in Japanese. In a noisy place, choose 「押して話す」 (push to talk) for 「マイク」 (microphone) on the pause screen. You can also play with only the on-screen buttons.</p>
+<h3>I hear sound even at volume 0</h3>
+<p>Because the app uses the microphone, it can make sound even when the device volume is 0. Choose 「音なし」 (no sound) when you open the app, or move the 「読み上げ」 (voice volume) slider on the pause screen all the way to the left.</p>
+<h3>I can't continue: 「広告を出せません」 or 「圏外です」</h3>
+<p>These mean that an ad could not be shown or that you are offline. Watching an ad lets you resume a shift 「続きから」 or go back to before a collision 「衝突の前へ」. Ads also appear from time to time at the end of a shift. Check your connection and tap the button again.</p>
+<h3>My 「広告削除」 (Remove Ads) purchase is gone</h3>
+<p>Tap 「復元」 (restore) next to 「広告削除」 at the bottom of the airport list. Use the same Apple Account you bought it with.</p>
+<h3>My stars disappeared on a new iPhone</h3>
+<p>Only people who bought Remove Ads can move their stars and best scores. Use iCloud with the same Apple Account on the new iPhone and tap 「復元」. It may take a while to arrive.</p>
+<h3>I want a refund</h3>
+<p>Refunds are handled by Apple: <a href="https://reportaproblem.apple.com/">https://reportaproblem.apple.com/</a></p>
 <footer>© 2026 Kabocha13</footer>
 </section>
 </main>
