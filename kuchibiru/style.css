@@ -13,3 +13,6 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #e6d5c8; }
 .store { display: inline-block; margin: 8px 0; padding: 12px 28px; border-radius: 14px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; }
 .shot { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 14px; }
 .box { padding: 4px 18px; border-radius: 12px; background: #fff; border: 1px solid #ead9cc; }
+.one[lang="ja"] .text[lang="en"], .one[lang="en"] .text[lang="ja"] { display: none; }
+.text + .text { margin-top: 64px; }
+.one .text { margin-top: 0; }
