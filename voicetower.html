@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOICE TOWER プライバシーポリシー / Privacy policy</title>
+<meta name="description" content="iPhone 用ゲーム VOICE TOWER のプライバシーポリシー。 Privacy policy for the iPhone game VOICE TOWER.">
+<style>
+:root { --blue: #00529e; --ink: #14171f; --paper: #f8f7f2; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.8; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.6em; line-height: 1.4; }
+h2 { font-size: 1.15em; margin-top: 2.2em; padding-left: 10px; border-left: 5px solid var(--blue); }
+a { color: var(--blue); overflow-wrap: anywhere; }
+nav, footer { font-size: 0.9em; }
+nav { margin-bottom: 24px; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #cfd2d8; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 8px 12px; border: 1px solid #cfd2d8; text-align: left; vertical-align: top; }
+th { width: 32%; }
+.text + .text { margin-top: 64px; }
+.one[lang="ja"] #en, .one[lang="en"] #ja { display: none; }
+</style>
+<script>
+// 日本語と英語の片方だけを見せる。#ja / #en が先で、なければブラウザの言葉（日本語のほかは英語）。動かないときは両方が見える
+(function () {
+  var root = document.documentElement;
+  function pick(first) {
+    var asked = (location.hash.match(/^#(ja|en)$/) || [])[1];
+    if (!asked && !first) return;
+    root.lang = asked || (/^ja/i.test(navigator.language || "") ? "ja" : "en");
+    root.className = "one";
+    document.title = root.lang === "ja" ? "VOICE TOWER プライバシーポリシー" : "VOICE TOWER Privacy policy";
+    if (!first) scrollTo(0, 0);
+  }
+  pick(true);
+  addEventListener("hashchange", function () { pick(false); });
+})();
+</script>
+</head>
+<body>
+<main>
+<section class="text" id="ja" lang="ja">
+<nav><a href="#en" lang="en">English</a></nav>
+<h1>VOICE TOWER プライバシーポリシー</h1>
+<p>制定日: 2026年12月23日</p>
+<p>Issa Shimoda（以下「提供者」）は、iPhone 用ゲーム「VOICE TOWER」（以下「本アプリ」）での情報の扱いを、次のとおり定めます。</p>
+
+<h2>1. 提供者が受け取る情報</h2>
+<p>本アプリに会員登録はなく、名前・メールアドレス・電話番号などの入力を求めません。提供者は、本アプリの記録を集めるサーバーを持っていません。</p>
+
+<h2>2. マイクと声</h2>
+<ul>
+<li>マイクは、管制の指示を声で出すために使います。声は指示を文字にするためだけに使い、録音として保存しません。</li>
+<li>声は、端末の中で文字にします。</li>
+<li>次の場合は、文字にするために声が Apple に送られます。Apple での扱いは、Apple のプライバシーポリシーに従います。
+<ul>
+<li>一時停止の画面の「音声認識」で「通信」を選んだとき</li>
+<li>端末が、端末内での聞き取りに対応していないとき</li>
+</ul></li>
+<li>マイクと音声認識の許可は、iPhone の「設定」でいつでも取り消せます。取り消しても、画面のボタンで指示を出して遊べます。</li>
+</ul>
+
+<h2>3. 広告</h2>
+<p>本アプリは、Google の広告サービス「Google AdMob」を使っています。広告の表示、効果の測定、不正の防止、広告サービスの改善のために、次の情報が端末から Google に送られることがあります。</p>
+<table>
+<tr><th>端末の識別子</th><td>広告用の識別子（追跡を許可したときだけ）、アプリごとの識別子</td></tr>
+<tr><th>おおよその場所</th><td>IP アドレスから分かる程度の地域。GPS の位置は使いません</td></tr>
+<tr><th>広告の記録</th><td>見た広告、押した広告、動画を見たか</td></tr>
+<tr><th>動作の状況</th><td>起動、動作の速さ、不具合の記録</td></tr>
+</table>
+<ul>
+<li>初めて開いたときに、ほかの会社のアプリやサイトをまたいだ追跡を許可するかを確認します。許可しなくても、すべての機能を使えます。その場合も広告は出ますが、広告用の識別子は使いません。</li>
+<li>許可は、iPhone の「設定」&gt;「プライバシーとセキュリティ」&gt;「トラッキング」でいつでも変えられます。</li>
+<li>「広告削除」を購入すると、それ以降は広告を表示しません。</li>
+<li>Google での扱い: <a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a></li>
+</ul>
+
+<h2>4. 購入</h2>
+<p>「広告削除」の購入と支払いは、Apple が処理します。提供者は、カード番号などの支払いの情報を受け取りません。本アプリは、購入済みかどうかだけを Apple の仕組みで確かめます。</p>
+
+<h2>5. iCloud への控え</h2>
+<p>「広告削除」を購入した方の★と最高得点は、ご自身の iCloud に控えます。機種を替えたときに記録を引き継ぐためです。提供者は、この内容を見ることができません。</p>
+
+<h2>6. 端末に保存する情報</h2>
+<p>★と最高得点、途中で抜けた勤務、音量や明るさなどの設定を端末に保存します。本アプリを消すと、端末の情報も消えます。iCloud の控えは残ります。</p>
+
+<h2>7. 変更</h2>
+<p>内容を変えるときは、このページに載せます。大きな変更は、本アプリの中か App Store の更新の説明でもお知らせします。</p>
+
+<h2>8. 問い合わせ</h2>
+<p>Issa Shimoda<br><a href="mailto:ishimoda.issa@gmail.com">ishimoda.issa@gmail.com</a></p>
+<footer>© 2026 Kabocha13</footer>
+</section>
+
+<section class="text" id="en" lang="en">
+<nav><a href="#ja" lang="ja">日本語</a></nav>
+<h1>VOICE TOWER Privacy policy</h1>
+<p>Effective: December 23, 2026. If the English and Japanese texts differ, the Japanese text applies.</p>
+<p>This policy explains how Issa Shimoda (“we”) handles information in the iPhone game VOICE TOWER (“the app”).</p>
+
+<h2>1. Information we receive</h2>
+<p>The app has no accounts and never asks for your name, email address or phone number. We do not run a server that collects your game records.</p>
+
+<h2>2. Microphone and voice</h2>
+<ul>
+<li>The microphone is used so that you can give air traffic control instructions by voice. Your voice is used only to turn instructions into text and is never saved as a recording.</li>
+<li>Your voice is turned into text on your device.</li>
+<li>In these cases, your voice is sent to Apple to be turned into text, and Apple's privacy policy applies:
+<ul>
+<li>when you choose 「通信」 (online) for 「音声認識」 (speech recognition) on the pause screen</li>
+<li>when your device does not support on-device speech recognition</li>
+</ul></li>
+<li>You can withdraw the microphone and speech recognition permissions at any time in the Settings app. You can still play by giving instructions with the on-screen buttons.</li>
+</ul>
+
+<h2>3. Ads</h2>
+<p>The app uses Google AdMob, an advertising service by Google. To show ads, measure how they perform, prevent fraud and improve the service, the following information may be sent from your device to Google.</p>
+<table>
+<tr><th>Device identifiers</th><td>The advertising identifier (only if you allow tracking) and app-specific identifiers</td></tr>
+<tr><th>Approximate location</th><td>The general area that can be told from your IP address. GPS location is not used</td></tr>
+<tr><th>Ad activity</th><td>Ads you saw or tapped, and whether you watched a video</td></tr>
+<tr><th>App performance</th><td>Launches, speed and crash records</td></tr>
+</table>
+<ul>
+<li>When you first open the app, it asks whether you allow tracking across other companies' apps and websites. Everything works even if you don't. You will still see ads, but the advertising identifier is not used.</li>
+<li>You can change this at any time in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
+<li>Once you buy 「広告削除」 (Remove Ads), the app no longer shows ads.</li>
+<li>How Google handles it: <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use our services</a></li>
+</ul>
+
+<h2>4. Purchases</h2>
+<p>Apple handles the purchase of and payment for Remove Ads. We never receive payment details such as card numbers. The app only checks with Apple whether you have bought it.</p>
+
+<h2>5. iCloud backup</h2>
+<p>If you have bought Remove Ads, your stars and best scores are backed up to your own iCloud so that you can keep them when you change devices. We cannot see them.</p>
+
+<h2>6. Information stored on your device</h2>
+<p>Your stars, best scores, a shift you left partway, and settings such as volume and brightness are stored on your device. Deleting the app deletes them. The iCloud backup remains.</p>
+
+<h2>7. Changes</h2>
+<p>We will post changes to this policy on this page. We will also announce major changes in the app or in the App Store update notes.</p>
+
+<h2>8. Contact</h2>
+<p>Issa Shimoda<br><a href="mailto:ishimoda.issa@gmail.com">ishimoda.issa@gmail.com</a></p>
+<footer>© 2026 Kabocha13</footer>
+</section>
+</main>
+</body>
+</html>
