@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <title>年末年始ストーリー (1080×1920)</title>
-<!-- 画像と動画の書き出し元。?p=1 が年末、?p=2 が年始。&play=1 で動き、seek(秒) で任意のコマを出す -->
+<!-- 画像と動画の書き出し元。?p=1 が年末、?p=2 が年始、?p=3 が2つをつないだ1本 (幕開けつき)。&play=1 で動き、seek(秒) で任意のコマを出す -->
 <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Yellowtail&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=block" rel="stylesheet">
 <style>
 :root { --ivory:#f7f0ff; --pink:#ff4fb4; --violet:#a98bff; --cyan:#62e6ff; --gold:#ffd27a; }
 *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
 body { width:1080px; background:#07041a; color:var(--ivory); font-family:'Zen Kaku Gothic New',sans-serif; }
 .story { position:relative; width:1080px; height:1920px; overflow:hidden; display:none; }
-body[data-p="1"] #s1, body[data-p="2"] #s2 { display:block; }
+body[data-p="1"] #s1, body[data-p="2"] #s2, body[data-p="3"] #s2 { display:block; }
 
 /* 背景: ポートフォリオの夜空 */
 .sky { position:absolute; inset:0; background:linear-gradient(to bottom,#05021a 0%,#150a45 34%,#36127a 62%,#8a2390 80%,#e23ba4 97%); }
@@ -62,6 +62,17 @@ canvas { position:absolute; inset:0; }
 .curtain::before { content:''; position:absolute; left:0; right:0; top:0; height:13%; background:
   radial-gradient(ellipse 50% 100% at 50% 0,var(--k) 0 78%,var(--gold) 80% 92%,transparent 94%) 0 0/33.34% 100%; filter:brightness(.9); }
 .curtain::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2.2%; background:var(--gold); opacity:.85; }
+
+/* ---- 1本版: 緞帳とカウントダウン ---- */
+#drape { z-index:30; width:1080px; height:1920px; }
+.scrim { position:absolute; inset:0; z-index:31; background:radial-gradient(90% 46% at 50% 36%,rgba(6,2,24,.66),rgba(6,2,24,.36) 60%,rgba(6,2,24,.12)); }
+.act { position:absolute; inset:0; z-index:40; }
+.act .script, .act .head, .act .msg, .act .unit b { filter:drop-shadow(0 3px 10px rgba(4,0,16,.85)); }
+#s2 .front { z-index:41; }
+.leader { position:absolute; left:50%; top:970px; width:620px; height:620px; margin:-310px 0 0 -310px; }
+.leader .sweep { position:absolute; inset:40px; border-radius:50%; background:conic-gradient(rgba(255,210,122,.42) var(--s,0deg),rgba(6,2,24,.5) 0); }
+.leader svg { position:absolute; inset:0; overflow:visible; filter:drop-shadow(0 0 10px rgba(255,190,80,.7)); }
+.leader b { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Monoton',cursive; font-weight:400; font-size:400px; line-height:1; color:#fff; text-shadow:0 0 8px rgba(255,79,180,.95),0 0 44px rgba(255,79,180,.7); }
 </style>
 </head>
 <body>
@@ -250,7 +261,19 @@ document.body.dataset.p = p;
 if (q.get('sf')) document.getElementById('sf').textContent = q.get('sf');
 const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-$(`#s${p} .skyline`).append($('#sk').content);
+if (p === '3') {
+  const s = $('#s2'), a = document.createElement('div'); a.className = 'act'; a.id = 'actA';
+  a.append(...document.querySelectorAll('#s1 .script, #s1 .head, #s1 .msg, #s1 .line'));
+  s.querySelector('.msg').remove();
+  s.querySelector('.head').style.top = '690px';
+  s.querySelector('.plan').firstChild.data = '2027年は現段階で'; s.querySelector('.plan').style.fontSize = '40px';
+  s.querySelectorAll('.script, #y26, #y27, .head').forEach(e => e.classList.add('front'));
+  s.insertAdjacentHTML('beforeend', `<canvas id="drape" width="1080" height="1920"></canvas><div class="scrim"></div>`);
+  s.append(a);
+  s.insertAdjacentHTML('beforeend', `<div class="act" id="count"><div class="leader"><div class="sweep"></div><svg viewBox="0 0 620 620" fill="none" stroke="#ffd27a" stroke-width="4"><circle cx="310" cy="310" r="270"/><circle cx="310" cy="310" r="236" stroke-width="2.5"/><path d="M-150 310H34M586 310H770M310 -20V34M310 586V640" stroke-width="2.5"/></svg><b></b></div></div>`);
+}
+const SEC = p === '1' ? '#s1' : '#s2';
+$(`${SEC} .skyline`).append($('#sk').content);
         (() => {
             let seed = 13;
             const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -313,7 +336,7 @@ const W = [112, 126, 142, 160, 186, 160, 142, 126, 112], K = ['#5a3fd0', '#1f7fb
 $('#nine').innerHTML = W.map((w, i) => `<div class="unit" style="--w:${w}px;--m:-16px;--z:${9 - Math.abs(i - 4)}"><div class="phone"><div class="scr"><div class="curtain" style="--k:${K[i]}"></div><i></i></div></div></div>`).join('');
 
 // ---------- 星・流れ星・花火 (t が null なら静止画) ----------
-const S = $(`#s${p}`), $$ = s => [...S.querySelectorAll(s)], cv = S.querySelector('canvas'), g = cv.getContext('2d');
+const S = $(SEC), $$ = s => [...S.querySelectorAll(s)], cv = S.querySelector('canvas'), g = cv.getContext('2d');
 const rng = seed => { const r = () => (seed = seed * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) r(); return r; };
 const stars = (() => {
   const r = rng(+cv.dataset.stars), cols = ['#ffffff', '#ffd9f3', '#d2e0ff', '#ffe9c4'], a = [];
@@ -346,7 +369,16 @@ const SHOW = [
   [8.0, 300, 150, 180, CY, 1], [8.7, 900, 240, 200, VI, 1], [9.4, 130, 300, 190, PK, 1], [10.0, 660, 130, 170, GD, 1],
   [10.8, 150, 215, 215, PK, 1], [11.0, 935, 200, 225, GD, 1], [11.15, 545, 115, 160, CY, 1], [11.3, 50, 530, 140, VI, 0], [11.3, 1034, 540, 140, CY, 0]
 ];
-const drawShow = t => SHOW.forEach(([t0, cx, cy, R, c, up], n) => {
+const SHOW3 = [
+  [15.0, 540, 1180, 330, GD, 1], [15.25, 190, 1060, 230, PK, 1], [15.35, 890, 1040, 240, CY, 1], [16.2, 330, 900, 230, VI, 1], [16.6, 800, 860, 240, PK, 1],
+  [17.1, 150, 240, 210, GD, 1], [17.6, 930, 230, 230, CY, 1], [18.1, 540, 130, 170, PK, 1],
+  [19.0, 140, 220, 230, PK, 1], [19.0, 940, 220, 240, GD, 1], [19.15, 540, 120, 180, VI, 1], [20.2, 60, 560, 150, CY, 1], [20.9, 1020, 545, 150, PK, 1], [21.7, 330, 130, 170, GD, 1],
+  [22.9, 150, 215, 235, CY, 1], [22.9, 930, 215, 235, PK, 1], [23.05, 540, 120, 185, GD, 1], [23.35, 50, 560, 150, VI, 0], [23.35, 1030, 560, 150, CY, 0],
+  [24.6, 300, 150, 180, PK, 1], [25.4, 900, 240, 200, VI, 1],
+  [26.2, 150, 215, 230, GD, 1], [26.4, 935, 200, 240, PK, 1], [26.65, 545, 115, 180, CY, 1], [26.65, 50, 530, 150, VI, 0], [26.65, 1034, 540, 150, GD, 0],
+  [27.5, 160, 225, 215, PK, 1], [27.6, 925, 215, 225, VI, 1]
+];
+const drawShow = t => (p === '3' ? SHOW3 : SHOW).forEach(([t0, cx, cy, R, c, up], n) => {
   const age = t - t0, r = rng(101 + n * 13);
   if (up && age > -.95 && age < 0) {   // 打ち上げ
     const k = 1 + age / .95, y = a => 1700 + (cy - 1700) * (1 - Math.pow(1 - Math.max(0, a), 2)), x = cx + Math.sin(k * 9) * 3;
@@ -382,60 +414,296 @@ const paint = t => {
 };
 paint(null);
 
+// ---------- 緞帳 (index.html の開幕と同じもの) ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+        const DRAPE_FS = `
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime, uSwags, uBase, uArch, uAlpha, uBands, uRainbow, uSpotW, uValance;
+uniform vec3 uWash, uSpot;
+const float PI = 3.14159265;
+const float FLOOR = 1.03;
+float hash(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+vec3 hsv(float h, float s, float v) { vec3 k = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); return v * mix(vec3(1.0), k, s); }
+float pool(float x, float c, float w) { float d = (x - c) / w; return exp(-d * d); }
+// stage lights add up like real lamps: amber center, red and pink beside it, green at the edges
+vec3 stagePalette(float xn, float t) {
+    float h = abs(xn - 0.5) * 2.0 + 0.03 * sin(t * 0.4);
+    vec3 c = vec3(1.0, 0.54, 0.12) * pool(h, 0.0, 0.27)
+           + vec3(1.0, 0.2, 0.22) * pool(h, 0.36, 0.17)
+           + vec3(0.95, 0.16, 0.7) * pool(h, 0.6, 0.15)
+           + vec3(0.24, 0.9, 0.34) * pool(h, 1.02, 0.17);
+    return c * (0.88 + 0.12 * sin(xn * 9.0 + t * 0.5));
+}
+// height of one lifting cord; the middle goes first and no two are quite level
+float cordY(float i) {
+    float c = abs(i / uSwags - 0.5) * 2.0;
+    float k = smoothstep(0.0, 0.3, FLOOR - uBase);
+    return uBase + k * (c * c * uArch + (hash(i + 3.0) - 0.5) * 0.022);
+}
+// shape of the bay under x: b = cord height, s = sag at the top and hem of the gather, g = gather height, n = number of folds
+void bay(float xs, float val, out float u, out float id, out float A, out float b, out vec2 s, out float g, out float n) {
+    id = floor(xs); u = xs - id;
+    float d = 2.0 * u - 1.0;
+    A = 1.0 - d * d;
+    if (val > 0.5) {
+        b = 0.012 - 0.17 * (1.0 - uValance);
+        s = vec2(0.012, 0.074 + 0.008 * hash(id + 21.0)); g = 0.05; n = 3.4;
+        return;
+    }
+    b = mix(cordY(id), cordY(id + 1.0), u);
+    float up = max(FLOOR - b, 0.0);
+    float sag = 0.15 * (1.0 - exp(-up * 4.0)) * (0.92 + 0.16 * hash(id + 11.0) + 0.035 * sin(uTime * 1.9 + id * 2.1));
+    s = vec2(sag * 0.12, sag);
+    g = 0.15 * (1.0 - exp(-up * 2.2)) + 0.0005;
+    n = 5.6 * (1.0 - exp(-up * 2.0));
+}
+// cloth as one continuous height field: vertical pleats that melt into the folds gathered up from the hem
+// m = (cavity 0..1, how gathered 0..1, distance to the hem)
+float cloth(vec2 p, float val, out vec3 m) {
+    float xs = p.x * uRes.y / uRes.x * uSwags, u, id, A, b, g, n; vec2 s;
+    bay(xs, val, u, id, A, b, s, g, n);
+    float span = g + (s.y - s.x) * A;
+    float f = (b + s.y * A - p.y) / span;
+    m.z = b + s.y * A - p.y;
+    float seed = id * 7.3 + val * 31.0;
+    // pleats: uneven widths, a slow sway that grows toward the hem
+    float sway = (noise(vec2(xs * 0.6, uTime * 0.35)) - 0.5) * 0.5 * smoothstep(0.1, 1.0, p.y);
+    float pl = xs * 4.0 + 0.26 * sin(xs * 2.3) + 0.13 * sin(xs * 5.3 + 1.0) + 0.3 * noise(vec2(xs * 1.9, p.y * 1.3 + 4.0)) + sway;
+    float pw = uRes.x / uRes.y / (uSwags * 4.0);
+    float r = abs(sin(PI * pl));
+    float amp = pw * (0.34 + 0.22 * noise(vec2(floor(pl) * 3.7, 2.0)));
+    float hp = amp * pow(r + 0.004, 0.85) + pw * 0.05 * sin(pl * 13.0 + 3.0 * noise(vec2(pl, p.y * 2.0)));
+    // gathered folds: counted from the hem, so new ones grow in softly at the top
+    // (anything random per bay fades out at the tie points, where neighbours must meet)
+    float inner = smoothstep(0.0, 0.5, A), top = 1.0 - smoothstep(0.4, 0.9, f);
+    float ph = n * pow(max(f, 0.0), 0.86) + 0.32 * (noise(vec2(u * 2.2 + seed, f * 2.4)) - 0.5) * smoothstep(0.0, 0.25, f) * inner;
+    float fr = fract(max(ph, 0.0));
+    float belly = pow(max(sin(PI * pow(fr + 0.004, 0.78)), 0.0) + 0.01, 0.85);
+    float gap = span / max(n, 0.6);
+    float hf = gap * (0.52 + 0.16 * noise(vec2(floor(ph) + seed, 1.0)) * inner) * belly * top
+             + gap * 0.2 * noise(vec2(u * 6.0 + seed, ph * 1.7)) * inner * top
+             + 0.05 * A;
+    // fine creases that run out from the tie points
+    float tie = 1.0 - A;
+    hf += gap * 0.07 * tie * tie * top * sin(ph * 15.0);
+    float w = (1.0 - smoothstep(0.3, 1.15, f)) * smoothstep(0.02, 0.3, n / 5.6);
+    w = max(w, val);
+    // cloth above the gather already leans into the swag
+    float pull = (1.0 - smoothstep(0.8, 2.6, f)) * smoothstep(0.05, 0.5, n / 5.6) * (1.0 - val);
+    m.x = mix(mix(0.36, 1.0, smoothstep(0.0, 0.7, r)), mix(1.0, mix(0.26, 1.0, smoothstep(0.0, 0.7, belly)), top) * (0.6 + 0.4 * sqrt(max(A, 0.0))), w);
+    m.y = w;
+    return mix(hp * (1.0 - 0.45 * pull) + 0.03 * A * A * (3.0 - 2.0 * A) * pull, hf, w);
+}
+void main() {
+    float W = uRes.x, H = uRes.y;
+    vec2 q = vec2(gl_FragCoord.x, H - gl_FragCoord.y);
+    vec2 p = q / H;
+    float xn = q.x / W, xs = xn * uSwags, u, id, A, b, g, n; vec2 s;
+    float vEdge = -1.0;
+    if (uValance > 0.0) { bay(xs + 0.5, 1.0, u, id, A, b, s, g, n); vEdge = b + s.y * A; }
+    float val = step(p.y, vEdge);
+    // nothing hangs here: leave early
+    bay(xs, 0.0, u, id, A, b, s, g, n);
+    if (p.y > max(b + s.y * A, vEdge) + 0.14) { gl_FragColor = vec4(0.0); return; }
+    vec2 o = vec2(val * 0.5 * W / H / uSwags, 0.0);
+    vec3 m, m2;
+    float e = 1.4 / H;
+    float h0 = cloth(p + o, val, m);
+    float hx = cloth(p + o + vec2(e, 0.0), val, m2) - h0;
+    float hy = cloth(p + o + vec2(0.0, e), val, m2) - h0;
+    vec3 nrm = normalize(vec3(-hx / e, -hy / e, 1.0));
+    // footlights from below, a weak wash from above
+    vec3 L1 = normalize(vec3((0.5 - xn) * 0.5, 0.7, 0.85)), L2 = normalize(vec3(0.25, -0.6, 0.75));
+    float diff = max(dot(nrm, L1), 0.0) + 0.22 * max(dot(nrm, L2), 0.0);
+    float spec = pow(max(dot(nrm, normalize(L1 + vec3(0.0, 0.0, 1.0))), 0.0), 26.0);
+    float lum = (0.1 + 0.95 * diff) * m.x + 0.34 * spec * m.x;
+    float vert = pow(smoothstep(-0.15, 1.05, p.y), 1.4);
+    vert = max(vert, m.y * 0.58);
+    if (val > 0.5) vert = 0.2;
+    vec3 Lc = uWash * (0.06 + 1.15 * vert);
+    float sp = (xn - 0.5) / uSpotW;
+    Lc += uSpot * exp(-sp * sp) * (0.15 + vert);
+    Lc += uBands * hsv(fract(xn * 1.1 - uTime * 0.05), 0.8, 1.0) * (0.1 + 0.9 * vert) * (0.6 + 0.4 * sin(xn * 10.0 + uTime));
+    Lc += uRainbow * stagePalette(xn, uTime) * (0.16 + vert);
+    vec3 col = vec3(0.86, 0.84, 0.9) * lum * Lc;
+    // the valance shades the cloth just below it
+    if (val < 0.5 && vEdge > 0.0) col *= 1.0 - 0.6 * exp(-(p.y - vEdge) / 0.035);
+    col *= 0.6 + 0.4 * smoothstep(0.0, 0.14, min(xn, 1.0 - xn));
+    col = col / (1.0 + 0.22 * col);
+    float a = val > 0.5 ? 1.0 : smoothstep(-1.2, 1.2, m.z * H);
+    float shadow = (1.0 - a) * 0.5 * exp(min(m.z, 0.0) / 0.03) * step(uBase, FLOOR - 0.01);
+    gl_FragColor = vec4(col * a, a + shadow) * uAlpha;
+}`;
+        const makeDrape = canvas => {
+            const gl = canvas && canvas.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true, alpha: true, antialias: false });
+            if (!gl) return null;
+            const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+            const prog = gl.createProgram();
+            try {
+                gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+                gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, DRAPE_FS));
+                gl.linkProgram(prog);
+                if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+            } catch (e) { console.warn(e); return null; }
+            gl.useProgram(prog);
+            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            const loc = gl.getAttribLocation(prog, 'p');
+            gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+            const U = {};
+            ['uRes', 'uTime', 'uSwags', 'uBase', 'uArch', 'uAlpha', 'uBands', 'uRainbow', 'uSpotW', 'uValance', 'uWash', 'uSpot'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+            const size = () => {
+                const D = 2 / 3;   // 布は柔らかいので 720×1280 で描いて広げる
+                const w = Math.round(canvas.clientWidth * D), h = Math.round(canvas.clientHeight * D);
+                if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+                gl.viewport(0, 0, w, h);
+                return [w, h];
+            };
+            return {
+                draw(o) {
+                    const [w, h] = size();
+                    gl.uniform2f(U.uRes, w, h);
+                    gl.uniform1f(U.uTime, o.time);
+                    gl.uniform1f(U.uSwags, Math.max(3, Math.round(canvas.clientWidth / 175 / 2.77)));
+                    ['Base', 'Arch', 'Alpha', 'Bands', 'Rainbow', 'SpotW', 'Valance'].forEach(k => gl.uniform1f(U['u' + k], o[k.toLowerCase()]));
+                    gl.uniform3fv(U.uWash, o.wash); gl.uniform3fv(U.uSpot, o.spot);
+                    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+                    gl.drawArrays(gl.TRIANGLES, 0, 3);
+                },
+                clear() { size(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+            };
+        };
+        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const mixA = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+        // 照明の段取り (動画の流れ: ピンク → 緑のスポット → 緑 → 青紫 → 琥珀 → 虹色の帯 → 紫 → ピンク → 橙 → 寄せ上げ → 舞台の色)
+        const CUES = [
+            { t: 0.0, wash: [0.02, 0.0, 0.01], spot: [0, 0, 0], spotw: 0.2, bands: 0, rainbow: 0 },
+            { t: 0.8, wash: [0.95, 0.12, 0.38], spot: [0, 0, 0], spotw: 0.2, bands: 0, rainbow: 0 },
+            { t: 1.6, wash: [0.85, 0.1, 0.32], spot: [0, 0, 0], spotw: 0.2, bands: 0, rainbow: 0 },
+            { t: 2.0, wash: [0.04, 0.02, 0.05], spot: [0.3, 1.1, 0.35], spotw: 0.11, bands: 0, rainbow: 0 },
+            { t: 2.6, wash: [0.22, 0.85, 0.32], spot: [0.15, 0.5, 0.15], spotw: 0.35, bands: 0, rainbow: 0 },
+            { t: 3.1, wash: [0.28, 0.16, 1.0], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 3.7, wash: [1.0, 0.56, 0.26], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 4.4, wash: [0.3, 0.25, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0.95, rainbow: 0 },
+            { t: 5.1, wash: [0.38, 0.14, 0.95], spot: [0, 0, 0], spotw: 0.3, bands: 0.15, rainbow: 0 },
+            { t: 5.7, wash: [0.98, 0.24, 0.55], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 6.3, wash: [1.0, 0.45, 0.12], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 6.9, wash: [1.0, 0.74, 0.22], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 0 },
+            { t: 7.7, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 1 },
+            { t: 99, wash: [0.55, 0.45, 0.35], spot: [0, 0, 0], spotw: 0.3, bands: 0, rainbow: 1 }
+        ];
+        const cueAt = t => {
+            let i = 0;
+            while (i < CUES.length - 2 && CUES[i + 1].t <= t) i++;
+            const a = CUES[i], b = CUES[i + 1], k = ease(clamp((t - a.t) / (b.t - a.t)));
+            return { wash: mixA(a.wash, b.wash, k), spot: mixA(a.spot, b.spot, k), spotw: a.spotw + (b.spotw - a.spotw) * k, bands: a.bands + (b.bands - a.bands) * k, rainbow: a.rainbow + (b.rainbow - a.rainbow) * k };
+        };
+        // 幕の姿勢。base は吊り紐の高さ (1.03 = 床, 負 = 画面の上)、valance は上飾りの下り具合
+        // 巻き上げ機のように、ゆっくり動き出してからほぼ一定の速さで上がる
+        const riseEase = t => (t < 0.35 ? t * t / 0.7 : t - 0.175) / 0.825;
+        const introPose = st => ({
+            base: 1.03 - 1.36 * riseEase(clamp((st - 6.9) / 3.1)), arch: 0.06,
+            valance: 1 - ease(clamp((st - 9.3) / 0.95)), alpha: 1
+        });
+
+const RISE_AT = 14.3, PRE = 2.05;   // 曲に合わせた幕の時刻 (index.html と同じ)
+const scene = t => t <= RISE_AT ? t / PRE : RISE_AT / PRE + (t - RISE_AT) / 1.25;
+
 // ---------- 動き ----------
-const DUR = p === '1' ? 11 : 12.5;
+const DUR = { 1: 11, 2: 12.5, 3: 28.5 }[p];
 const pr = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
 const out = k => 1 - Math.pow(1 - k, 3), back = k => 1 + 2.3 * Math.pow(k - 1, 3) + 1.3 * Math.pow(k - 1, 2), inout = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const flick = k => k <= 0 ? .1 : k < .2 ? .3 : k < .38 ? 1 : k < .5 ? .35 : k < .68 ? 1 : k < .78 ? .5 : 1;
-let ready = false, beams, A0, wins, bulbs, nst, sky, chars, msgs, script, plan, nine, phones, labels, curt;
-const setup = () => {
-  ready = true;
-  beams = $$('.beam'); A0 = beams.map(b => parseFloat(b.style.getPropertyValue('--a')));
-  wins = $$('.win.t').map(e => [e, parseFloat(e.style.getPropertyValue('--d')) || 0]); bulbs = $$('.chase circle'); nst = $$('.nstar'); sky = $$('.skyline')[0];
-  const h = $$('.head')[0]; h.innerHTML = [...h.textContent].map(c => `<span style="display:inline-block">${c}</span>`).join(''); chars = [...h.children];
-  msgs = $$('.msg')[0]; script = $$('.script')[0]; plan = $$('.plan')[0]; nine = plan.querySelector('.nine');
-  nine.style.width = nine.getBoundingClientRect().width + 'px'; nine.style.textAlign = 'center'; nine.style.flex = 'none'; nine.style.display = 'flex'; nine.style.justifyContent = 'center';
-  phones = $$('.phone'); labels = $$('.unit b'); curt = $$('.curtain');
-};
 const wipe = (e, k) => { e.style.clipPath = `inset(-80px ${k >= 1 ? 0 : 78 - 59 * inout(k)}% -80px 0)`; e.style.opacity = k > 0 ? 1 : 0; };
 const rise = (e, k, y = 26) => { e.style.opacity = out(k); e.style.transform = `translateY(${(1 - out(k)) * y}px)`; };
 const hit = (t, t0) => 1 + .2 * Math.exp(-5 * Math.max(0, t - t0)) * (t >= t0 ? 1 : 0);
-window.DUR = DUR;
-window.seek = t => {
-  if (!ready) setup();
-  paint(t);
-  sky.style.transform = `translateY(${(1 - out(pr(t, -.12, 1.4))) * 100}%)`;
-  beams.forEach((b, i) => { b.style.transform = `rotate(${A0[i] + Math.sin(t * .62 + i * 2.1) * 9}deg)`; b.style.opacity = parseFloat(getComputedStyle(b).getPropertyValue('--o')) * pr(t, .5, 1.4); });
-  wins.forEach(([e, d]) => e.style.opacity = ((t - d) % 5) < 3.5 ? .8 : .12);
-  bulbs.forEach((e, i) => e.style.opacity = (Math.floor(t / .45) + (i >> 1)) % 2 ? 1 : .25);
-  nst.forEach((e, i) => e.style.opacity = .4 + .6 * Math.pow(.5 + .5 * Math.sin(t * 4 + i * .75), 2));
-  const T = p === '1' ? { script: .3, head: .9, step: .11, msg: 1.9, plan: 4.7 } : { script: 2.0, head: 2.8, step: .04, msg: 3.6, plan: 4.35 };
-  wipe(script, pr(t, T.script, .9));
-  chars.forEach((c, i) => { const k = pr(t, T.head + i * T.step, .5); c.style.opacity = pr(k, 0, .5); c.style.transform = `translateY(${(1 - back(k)) * 60}px) scale(${.7 + .3 * back(k)})`; });
-  rise(msgs, pr(t, T.msg, .7));
-  rise(plan, pr(t, T.plan, .5));
-  if (p === '1') {
-    phones.forEach((e, i) => { const k = pr(t, 2.8 + i * .24, .8), f = Math.sin((t - 3.6) * 1.5 + i * 1.1) * 5 * pr(t, 4.6, 1); e.style.opacity = pr(k, 0, .3); e.style.transform = `translateY(${(1 - back(k)) * 330 + f}px)`; });
-    labels.forEach((e, i) => e.style.opacity = pr(t, 3.35 + i * .24, .4));
-    const k = inout(pr(t, 7.3, .6)), im = $$('#kb img'); im[0].style.transform = `translateX(${-101 * k}%)`; im[1].style.transform = `translateX(${101 * (1 - k)}%)`;
-    nine.textContent = Math.max(1, Math.min(9, 1 + Math.floor((t - 5.0) / .11)));
-    nine.style.transform = `scale(${hit(t, 5.88)})`;
-  } else {
-    const off = pr(t, 1.15, .25);
-    $('#y26').style.opacity = t < 1.15 ? 1 : off < .3 ? .3 : off < .6 ? .8 : off < 1 ? .15 : 0;
-    $('#y27').style.opacity = t < 1.4 ? 0 : flick(pr(t, 1.4, .6));
-    $('#y27').style.transform = `scale(${1 + .1 * Math.exp(-4 * Math.max(0, t - 1.4))})`;
+const split = h => { h.innerHTML = [...h.textContent].map(c => `<span style="display:inline-block">${c}</span>`).join(''); return [...h.children]; };
+const popChars = (chars, t, t0, step) => chars.forEach((c, i) => { const k = pr(t, t0 + i * step, .5); c.style.opacity = pr(k, 0, .5); c.style.transform = `translateY(${(1 - back(k)) * 60}px) scale(${.7 + .3 * back(k)})`; });
+const fixNine = n => { n.style.width = n.getBoundingClientRect().width + 'px'; Object.assign(n.style, { flex: 'none', display: 'flex', justifyContent: 'center' }); return n; };
+
+// 背景: 街・ライト・電飾
+const mkStage = T => {
+  const beams = $$('.beam'), A0 = beams.map(b => parseFloat(b.style.getPropertyValue('--a'))), O = beams.map(b => parseFloat(b.style.getPropertyValue('--o')));
+  const wins = $$('.win.t').map(e => [e, parseFloat(e.style.getPropertyValue('--d')) || 0]), bulbs = $$('.chase circle'), nst = $$('.nstar'), sky = $$('.skyline')[0];
+  return t => {
+    sky.style.transform = `translateY(${(1 - out(pr(t, T.city, T.cityD))) * 100}%)`;
+    beams.forEach((b, i) => { b.style.transform = `rotate(${A0[i] + Math.sin(t * .62 + i * 2.1) * 9}deg)`; b.style.opacity = O[i] * pr(t, T.beam, 1.4); });
+    wins.forEach(([e, d]) => e.style.opacity = ((t - d) % 5) < 3.5 ? .8 : .12);
+    bulbs.forEach((e, i) => e.style.opacity = (Math.floor(t / .45) + (i >> 1)) % 2 ? 1 : .25);
+    nst.forEach((e, i) => e.style.opacity = .4 + .6 * Math.pow(.5 + .5 * Math.sin(t * 4 + i * .75), 2));
+  };
+};
+// 年末: 良いお年を + 5作品
+const mkA = (root, T) => {
+  const f = s => [...root.querySelectorAll(s)], script = f('.script')[0], chars = split(f('.head')[0]), msg = f('.msg')[0], phones = f('.phone'), labels = f('.unit b'), im = f('#kb img');
+  const plan = T.plan && f('.plan')[0], nine = plan && fixNine(plan.querySelector('.nine'));
+  return t => {
+    wipe(script, pr(t, T.script, .9)); popChars(chars, t, T.head, .11); rise(msg, pr(t, T.msg, .7));
+    phones.forEach((e, i) => {
+      const t0 = T.line + i * .24, k = pr(t, t0, .8), fl = Math.sin((t - T.line - .8) * 1.5 + i * 1.1) * 5 * pr(t, T.line + 1.8, 1), x = T.exit ? pr(t, T.exit + i * .07, .6) : 0;
+      e.style.opacity = pr(k, 0, .3); e.style.transform = `translateY(${(1 - back(k)) * 330 + fl - x * x * x * 1700}px)`;
+    });
+    labels.forEach((e, i) => e.style.opacity = pr(t, T.line + .55 + i * .24, .4) * (T.exit ? 1 - pr(t, T.exit, .3) : 1));
+    const k = inout(pr(t, T.swap, .6)); im[0].style.transform = `translateX(${-101 * k}%)`; im[1].style.transform = `translateX(${101 * (1 - k)}%)`;
+    if (plan) { rise(plan, pr(t, T.plan, .5)); nine.textContent = Math.max(1, Math.min(9, 1 + Math.floor((t - T.plan - .3) / .11))); nine.style.transform = `scale(${hit(t, T.plan + 1.18)})`; }
+    if (T.exit) { const g = 1 - pr(t, T.exit + .1, .45); [script, msg].forEach(e => e.style.opacity *= g); if (g < 1) chars.forEach(c => c.style.opacity = g); root.style.visibility = t > T.exit + 1.1 ? 'hidden' : 'visible'; }
+  };
+};
+// 年始: 2026 → 2027 + 9台
+const mkC = T => {
+  const f = s => $$(s).filter(e => !e.closest('.act')), script = f('.script')[0], chars = split(f('.head')[0]), msg = f('.msg')[0], plan = f('.plan')[0], nine = fixNine(plan.querySelector('.nine'));
+  const phones = f('.phone'), curt = f('.curtain'), y26 = $('#y26'), y27 = $('#y27');
+  return t => {
+    const off = pr(t, T.new - .25, .25), on = T.old ? flick(pr(t, T.old, .5)) * (t >= T.old ? 1 : 0) : 1;
+    y26.style.opacity = t < T.new - .25 ? on : off < .3 ? .3 : off < .6 ? .8 : off < 1 ? .15 : 0;
+    y27.style.opacity = t < T.new ? 0 : T.old ? 1 : flick(pr(t, T.new, .6));
+    y27.style.transform = `scale(${1 + (T.old ? .22 : .1) * Math.exp(-4 * Math.max(0, t - T.new))})`;
+    wipe(script, pr(t, T.script, .9)); popChars(chars, t, T.head, .04); if (msg) rise(msg, pr(t, T.msg, .7)); rise(plan, pr(t, T.line - .05, .5));
     let n = 0;
     phones.forEach((e, i) => {
-      const t0 = 4.4 + i * .22, k = pr(t, t0, .6), f = Math.sin((t - 6) * 1.5 + i * .7) * 4 * pr(t, 6.8, 1); if (t >= t0 + .2) n++;
-      e.style.opacity = pr(k, 0, .3); e.style.transform = `translateY(${(1 - back(k)) * 300 + f}px)`;
-      const pk = pr(t, 8.0 + Math.abs(i - 4) * .16, 1.7), lift = Math.sin(pk * Math.PI) ** 2 * .2;
+      const t0 = T.line + i * .22, k = pr(t, t0, .6), fl = Math.sin((t - T.line - 1.6) * 1.5 + i * .7) * 4 * pr(t, T.line + 2.4, 1); if (t >= t0 + .2) n++;
+      e.style.opacity = pr(k, 0, .3); e.style.transform = `translateY(${(1 - back(k)) * 300 + fl}px)`;
+      const pk = pr(t, T.peek + Math.abs(i - 4) * .16, 1.7), lift = Math.sin(pk * Math.PI) ** 2 * .2;
       curt[i].style.setProperty('--ph', (Math.sin(t * 1.9 + i * .8) * 4).toFixed(2) + 'px');
       curt[i].style.transform = `skewX(${(Math.sin(t * 1.6 + i * .8) * .9).toFixed(3)}deg) scale(1.06,${(1 - lift).toFixed(4)})`;
     });
-    nine.textContent = Math.max(1, n); nine.style.transform = `scale(${hit(t, 4.4 + 8 * .22 + .2)})`;
-  }
+    nine.textContent = Math.max(1, n); nine.style.transform = `scale(${hit(t, T.line + 8 * .22 + .2)})`;
+  };
 };
+// 3・2・1 (映画のリーダー風)
+const mkCount = (t0, tEnd) => {
+  const box = $('#count'), l = box.querySelector('.leader'), b = l.querySelector('b'), sw = l.querySelector('.sweep');
+  return t => {
+    const end = pr(t, tEnd, .3), k = t - t0, n = Math.floor(clamp(k, 0, 2.999)), fr = clamp(k - n);
+    box.style.visibility = t < t0 - .4 || end >= 1 ? 'hidden' : 'visible';
+    l.style.opacity = pr(t, t0 - .4, .35) * (1 - end); l.style.transform = `scale(${1 + end * .6})`;
+    b.textContent = 3 - n; b.style.opacity = k < 0 ? 0 : 1; b.style.transform = `scale(${1 + .35 * Math.exp(-9 * fr)})`; sw.style.setProperty('--s', (k < 0 ? 0 : fr * 360) + 'deg');
+  };
+};
+const mkDrape = () => {
+  const cvs = $('#drape'), d = makeDrape(cvs), scrim = $('.scrim');
+  return t => {
+    const st = scene(t);
+    cvs.style.visibility = st > 10.3 ? 'hidden' : 'visible';
+    if (st <= 10.3) d.draw(Object.assign(cueAt(st), { time: st }, introPose(st)));
+    scrim.style.opacity = pr(t, .6, 1) * (1 - pr(t, 14.6, .9));
+  };
+};
+let parts;
+const setup = () => {
+  if (p === '1') return [mkStage({ city: -.12, cityD: 1.4, beam: .5 }), mkA(S, { script: .3, head: .9, msg: 1.9, line: 2.8, swap: 7.3, plan: 4.7 })];
+  if (p === '2') return [mkStage({ city: -.12, cityD: 1.4, beam: .5 }), mkC({ new: 1.4, script: 2.0, head: 2.8, msg: 3.6, line: 4.4, peek: 8.0 })];
+  return [mkDrape(), mkStage({ city: 15.05, cityD: 2, beam: 16.4 }), mkA($('#actA'), { script: .6, head: 1.35, msg: 2.7, line: 3.9, swap: 7.9, exit: 10.6 }), mkCount(12, 15), mkC({ old: 11.5, new: 15, script: 15.7, head: 16.6, line: 18.6, peek: 23.0 })];
+};
+window.DUR = DUR;
+window.seek = t => { parts = parts || setup(); paint(t); parts.forEach(f => f(t)); };
 if (q.get('play')) { const go = () => { const s = performance.now(), f = () => { seek(Math.min(DUR, (performance.now() - s) / 1000)); requestAnimationFrame(f); }; f(); }; document.fonts.ready.then(go); }
 </script>
 </body>
