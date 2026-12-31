@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <title>年末年始ストーリー (1080×1920)</title>
-<!-- 画像と動画の書き出し元。?p=1 が年末、?p=2 が年始、?p=3 が2つをつないだ1本 (幕開けつき)。&play=1 で動き、seek(秒) で任意のコマを出す -->
+<!-- 画像と動画の書き出し元。?p=1 が年末、?p=2 が年始、?p=3 が2つをつないだ1本 (幕開けつき)。&cut=1 でカウントダウンの前まで、&cut=2 でカウントダウンから。&play=1 で動き、seek(秒) で任意のコマを出す -->
 <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Yellowtail&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=block" rel="stylesheet">
 <style>
 :root { --ivory:#f7f0ff; --pink:#ff4fb4; --violet:#a98bff; --cyan:#62e6ff; --gold:#ffd27a; }
@@ -617,7 +617,8 @@ const RISE_AT = 14.3, PRE = 2.05;   // 曲に合わせた幕の時刻 (index.htm
 const scene = t => t <= RISE_AT ? t / PRE : RISE_AT / PRE + (t - RISE_AT) / 1.25;
 
 // ---------- 動き ----------
-const DUR = { 1: 11, 2: 12.5, 3: 28.5 }[p];
+const CUT = 11.5, cut = p === '3' ? q.get('cut') : null;
+const START = cut === '2' ? CUT : 0, DUR = cut === '1' ? CUT : { 1: 11, 2: 12.5, 3: 28.5 }[p];
 const pr = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
 const out = k => 1 - Math.pow(1 - k, 3), back = k => 1 + 2.3 * Math.pow(k - 1, 3) + 1.3 * Math.pow(k - 1, 2), inout = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const flick = k => k <= 0 ? .1 : k < .2 ? .3 : k < .38 ? 1 : k < .5 ? .35 : k < .68 ? 1 : k < .78 ? .5 : 1;
@@ -700,11 +701,11 @@ let parts;
 const setup = () => {
   if (p === '1') return [mkStage({ city: -.12, cityD: 1.4, beam: .5 }), mkA(S, { script: .3, head: .9, msg: 1.9, line: 2.8, swap: 7.3, plan: 4.7 })];
   if (p === '2') return [mkStage({ city: -.12, cityD: 1.4, beam: .5 }), mkC({ new: 1.4, script: 2.0, head: 2.8, msg: 3.6, line: 4.4, peek: 8.0 })];
-  return [mkDrape(), mkStage({ city: 15.05, cityD: 2, beam: 16.4 }), mkA($('#actA'), { script: .6, head: 1.35, msg: 2.7, line: 3.9, swap: 7.9, exit: 10.6 }), mkCount(12, 15), mkC({ old: 11.5, new: 15, script: 15.7, head: 16.6, line: 18.6, peek: 23.0 })];
+  return [mkDrape(), mkStage({ city: 15.05, cityD: 2, beam: 16.4 }), mkA($('#actA'), { script: .6, head: 1.35, msg: 2.7, line: 3.9, swap: 7.9, exit: cut === '1' ? 0 : 10.6 }), mkCount(12, 15), mkC({ old: 11.5, new: 15, script: 15.7, head: 16.6, line: 18.6, peek: 23.0 })];
 };
-window.DUR = DUR;
+window.DUR = DUR; window.START = START;
 window.seek = t => { parts = parts || setup(); paint(t); parts.forEach(f => f(t)); };
-if (q.get('play')) { const go = () => { const s = performance.now(), f = () => { seek(Math.min(DUR, (performance.now() - s) / 1000)); requestAnimationFrame(f); }; f(); }; document.fonts.ready.then(go); }
+if (q.get('play')) { const go = () => { const s = performance.now(), f = () => { seek(Math.min(DUR, START + (performance.now() - s) / 1000)); requestAnimationFrame(f); }; f(); }; document.fonts.ready.then(go); }
 </script>
 </body>
 </html>
