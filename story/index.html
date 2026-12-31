@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <title>年末年始ストーリー (1080×1920)</title>
-<!-- 画像の書き出し元。index.html?p=1 が年末、?p=2 が年始 -->
+<!-- 画像と動画の書き出し元。?p=1 が年末、?p=2 が年始。&play=1 で動き、seek(秒) で任意のコマを出す -->
 <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Yellowtail&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=block" rel="stylesheet">
 <style>
 :root { --ivory:#f7f0ff; --pink:#ff4fb4; --violet:#a98bff; --cyan:#62e6ff; --gold:#ffd27a; }
@@ -37,8 +37,8 @@ canvas { position:absolute; inset:0; }
 .script { font-family:'Yellowtail',cursive; font-size:104px; line-height:1; color:#ffe9f6; text-shadow:0 0 6px rgba(255,79,180,.95),0 0 22px rgba(255,79,180,.75),0 0 60px rgba(255,79,180,.5); }
 .head { font-weight:900; line-height:1; color:#fff; text-shadow:0 0 26px rgba(255,79,180,.45),0 0 80px rgba(169,139,255,.4); }
 .msg { font-weight:700; font-size:45px; line-height:1.55; letter-spacing:.02em; }
-.plan { display:flex; align-items:center; justify-content:center; font-weight:700; font-size:50px; line-height:1; white-space:nowrap; }
-.nine { font-family:'Monoton',cursive; font-weight:400; font-size:190px; line-height:1; margin:0 10px 0 18px; color:#fff3d2; text-shadow:0 0 6px rgba(255,190,80,.9),0 0 30px rgba(255,170,60,.55); }
+.plan { z-index:20; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:43px; line-height:1; white-space:nowrap; }
+.nine { font-family:'Monoton',cursive; font-weight:400; font-size:190px; line-height:1; margin:0 8px 0 12px; color:#fff3d2; text-shadow:0 0 6px rgba(255,190,80,.9),0 0 30px rgba(255,170,60,.55); }
 
 /* iPhone (ポートフォリオの .phone と同じ枠) */
 .line { position:absolute; left:0; right:0; display:flex; justify-content:center; align-items:flex-end; }
@@ -46,15 +46,18 @@ canvas { position:absolute; inset:0; }
 .phone { width:100%; aspect-ratio:9/19.5; padding:calc(var(--w)*.032); border-radius:calc(var(--w)*.16); background:linear-gradient(145deg,#5a5180,#0d0b16); box-shadow:0 26px 46px -12px rgba(0,0,0,.8),inset 0 0 0 1.5px rgba(255,255,255,.2),0 0 46px var(--g,rgba(255,79,180,.3)); }
 .scr { height:100%; overflow:hidden; border-radius:calc(var(--w)*.13); background:#090418; }
 .scr img { width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block; }
+#kb { position:relative; }
+#kb img + img { position:absolute; inset:0; transform:translateX(101%); }
 .scr img.fit { object-fit:contain; }
 .unit b { position:absolute; top:calc(100% + 22px); left:50%; transform:translateX(-50%); font-size:30px; line-height:1; white-space:nowrap; }
 
 /* 幕が下りたままの9台 */
 #nine .phone { padding:calc(var(--w)*.045); background:linear-gradient(145deg,#8f86bd,#1a1530 60%,#4a4270); }
-.curtain i { position:absolute; z-index:1; top:2.6%; left:35%; width:30%; height:4.2%; border-radius:99px; background:#05030c; }
-.curtain { position:relative; height:100%; background:
+#nine .scr { position:relative; background:radial-gradient(120% 60% at 50% 100%,#fff6d8 0,#ffd27a 30%,#ff8a4a 62%,#7a1f4a 100%); }
+#nine .scr i { position:absolute; z-index:1; top:2.6%; left:35%; width:30%; height:4.2%; border-radius:99px; background:#05030c; }
+.curtain { position:relative; height:100%; transform-origin:50% 0; background:
   linear-gradient(to bottom,rgba(0,0,0,.42),transparent 22%,transparent 70%,rgba(0,0,0,.5)),
-  repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(255,255,255,.2) calc(var(--w)*.055),rgba(0,0,0,.08) calc(var(--w)*.085),rgba(0,0,0,.5) calc(var(--w)*.118)),
+  linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(255,255,255,.2) 47%,rgba(0,0,0,.08) 72%,rgba(0,0,0,.5) 100%) var(--ph,0px) 0/calc(var(--w)*.118) 100%,
   var(--k); }
 .curtain::before { content:''; position:absolute; left:0; right:0; top:0; height:13%; background:
   radial-gradient(ellipse 50% 100% at 50% 0,var(--k) 0 78%,var(--gold) 80% 92%,transparent 94%) 0 0/33.34% 100%; filter:brightness(.9); }
@@ -74,11 +77,11 @@ canvas { position:absolute; inset:0; }
   <div class="line" style="bottom:676px">
     <div class="unit" style="--w:178px;--m:6px"><div class="phone"><div class="scr" style="background:#e6dfcf"><img class="fit" src="../images/works/kokkarabo.jpg" alt=""></div></div><b>こっからぼ</b></div>
     <div class="unit" style="--w:206px;--m:6px;--z:1"><div class="phone"><div class="scr" style="background:#0a1019;padding:9px 5px 0"><img class="fit" src="../images/works/selflanding.jpg" alt=""></div></div><b id="sf">セルフフライト</b></div>
-    <div class="unit" style="--w:236px;--m:6px;--z:2;--g:rgba(255,210,122,.42)"><div class="phone"><div class="scr"><img src="../images/works/kabochabox.jpg" alt=""></div></div><b>かぼちゃ箱</b></div>
+    <div class="unit" style="--w:236px;--m:6px;--z:2;--g:rgba(255,210,122,.42)"><div class="phone"><div class="scr" id="kb"><img src="../images/works/kabochabox.jpg" alt=""><img src="../images/works/kabochabox-play.jpg" alt=""></div></div><b>かぼちゃ箱</b></div>
     <div class="unit" style="--w:206px;--m:6px;--z:1"><div class="phone"><div class="scr"><img src="../images/works/mariedge.jpg" alt=""></div></div><b>マリエッジ</b></div>
     <div class="unit" style="--w:178px;--m:6px"><div class="phone"><div class="scr"><img src="../images/works/stapa.jpg" alt=""></div></div><b>スタパ！</b></div>
   </div>
-  <p class="c plan" style="top:1326px;height:112px">来年は<span class="nine" style="font-size:118px">9</span>つのアプリをリリース予定！</p>
+  <p class="c plan" style="top:1326px;height:112px">来年は現段階で<span class="nine" style="font-size:118px">9</span>つのアプリをリリース予定！</p>
 </section>
 
 <section class="story" id="s2">
@@ -87,11 +90,12 @@ canvas { position:absolute; inset:0; }
   <i class="beam" style="--x:930px;--a:-11deg;--c:rgba(98,150,255,.45);--o:.36"></i>
   <div class="skyline"></div>
   <p class="c script" style="top:236px">Happy New Year</p>
-  <p class="c nine" style="top:350px;margin:0;font-size:300px;color:#fff;text-shadow:0 0 8px rgba(255,79,180,.95),0 0 40px rgba(255,79,180,.6)">2027</p>
+  <p class="c nine" style="top:350px;margin:0;font-size:300px;color:#fff;text-shadow:0 0 8px rgba(255,79,180,.95),0 0 40px rgba(255,79,180,.6)" id="y27">2027</p>
+  <p class="c nine" style="top:350px;margin:0;font-size:300px;color:#fff;text-shadow:0 0 8px rgba(255,79,180,.95),0 0 40px rgba(255,79,180,.6);opacity:0" id="y26">2026</p>
   <h1 class="c head" style="top:668px;font-size:64px;letter-spacing:.02em">あけましておめでとうございます</h1>
   <p class="c msg" style="top:764px;font-size:40px;font-weight:500">昨年はアプリを遊んでくれてありがとうございました</p>
   <div class="line" id="nine" style="bottom:676px"></div>
-  <p class="c plan" style="top:1290px;height:150px">今年は<span class="nine" style="font-size:150px">9</span>つのアプリをリリース予定！</p>
+  <p class="c plan" style="top:1290px;height:150px">今年は現段階で<span class="nine" style="font-size:150px">9</span>つのアプリをリリース予定！</p>
 </section>
 
 <template id="sk"><svg viewBox="190 0 720 360" preserveAspectRatio="xMidYMax meet">
@@ -306,31 +310,133 @@ $(`#s${p} .skyline`).append($('#sk').content);
 
 // 9台: 中央ほど大きく並べる
 const W = [112, 126, 142, 160, 186, 160, 142, 126, 112], K = ['#5a3fd0', '#1f7fb8', '#c02a86', '#b8781c', '#d02860', '#b8781c', '#c02a86', '#1f7fb8', '#5a3fd0'];
-$('#nine').innerHTML = W.map((w, i) => `<div class="unit" style="--w:${w}px;--m:-16px;--z:${9 - Math.abs(i - 4)}"><div class="phone"><div class="scr"><div class="curtain" style="--k:${K[i]}"><i></i></div></div></div></div>`).join('');
+$('#nine').innerHTML = W.map((w, i) => `<div class="unit" style="--w:${w}px;--m:-16px;--z:${9 - Math.abs(i - 4)}"><div class="phone"><div class="scr"><div class="curtain" style="--k:${K[i]}"></div><i></i></div></div></div>`).join('');
 
-// 星と花火
-document.querySelectorAll('canvas').forEach(cv => {
-  let seed = +cv.dataset.stars; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) r();
-  const g = cv.getContext('2d'), cols = ['#ffffff', '#ffd9f3', '#d2e0ff', '#ffe9c4'];
-  for (let i = 0; i < 620; i++) {
-    const x = r() * 1080, y = Math.pow(r(), 1.3) * 1560, s = r() < .92 ? .7 + r() * 1.5 : 2 + r() * 1.6;
-    g.globalAlpha = .35 + r() * .6; g.fillStyle = cols[i % 4]; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill();
-    if (s > 2.6) { g.globalAlpha *= .7; g.fillRect(x - 15, y - .7, 30, 1.4); g.fillRect(x - .7, y - 15, 1.4, 30); }
-  }
-  if (!cv.dataset.fire) return;
-  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-  [[150, 215, 190, '#ff7bd5'], [935, 190, 215, '#ffd27a'], [48, 520, 128, '#62e6ff'], [1036, 535, 128, '#a98bff'], [545, 110, 130, '#62e6ff']].forEach(([cx, cy, R, c]) => {
-    const gl = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.25); gl.addColorStop(0, c); gl.addColorStop(1, 'transparent');
-    g.globalAlpha = .2; g.fillStyle = gl; g.fillRect(cx - R * 1.3, cy - R * 1.3, R * 2.6, R * 2.6);
-    for (let i = 0; i < 64; i++) {
-      const a = i / 64 * 6.283 + r() * .06, L = R * (i % 2 ? .62 : 1) * (.88 + r() * .16), drop = L * .1;
-      const x2 = cx + Math.cos(a) * L, y2 = cy + Math.sin(a) * L + drop, x1 = cx + Math.cos(a) * L * .34, y1 = cy + Math.sin(a) * L * .34;
-      const lg = g.createLinearGradient(x1, y1, x2, y2); lg.addColorStop(0, 'transparent'); lg.addColorStop(1, c);
-      g.globalAlpha = .75; g.strokeStyle = lg; g.lineWidth = 2.2; g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 - drop * .4, x2, y2); g.stroke();
-      g.globalAlpha = 1; g.fillStyle = '#fff'; g.beginPath(); g.arc(x2, y2, 2.3, 0, 7); g.fill();
-    }
-  });
+// ---------- 星・流れ星・花火 (t が null なら静止画) ----------
+const S = $(`#s${p}`), $$ = s => [...S.querySelectorAll(s)], cv = S.querySelector('canvas'), g = cv.getContext('2d');
+const rng = seed => { const r = () => (seed = seed * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) r(); return r; };
+const stars = (() => {
+  const r = rng(+cv.dataset.stars), cols = ['#ffffff', '#ffd9f3', '#d2e0ff', '#ffe9c4'], a = [];
+  for (let i = 0; i < 620; i++) { const x = r() * 1080, y = Math.pow(r(), 1.3) * 1560, s = r() < .92 ? .7 + r() * 1.5 : 2 + r() * 1.6; a.push({ x, y, s, a: .35 + r() * .6, c: cols[i % 4], w: 1.4 + (i * 37 % 100) / 40, h: i * 1.7 }); }
+  return a;
+})();
+const drawStars = t => stars.forEach(o => {
+  const tw = t == null ? 1 : .68 + .32 * Math.sin(t * o.w + o.h);
+  g.globalAlpha = o.a * tw; g.fillStyle = o.c; g.beginPath(); g.arc(o.x, o.y, o.s, 0, 7); g.fill();
+  if (o.s > 2.6) { const L = 15 * (.7 + .3 * tw); g.globalAlpha *= .7; g.fillRect(o.x - L, o.y - .7, L * 2, 1.4); g.fillRect(o.x - .7, o.y - L, 1.4, L * 2); }
 });
+const stillBurst = ([cx, cy, R, c], r) => {
+  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.25); gl.addColorStop(0, c); gl.addColorStop(1, 'transparent');
+  g.globalAlpha = .2; g.fillStyle = gl; g.fillRect(cx - R * 1.3, cy - R * 1.3, R * 2.6, R * 2.6);
+  for (let i = 0; i < 64; i++) {
+    const a = i / 64 * 6.283 + r() * .06, L = R * (i % 2 ? .62 : 1) * (.88 + r() * .16), drop = L * .1;
+    const x2 = cx + Math.cos(a) * L, y2 = cy + Math.sin(a) * L + drop, x1 = cx + Math.cos(a) * L * .34, y1 = cy + Math.sin(a) * L * .34;
+    const lg = g.createLinearGradient(x1, y1, x2, y2); lg.addColorStop(0, 'transparent'); lg.addColorStop(1, c);
+    g.globalAlpha = .75; g.strokeStyle = lg; g.lineWidth = 2.2; g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 - drop * .4, x2, y2); g.stroke();
+    g.globalAlpha = 1; g.fillStyle = '#fff'; g.beginPath(); g.arc(x2, y2, 2.3, 0, 7); g.fill();
+  }
+};
+const FIRE = [[150, 215, 190, '#ff7bd5'], [935, 190, 215, '#ffd27a'], [48, 520, 128, '#62e6ff'], [1036, 535, 128, '#a98bff'], [545, 110, 130, '#62e6ff']];
+// [開く時刻, x, y, 半径, 色, 打ち上げの筋を出すか]
+const [PK, GD, CY, VI] = ['#ff7bd5', '#ffd27a', '#62e6ff', '#a98bff'];
+const SHOW = [
+  [1.4, 150, 235, 230, PK, 1], [1.4, 930, 220, 250, GD, 1], [1.5, 540, 150, 170, CY, 1], [1.75, 60, 540, 170, CY, 0], [1.75, 1020, 555, 170, VI, 0],
+  [3.0, 330, 130, 170, VI, 1], [3.8, 960, 330, 190, PK, 1], [4.7, 110, 330, 190, GD, 1], [5.5, 700, 120, 170, CY, 1],
+  [6.5, 150, 215, 230, GD, 1], [6.5, 930, 215, 230, PK, 1], [6.65, 540, 120, 180, VI, 1], [6.9, 50, 560, 150, PK, 0], [6.9, 1030, 560, 150, CY, 0],
+  [8.0, 300, 150, 180, CY, 1], [8.7, 900, 240, 200, VI, 1], [9.4, 130, 300, 190, PK, 1], [10.0, 660, 130, 170, GD, 1],
+  [10.8, 150, 215, 215, PK, 1], [11.0, 935, 200, 225, GD, 1], [11.15, 545, 115, 160, CY, 1], [11.3, 50, 530, 140, VI, 0], [11.3, 1034, 540, 140, CY, 0]
+];
+const drawShow = t => SHOW.forEach(([t0, cx, cy, R, c, up], n) => {
+  const age = t - t0, r = rng(101 + n * 13);
+  if (up && age > -.95 && age < 0) {   // 打ち上げ
+    const k = 1 + age / .95, y = a => 1700 + (cy - 1700) * (1 - Math.pow(1 - Math.max(0, a), 2)), x = cx + Math.sin(k * 9) * 3;
+    const lg = g.createLinearGradient(0, y(k), 0, y(k - .14)); lg.addColorStop(0, '#fff3d2'); lg.addColorStop(1, 'transparent');
+    g.globalAlpha = .75; g.strokeStyle = lg; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y(k)); g.lineTo(cx, y(k - .14)); g.stroke();
+  }
+  if (age < 0 || age > 2.3) return;
+  const fade = age < 1.1 ? 1 : Math.max(0, 1 - (age - 1.1) / 1.2), grow = a => a <= 0 ? 0 : 1 - Math.exp(-3.4 * a);
+  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5); gl.addColorStop(0, c); gl.addColorStop(1, 'transparent');
+  g.globalAlpha = .34 * Math.exp(-1.6 * age); g.fillStyle = gl; g.fillRect(cx - R * 1.5, cy - R * 1.5, R * 3, R * 3);
+  for (let i = 0; i < 72; i++) {
+    const a = i / 72 * 6.283 + r() * .07, L = R * (i % 2 ? .6 : 1) * (.88 + r() * .18), sp = r();
+    const P = q => [cx + Math.cos(a) * L * grow(q), cy + Math.sin(a) * L * grow(q) + 26 * q * q];
+    const [x2, y2] = P(age), [xm, ym] = P(age - .12 - age * .1), [x1, y1] = P(age - .26 - age * .24);
+    const lg = g.createLinearGradient(x1, y1, x2, y2); lg.addColorStop(0, 'transparent'); lg.addColorStop(1, c);
+    g.globalAlpha = .8 * fade; g.strokeStyle = lg; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x1, y1); g.lineTo(xm, ym); g.lineTo(x2, y2); g.stroke();
+    const tw = age > .9 ? .45 + .55 * Math.sin(age * 26 + sp * 40) : 1;
+    g.globalAlpha = Math.max(0, fade * tw); g.fillStyle = '#fff'; g.beginPath(); g.arc(x2, y2, 2.5, 0, 7); g.fill();
+  }
+});
+const shoot = (t, t0, x, y, dx, dy) => {
+  const k = (t - t0) / .8; if (k < 0 || k > 1) return;
+  const hx = x + dx * k, hy = y + dy * k, q = Math.max(0, k - .32), lg = g.createLinearGradient(hx, hy, x + dx * q, y + dy * q);
+  lg.addColorStop(0, '#fff'); lg.addColorStop(1, 'transparent');
+  g.globalAlpha = Math.sin(k * Math.PI); g.strokeStyle = lg; g.lineWidth = 3.5; g.beginPath(); g.moveTo(hx, hy); g.lineTo(x + dx * q, y + dy * q); g.stroke();
+};
+const paint = t => {
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.lineCap = 'round'; g.clearRect(0, 0, 1080, 1920);
+  drawStars(t);
+  g.globalCompositeOperation = 'lighter';
+  if (cv.dataset.fire) { if (t == null) { const r = rng(+cv.dataset.stars + 5); FIRE.forEach(f => stillBurst(f, r)); } else drawShow(t); }
+  else if (t != null) { shoot(t, 6.6, 640, 40, 420, 190); shoot(t, 9.1, 60, 70, 380, 150); }
+};
+paint(null);
+
+// ---------- 動き ----------
+const DUR = p === '1' ? 11 : 12.5;
+const pr = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const out = k => 1 - Math.pow(1 - k, 3), back = k => 1 + 2.3 * Math.pow(k - 1, 3) + 1.3 * Math.pow(k - 1, 2), inout = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const flick = k => k <= 0 ? .1 : k < .2 ? .3 : k < .38 ? 1 : k < .5 ? .35 : k < .68 ? 1 : k < .78 ? .5 : 1;
+let ready = false, beams, A0, wins, bulbs, nst, sky, chars, msgs, script, plan, nine, phones, labels, curt;
+const setup = () => {
+  ready = true;
+  beams = $$('.beam'); A0 = beams.map(b => parseFloat(b.style.getPropertyValue('--a')));
+  wins = $$('.win.t').map(e => [e, parseFloat(e.style.getPropertyValue('--d')) || 0]); bulbs = $$('.chase circle'); nst = $$('.nstar'); sky = $$('.skyline')[0];
+  const h = $$('.head')[0]; h.innerHTML = [...h.textContent].map(c => `<span style="display:inline-block">${c}</span>`).join(''); chars = [...h.children];
+  msgs = $$('.msg')[0]; script = $$('.script')[0]; plan = $$('.plan')[0]; nine = plan.querySelector('.nine');
+  nine.style.width = nine.getBoundingClientRect().width + 'px'; nine.style.textAlign = 'center'; nine.style.flex = 'none'; nine.style.display = 'flex'; nine.style.justifyContent = 'center';
+  phones = $$('.phone'); labels = $$('.unit b'); curt = $$('.curtain');
+};
+const wipe = (e, k) => { e.style.clipPath = `inset(-80px ${k >= 1 ? 0 : 78 - 59 * inout(k)}% -80px 0)`; e.style.opacity = k > 0 ? 1 : 0; };
+const rise = (e, k, y = 26) => { e.style.opacity = out(k); e.style.transform = `translateY(${(1 - out(k)) * y}px)`; };
+const hit = (t, t0) => 1 + .2 * Math.exp(-5 * Math.max(0, t - t0)) * (t >= t0 ? 1 : 0);
+window.DUR = DUR;
+window.seek = t => {
+  if (!ready) setup();
+  paint(t);
+  sky.style.transform = `translateY(${(1 - out(pr(t, -.12, 1.4))) * 100}%)`;
+  beams.forEach((b, i) => { b.style.transform = `rotate(${A0[i] + Math.sin(t * .62 + i * 2.1) * 9}deg)`; b.style.opacity = parseFloat(getComputedStyle(b).getPropertyValue('--o')) * pr(t, .5, 1.4); });
+  wins.forEach(([e, d]) => e.style.opacity = ((t - d) % 5) < 3.5 ? .8 : .12);
+  bulbs.forEach((e, i) => e.style.opacity = (Math.floor(t / .45) + (i >> 1)) % 2 ? 1 : .25);
+  nst.forEach((e, i) => e.style.opacity = .4 + .6 * Math.pow(.5 + .5 * Math.sin(t * 4 + i * .75), 2));
+  const T = p === '1' ? { script: .3, head: .9, step: .11, msg: 1.9, plan: 4.7 } : { script: 2.0, head: 2.8, step: .04, msg: 3.6, plan: 4.35 };
+  wipe(script, pr(t, T.script, .9));
+  chars.forEach((c, i) => { const k = pr(t, T.head + i * T.step, .5); c.style.opacity = pr(k, 0, .5); c.style.transform = `translateY(${(1 - back(k)) * 60}px) scale(${.7 + .3 * back(k)})`; });
+  rise(msgs, pr(t, T.msg, .7));
+  rise(plan, pr(t, T.plan, .5));
+  if (p === '1') {
+    phones.forEach((e, i) => { const k = pr(t, 2.8 + i * .24, .8), f = Math.sin((t - 3.6) * 1.5 + i * 1.1) * 5 * pr(t, 4.6, 1); e.style.opacity = pr(k, 0, .3); e.style.transform = `translateY(${(1 - back(k)) * 330 + f}px)`; });
+    labels.forEach((e, i) => e.style.opacity = pr(t, 3.35 + i * .24, .4));
+    const k = inout(pr(t, 7.3, .6)), im = $$('#kb img'); im[0].style.transform = `translateX(${-101 * k}%)`; im[1].style.transform = `translateX(${101 * (1 - k)}%)`;
+    nine.textContent = Math.max(1, Math.min(9, 1 + Math.floor((t - 5.0) / .11)));
+    nine.style.transform = `scale(${hit(t, 5.88)})`;
+  } else {
+    const off = pr(t, 1.15, .25);
+    $('#y26').style.opacity = t < 1.15 ? 1 : off < .3 ? .3 : off < .6 ? .8 : off < 1 ? .15 : 0;
+    $('#y27').style.opacity = t < 1.4 ? 0 : flick(pr(t, 1.4, .6));
+    $('#y27').style.transform = `scale(${1 + .1 * Math.exp(-4 * Math.max(0, t - 1.4))})`;
+    let n = 0;
+    phones.forEach((e, i) => {
+      const t0 = 4.4 + i * .22, k = pr(t, t0, .6), f = Math.sin((t - 6) * 1.5 + i * .7) * 4 * pr(t, 6.8, 1); if (t >= t0 + .2) n++;
+      e.style.opacity = pr(k, 0, .3); e.style.transform = `translateY(${(1 - back(k)) * 300 + f}px)`;
+      const pk = pr(t, 8.0 + Math.abs(i - 4) * .16, 1.7), lift = Math.sin(pk * Math.PI) ** 2 * .2;
+      curt[i].style.setProperty('--ph', (Math.sin(t * 1.9 + i * .8) * 4).toFixed(2) + 'px');
+      curt[i].style.transform = `skewX(${(Math.sin(t * 1.6 + i * .8) * .9).toFixed(3)}deg) scale(1.06,${(1 - lift).toFixed(4)})`;
+    });
+    nine.textContent = Math.max(1, n); nine.style.transform = `scale(${hit(t, 4.4 + 8 * .22 + .2)})`;
+  }
+};
+if (q.get('play')) { const go = () => { const s = performance.now(), f = () => { seek(Math.min(DUR, (performance.now() - s) / 1000)); requestAnimationFrame(f); }; f(); }; document.fonts.ready.then(go); }
 </script>
 </body>
 </html>
